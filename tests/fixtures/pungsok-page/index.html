@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head><body>
+<script type="module">
+// pungsokhwa motifs checks: a figure's reveal draws it stroke by stroke; a failed expectation throws (still.mjs exits 1)
+import { createPainter } from '/core/brush.js';
+import { HONG, man, oldman, storyteller, dokkaebi, woman, SHIN } from '/styles/pungsokhwa/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d'), P = createPainter(g, { W, H });
+const ink = fn => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 600, 600); fn(); const d = g.getImageData(0, 0, 600, 600).data; g.restore(); let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n; };
+window.DUR = 1;
+window.render = () => {
+  for (const [name, f] of [['man', rv => man(P, 300, 560, 1.2, HONG, { reveal: rv })], ['oldman', rv => oldman(P, 300, 560, 1.2, HONG, { reveal: rv })],
+    ['storyteller', rv => storyteller(P, 300, 560, 1.2, { reveal: rv })], ['woman', rv => woman(P, 300, 560, 1.2, SHIN, { reveal: rv })], ['dokkaebi', rv => dokkaebi(P, 300, 560, 1.2, { reveal: rv })]]) {
+    const none = ink(() => f(0)), part = ink(() => f(.3)), all = ink(() => f(1));
+    if (none !== 0) throw new Error(`${name}: reveal 0 drew ${none} px`);
+    if (!(part > 0 && part < all * .7)) throw new Error(`${name}: reveal .3 should draw part of the figure (${part} of ${all})`);
+  }
+  P.begin(); P.finish();
+};
+window.READY = true;
+</script></body></html>

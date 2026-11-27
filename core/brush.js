@@ -89,16 +89,16 @@ export function createPainter(g, { W, H, seed = 42, paper = '#EADBBB', ink = '#2
   }
 
   function texture(path, col, sd, [x0, y0, x1, y1], dir) {
-    const R = mulberry(sd * 13 + 1); g.save(); g.clip(path);
+    const R = mulberry(sd * 13 + 1), a0 = g.globalAlpha; g.save(); g.clip(path);
     const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, r = Math.hypot(x1 - x0, y1 - y0) / 2 + 10;
     g.lineCap = 'round';
     for (let k = 0; k < 46; k++) { // brush grain across the fill
       const off = (R() * 2 - 1) * r, len = r * (.6 + R() * .9), sx = cx + Math.cos(dir + Math.PI / 2) * off, sy = cy + Math.sin(dir + Math.PI / 2) * off;
-      g.strokeStyle = R() < .6 ? shade(col, -.14) : shade(col, .16); g.globalAlpha = .07 + R() * .1; g.lineWidth = 4 + R() * 14;
+      g.strokeStyle = R() < .6 ? shade(col, -.14) : shade(col, .16); g.globalAlpha = a0 * (.07 + R() * .1); g.lineWidth = 4 + R() * 14;
       g.beginPath(); g.moveTo(sx - Math.cos(dir) * len, sy - Math.sin(dir) * len); g.lineTo(sx + Math.cos(dir) * len, sy + Math.sin(dir) * len); g.stroke();
     }
-    g.globalAlpha = .28; g.strokeStyle = shade(col, -.22); g.lineWidth = 9; g.stroke(path); // pigment pooling at the edge
-    g.restore(); g.globalAlpha = 1;
+    g.globalAlpha = a0 * .28; g.strokeStyle = shade(col, -.22); g.lineWidth = 9; g.stroke(path); // pigment pooling at the edge
+    g.restore();
   }
 
   const P = {
@@ -106,24 +106,25 @@ export function createPainter(g, { W, H, seed = 42, paper = '#EADBBB', ink = '#2
     begin() { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.drawImage(sheet, 0, 0); },
     finish() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .55; g.drawImage(tex, 0, 0); g.restore(); },
 
-    // opts: seed, t0, t1, jit, min, a (alpha), dry (flying white 0..1), n, reveal (0..1: how much of the stroke is drawn yet)
+    // opts: seed, t0, t1, jit, min, a (alpha), dry (flying white 0..1), n, reveal (0..1: how much of the stroke is drawn yet).
+    // Every drawing call multiplies the caller's globalAlpha, so a figure can be faded by setting it around the call.
     brush(pts, w, col = ink, o = {}) {
       const r = o.reveal ?? 1; if (r <= 0) return;
       let S = spline(pts, false, o.n || 12);
       if (r < 1) S = S.slice(0, Math.max(2, Math.ceil(S.length * r)));
-      g.fillStyle = col; g.globalAlpha = o.a ?? 1; g.fill(pathOf(strokePoly(S, w, o))); g.globalAlpha = 1;
+      const a0 = g.globalAlpha; g.fillStyle = col; g.globalAlpha = a0 * (o.a ?? 1); g.fill(pathOf(strokePoly(S, w, o))); g.globalAlpha = a0;
       if (o.dry) { // flying white: paper-coloured streaks along the end of the stroke
         const R = mulberry(o.seed || 7); g.strokeStyle = paper; g.lineCap = 'round';
         for (let k = 0; k < 4; k++) {
           const off = (R() - .5) * w * .7, st = Math.floor(S.length * (1 - o.dry * (.5 + R() * .5)));
-          g.lineWidth = .8 + R() * 1.6; g.globalAlpha = .55; g.beginPath();
+          g.lineWidth = .8 + R() * 1.6; g.globalAlpha = a0 * .55; g.beginPath();
           for (let i = st; i < S.length; i++) {
             const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
             const x = S[i][0] - (b[1] - a[1]) / d * off, y = S[i][1] + (b[0] - a[0]) / d * off; i === st ? g.moveTo(x, y) : g.lineTo(x, y);
           }
           g.stroke();
         }
-        g.globalAlpha = 1;
+        g.globalAlpha = a0;
       }
     },
 
@@ -148,9 +149,9 @@ export function createPainter(g, { W, H, seed = 42, paper = '#EADBBB', ink = '#2
       const r = o.reveal ?? 1; if (r <= 0) return path;
       const fa = clamp((r - .4) / .6), oa = clamp(r / .6);
       if (fa > 0 && fill != null) {
-      g.save(); g.globalAlpha = fa; g.translate(ox, oy); g.fillStyle = fill; g.fill(path);
+      g.save(); g.globalAlpha *= fa; g.translate(ox, oy); g.fillStyle = fill; g.fill(path);
       if (o.tex !== false) texture(path, fill, sd, bbox(S), o.dir ?? .4);
-      g.restore(); g.globalAlpha = 1;
+      g.restore();
       }
       if (o.ink !== false && (o.w ?? 5) > 0) {
         P.outline(S, o.w ?? 5, sd, o.inkCol || ink, oa);
@@ -162,7 +163,7 @@ export function createPainter(g, { W, H, seed = 42, paper = '#EADBBB', ink = '#2
     wash(pts, color, { alpha = .35, blur = 5, raw = false, reveal = 1, n = 10 } = {}) {
       const S = raw ? pts : spline(pts, true, n), path = pathOf(S);
       if (reveal <= 0) return path;
-      g.save(); g.filter = `blur(${blur}px)`; g.globalAlpha = alpha * clamp(reveal); g.fillStyle = color; g.fill(path); g.restore();
+      g.save(); g.filter = `blur(${blur}px)`; g.globalAlpha *= alpha * clamp(reveal); g.fillStyle = color; g.fill(path); g.restore();
       return path;
     },
 
@@ -176,7 +177,7 @@ export function createPainter(g, { W, H, seed = 42, paper = '#EADBBB', ink = '#2
 
     title(text, x, y, size, { color = ink, font = titleFont } = {}) {
       g.font = `${size}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = color;
-      g.globalAlpha = .35; g.fillText(text, x + 3, y + 3); g.globalAlpha = 1; g.fillText(text, x, y);
+      const a0 = g.globalAlpha; g.globalAlpha = a0 * .35; g.fillText(text, x + 3, y + 3); g.globalAlpha = a0; g.fillText(text, x, y);
     },
 
     safeBox() { return vertical ? { x0: 0, y0: 0, x1: Math.round(W * (1 - SAFE.right)), y1: Math.round(H * (1 - SAFE.bottom)) } : { x0: 0, y0: 0, x1: W, y1: H }; },

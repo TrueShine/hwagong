@@ -44,6 +44,13 @@ window.render = () => {
     const a = g.getImageData(150, 150, 1, 1).data[3]; const f = g.filter, ga = g.globalAlpha; g.restore();
     if (!(a > 0 && a < 255)) throw new Error(`wash should be translucent (alpha ${a})`);
     if (f !== 'none' || ga !== 1) throw new Error(`wash left filter ${f} / alpha ${ga}`); }
+  // the caller's globalAlpha is respected (multiplied), never overwritten
+  { const centre = (fn) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 300, 300); fn(); const v = g.getImageData(150, 150, 1, 1).data[3]; g.restore(); return v; };
+    const box = [[40, 40], [260, 40], [260, 260], [40, 260]], thick = [[20, 150], [150, 150], [280, 150]];
+    for (const [name, fn] of [['wash', () => P.wash(box, '#4E78A8', { raw: true, alpha: .8 })], ['brush', () => P.brush(thick, 60, '#000', { seed: 1 })], ['shape', () => P.shape(box, '#2E5C8A', { raw: true, seed: 2 })]]) {
+      const full = centre(fn), half = centre(() => { g.globalAlpha = .5; fn(); });
+      if (!(half > 0 && half < full * .75)) throw new Error(`${name} ignores the caller's alpha (${half} vs ${full})`);
+    } }
   P.begin();
   P.finish();
 };
