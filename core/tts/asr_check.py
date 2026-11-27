@@ -156,7 +156,8 @@ def compare(want, got, lang, threshold=0.92):
         tries = [zh_check(jamo(zh_tokens(want, True, dd)), jamo(zh_tokens(got, dec, not dec)), threshold) for dd in (False, True) for dec in (True, False)]
         best = next((t for t in tries if t[0]), tries[0])
         if lang == 'ko' and best[0]:   # spelling by sound changes syllables; a syllable added or dropped (안, 못) changes the meaning
-            a, b = (''.join(c for c in s if '가' <= c <= '힣') for s in (want, got))
+            # digits stand for number words (2 ↔ 두, 3 ↔ 삼): a digit run becomes one '#' so it lines up with them as a replace
+            a, b = (''.join(c for c in re.sub(r'\d+(?:[.,:]\d+)*', '#', s) if '가' <= c <= '힣' or c == '#') for s in (want, got))
             for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
                 if op in ('insert', 'delete'):   # a merged or respelled syllable (지요 → 죠) is a replace and is judged by the jamo similarity above
                     return False, f"syllables differ: {a[i1:i2] or '-'} → {b[j1:j2] or '-'}"
