@@ -72,7 +72,8 @@ export function tvSubtitle(P, text, { who, y } = {}) {
   return { x0, y0: top, x1, y1: top + h };
 }
 
-// the old-TV pass over the finished frame: faint scanlines, a soft colour bleed, a dark vignette, a tiny flicker per frame
+// the old-TV pass over the finished frame: faint scanlines, a soft colour bleed, a dark vignette.
+// No per-frame brightness change: at 24 fps it reads as flicker on a phone, not as an old TV (t is kept for the call shape)
 export function crt(P, t) {
   const { g, W, H } = P, cv = g.canvas;
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
@@ -80,6 +81,5 @@ export function crt(P, t) {
   g.globalAlpha = .07; g.fillStyle = '#000'; for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 1.5);
   const v = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .45, W / 2, H / 2, Math.max(W, H) * .72);
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,6,2,.45)'); g.globalAlpha = 1; g.fillStyle = v; g.fillRect(0, 0, W, H);
-  const fl = mulberry(Math.floor(t * 24) + 1)(); g.globalAlpha = .025 + fl * .025; g.fillStyle = fl > .5 ? '#FFF6E0' : '#000'; g.fillRect(0, 0, W, H);
   g.restore();
 }

@@ -1,0 +1,24 @@
+"""Two consecutive frames of a still scene must look the same: no per-frame brightness flicker (seen in the tvtoon demo)."""
+import os, subprocess, tempfile, unittest
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def two_frames(page, t):
+    out = tempfile.mkdtemp()
+    subprocess.run(['node', 'core/render/still.mjs', page, f'{t:.4f}', f'{t + 1 / 24:.4f}', '--size', '540x960', '--out', out], cwd=ROOT, check=True, capture_output=True)
+    a, b = (np.asarray(Image.open(os.path.join(out, f)).convert('L'), np.float32) for f in sorted(os.listdir(out)))
+    return a, b
+
+
+class Flicker(unittest.TestCase):
+    def test_tvtoon_frames_hold_still(self):
+        a, b = two_frames(os.path.join(ROOT, 'styles', 'tvtoon', 'frames'), .5)
+        self.assertLess(abs(a.mean() - b.mean()), .3, 'overall brightness jumps between frames')
+        self.assertLess(np.abs(a - b).mean(), 1.0, 'pixels change between frames of a still picture')
+
+
+if __name__ == '__main__':
+    unittest.main()
