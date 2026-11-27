@@ -2,7 +2,7 @@
 
 예시 하나일 뿐입니다. 이야기·구성·샷·타이밍을 다시 쓰지 마세요. 여기서 배울 것은 기법입니다.
 
-- **영상:** 48초, 세로 1080×1920, 24fps, −14 LUFS. GitHub Release `v0.4.0`의 `tvtoon-dokkaebi.mp4`
+- **영상:** 48초, 세로 1080×1920, 24fps, −14 LUFS. GitHub Release `v0.4.1`의 `tvtoon-dokkaebi.mp4`
 - **다시 만들기:** `sh styles/tvtoon/demo/build.sh` (썸네일 두 장까지)
 
 ## 배울 만한 기법

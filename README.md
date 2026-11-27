@@ -14,7 +14,7 @@
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.1.0/minhwa-haenim-dalnim.mp4">「해님 달님」</a> 66초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.2.0/pungsokhwa-hokburi.mp4">「혹부리 영감」</a> 54초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.3.0/jingyeong-seonnyeo.mp4">「선녀와 나무꾼」</a> 62초</td>
-<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.4.0/tvtoon-dokkaebi.mp4">「도깨비 방망이」</a> 48초</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.4.1/tvtoon-dokkaebi.mp4">「도깨비 방망이」</a> 48초</td>
 </tr>
 </table>
 
