@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head><body>
+<script type="module">
+// Pungsokhwa style frames: t 0..1 market (HONG), 1..2 road (SHIN), 2..3 night in the hills (both). Proof of the look, not a film.
+import { createPainter } from '/core/brush.js';
+import { PALETTE as C, HONG, SHIN, line, man, woman, child, oldman, dokkaebi, willow, pine, stream, hut, moon } from '/styles/pungsokhwa/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Brush', 'url(fonts/brush.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink });
+const zoom = (cx, cy, k, f) => { g.save(); g.translate(cx, cy); g.scale(k, k); g.translate(-cx, -cy); f(); g.restore(); };
+
+function market() {
+  P.title('꽃다리 장날', 470, 300, 170); P.seal(820, 190, 90, '풍속');
+  zoom(540, 1280, 1.4, () => {
+    for (const [a, b] of [[[120, 1180], [260, 1172]], [[640, 1192], [900, 1186]], [[300, 1300], [420, 1296]]]) line(P, [a, b], HONG, .5, a[0]);
+    g.save(); g.translate(720, 1060);
+    P.wash([[-90, -10], [90, -10], [80, 20], [-80, 20]], C.tan, { alpha: .45, blur: 3, raw: true }); line(P, [[-90, -10], [90, -10]], HONG, .6, 301);
+    for (let i = 0; i < 9; i++) P.wash([[-78 + i * 18, -8], [-66 + i * 18, -8], [-64 + i * 18, -40], [-76 + i * 18, -40]], '#E7C27A', { alpha: .7, blur: 1, raw: true });
+    g.restore();
+    man(P, 740, 1190, 1.25, HONG, { pose: 'raise', look: -1, sd: 20 });
+    man(P, 340, 1200, 1.25, HONG, { kind: 'gat', robe: C.slate, pose: { armL: [-40, -220, -10, -170], armR: [60, -230, 110, -210], lean: .08 }, sd: 50 });
+    child(P, 520, 1250, 1.3, HONG, { pose: 'point', sd: 80 });
+  });
+  P.subtitle('엿 사려, 엿!', { who: '엿장수' });
+}
+function road() {
+  P.title('장날 구경 가는 길', W / 2, 300, 150, { color: '#3A2E28' });
+  willow(P, 700, 380, SHIN, 500);
+  zoom(400, 1250, 1.2, () => {
+    stream(P, 80, 1250, 900, 1260, 600);
+    woman(P, 470, 1180, 1.45, SHIN, { pose: { smile: .5 } });
+    man(P, 170, 1120, .95, SHIN, { kind: 'gat', robe: '#D9DDE0', pose: { armR: [50, -240, 40, -330], smile: .5 }, sd: 700 });
+  });
+  P.subtitle('장날 구경 가는 길', { who: '아가씨' });
+}
+function night() {
+  P.wash([[0, 0], [W, 0], [W, H], [0, H]], '#2F3A55', { alpha: .28, blur: 0, raw: true });
+  P.title('혹부리 영감', W / 2, 300, 170, { color: C.ink });
+  moon(P, 860, 470, 70, HONG);
+  pine(P, 120, 1150, 600, HONG, 800);
+  hut(P, 560, 1060, .85, HONG, { night: true });
+  oldman(P, 560, 1390, 1.2, HONG, { pose: 'sing', lumps: 1, lump: 1.3, jiggle: .6 });
+  dokkaebi(P, 250, 1360, .95, { pose: 'dance', sd: 310 });
+  dokkaebi(P, 860, 1350, .9, { pose: 'laugh', look: -1, hue: '#5E7891', sd: 330 });
+  dokkaebi(P, 830, 1040, .55, { pose: 'angry', look: -1, hue: '#8E6B3F', sd: 350 });
+  P.subtitle('그 노래는 어디서 나오느냐?', { who: '도깨비' });
+}
+window.DUR = 3;
+window.render = t => { P.begin(); [market, road, night][Math.min(2, Math.floor(t))](); P.finish(); };
+window.READY = true;
+</script></body></html>

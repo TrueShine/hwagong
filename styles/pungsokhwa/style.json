@@ -1,0 +1,12 @@
+{
+  "slug": "pungsokhwa",
+  "ko": "풍속화",
+  "en": "Pungsokhwa Genre Painting",
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": ["Nanum Brush Script", "Gowun Batang:700"],
+  "palette": {
+    "paper": "#EFE6D2", "ink": "#1E1A16", "indigo": "#4E78A8", "yellow": "#E8C35A", "red": "#B8322A", "leaf": "#7FA06A", "tan": "#C9A36A",
+    "slate": "#C3CDD2", "skin": "#E9C39A", "hair": "#2B2622", "white": "#F2EEE4"
+  }
+}
