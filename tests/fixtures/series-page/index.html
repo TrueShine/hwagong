@@ -24,6 +24,20 @@ window.render = () => {
   const dark = ink(0, Math.round(H * .85), W, Math.round(H * .1)) / (W * Math.round(H * .1));
   if (dark > .2) throw new Error(`closing card did not cover the frame (${dark.toFixed(2)} dark)`);
   if (ink(0, Math.round(H * .35), W, Math.round(H * .2)) === 0) throw new Error('closing card has no channel name');
+  // the marks follow the painter's fonts and colours (a style without hanji or Brush must not fall back silently)
+  const P2 = createPainter(g, { W, H, paper: '#FFFFFF', ink: '#112233', titleFont: 'Brush', bodyFont: 'Batang' });
+  const seen = [], proto = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font');
+  Object.defineProperty(g, 'font', { configurable: true, get() { return proto.get.call(this); }, set(v) { seen.push(v); proto.set.call(this, v); } });
+  P2.titleFont = 'Brush'; P2.bodyFont = 'Batang';
+  const P3 = createPainter(g, { W, H, titleFont: 'Brush', bodyFont: 'Batang' });
+  if (P3.titleFont !== 'Brush' || P3.bodyFont !== 'Batang') throw new Error('the painter must expose titleFont and bodyFont');
+  seen.length = 0; P.begin(); drawOpen(createPainter(g, { W, H, titleFont: 'Brush', bodyFont: 'Batang' }), .8, cfg);
+  const P4 = createPainter(g, { W, H, titleFont: 'Batang', bodyFont: 'Brush' }); seen.length = 0; drawOpen(P4, .8, cfg);
+  if (!seen.some(f => /Batang/.test(f) && !/700/.test(f))) throw new Error(`opening mark ignores the painter's titleFont: ${seen.join(' | ')}`);
+  delete g.font;
+  // a long channel name is shrunk to stay inside the band (nothing in the right 25% of the top band)
+  P.begin(); drawOpen(P, .8, { ...cfg, channel: '해님 달님 해님 달님 해님 달님 해님 달님 해님 달님', open: { text: '', seconds: 1.5 } }); P.finish();
+  if (ink(Math.round(W * .75), 0, Math.round(W * .25), Math.round(H * .2)) !== 0) throw new Error('a long channel name overflows the opening band');
   void win;
 };
 window.READY = true;

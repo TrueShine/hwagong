@@ -102,7 +102,7 @@ export function createPainter(g, { W, H, seed = 42, paper = '#EADBBB', ink = '#2
   }
 
   const P = {
-    g, W, H, vertical, ink, paper,   // motifs need the context and the frame size for their own transforms
+    g, W, H, vertical, ink, paper, titleFont, bodyFont,   // motifs and series.js need the context, the frame size and the fonts
     begin() { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.drawImage(sheet, 0, 0); },
     finish() { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .55; g.drawImage(tex, 0, 0); g.restore(); },
 

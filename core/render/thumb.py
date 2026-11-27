@@ -28,18 +28,20 @@ def cover(img, w, h, focus_y=.42):
     return im.crop((x, y, x + w, y + h))
 
 
-def fit_title(font_of, text, max_w, max_size, min_size):
-    """largest size at which the title fits max_w on one line; otherwise two lines split at the space nearest the middle"""
+def fit_title(font_of, text, max_w, max_size, min_size, max_h=None, sub=False):
+    """largest size at which the title fits max_w on one line; otherwise two lines split at the space nearest the middle.
+    With max_h, the lines (1.05 × size each) and the sub line under them (0.32 × size, spaced 1.4) also fit max_h."""
     d = ImageDraw.Draw(Image.new('RGB', (1, 1)))
     width = lambda s, sz: d.textlength(s, font=font_of(sz))
+    tall = lambda n, sz: max_h is not None and sz * 1.05 * n + (sz * .32 * 1.4 if sub else 0) > max_h
     for size in range(max_size, min_size - 1, -4):
-        if width(text, size) <= max_w: return [text], size
+        if width(text, size) <= max_w and not tall(1, size): return [text], size
     words = text.split()
     if len(words) > 1:
         best = min(range(1, len(words)), key=lambda i: abs(len(' '.join(words[:i])) - len(' '.join(words[i:]))))
         lines = [' '.join(words[:best]), ' '.join(words[best:])]
         for size in range(max_size, 20, -4):
-            if max(width(l, size) for l in lines) <= max_w: return lines, size
+            if max(width(l, size) for l in lines) <= max_w and not tall(2, size): return lines, size
     size = min_size
     while size > 20 and width(text, size) > max_w: size -= 2
     return [text], size
@@ -60,7 +62,7 @@ def compose(frame, W, H, band, title_font, sub_font, a):
     od.rectangle((x0, y0, x1, y1), fill=PAPER + (232,)); od.rectangle((x0, y0, x1, y1), outline=INK + (255,), width=max(3, W // 300))
     img = Image.alpha_composite(img, over); d = ImageDraw.Draw(img)
     pad = round((y1 - y0) * .1); seal_w = round((y1 - y0) * .42) if a.seal else 0
-    lines, size = fit_title(title_font, a.title, x1 - x0 - 2 * pad - seal_w, round((y1 - y0) * .62), round((y1 - y0) * .3))
+    lines, size = fit_title(title_font, a.title, x1 - x0 - 2 * pad - seal_w, round((y1 - y0) * .62), round((y1 - y0) * .3), max_h=(y1 - y0) - 2 * pad, sub=bool(a.sub))
     f = title_font(size); lh = size * 1.05
     sub_h = round(size * .32) if a.sub else 0
     ty = y0 + ((y1 - y0) - lh * len(lines) - sub_h * 1.4) / 2

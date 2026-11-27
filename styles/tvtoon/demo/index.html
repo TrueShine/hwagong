@@ -13,7 +13,7 @@ const g = cv.getContext('2d');
 await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('TvSub', 'url(fonts/sub.woff2)')].map(f => f.load().then(x => document.fonts.add(x))));
 const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
 const DURS = await (await fetch('voice/dur.json')).json();
-const P = createPainter(g, { W, H, paper: C.paper, ink: C.line, titleFont: 'Title' });
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.line, titleFont: 'Title', bodyFont: 'TvSub' });
 
 const step12 = t => Math.floor(t * 12) / 12;
 const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, DURS[id] + .6), next - .05) }; });

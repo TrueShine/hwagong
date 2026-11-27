@@ -49,5 +49,14 @@ class SubFits(unittest.TestCase):
         self.assertEqual(thumb.fit_size(font_of, '떡', 500, 60), 60)
 
 
+class TwoLineTitle(unittest.TestCase):
+    def test_two_lines_and_sub_fit_the_band_height(self):
+        import sys; sys.path.insert(0, os.path.join(ROOT, 'core', 'render')); import thumb
+        font_of, _ = thumb.load(os.path.join(DEMO, 'fonts', 'brush.woff2'))
+        lines, size = thumb.fit_title(font_of, '해님 달님 떡 하나 주면 안 잡아먹지', 600, 205, 99, max_h=300, sub=True)
+        self.assertEqual(len(lines), 2)
+        self.assertLessEqual(size * 1.05 * len(lines) + size * .32 * 1.4, 300)
+
+
 if __name__ == '__main__':
     unittest.main()
