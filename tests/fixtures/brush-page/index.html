@@ -38,6 +38,12 @@ window.render = () => {
   { const box = [[40, 40], [260, 40], [260, 260], [40, 260]];
     const done = probe(() => P.shape(box, null, { raw: true, seed: 2 })), almost = probe(() => P.shape(box, null, { raw: true, seed: 2, reveal: .59 }));
     if (almost < done * .9) throw new Error(`outline jumps at the end of its reveal (${almost} of ${done})`); }
+  // wash: nothing at reveal 0; translucent colour at 1; no blur or alpha left behind for the next drawing
+  if (probe(() => P.wash([[40, 40], [260, 40], [260, 260], [40, 260]], '#4E78A8', { raw: true, reveal: 0 })) !== 0) throw new Error('wash reveal 0 drew');
+  { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 300, 300); P.wash([[40, 40], [260, 40], [260, 260], [40, 260]], '#4E78A8', { raw: true, alpha: .4 });
+    const a = g.getImageData(150, 150, 1, 1).data[3]; const f = g.filter, ga = g.globalAlpha; g.restore();
+    if (!(a > 0 && a < 255)) throw new Error(`wash should be translucent (alpha ${a})`);
+    if (f !== 'none' || ga !== 1) throw new Error(`wash left filter ${f} / alpha ${ga}`); }
   P.begin();
   P.finish();
 };

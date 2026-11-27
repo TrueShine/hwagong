@@ -158,6 +158,14 @@ export function createPainter(g, { W, H, seed = 42, paper = '#EADBBB', ink = '#2
       return path;
     },
 
+    // wash (담채): translucent colour with soft, bleeding edges and no outline. reveal (0..1) fades it in
+    wash(pts, color, { alpha = .35, blur = 5, raw = false, reveal = 1, n = 10 } = {}) {
+      const S = raw ? pts : spline(pts, true, n), path = pathOf(S);
+      if (reveal <= 0) return path;
+      g.save(); g.filter = `blur(${blur}px)`; g.globalAlpha = alpha * clamp(reveal); g.fillStyle = color; g.fill(path); g.restore();
+      return path;
+    },
+
     // red seal with up to four characters, read top to bottom, right column first
     seal(x, y, size, text, { color = '#C13A2C' } = {}) {
       P.shape([[x, y], [x + size, y + 2], [x + size - 2, y + size], [x + 2, y + size - 2]], color, { raw: true, seed: 900, ink: false, tex: false, off: [0, 0] });
