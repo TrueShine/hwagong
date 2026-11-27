@@ -1,7 +1,7 @@
 {
   "name": "hwagong",
   "description": "민화·풍속화·진경산수 스타일의 짧은 영상을 에이전트가 기획·작화·작곡·믹싱까지 코드로 만듭니다.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": { "name": "TrueShine", "url": "https://github.com/TrueShine" },
   "homepage": "https://github.com/TrueShine/hwagong",
   "repository": "https://github.com/TrueShine/hwagong",

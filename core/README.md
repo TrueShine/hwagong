@@ -41,7 +41,7 @@
 | 파일 | 내용 |
 |---|---|
 | `core/lib.js` | 시드 난수 `mulberry`, `hash`, `vnoise`, `clamp`, `lerp`, `seg`, 이징(`ss`, `eio`, `eo`, `ei`, `back`, `spring`), `monotone`/`track` 보간, `env` |
-| `core/brush.js` | `createPainter`(한지, 붓 획, 먹 윤곽, 색면, 낙관, 제목, 안전한 자막), `shade`, `spline`, `strokePoly`, `ell`, `wrapLines`, `SAFE` |
+| `core/brush.js` | `createPainter`(한지, 붓 획, 먹 윤곽, 색면, 담채 `wash`, 낙관, 제목, 안전한 자막), `shade`, `spline`, `strokePoly`, `ell`, `wrapLines`, `SAFE` |
 
 ## 소리
 

@@ -4,7 +4,7 @@
 
 ![민화 데모 포스터](styles/minhwa/poster.jpg)
 
-▶ 데모 영상 「해님 달님」(66초 쇼츠): [minhwa-haenim-dalnim.mp4](https://github.com/TrueShine/hwagong/releases/download/v0.1.0/minhwa-haenim-dalnim.mp4)
+▶ 데모 영상: 민화 「해님 달님」(66초) [minhwa-haenim-dalnim.mp4](https://github.com/TrueShine/hwagong/releases/download/v0.1.0/minhwa-haenim-dalnim.mp4) · 풍속화 「혹부리 영감」(54초) [pungsokhwa-hokburi.mp4](https://github.com/TrueShine/hwagong/releases/download/v0.2.0/pungsokhwa-hokburi.mp4)
 
 ## 설치
 
@@ -22,13 +22,14 @@ Claude Code에서:
 - "화공으로 해님 달님 옛이야기 쇼츠 1분 반짜리 만들어줘"
 - "민화 스타일로 우리 동네 떡집 홍보 쇼츠 30초 만들어줘. 가게 이름은 ○○떡방"
 - "민화풍으로 제주 돌하르방 소개하는 가로 영상 1분"
+- "풍속화로 혹부리 영감 같은 웃긴 옛이야기 1분"
 
 ## 갈래
 
 | 갈래 | 상태 |
 |---|---|
 | 민화: 오방색, 먹선, 익살스러운 호랑이와 까치 | ✓ v0.1 |
-| 풍속화: 먹선 인물과 옅은 담채 | 준비 중 |
+| 풍속화: 먹선 인물과 옅은 담채, 전기수와 도깨비 | ✓ v0.2 |
 | 진경산수: 먹 농담의 한국 산하 | 준비 중 |
 
 ## 목소리
