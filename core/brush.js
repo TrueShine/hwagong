@@ -2,7 +2,7 @@
 // subtitles that stay out of the Shorts UI. Pure helpers (shade, spline, strokePoly, ell, wrapLines, SAFE) also run in Node.
 import { mulberry, hash, vnoise, clamp } from './lib.js';
 
-// Shorts UI covers the bottom 20% (channel name, caption) and the right 12% (buttons). Applies only when H > W.
+// Shorts UI covers the bottom 20% (channel name, caption) and the right 12% (buttons). Applies when H >= W.
 export const SAFE = { bottom: .20, right: .12 };
 
 function rgb(c) {
@@ -64,7 +64,7 @@ const pathOf = P => { const p = new Path2D(); P.forEach((q, i) => i ? p.lineTo(q
 const bbox = P => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] of P) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; };
 
 export function createPainter(g, { W, H, seed = 42, paper = '#EADBBB', ink = '#211B15', titleFont = 'Brush', bodyFont = 'Batang' }) {
-  const vertical = H > W;
+  const vertical = H >= W;   // Shorts shows its UI on square videos too
 
   // hanji: a coloured sheet, and a texture layer (mottling, fibres, specks, vignette) multiplied over everything at the end
   const sheet = document.createElement('canvas'), tex = document.createElement('canvas');
@@ -163,7 +163,8 @@ export function createPainter(g, { W, H, seed = 42, paper = '#EADBBB', ink = '#2
     wash(pts, color, { alpha = .35, blur = 5, raw = false, reveal = 1, n = 10 } = {}) {
       const S = raw ? pts : spline(pts, true, n), path = pathOf(S);
       if (reveal <= 0) return path;
-      g.save(); g.filter = `blur(${blur}px)`; g.globalAlpha *= alpha * clamp(reveal); g.fillStyle = color; g.fill(path); g.restore();
+      const m = g.getTransform(), k = Math.hypot(m.a, m.b);   // canvas filters ignore the transform: scale the blur ourselves
+      g.save(); g.filter = `blur(${blur * k}px)`; g.globalAlpha *= alpha * clamp(reveal); g.fillStyle = color; g.fill(path); g.restore();
       return path;
     },
 

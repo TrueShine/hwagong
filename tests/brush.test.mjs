@@ -33,6 +33,7 @@ test('page checks pass in vertical and landscape', () => {
   const a = fs.mkdtempSync(path.join(os.tmpdir(), 'hwb-')), b = fs.mkdtempSync(path.join(os.tmpdir(), 'hwb-'));
   still('1080x1920', a); still('1920x1080', b, 'size=1920x1080');
   const c = fs.mkdtempSync(path.join(os.tmpdir(), 'hwb-')); still('720x1280', c);
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'hwb-')); still('1080x1080', d);
 });
 test('rendering is deterministic', () => {
   const a = fs.mkdtempSync(path.join(os.tmpdir(), 'hwb-')), b = fs.mkdtempSync(path.join(os.tmpdir(), 'hwb-'));

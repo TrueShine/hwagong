@@ -65,6 +65,10 @@ class KoreanCompare(unittest.TestCase):
     def test_spelling_by_sound_passes(self):   # Whisper writes 옛적에 as it sounds: 예적의
         self.assertTrue(self.compare('옛날 옛적에 호랑이가 살았답니다.', '옛날 예적의 호랑이가 살았답니다.', 'ko')[0])
 
+    def test_dropped_negation_fails(self):
+        self.assertFalse(self.compare('떡 하나 주면 안 잡아먹지', '떡 하나 주면 잡아먹지', 'ko')[0])
+        self.assertFalse(self.compare('살았답니다', '안 살았답니다', 'ko')[0])
+
     def test_changed_words_fail(self):
         self.assertFalse(self.compare('떡 하나 주면 안 잡아먹지', '떡 두 개 주면 잡아먹지', 'ko')[0])
 

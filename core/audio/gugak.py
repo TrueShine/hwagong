@@ -102,7 +102,9 @@ def _curve(m, n, slide=None, vib=None):
 
 
 def daegeum(pitch, dur, v=.8, breath=.25, vib=(5.0, .3), slide=None):
-    n = int(round(dur * SR)); f = _curve(midi(pitch), n, slide, vib); ph = 2 * np.pi * np.cumsum(f) / SR
+    n = int(round(dur * SR))
+    if n == 0: return np.zeros(0, np.float32)
+    f = _curve(midi(pitch), n, slide, vib); ph = 2 * np.pi * np.cumsum(f) / SR
     tone = sum(a * np.sin(k * ph) for k, a in ((1, 1), (2, .45), (3, .3), (4, .12), (5, .08)))
     buzz = np.tanh(3 * _bp(tone, 1800, 4500)) * .25   # the membrane (청) rattles in the upper harmonics
     air = _bp(_rng.standard_normal(n), 900, 5000) * breath
@@ -111,7 +113,9 @@ def daegeum(pitch, dur, v=.8, breath=.25, vib=(5.0, .3), slide=None):
 
 
 def haegeum(pitch, dur, v=.8, slide=None, vib=(6.0, .35)):
-    n = int(round(dur * SR)); f = _curve(midi(pitch), n, slide, vib); ph = np.cumsum(f) / SR
+    n = int(round(dur * SR))
+    if n == 0: return np.zeros(0, np.float32)
+    f = _curve(midi(pitch), n, slide, vib); ph = np.cumsum(f) / SR
     saw = 2 * (ph % 1) - 1   # bowed string
     x = _bp(saw, 600, 1400) * 1.0 + _bp(saw, 2200, 3200) * .6 + _lp(saw, 500) * .3   # nasal formants of the small resonator
     x += _bp(_rng.standard_normal(n), 2000, 6000) * .04   # bow hair

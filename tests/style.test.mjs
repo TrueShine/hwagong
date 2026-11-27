@@ -21,6 +21,12 @@ for (const slug of ['minhwa', 'pungsokhwa']) {
     for (let i = 1; i <= 10; i++) assert.match(md, new RegExp(`^## ${i}\\. `, 'm'), `section ${i}`);
   });
 
+  test(`${slug}: frames read their subtitles from lines.json`, () => {
+    const lines = path.join(S, 'frames', 'lines.json'); if (!fs.existsSync(lines)) return;
+    const html = fs.readFileSync(path.join(S, 'frames', 'index.html'), 'utf8');
+    for (const l of JSON.parse(fs.readFileSync(lines, 'utf8'))) assert.ok(!html.includes(`subtitle('${l.text}'`), `hard-coded subtitle: ${l.text}`);
+  });
+
   test(`${slug}: style frames render`, () => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'hws-'));
     execFileSync('node', ['core/render/still.mjs', path.join(S, 'frames'), '0.5', '1.5', '2.5', '--size', '1080x1920', '--out', out], { cwd: ROOT, stdio: 'pipe' });

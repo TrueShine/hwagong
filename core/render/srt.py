@@ -3,7 +3,7 @@ cues.json = [{"t0": 1.2, "t1": 3.4, "text": "..."}, ...] (written by the film it
   what events.mjs exports is {dur, ev} (sound-effect events), not subtitles)
 Overlapping adjacent subtitles are cut off automatically at the start of the next one.
 Each subtitle must then stay on screen at least --min seconds (default 1.8); otherwise nothing is written and it exits 1."""
-import sys, json
+import sys, json, os
 args = sys.argv[1:]; MIN = 1.8
 if '--min' in args: i = args.index('--min'); MIN = float(args[i + 1]); del args[i:i + 2]
 if len(args) < 2: print('usage: python core/render/srt.py cues.json out.srt [--min 1.8]', file=sys.stderr); sys.exit(2)
@@ -11,7 +11,9 @@ cues = sorted(json.load(open(args[0], encoding='utf-8')), key=lambda c: c['t0'])
 for k in range(len(cues) - 1): cues[k]['t1'] = min(cues[k]['t1'], cues[k + 1]['t0'])
 short = [c for c in cues if c['t1'] - c['t0'] < MIN - 1e-6]
 for c in short: print(f"srt.py: on screen {c['t1'] - c['t0']:.2f}s < {MIN}s at {c['t0']:.2f}s: {c['text']}", file=sys.stderr)
-if short: sys.exit(1)
+if short:
+    if os.path.exists(args[1]): os.remove(args[1])   # never leave an old file that looks current
+    sys.exit(1)
 def fmt(s):
     ms = int(round(max(0, s) * 1000))   # round the whole value to milliseconds first, then split, so carries aren't lost (1.9996 → 00:00:02,000)
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"

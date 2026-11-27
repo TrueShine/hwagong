@@ -16,7 +16,7 @@ window.render = () => {
   P.seal(W - 200, 120, 90, '민화');
   P.title('옛날 옛적에', W / 2, 300, 150);
   throws(() => P.subtitle('하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열 열하나 열둘 열셋 열넷 열다섯 열여섯'), 'more than 2 lines');
-  if (H > W) throws(() => P.subtitle('떡 하나 주면 안 잡아먹지~', { y: H - 100 }), 'outside safe area');
+  if (H >= W) throws(() => P.subtitle('떡 하나 주면 안 잡아먹지~', { y: H - 100 }), 'outside safe area');
   const box = P.subtitle('떡 하나 주면 안 잡아먹지~', { who: '호랑이', seal: '민화' });
   if (box.x0 < 0 || box.y0 < 0 || box.x1 > W || box.y1 > H) throw new Error('subtitle box outside the frame: ' + JSON.stringify(box));
   if (H > W) { const s = P.safeBox(); if (box.y1 > s.y1 || box.x1 > s.x1) throw new Error('default subtitle not in safe box'); }
@@ -44,6 +44,10 @@ window.render = () => {
     const a = g.getImageData(150, 150, 1, 1).data[3]; const f = g.filter, ga = g.globalAlpha; g.restore();
     if (!(a > 0 && a < 255)) throw new Error(`wash should be translucent (alpha ${a})`);
     if (f !== 'none' || ga !== 1) throw new Error(`wash left filter ${f} / alpha ${ga}`); }
+  // wash blur follows the canvas transform: the soft edge is about twice as wide when the drawing is scaled 2x
+  { const soft = k => { g.save(); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, 400 / k, 400 / k); P.wash([[100 / k, 50 / k], [300 / k, 50 / k], [300 / k, 250 / k], [100 / k, 250 / k]], '#000', { raw: true, alpha: 1, blur: 6 });
+      g.setTransform(1, 0, 0, 1, 0, 0); const d = g.getImageData(60, 150, 80, 1).data; g.restore(); let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 8 && d[i] < 240) n++; return n; };
+    const w1 = soft(1), w2 = soft(2); if (!(w2 > w1 * 1.5)) throw new Error(`wash blur ignores the transform (${w1} vs ${w2})`); }
   // the caller's globalAlpha is respected (multiplied), never overwritten
   { const centre = (fn) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 300, 300); fn(); const v = g.getImageData(150, 150, 1, 1).data[3]; g.restore(); return v; };
     const box = [[40, 40], [260, 40], [260, 260], [40, 260]], thick = [[20, 150], [150, 150], [280, 150]];

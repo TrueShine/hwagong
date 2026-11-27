@@ -20,6 +20,13 @@ class Srt(unittest.TestCase):
         r, _ = run([{'t0': 0, 't1': 3.0, 'text': '가'}, {'t0': 1.2, 't1': 4.0, 'text': '나'}])
         self.assertEqual(r.returncode, 1); self.assertIn('1.20', r.stderr)
 
+    def test_failure_removes_the_old_file(self):
+        r, o = run([{'t0': 0, 't1': 2.0, 'text': '가'}])
+        self.assertTrue(os.path.exists(o))
+        with open(os.path.join(os.path.dirname(o), 'cues.json'), 'w', encoding='utf-8') as f: json.dump([{'t0': 0, 't1': 1.0, 'text': '가'}], f)
+        r = subprocess.run([sys.executable, SRT, os.path.join(os.path.dirname(o), 'cues.json'), o], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1); self.assertFalse(os.path.exists(o))
+
     def test_min_can_be_lowered(self):
         r, _ = run([{'t0': 0, 't1': 1.2, 'text': '가'}], '--min', '1.0')
         self.assertEqual(r.returncode, 0, r.stderr)

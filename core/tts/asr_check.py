@@ -154,7 +154,13 @@ def compare(want, got, lang, threshold=0.92):
         # Korean is compared by jamo: Whisper often spells by sound (옛적에 → 예적의), one or two jamo off rather than whole syllables
         jamo = (lambda t: [j for c in t for j in (unicodedata.normalize('NFD', c) if isinstance(c, str) else [c])]) if lang == 'ko' else (lambda t: t)
         tries = [zh_check(jamo(zh_tokens(want, True, dd)), jamo(zh_tokens(got, dec, not dec)), threshold) for dd in (False, True) for dec in (True, False)]
-        return next((t for t in tries if t[0]), tries[0])
+        best = next((t for t in tries if t[0]), tries[0])
+        if lang == 'ko' and best[0]:   # spelling by sound changes syllables; a syllable added or dropped (안, 못) changes the meaning
+            a, b = (''.join(c for c in s if '가' <= c <= '힣') for s in (want, got))
+            for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+                if op in ('insert', 'delete') or (op == 'replace' and i2 - i1 != j2 - j1):
+                    return False, f"syllables differ: {a[i1:i2] or '-'} → {b[j1:j2] or '-'}"
+        return best
     a, b = norm_en(want), norm_en(got)
     return a == b, ''
 
