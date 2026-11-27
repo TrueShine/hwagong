@@ -1,0 +1,13 @@
+{
+  "slug": "tvtoon",
+  "ko": "90년대 TV 만화",
+  "en": "90s TV Cartoon",
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": ["Black Han Sans", "Do Hyeon"],
+  "palette": {
+    "paper": "#F3EAD8", "line": "#1A1410", "sky": "#9CC9E6", "sky2": "#F6D9A8", "hill": "#7FB069", "hill2": "#5E9455", "far": "#A9B8C9",
+    "thatch": "#D6B06A", "wall": "#F4EEDF", "skin": "#F7D2B0", "coral": "#F0A27E", "blue": "#6E8FCB", "yellow": "#F6C945", "red": "#D9452F",
+    "indigo": "#3F5D9A", "white": "#FFFFFF", "gold": "#F2C230", "brown": "#8A5A34", "green": "#4E8A4A"
+  }
+}

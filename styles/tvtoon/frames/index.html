@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head><body>
+<script type="module">
+// tvtoon style frames: t 0..1 the hosts' title card, 1..2 the woodcutter in the forest, 2..3 the dokkaebi feast at night.
+import { createPainter } from '/core/brush.js';
+import { tvSubtitle, crt, bg } from '/styles/tvtoon/cel.js';
+import { PALETTE as C, skyBg, hills, cloud, tree, hut, moon, bangul, kkak, person, ogre, hazelnut, gold } from '/styles/tvtoon/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('TvSub', 'url(fonts/sub.woff2)')].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.line, titleFont: 'Title' });
+const L = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => tvSubtitle(P, L[id].text, { who: L[id].who });
+function bigTitle(text, x, y, size, col = '#FFD23F', rot = -.05) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.font = `${size}px Title`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+  g.lineWidth = size * .16; g.strokeStyle = C.line; g.strokeText(text, 0, 0); g.fillStyle = col; g.fillText(text, 0, 0); g.restore();
+}
+function titleCard() {
+  skyBg(P, '#8EC3E8', '#FBE9C6'); cloud(P, 220, 520, 1.2); cloud(P, 800, 420, 1);
+  hills(P, 1150, C.far, 3); hills(P, 1300, C.hill, 4);
+  hut(P, 760, 1290, .9); tree(P, 150, 1330, 1.1);
+  bigTitle('옛날 옛날 한옛날에', W / 2, 330, 120);
+  bangul(P, 440, 1440, 1.25, { pose: { armR: [70, -200, 110, -280], mouth: .8, bell: .3, club: .6 } });
+  kkak(P, 820, 1120, 1.0, { pose: { beak: .7, wing: .6 }, look: -1 });
+  say('a');
+}
+function forest() {
+  skyBg(P, '#A7D3E8', '#EAF2D8');
+  hills(P, 1000, C.hill2, 5); for (const [x, s] of [[80, 1.4], [330, 1.2], [870, 1.5], [1040, 1.1]]) tree(P, x, 1260, s, ['#4E8A4A', '#5E9455'][Math.round(x) % 2]);
+  bg(P, [[-100, 1240], [1200, 1220], [1200, 2000], [-100, 2000]], '#8CB86A', 6);
+  for (const [x, y] of [[420, 1300], [470, 1320], [700, 1310]]) hazelnut(P, x, y, 1.4);
+  person(P, 560, 1380, 1.25, { jige: true, pose: { armR: [60, -230, 90, -150], armL: [-50, -220, 20, -200], mouth: .5, smile: .8 } });
+  say('b');
+}
+function feast() {
+  skyBg(P, '#1F2A4A', '#4A3A5E'); moon(P, 820, 300, 90);
+  hills(P, 1150, '#2E3E5A', 7); hut(P, 560, 1230, 1.0);
+  P.wash([[300, 1270], [820, 1270], [820, 1330], [300, 1330]], '#F2A24A', { raw: true, alpha: .5, blur: 30 });   // firelight
+  gold(P, 560, 1330, 1.4);
+  ogre(P, 230, 1420, .9, { pose: { armR: [100, -260, 120, -360], club: 1, mouth: .9, step: .6 } });
+  ogre(P, 870, 1410, .85, { pose: { armL: [-100, -260, -90, -360], mouth: 1, step: -.6 }, look: -1, hue: '#5E86C9' });
+  bangul(P, 560, 1220, .8, { pose: { armL: [-80, -220, -60, -300], armR: [80, -220, 60, -300], mouth: 1, hop: 20, bell: .8 } });
+  bigTitle('뚝딱!', 560, 640, 220, '#FFD23F', -.1);
+  say('c');
+}
+window.DUR = 3;
+window.render = t => { P.begin(); [titleCard, forest, feast][Math.min(2, Math.floor(t))](); crt(P, t); };
+window.READY = true;
+</script></body></html>
