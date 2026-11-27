@@ -158,7 +158,7 @@ def compare(want, got, lang, threshold=0.92):
         if lang == 'ko' and best[0]:   # spelling by sound changes syllables; a syllable added or dropped (안, 못) changes the meaning
             a, b = (''.join(c for c in s if '가' <= c <= '힣') for s in (want, got))
             for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
-                if op in ('insert', 'delete') or (op == 'replace' and i2 - i1 != j2 - j1):
+                if op in ('insert', 'delete'):   # a merged or respelled syllable (지요 → 죠) is a replace and is judged by the jamo similarity above
                     return False, f"syllables differ: {a[i1:i2] or '-'} → {b[j1:j2] or '-'}"
         return best
     a, b = norm_en(want), norm_en(got)
