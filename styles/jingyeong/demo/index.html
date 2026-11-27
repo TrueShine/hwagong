@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 선녀와 나무꾼 — jingyeong demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter, ell } from '/core/brush.js';
+import { seg, ss, eio, eo } from '/core/lib.js';
+import { PALETTE as C, POSES, rockMassif, earthHill, mist, pines, village, river, waterfall, pond, cloudBand, deer, nymph, woodcutter } from '/styles/jingyeong/motifs.js';
+import { child, HONG } from '/styles/pungsokhwa/motifs.js';
+import { DUR, SEC, SAY, T } from './timeline.js';
+
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Brush', 'url(fonts/brush.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await (await fetch('voice/dur.json')).json();
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink });
+
+const step12 = t => Math.floor(t * 12) / 12;
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, DURS[id] + .6), next - .05) }; });
+const speaking = (ids, t) => SAY.some(([id, t0]) => ids.includes(id) && t >= t0 && t <= t0 + DURS[id]);
+const flap = t => .3 + .6 * Math.abs(Math.sin(t * 13));
+const r = (t, a, b) => ss(seg(t, a, b));
+const cam = (s, cx, cy) => g.setTransform(s, 0, 0, s, W / 2 - cx * s, H / 2 - cy * s);
+const screen = () => g.setTransform(1, 0, 0, 1, 0, 0);
+function shade(col, a, op = 'multiply') { if (a <= 0) return; g.save(); screen(); g.globalCompositeOperation = op; g.globalAlpha = a; g.fillStyle = col; g.fillRect(0, 0, W, H); g.restore(); }
+function wipe(tl) {   // mist sweeps across and clears to the next picture
+  if (tl >= .6) return; const k = eio(tl / .6);
+  g.save(); screen(); g.globalAlpha = 1 - k; P.begin(); g.restore();
+  screen(); mist(P, H * .2 + k * H * .3, H * .6, .9 * (1 - k));
+}
+
+// the falls and pond, shared by several scenes (world y 0..1920). rocks: reveal of the rock massifs
+function fallsWorld(t, rocks = 1, night = false) {
+  rockMassif(P, 240, 1360, 260, 980, 81, { lean: .03, reveal: rocks }); rockMassif(P, 860, 1360, 270, 1020, 82, { lean: -.03, reveal: rocks });
+  if (rocks > .3) waterfall(P, 550, 420, 1180, 100, 83, t);
+  pond(P, 550, 1240, 240, 54);
+  mist(P, 1120, 120, .8);
+  pines(P, 280, 1340, 5, 1.2, 91); pines(P, 690, 1350, 4, 1.2, 92);
+}
+function sky(t, y0) {   // clouds in the world above the falls (negative y)
+  for (const [x, y, w, sd] of [[300, -1500, 600, 1], [760, -1200, 520, 2], [420, -860, 700, 3], [700, -480, 560, 4], [380, -160, 640, 5]]) cloudBand(P, x, y + y0, w, sd, t * .4);
+}
+
+function hook(t) {
+  const k = eio(seg(t, ...T.descend));
+  cam(1, 540, -1300 + (700 + 1300) * k);
+  sky(t, 0);
+  mist(P, 200, 600, .95);
+  const tc = step12(t);
+  for (const [x0, y0, s, look, sd] of [[380, -1400, .7, 1, 1001], [720, -1650, .6, -1, 1002], [560, -1950, .5, 1, 1003]]) {
+    const yy = y0 + (1050 - y0) * eo(seg(t, .2, 6.2)) + Math.sin(tc * 2 + sd) * 20;
+    nymph(P, x0 + Math.sin(t * .8 + sd) * 30, yy, s, { fly: 1, flutter: t, look, sd });
+  }
+}
+function title(t) {
+  const tc = step12(t);
+  cam(1.05, 540, 900);
+  fallsWorld(t, r(t, ...T.rocksUp));
+  const w = seg(t, ...T.titleWrite);
+  if (w > 0) { g.save(); screen(); g.beginPath(); g.rect(0, 0, 120 + w * 860, H); g.clip(); P.title('선녀와 나무꾼', 520, 300, 170); g.restore(); }
+  if (t > T.titleWrite[1]) { screen(); P.seal(900, 180, 80, '진경'); }
+  void tc;
+}
+function forest(t) {
+  const tc = step12(t);
+  cam(1.3 + .1 * seg(t, ...SEC.forest), 520, 1060);
+  earthHill(P, 260, 1000, 420, 420, 41, { col: C.hill }); earthHill(P, 800, 1040, 460, 360, 42);
+  mist(P, 900, 140, .8);
+  pines(P, 60, 1300, 5, 2.0, 43);
+  const run = seg(tc, ...T.deerIn), hide = eo(seg(tc, ...T.deerHide));
+  const dx = 1200 - 520 * eo(run) - 300 * hide;
+  const deerHead = speaking(['deer1', 'deer2'], t) ? .15 * Math.sin(tc * 8) : 0;
+  if (t > T.deerIn[0]) deer(P, dx, 1290, 1.4, { look: -1, run: run < 1 ? Math.abs(Math.sin(tc * 10)) : 0, head: deerHead });
+  pines(P, 300, 1310, 3, 2.2, 44);   // the bush the deer hides behind
+  const talk = speaking(['n2'], t) ? 0 : 0;
+  woodcutter(P, 560, 1320, .9, { pose: t > T.deerHide[0] - .4 && t < T.deerHide[1] + .6 ? 'point' : { ...POSES.stand, smile: .4 + talk } });
+}
+function pondScene(t) {
+  const tc = step12(t), hush = eio(seg(t, ...T.hush1));
+  cam(1.15 + .45 * hush, 540 - 230 * hush, 980 + 220 * hush);
+  fallsWorld(t);
+  for (const [x, s, sd, look] of [[470, .55, 1011, 1], [640, .5, 1012, -1]]) {   // two maidens in the water, robes laid on the rock
+    nymph(P, x, 1290, s, { robe: false, sd, look, pose: { ...POSES.stand, smile: .6 } });
+  }
+  pond(P, 550, 1260, 240, 40, 901);   // water over their skirts
+  if (t < T.take) { P.wash(ell(250, 1262, 60, 16, 10), C.sky, { alpha: .9, blur: 2 }); P.brush([[200, 1258], [250, 1248], [300, 1262]], 2, C.ink, { seed: 5, a: .6 }); }
+  const sneak = seg(tc, T.hush1[0] - .4, T.take), back = seg(tc, T.take, T.take + 1.4);
+  woodcutter(P, 90 + 150 * sneak - 140 * back, 1330, .55, { jige: false, pose: t < T.take ? { ...POSES.bow } : { ...POSES.raise, armR: [60, -280, 60, -360] } });
+  shade('#2F3A55', .35);
+  screen(); cam(1.15 + .45 * hush, 540 - 230 * hush, 980 + 220 * hush); g.globalAlpha = .95; P.wash(ell(840, 560, 60, 60, 16), '#F6F0D8', { alpha: .95, blur: 4 }); g.globalAlpha = 1;
+  wipe(t - SEC.pond[0]);
+}
+function villageScene(t) {
+  const tc = step12(t), si = T.seasons.findIndex((s, i) => t >= s && t < T.seasons[i + 1]), season = Math.max(0, si);
+  cam(1.25, 540, 1060);
+  earthHill(P, 260, 900, 360, 360, 51, { col: ['#7E9A78', '#B08A52', '#9FA6A0'][season] }); earthHill(P, 780, 940, 420, 420, 52, { col: ['#6C8666', '#A87843', '#959D98'][season] });
+  mist(P, 880, 140, .85);
+  village(P, 200, 1100, 6, 1.1, 53); pines(P, 60, 1110, 4, 1, 54); pines(P, 840, 1120, 5, 1, 55);
+  river(P, 1300, 1420, 56, t);
+  if (season === 0) for (let i = 0; i < 26; i++) P.wash(ell(80 + (i * 97) % 900, 1000 + (i * 53) % 120, 6, 5, 6), '#E9B8C0', { alpha: .8, blur: 1 });   // blossoms
+  if (season === 2) { shade(C.paper, .35, 'source-over'); for (let i = 0; i < 70; i++) { const x = (i * 131) % W, y = ((i * 89) + t * 90 * (1 + i % 3)) % H; g.save(); screen(); P.wash(ell(x, y, 3, 3, 6), '#FFFFFF', { alpha: .9, blur: .5 }); g.restore(); cam(1.25, 540, 1060); } }
+  const talk = speaking(['n4'], t);
+  woodcutter(P, 470, 1260, .7, { jige: season === 0, pose: { ...POSES.stand, smile: .7 } });
+  nymph(P, 620, 1262, .68, { robe: false, sd: 1011, look: -1, pose: { ...POSES.stand, smile: .7, mouth: talk ? 0 : 0 } });
+  if (season >= 1) child(P, 545, 1265, .7, HONG, { pose: { ...POSES.point, step: Math.sin(tc * 6) }, sd: 81 });
+  if (season >= 2) child(P, 700, 1268, .6, HONG, { pose: 'stand', sd: 82, look: -1 });
+  wipe(t - (si >= 0 ? T.seasons[si] : SEC.village[0]));
+}
+function ascend(t) {
+  const tc = step12(t), up = eio(seg(t, ...T.rise));
+  cam(1.25 - .25 * up, 560, 1060 - 1500 * up);
+  sky(t, 400);
+  earthHill(P, 260, 900, 360, 360, 51, { col: '#9FA6A0' }); earthHill(P, 780, 940, 420, 420, 52, { col: '#959D98' });
+  mist(P, 880, 140, .85);
+  village(P, 200, 1100, 6, 1.1, 53);
+  const give = t >= T.giveBack, robeOn = t >= T.hush2[0];
+  woodcutter(P, 430, 1260, .7, { jige: false, pose: speaking(['wc1'], t) ? { ...POSES.point, armR: [60, -240, 110, -250], mouth: flap(tc) } : up > 0 ? { ...POSES.raise } : 'stand' });
+  if (give && !robeOn) P.wash(ell(560, 1080, 40, 12, 10), C.sky, { alpha: .9, blur: 2 });
+  const fy = 1262 - 1700 * ss(up);
+  nymph(P, 640, fy, .68, { robe: robeOn, fly: Math.min(1, up * 3), flutter: t, sd: 1011, look: -1, pose: up > 0 ? { ...POSES.stand, armL: [-50, -230, -10, -200], armR: [50, -230, 10, -200], smile: .2 } : { ...POSES.stand, smile: -.2 } });
+  child(P, 600, fy + 6, .6, HONG, { pose: up > 0 ? 'afraid' : 'stand', sd: 81 }); child(P, 690, fy + 8, .52, HONG, { pose: up > 0 ? 'raise' : 'stand', sd: 82, look: -1 });
+  shade('#2F3A55', .25 * (1 - up));
+}
+function end(t) {
+  const tc = step12(t), k = eio(seg(t, ...T.lookUp));
+  cam(1.1, 540, 1000 - 2300 * k);
+  sky(t, -1000);
+  fallsWorld(t);
+  woodcutter(P, 420, 1340, .5, { jige: true, pose: speaking(['wc2'], t) ? { ...POSES.stand, head: -.25, mouth: flap(tc) * .6, smile: -.6 } : { ...POSES.stand, head: -.25, smile: -.5 } });
+  wipe(t - SEC.end[0]);
+}
+
+const SCENES = [['hook', hook], ['title', title], ['forest', forest], ['pond', pondScene], ['village', villageScene], ['ascend', ascend], ['end', end]];
+window.DUR = DUR;
+window.render = t => {
+  P.begin();
+  const [, fn] = SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1];
+  g.save(); fn(t); g.restore();
+  screen();
+  const sub = SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) P.subtitle(LINES[sub.id].text, LINES[sub.id].who ? { who: LINES[sub.id].who } : {});
+  P.finish();
+};
+window.TEXTS = t => (t >= T.titleWrite[0] + .7 && t < SEC.title[1]) ? [{ id: 'title', text: '선녀와 나무꾼', x0: 100, y0: 150, x1: 980, y1: 360 }] : [];
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: .3, type: 'bell' }, { t: 3.0, type: 'bell' }, { t: T.rocksUp[0], type: 'brush' }, { t: T.titleWrite[1], type: 'seal' },
+  { t: T.deerIn[0], type: 'hooves', to: T.deerIn[1] }, { t: T.deerHide[0], type: 'rustle' },
+  { t: T.take, type: 'cloth' }, ...T.seasons.slice(0, 3).map(s => ({ t: s, type: 'season' })),
+  { t: T.giveBack, type: 'cloth' }, { t: T.hush2[1], type: 'jing' }, { t: T.rise[0] + .4, type: 'bell' },
+  ...Object.values(SEC).slice(1).map(([a]) => ({ t: a, type: 'page' })),
+];
+window.READY = true;
+</script></body></html>
