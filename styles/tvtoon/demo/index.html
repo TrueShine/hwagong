@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 도깨비 방망이 — tvtoon demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { seg, ss, eio, eo, back, mulberry } from '/core/lib.js';
+import { tvSubtitle, crt, bg } from '/styles/tvtoon/cel.js';
+import { PALETTE as C, BANGUL, MAN, OGRE, skyBg, hills, cloud, tree, hut, moon, bangul, kkak, person, ogre, hazelnut, gold } from '/styles/tvtoon/motifs.js';
+import { DUR, SEC, SAY, T } from './timeline.js';
+
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('TvSub', 'url(fonts/sub.woff2)')].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await (await fetch('voice/dur.json')).json();
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.line, titleFont: 'Title' });
+
+const step12 = t => Math.floor(t * 12) / 12;
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, DURS[id] + .6), next - .05) }; });
+const speaking = (ids, t) => SAY.some(([id, t0]) => ids.includes(id) && t >= t0 && t <= t0 + DURS[id]);
+const mouth = t => [.9, .4, .1][Math.floor(t * 9) % 3];   // cel mouths: open, half, shut
+const blink = t => (t % 3.1) < .12 ? 1 : 0;
+const cam = (s, cx, cy) => g.setTransform(s, 0, 0, s, W / 2 - cx * s, H / 2 - cy * s);
+const screen = () => g.setTransform(1, 0, 0, 1, 0, 0);
+function big(text, x, y, size, t, t0, t1, col = '#FFD23F', rot = -.08) {
+  if (t < t0 || t > t1) return; const k = back(seg(t, t0, t0 + .25), 2.6);
+  g.save(); screen(); g.translate(x, y); g.rotate(rot); g.scale(k, k); g.font = `${size}px Title`; g.textAlign = 'center'; g.lineJoin = 'round';
+  g.lineWidth = size * .16; g.strokeStyle = C.line; g.strokeText(text, 0, 0); g.fillStyle = col; g.fillText(text, 0, 0); g.restore();
+}
+function iris(k, cx = W / 2, cy = H * .45) {   // k 0 open .. 1 closed
+  if (k <= 0) return; const r = Math.hypot(W, H) * (1 - k);
+  g.save(); screen(); g.fillStyle = '#0B0806'; g.beginPath(); g.rect(0, 0, W, H); g.arc(cx, cy, Math.max(0, r), 0, Math.PI * 2, true); g.fill('evenodd'); g.restore();
+}
+const shakeAt = (t, t0) => { const k = Math.max(0, 1 - (t - t0) / .35); if (t < t0 || k <= 0) return [0, 0]; const R = mulberry(Math.floor(t * 48)); return [(R() - .5) * 40 * k, (R() - .5) * 40 * k]; };
+
+function hostsSet() { skyBg(P, '#8EC3E8', '#FBE9C6'); cloud(P, 220, 520, 1.2); cloud(P, 800, 420, 1); hills(P, 1150, C.far, 3); hills(P, 1300, C.hill, 4); hut(P, 780, 1290, .85); tree(P, 150, 1330, 1.1); }
+function hosts(t, closing) {
+  const tc = step12(t);
+  cam(1.15, 580, 1120); hostsSet();
+  if (!closing) { const w = seg(t, .3, 1.3); if (w > 0) { g.save(); screen(); g.beginPath(); g.rect(0, 0, 80 + w * 920, H); g.clip(); big('옛날 옛날 한옛날에', W / 2, 330, 120, 1, 0, 9); g.restore(); } }
+  else big('도깨비 방망이', W / 2, 330, 140, t, 39.2, 48);
+  const pin = closing ? 1 : back(seg(t, ...T.bangulIn), 2.2), talk = speaking(['b1', 'b4'], t);
+  bangul(P, 440, 1440, 1.25 * Math.max(.01, pin), { pose: { armR: [70, -200, 110, -280], club: .6 + .3 * Math.sin(tc * 6), mouth: talk ? mouth(tc) : .5, bell: tc, blink: blink(t), hop: talk ? Math.abs(Math.sin(tc * 6)) * 14 : 0 } });
+  const kk = closing ? T.kkak2 : T.kkak, cry = t >= kk[0] && t < kk[1];
+  kkak(P, 820, 1120, 1.0, { pose: { beak: cry ? mouth(tc) : 0, wing: cry ? .5 + .5 * Math.sin(tc * 20) : 0, hop: cry ? 18 : 0, blink: blink(t + 1) }, look: -1 });
+  big('깍깍!', 860, 900, 130, t, kk[0], kk[1] + 1.1, '#FFFFFF', .1);
+}
+function forest(t) {
+  const tc = step12(t), pick = seg(tc, ...T.pick);
+  cam(1.25, 540 + 40 * seg(t, ...SEC.forest), 1130);
+  skyBg(P, '#A7D3E8', '#EAF2D8');
+  hills(P, 1000, C.hill2, 5); for (const [x, s] of [[80, 1.4], [330, 1.2], [870, 1.5], [1040, 1.1]]) tree(P, x, 1260, s, x % 2 ? '#4E8A4A' : '#5E9455');
+  bg(P, [[-100, 1240], [1300, 1220], [1300, 2100], [-100, 2100]], '#8CB86A', 6);
+  for (const [x, y, k] of [[420, 1300, .2], [470, 1320, .5], [700, 1310, .8]]) if (pick < k) hazelnut(P, x, y, 1.4);
+  const bend = Math.sin(pick * Math.PI * 3) ** 2, talk = speaking(['w1'], t);
+  person(P, 560, 1380, 1.25, { jige: true, pose: { armR: [60, -230 + 40 * bend, 90, -150 + 60 * bend], armL: [-50, -220, 20, -200], head: .15 * bend, mouth: talk ? mouth(tc) : .1, smile: .8, blink: blink(t) } });
+}
+function night(t, greedy) {
+  const tc = step12(t), sec = greedy ? SEC.greedy : SEC.feast;
+  const [sx, sy] = shakeAt(t, T.bonk);
+  cam(1.35, 560 + sx, 1200 + sy);
+  skyBg(P, '#1F2A4A', '#4A3A5E'); moon(P, 820, 420, 80);
+  hills(P, 1150, '#2E3E5A', 7); hut(P, 560, 1230, 1.0);
+  P.wash([[300, 1270], [820, 1270], [820, 1330], [300, 1330]], '#F2A24A', { raw: true, alpha: .5, blur: 30 });
+  const goldK = greedy ? 0 : eo(seg(t, ...T.gold));
+  if (goldK > 0) gold(P, 560, 1330, 1.4 * goldK);
+  // the two dokkaebi: pop in, dance and conjure; flee (the good night) or turn angry and swing (the greedy night)
+  const pops = greedy ? [27.0, 27.3] : T.pops, flee = greedy ? 0 : ss(seg(t, ...T.flee));
+  [[270, 1420, .9, 1, '#E0674F'], [850, 1410, .85, -1, '#5E86C9']].forEach(([x, y, s, look, hue], i) => {
+    const pin = back(seg(t, pops[i], pops[i] + .3), 2.2); if (pin <= 0) return;
+    let pose = { ...OGRE, step: Math.sin(tc * 8 + i) * .6, mouth: .6 + .4 * Math.abs(Math.sin(tc * 7 + i)), blink: blink(t + i) };
+    if (i === 0 && speaking(['o1', 'o1b', 'o2'], t)) pose = { ...pose, mouth: mouth(tc), club: Math.abs(Math.sin(tc * 5)), armR: [100, -260, 120, -360] };
+    if (greedy && t > T.turn[0]) pose = { ...pose, head: .15, mouth: speaking(['o2'], t) ? mouth(tc) : .3, look: [look * -.8, 0], step: 0 };
+    if (greedy && i === 0 && t > T.bonk - .4 && t < T.bonk + .5) pose = { ...pose, club: 1 - seg(t, T.bonk - .1, T.bonk + .1), armR: [100, -280, 120, -380] };
+    if (greedy && t > T.laugh[0]) pose = { ...pose, mouth: 1, head: -.15, armL: [-90, -150, -40, -120] };
+    const fx = flee > 0 ? (look * -1) * flee * 900 : 0;
+    ogre(P, x + fx, y - (flee > 0 ? Math.abs(Math.sin(tc * 14)) * 30 : 0), s * Math.max(.01, pin), { pose, look: flee > 0 ? -look : look, hue });
+  });
+  // the brothers, by the door
+  const who = greedy ? { greedy: true } : {}, talk = speaking(greedy ? ['g1'] : [], t), cracked = t >= (greedy ? T.crack2 : T.crack);
+  const ps = greedy && t >= T.bonk ? { ...MAN, armL: [-70, -250, -60, -330], armR: [70, -250, 60, -330], mouth: .9, smile: -1, head: -.1 } : { ...MAN, armR: [50, -230, 20, -330], mouth: talk ? mouth(tc) : cracked ? .8 : .1, smile: cracked && !greedy ? 1 : .3, blink: blink(t) };
+  person(P, 560, 1300, .72, { ...who, pose: ps, bumps: greedy && t >= T.bonk ? 2 : 0 });
+  big('딱!', 470, 760, 200, t, greedy ? T.crack2 : T.crack, (greedy ? T.crack2 : T.crack) + 1.9);
+  if (greedy) big('쿵!', 640, 700, 240, t, T.bonk, T.bonk + 1.9, '#FF7A4A', .1);
+  if (!greedy && t > T.flee[1]) big('뚝딱!', 560, 620, 180, t, T.flee[1], sec[1], '#FFD23F', -.06);
+}
+
+const SCENES = [['hook', t => hosts(t, false)], ['forest', forest], ['feast', t => night(t, false)], ['greedy', t => night(t, true)], ['close', t => hosts(t, true)]];
+window.DUR = DUR;
+window.render = t => {
+  P.begin();
+  const [, fn] = SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1];
+  g.save(); fn(t); g.restore();
+  screen();
+  const sub = SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) tvSubtitle(P, LINES[sub.id].text, { who: LINES[sub.id].who });
+  iris(.94 * eio(seg(t, ...T.iris)), 425, 870);   // closes on 방울's face, never to full black
+  crt(P, t);
+};
+const WORDS = [['옛날 옛날 한옛날에', 1.3, SEC.hook[1]], ['깍깍!', T.kkak[0], T.kkak[1] + 1.1], ['딱!', T.crack, T.crack + 1.9], ['뚝딱!', T.flee[1], SEC.feast[1]],
+  ['딱!', T.crack2, T.crack2 + 1.9], ['쿵!', T.bonk, T.bonk + 1.9], ['도깨비 방망이', 39.4, T.iris[0]], ['깍깍!', T.kkak2[0], T.kkak2[1] + 1.1]];
+window.TEXTS = t => WORDS.map((w, i) => [w, i]).filter(([[, a, b]]) => t >= a && t < b).map(([[text], i]) => ({ id: `${text}@${i}`, text, x0: 100, y0: 150, x1: 900, y1: 500 }));   // ids stay fixed per word
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: T.bangulIn[0], type: 'boing' }, { t: T.kkak[0], type: 'kkak' }, { t: T.kkak2[0], type: 'kkak' },
+  ...[...T.pops, 27.0, 27.3].map(p => ({ t: p, type: 'pop' })), { t: 16.6, type: 'ttukttak' }, { t: 18.8, type: 'ttukttak' }, { t: T.gold[0], type: 'coins' },
+  { t: T.crack, type: 'crack' }, { t: T.flee[0], type: 'whoosh' }, { t: T.crack2, type: 'crack' }, { t: T.bonk, type: 'bonk' }, { t: T.laugh[0], type: 'laugh' },
+  { t: T.iris[0], type: 'iris' },
+  ...Object.values(SEC).slice(1).map(([a]) => ({ t: a, type: 'swish' })),
+];
+window.READY = true;
+</script></body></html>

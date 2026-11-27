@@ -85,7 +85,7 @@ export function kkak(P, x, y, s = 1, { pose = {}, look = 1 } = {}) {
 
 // ── people: kind (the good woodcutter) or greedy (the elder brother)
 export const MAN = { armL: [-60, -200, -50, -130], armR: [60, -200, 50, -130], head: 0, mouth: .2, blink: 0, look: [0, 0], step: 0, smile: .5 };
-export function person(P, x, y, s = 1, { pose = {}, look = 1, greedy = false, jige = false } = {}) {
+export function person(P, x, y, s = 1, { pose = {}, look = 1, greedy = false, jige = false, bumps = 0 } = {}) {
   const j = P0(MAN, pose), cloth = greedy ? '#7C90C8' : C.wall;
   at(P, x, y, s, look, g => {
     if (jige) { limb(P, [[-70, -330], [-75, -160], [-80, 0]], 12, C.brown); limb(P, [[-30, -330], [-38, -160], [-44, 0]], 12, C.brown); for (let i = 0; i < 4; i++) cel(P, [[-120, -300 + i * 18], [10, -318 + i * 16], [10, -304 + i * 16], [-120, -286 + i * 18]], '#B98950', { raw: true, line: 3 }); }
@@ -104,6 +104,7 @@ export function person(P, x, y, s = 1, { pose = {}, look = 1, greedy = false, ji
     if (m > .15) cel(P, [[-18, -24], [18, -24], [8, -24 + 18 * m], [-8, -24 + 18 * m]], '#7A1F14', { line: 3, noShadow: true });
     else ink(P, [[-16, -24 + (sm < 0 ? 6 : 0)], [0, -24 + sm * 8], [16, -24 + (sm < 0 ? 6 : 0)]], 4);
     for (const cx of [-40, 40]) P.wash(ell(cx, -40, 10, 6, 10), '#F08A7A', { alpha: .45, blur: 3 });
+    for (let b = 0; b < bumps; b++) cel(P, ell(-30 + b * 34, -128 - (b % 2) * 10, 20, 18, 12), '#F2A08A', { line: 4 });   // bumps from the club
     g.restore();
   });
 }
