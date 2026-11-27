@@ -110,16 +110,16 @@ export function man(P, x, y, s, st, { kind = 'work', robe = '#DCD3BF', pose: p =
   }, reveal);
 }
 
-export function woman(P, x, y, s, st, { pose: p = 'stand', look = 1, sd = 60, skirt = C.indigo, reveal = 1 } = {}) {
+export function woman(P, x, y, s, st, { pose: p = 'stand', look = 1, sd = 60, skirt = C.indigo, jacket = C.yellow, reveal = 1 } = {}) {
   const j = pose(p);
   frame(P, x, y, s, j, look, () => {
     wash(P, [[-80, 0], [80, 0], [60, -150], [32, -235], [-30, -235], [-58, -150]], skirt, { alpha: st.wash, blur: 5, raw: true });
     line(P, [[-30, -232], [-60, -150], [-82, -4]], st, 1, sd); line(P, [[32, -232], [62, -150], [82, -4]], st, 1, sd + 1); line(P, [[-82, -2], [0, 6], [82, -4]], st, .8, sd + 2);
     for (const fx of [-34, -8, 22, 48]) line(P, [[fx * .45, -226], [fx * .8, -120], [fx, -10]], st, .45, sd + fx);
-    wash(P, [[-40, -230], [40, -230], [44, -262], [18, -284], [-20, -284], [-42, -262]], C.yellow, { alpha: st.wash + .1, blur: 3, raw: true });
+    wash(P, [[-40, -230], [40, -230], [44, -262], [18, -284], [-20, -284], [-42, -262]], jacket, { alpha: st.wash + .1, blur: 3, raw: true });
     line(P, [[-40, -230], [-44, -262], [-20, -284]], st, .7, sd + 3); line(P, [[40, -230], [44, -262], [18, -284]], st, .7, sd + 4);
     brushR(P, [[10, -258], [18, -200], [12, -150]], 6, C.red, { seed: sd + 5 }); brushR(P, [[10, -258], [30, -205]], 5, C.red, { seed: sd + 6 });
-    sleeves(P, j, st, C.yellow, sd);
+    sleeves(P, j, st, jacket, sd);
     head(P, j, () => {
       face(P, 4, -312, st, { smile: j.smile, mouth: j.mouth, sd: sd + 10 });
       wash(P, ell(-2, -350, 54, 30, 18), C.hair, { alpha: .85, blur: 3 });

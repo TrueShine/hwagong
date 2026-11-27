@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head><body>
+<script type="module">
+// Jingyeong style frames: t 0..1 rock peaks after rain, 1..2 earth hills and a river village, 2..3 waterfall and pond. Proof of the look.
+import { createPainter } from '/core/brush.js';
+import { PALETTE as C, rockMassif, earthHill, mist, pines, village, river, waterfall, pond, cloudBand, deer, nymph, woodcutter } from '/styles/jingyeong/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Brush', 'url(fonts/brush.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink });
+const L = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => P.subtitle(L[id].text, { who: L[id].who });
+
+function rocks() {
+  P.title('비 갠 뒤 바위산', W / 2, 300, 160); P.seal(900, 180, 80, '진경');
+  rockMassif(P, 330, 1180, 260, 640, 11, { lean: -.05 }); rockMassif(P, 720, 1220, 300, 760, 12, { lean: .04 }); rockMassif(P, 980, 1150, 200, 480, 13, { tone: .7 });
+  mist(P, 1000, 160, .85);
+  earthHill(P, 300, 1360, 380, 260, 21, { col: C.hill }); earthHill(P, 800, 1380, 420, 220, 22);
+  pines(P, 120, 1300, 6, 1.2, 31); pines(P, 640, 1330, 7, 1.1, 32);
+  mist(P, 1240, 90, .7);
+  woodcutter(P, 540, 1340, .35);
+  say('a');
+}
+function villageScene() {
+  P.title('강 마을의 아침', W / 2, 300, 160);
+  earthHill(P, 260, 900, 360, 360, 41, { col: '#768F70' }); earthHill(P, 760, 940, 420, 420, 42, { col: '#6C8666' }); earthHill(P, 520, 1000, 300, 200, 43, { col: '#8AA584' });
+  mist(P, 880, 140, .85);
+  village(P, 220, 1080, 6, 1.1, 51); pines(P, 80, 1090, 4, 1, 52); pines(P, 820, 1100, 5, 1, 53);
+  river(P, 1150, 1300, 60);
+  deer(P, 760, 1110, .6, { look: -1 });
+  woodcutter(P, 330, 1110, .3);
+  say('b');
+}
+function falls() {
+  P.title('폭포 아래에서', W / 2, 260, 150);
+  cloudBand(P, 540, 420, 700, 71);
+  rockMassif(P, 240, 1360, 260, 980, 81, { lean: .03 }); rockMassif(P, 860, 1360, 270, 1020, 82, { lean: -.03 });
+  waterfall(P, 550, 420, 1180, 100, 83);
+  pond(P, 550, 1230, 230, 50);
+  mist(P, 1120, 120, .8);
+  pines(P, 280, 1330, 5, 1.2, 91); pines(P, 690, 1340, 4, 1.2, 92);
+  nymph(P, 760, 900, .55, { fly: 1, flutter: .3, look: -1 }); nymph(P, 360, 760, .5, { fly: 1, flutter: .8 });
+  woodcutter(P, 420, 1290, .42, { pose: 'point' });
+  say('c');
+}
+window.DUR = 3;
+window.render = t => { P.begin(); [rocks, villageScene, falls][Math.min(2, Math.floor(t))](); P.finish(); };
+window.READY = true;
+</script></body></html>
