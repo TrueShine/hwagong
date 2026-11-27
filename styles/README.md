@@ -4,6 +4,6 @@
 |---|---|---|---|---|---|
 | 민화 | Minhwa Folk Painting | [`minhwa`](minhwa/STYLE.md) | v0.1 | 한지 위에 먹선, 오방색을 평평하게 칠함, 원근 없음, 익살스러운 호랑이와 까치 | 옛이야기 쇼츠, 밝은 홍보, 아이들 대상 설명 |
 | 풍속화 | Pungsokhwa Genre Painting | [`pungsokhwa`](pungsokhwa/STYLE.md) | v0.2 | 먹선으로 그린 사람들과 옅은 담채, 넓은 여백. 서민은 굵고 마른 선, 여인·양반은 고운 선 | 일상, 장터, 사람 이야기, 해학적인 옛이야기, 직업 소개 |
-| 진경산수 | True-view Landscape | `jingyeong` | 준비 중 | 먹 농담의 한국 산하, 수직으로 깎인 바위산, 안개 | 지역·여행 소개, 역사, 잔잔한 내레이션 |
+| 진경산수 | Jingyeong True-view Landscape | [`jingyeong`](jingyeong/STYLE.md) | v0.3 | 먹 농담의 한국 산하. 바위산은 수직 붓질, 흙산은 점 찍기, 운무와 폭포 | 지역·여행 소개, 전설, 잔잔한 내레이션 |
 
 갈래마다 `STYLE.md`(바꾸지 않는 규칙), `DEMO.md`(데모를 만든 방법), `demo/`(데모 소스), `poster.jpg`가 있다.

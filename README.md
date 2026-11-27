@@ -2,9 +2,19 @@
 
 **한국화 스타일의 짧은 영상을 코드로 만드는 Claude Code 스킬.** 주제를 말하면 에이전트가 기획하고, 붓으로 그리고, 국악으로 작곡하고, 한국어로 내레이션해서 유튜브 쇼츠 한 편을 만듭니다. AI 이미지·영상 생성 없이, 모든 장면을 코드로 그립니다.
 
-![민화 데모 포스터](styles/minhwa/poster.jpg)
-
-▶ 데모 영상: 민화 「해님 달님」(66초) [minhwa-haenim-dalnim.mp4](https://github.com/TrueShine/hwagong/releases/download/v0.1.0/minhwa-haenim-dalnim.mp4) · 풍속화 「혹부리 영감」(54초) [pungsokhwa-hokburi.mp4](https://github.com/TrueShine/hwagong/releases/download/v0.2.0/pungsokhwa-hokburi.mp4)
+<table>
+<tr><th>민화</th><th>풍속화</th><th>진경산수</th></tr>
+<tr>
+<td><img src="styles/minhwa/poster.jpg" width="260" alt="민화 데모 「해님 달님」"></td>
+<td><img src="styles/pungsokhwa/poster.jpg" width="260" alt="풍속화 데모 「혹부리 영감」"></td>
+<td><img src="styles/jingyeong/poster.jpg" width="260" alt="진경산수 데모 「선녀와 나무꾼」"></td>
+</tr>
+<tr>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.1.0/minhwa-haenim-dalnim.mp4">「해님 달님」</a> 66초</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.2.0/pungsokhwa-hokburi.mp4">「혹부리 영감」</a> 54초</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.3.0/jingyeong-seonnyeo.mp4">「선녀와 나무꾼」</a> 62초</td>
+</tr>
+</table>
 
 ## 설치
 
@@ -23,14 +33,42 @@ Claude Code에서:
 - "민화 스타일로 우리 동네 떡집 홍보 쇼츠 30초 만들어줘. 가게 이름은 ○○떡방"
 - "민화풍으로 제주 돌하르방 소개하는 가로 영상 1분"
 - "풍속화로 혹부리 영감 같은 웃긴 옛이야기 1분"
+- "진경산수로 우리 고장 산과 계곡 소개하는 쇼츠 40초"
 
-## 갈래
+## 갈래 비교
 
-| 갈래 | 상태 |
-|---|---|
-| 민화: 오방색, 먹선, 익살스러운 호랑이와 까치 | ✓ v0.1 |
-| 풍속화: 먹선 인물과 옅은 담채, 전기수와 도깨비 | ✓ v0.2 |
-| 진경산수: 먹 농담의 한국 산하 | 준비 중 |
+어떤 갈래로 만들지 고를 때 이 표를 보세요. 요청할 때 갈래 이름을 말하지 않으면, 화공이 주제에 맞는 갈래를 권합니다.
+
+| | 민화 | 풍속화 | 진경산수 |
+|---|---|---|---|
+| **한 줄로** | 색과 상징, 익살 | 사람과 몸짓, 해학 | 산과 물, 고요 |
+| **선** | 끊어 그은 먹 윤곽선, 굵기가 흔들림 | 굵고 마른 선(서민) / 가늘고 고른 선(여인·양반), 윤곽을 닫지 않음 | 위에서 아래로 내리긋는 수직 붓질(바위), 점 찍기(흙산) |
+| **색** | 오방색을 평평하게, 진하게 | 옅은 담채, 대부분 흰옷과 살색 | 먹의 농담과 옅은 청록, 원색은 거의 없음 |
+| **화면** | 원근 없는 장식적 구도, 해·달·구름·물결 | 넓은 여백에 사람만 | 운무로 나눈 층, 세로 두루마리 |
+| **주인공** | 호랑이, 까치, 할머니 같은 상징적 인물 | 장꾼, 양반, 여인, 도깨비 | 산·폭포·강, 그 속의 작은 사람 |
+| **움직임** | 스티커처럼 뚝뚝(12fps), 먹선 → 색 채움으로 등장 | 필순대로 그어지는 인물, 같은 구도 반복 | 산은 가만히, 물·구름·카메라가 흐름 |
+| **소리** | 가야금·장구, 익살 효과음 | 판소리 북 장단과 추임새, 해금 | 거문고·대금, 폭포·산새·바람 |
+| **안내자** | 까치와 호랑이 | 이야기꾼 전기수 | 없음(나그네·내레이터) |
+| **어울리는 영상** | 옛이야기, 밝은 가게 홍보, 아이 대상 설명 | 해학적인 옛이야기, 장터·직업·사람 이야기 | 지역·여행 소개, 전설, 잔잔한 내레이션 |
+| **규칙 문서** | [`STYLE.md`](styles/minhwa/STYLE.md) | [`STYLE.md`](styles/pungsokhwa/STYLE.md) | [`STYLE.md`](styles/jingyeong/STYLE.md) |
+| **버전** | v0.1 | v0.2 | v0.3 |
+
+<details>
+<summary>갈래별 시안 3장씩 보기</summary>
+
+**민화**: 여는 장면 · 고갯길의 호랑이 · 까치호랑이 안내자
+
+![민화 시안](styles/minhwa/frames/sheet.jpg)
+
+**풍속화**: 김홍도풍 장터 · 신윤복풍 길 · 산속 밤의 도깨비
+
+![풍속화 시안](styles/pungsokhwa/frames/sheet.jpg)
+
+**진경산수**: 비 갠 뒤 바위산 · 강마을의 아침 · 폭포 아래 선녀
+
+![진경산수 시안](styles/jingyeong/frames/sheet.jpg)
+
+</details>
 
 ## 목소리
 
