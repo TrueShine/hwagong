@@ -30,6 +30,7 @@
 | `.venv/bin/python core/render/sheet.py out.jpg 이미지… [--cols 4] [--w 480]` | 밀착 인화지 |
 | `.venv/bin/python core/render/srt.py cues.json out.srt [--min 1.8]` | `[{t0, t1, text}]` → 자막 파일. 겹치면 다음 자막 시작에서 자르고, 화면에 1.8초보다 짧게 남는 자막이 있으면 쓰지 않고 1로 끝남 |
 | `.venv/bin/python core/render/fontcheck.py <P>` | `lines.json`의 자막 글자가 `fonts/batang.woff2`에, `titles.txt`의 글자가 모든 `fonts/*.woff2`에 있는지 검사. 0 통과 / 1 빠진 글자 있음 |
+| `.venv/bin/python core/render/thumb.py frame.jpg out_dir --title … [--sub …] [--seal …] --font brush.woff2 [--sub-font batang.woff2]` | 썸네일 `thumb_16x9.jpg`(1280×720)와 `thumb_9x16.jpg`(1080×1920). 제목은 크기를 맞추고 필요하면 두 줄. 글자가 폰트에 없으면 1로 끝남 |
 | `sh core/render/mux.sh video.mp4 mix.wav out.mp4 [fps=24] [grain=2]` | 합치기, −14 LUFS 맞추기, true peak −1 dBTP 이하, 측정값 출력. 실패하면 0이 아닌 값으로 끝남 |
 
 네 페이지 도구 모두 `--size WxH`(짝수, 기본 1920x1080: **세로 쇼츠는 꼭 `--size 1080x1920`**)와 `--q 'k=v'`(페이지의 `location.search`)를 받는다. 페이지 오류나 스크립트 로드 실패가 나면 1로 끝난다.

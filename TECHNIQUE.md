@@ -173,6 +173,9 @@ node core/render/video.mjs "$HERE" --fps 24 --workers 4 --size 1080x1920 --out "
 .venv/bin/python "$HERE/mix.py"
 .venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/<이름>.srt"
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/<이름>.mp4" 24 0
+node core/render/still.mjs "$HERE" 4.8 --size 1080x1920 --out "$HERE/out"      # 자막이 없는 프레임
+.venv/bin/python core/render/thumb.py "$HERE/out/t_4.8.jpg" "$HERE" --title "제목" --sub "한 줄" --seal "낙관" \
+  --font "$HERE/fonts/brush.woff2" --sub-font "$HERE/fonts/batang.woff2"
 ```
 
 ## 10. 확인 루틴
