@@ -41,6 +41,7 @@
 | 파일 | 내용 |
 |---|---|
 | `core/lib.js` | 시드 난수 `mulberry`, `hash`, `vnoise`, `clamp`, `lerp`, `seg`, 이징(`ss`, `eio`, `eo`, `ei`, `back`, `spring`), `monotone`/`track` 보간, `env` |
+| `core/series.js` | `loadSeries(url)`, `seriesWindows(cfg, DUR)`, `drawOpen(P, t, cfg)`, `drawClose(P, tl, cfg)`: 채널의 여는 띠와 맺는 카드 |
 | `core/brush.js` | `createPainter`(한지, 붓 획, 먹 윤곽, 색면, 담채 `wash`, 낙관, 제목, 안전한 자막), `shade`, `spline`, `strokePoly`, `ell`, `wrapLines`, `SAFE` |
 
 ## 소리

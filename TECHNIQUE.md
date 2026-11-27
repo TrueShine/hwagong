@@ -79,6 +79,29 @@ P.finish();                                            // 한지 결을 맨 위�
 - `subtitle`은 2줄을 넘거나(세로 화면에서) 가림 영역에 걸치면 오류를 낸다. 문장을 줄이거나 나눈다.
 - 갈래 고유의 소재(호랑이, 소나무, 구름 등)는 `styles/<갈래>/motifs.js`에 있다.
 
+## 3a. 시리즈 장치: 채널의 여는 띠와 맺는 카드
+
+한 채널에 여러 편을 올리면 매 편이 같은 얼굴로 시작하고 끝나야 채널로 기억된다. 프로젝트의 `series.json`:
+
+```json
+{ "channel": "꽃다리 옛이야기", "seal": "꽃다리",
+  "open": { "text": "오늘의 옛이야기", "seconds": 1.5 },
+  "close": { "text": "다음 이야기도 들으러 오세요", "seconds": 2.0 } }
+```
+
+```js
+import { loadSeries, seriesWindows, drawOpen, drawClose } from '/core/series.js';
+const S = await loadSeries();                 // 없으면 null
+const win = seriesWindows(S, DUR);            // { open: [0, 1.5], close: [DUR - 2, DUR] }
+// render(t) 안에서, 장면을 그린 뒤 자막 전에:
+if (S && win.open) drawOpen(P, t, S);
+if (S && win.close && t >= win.close[0]) drawClose(P, t - win.close[0], S);
+```
+
+- **여는 띠는 화면을 덮지 않는다.** 첫 장면 위쪽에 1.5초 동안 채널 이름과 낙관만 작게 찍는다. 쇼츠의 첫 2초는 이야기의 것이다.
+- **맺는 카드는 마지막 2초를 덮는다.** 반복 재생과 부딪히므로 이야기가 첫 장면으로 이어지게 만든 영상에서는 `"close": null`로 끈다.
+- 채널 이름과 낙관 글자도 `titles.txt`에 넣어 폰트 검사를 받는다. 채널 이름은 사용자의 것이고, 화공 이름은 넣지 않는다.
+
 ## 4. 타임라인 하나
 
 구간, 템포, 박, 사건 시각은 `timeline.js` 한 곳에만 둔다. 그림, 악보, 믹스, 자막이 같은 숫자를 읽는다.

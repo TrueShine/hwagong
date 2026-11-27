@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head><body>
+<script type="module">
+// series.js checks: the opening mark stays in the top band; the closing card covers the frame. Failures throw.
+import { createPainter } from '/core/brush.js';
+import { loadSeries, seriesWindows, drawOpen, drawClose } from '/core/series.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Brush', 'url(fonts/brush.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H });
+const cfg = await loadSeries();
+if (!cfg || cfg.channel !== '해님 달님') throw new Error('loadSeries did not read series.json');
+if (await loadSeries('missing.json') !== null) throw new Error('a missing series file must give null');
+const DUR = 10, win = seriesWindows(cfg, DUR);
+const ink = (x0, y0, w, h) => { const d = g.getImageData(x0, y0, w, h).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 120) n++; return n; };
+window.DUR = DUR;
+window.render = () => {
+  // a pale scene, then the opening mark at its middle
+  P.begin(); drawOpen(P, .8, cfg); P.finish();
+  if (ink(0, 0, W, Math.round(H * .2)) === 0) throw new Error('opening mark drew nothing in the top band');
+  if (ink(0, Math.round(H * .3), W, Math.round(H * .7)) !== 0) throw new Error('opening mark reached below the top band');
+  // a dark scene, then the closing card fully in
+  P.begin(); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); drawClose(P, 1.5, cfg); P.finish();
+  const dark = ink(0, Math.round(H * .85), W, Math.round(H * .1)) / (W * Math.round(H * .1));
+  if (dark > .2) throw new Error(`closing card did not cover the frame (${dark.toFixed(2)} dark)`);
+  if (ink(0, Math.round(H * .35), W, Math.round(H * .2)) === 0) throw new Error('closing card has no channel name');
+  void win;
+};
+window.READY = true;
+</script></body></html>
