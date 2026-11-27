@@ -1,0 +1,12 @@
+{
+  "name": "hwagong",
+  "owner": { "name": "TrueShine", "url": "https://github.com/TrueShine" },
+  "metadata": { "description": "화공: 한국화 스타일 영상을 코드로 만드는 Claude Code 스킬" },
+  "plugins": [
+    {
+      "name": "hwagong",
+      "source": "./plugin",
+      "description": "민화·풍속화·진경산수 스타일의 짧은 영상을 에이전트가 기획·작화·작곡·믹싱까지 코드로 만듭니다."
+    }
+  ]
+}

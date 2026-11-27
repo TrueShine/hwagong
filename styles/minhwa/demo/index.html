@@ -1,0 +1,245 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 해님 달님 — minhwa demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter, shade, ell } from '/core/brush.js';
+import { seg, ss, eio, eo, back, clamp } from '/core/lib.js';
+import { PALETTE as C, mix, TIGER, GRANDMA, CHILD, sun, moon, cloud, peak, waves, pine, peony, tiger, magpie, grandma, child, house, rope } from '/styles/minhwa/motifs.js';
+import { DUR, SEC, SAY, T, MUSIC } from './timeline.js';
+
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Brush', 'url(fonts/brush.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await (await fetch('voice/dur.json')).json();
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink });
+
+// ── time helpers
+const step12 = t => Math.floor(t * 12) / 12;                         // characters move on twos
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, DURS[id] + .6), next - .05) }; });
+const speaking = (ids, t) => SAY.some(([id, t0]) => ids.includes(id) && t >= t0 && t <= t0 + DURS[id]);
+const flap = t => .3 + .45 * Math.abs(Math.sin(t * 13)) * (.6 + .4 * Math.sin(t * 3.1));   // mouth while talking
+const r = (t, a, b) => ss(seg(t, a, b));                               // reveal 0..1
+
+// camera: world point (cx, cy) at the centre of the screen, zoom s
+const cam = (s, cx, cy) => g.setTransform(s, 0, 0, s, W / 2 - cx * s, H / 2 - cy * s);
+const screen = () => g.setTransform(1, 0, 0, 1, 0, 0);
+function tint(col, a, op = 'multiply') { if (a <= 0) return; g.save(); screen(); g.globalCompositeOperation = op; g.globalAlpha = a; g.fillStyle = col; g.fillRect(0, 0, W, H); g.restore(); }
+function wipe(tl) {   // paper turning over: the new picture is uncovered from left to right, a brush line at the edge
+  if (tl >= .4) return; const x = eio(tl / .4) * (W + 80) - 40;
+  g.save(); screen(); g.beginPath(); g.rect(x, 0, W - x + 40, H); g.clip(); P.begin(); g.restore();
+  screen(); P.brush([[x, -20], [x - 18, H * .5], [x + 6, H + 20]], 16, C.ink, { seed: 77, t0: .02, t1: .02, a: .8 });
+}
+function bigText(text, x, y, size, t, t0, t1, col = C.red, rot = -.1) {
+  if (t < t0 || t > t1) return; const k = back(seg(t, t0, t0 + .3), 2.2);
+  g.save(); screen(); g.translate(x, y); g.rotate(rot); g.scale(k, k); P.title(text, 0, 0, size, { color: col }); g.restore();
+}
+function scarf(x, y, s, flip) {   // the mother's head cloth on the tiger: drawn in the tiger's frame
+  g.save(); g.translate(x, y); g.scale(flip ? -s : s, s);
+  P.shape([[-300, -470], [-230, -560], [-150, -585], [-70, -560], [0, -470], [-40, -455], [-150, -520], [-260, -455]], C.white, { seed: 61, w: 4.5 });
+  P.brush([[-300, -470], [-330, -420], [-318, -380]], 14, C.white, { seed: 62 }); P.brush([[-300, -470], [-330, -420], [-318, -380]], 3, C.ink, { seed: 63 });
+  g.restore();
+}
+
+// ── shared scenery
+function passBg(k = 0, shift = 0) {
+  tint(['#FFFFFF', '#F6D58A', '#E9A060'][k], [0, .25, .45][k]);
+  cloud(P, 270 + shift * .3, 330, .85, 61); cloud(P, 760 + shift * .3, 420, .7, 62); sun(P, 840, 230 + k * 120, 70);
+  peak(P, 250 + shift * .4, 940, 280, 300, shade(C.blue, .35), 71); peak(P, 820 + shift * .4, 960, 300, 360, shade(C.green, .3), 72); peak(P, 540 + shift * .4, 1000, 260, 260, shade(C.green, .12), 73);
+  P.shape([[-200, 1000], [W + 200, 980], [W + 200, H + 200], [-200, H + 200]], '#CDB57E', { raw: true, seed: 74, w: 5, dir: 0 });
+  P.shape([[-200, 1700], [180, 1560], [330, 1420], [520, 1310], [760, 1250], [W + 200, 1220], [W + 200, 1330], [760, 1360], [560, 1430], [380, 1560], [220, 1720], [80, 1940], [-200, 1940]], C.beige, { raw: true, seed: 75, w: 4.5, dir: .3 });
+  const px = 40 + shift;
+  pine(P, [[px, 1960], [px + 60, 1600], [px + 15, 1300], [px + 90, 1000]], [[[px + 50, 1350], [px + 160, 1290], [px + 220, 1300]], [[px + 75, 1100], [px + 190, 1060]]], [[px + 100, 990, 95, -1.6], [px + 195, 1060, 70, -1.2], [px + 222, 1290, 65, -1.0], [px + 5, 1200, 70, -2.3]], 76 + k, 84);
+}
+
+// ── scenes (t = film time)
+function hook(t) {
+  const k = eio(seg(t, ...T.pullback)), s = 2.4 + (1 - 2.4) * k;
+  cam(s, 597 + (540 - 597) * k, 890 + (960 - 890) * k);
+  passBg(0);
+  const tc = step12(t), mx = 300 * eo(seg(tc, T.momIn, T.momIn + 1.2)) - 120;
+  if (t > T.momIn) grandma(P, mx, 1320, 1.3, { pose: { ...GRANDMA.carry, step: Math.sin(tc * 9), worry: .6 } });
+  const roar = r(tc, .15, T.roar + .15) * (1 - seg(tc, .9, 1.0)), tp = mix(TIGER.sit, TIGER.roar, roar);
+  tiger(P, 735, 1290, .92, { pose: speaking(['hook'], t) ? { ...tp, mouth: flap(tc) } : tp });
+  bigText('어흥!', 560, 330, 240, t, .4, 2.6);
+}
+function title(t) {
+  const tl = t - SEC.title[0], k = eio(seg(t, ...T.titleDraw));
+  cam(1, 540, 640 + 320 * k);   // the scroll opens downward
+  const d = T.titleDraw[0];
+  P.shape(ell(215, 640, 92, 92, 16), C.red, { seed: 11, w: 4, inkCol: C.dred, reveal: r(t, d, d + .7) });
+  P.shape(ell(865, 640, 80, 80, 16), C.white, { seed: 12, w: 4, inkCol: C.grey, reveal: r(t, d + .2, d + .9) });
+  const base = 1270, rv = i => r(t, d + .3 + i * .18, d + .9 + i * .18);
+  if (rv(0)) peak(P, 160, base, 190, 330, C.dgreen, 31); if (rv(1)) peak(P, 920, base, 190, 330, C.dgreen, 32);
+  if (rv(2)) peak(P, 350, base, 210, 450, C.green, 33); if (rv(3)) peak(P, 730, base, 210, 450, C.green, 34);
+  if (rv(4)) peak(P, 540, base, 230, 580, C.blue, 35);
+  if (t > d + .8) { cloud(P, 250, 860, .9, 21); cloud(P, 820, 900, .8, 22); cloud(P, 540, 1040, .75, 23); }
+  pine(P, [[40, 1520], [75, 1330], [40, 1180], [95, 1030]], [[[70, 1200], [160, 1150], [230, 1160]]], [[100, 1020, 85, -1.6], [215, 1140, 70, -1.3], [40, 1260, 60, -2.2]], 41, 70);
+  pine(P, [[1050, 1520], [1010, 1330], [1050, 1190], [995, 1060]], [[[1015, 1220], [930, 1170], [860, 1180]]], [[990, 1050, 85, -1.5], [870, 1160, 70, -1.9], [1050, 1270, 60, -.9]], 42, 70);
+  waves(P, 1240, 51, t * .25);
+  if (t > T.magpieIn) {
+    const tc = step12(t), hop = 1 - eo(seg(tc, T.magpieIn, T.magpieIn + .5)), talking = speaking(['intro'], t);
+    magpie(P, 880, 1010 - hop * 120, 1.0, { pose: talking ? { ...mix(MAGPIEsit, MAGPIEtalk, 1), beak: flap(tc) } : (hop > 0 ? 'flap' : 'sit') });
+  }
+  // title written stroke by stroke (left to right), with its seal stamped after
+  const w = seg(t, ...T.titleWrite);
+  if (w > 0) { g.save(); screen(); g.beginPath(); g.rect(0, 0, 120 + w * 860, H); g.clip(); P.title('해님 달님', 520, 400, 200); g.restore(); }
+  if (t > T.titleWrite[1]) { screen(); P.seal(880, 250, 92, '민화'); }
+  wipe(tl);
+}
+const MAGPIEsit = { beak: 0, head: 0, tail: 0, wing: 0, hop: 0 }, MAGPIEtalk = { beak: .8, head: -.12, tail: .1, wing: .15, hop: 0 };
+
+function pass(t) {
+  const tl = t - SEC.pass[0], tc = step12(t);
+  const k = T.passes.filter(p => t >= p - .3).length - 1;              // which pass (−1 before the first)
+  const kk = Math.max(0, k), hush = eio(seg(t, ...T.hush));
+  const pt = k >= 0 ? T.passes[k] : SEC.pass[0];
+  // camera: slow truck right before the passes, a small whip into each pass, push in on the empty basket in the hush
+  const truck = k < 0 ? 60 * seg(t, SEC.pass[0], T.passes[0]) : 0, whip = k >= 0 ? (1 - eo(seg(t, pt - .3, pt))) * 260 : 0;
+  cam(1 + 1.1 * hush, 540 + truck - whip + (330 - 540) * hush, 960 + (980 - 960) * hush);
+  passBg(kk, -kk * 140);
+  const cakes = 6 - 2 * T.passes.filter(p => t >= p + 1.0).length;
+  const walk = k < 0 ? seg(tc, SEC.pass[0], T.passes[0]) : 1;
+  const afraid = k >= 0 ? r(t, pt, pt + .4) : 0;
+  grandma(P, 120 + 180 * walk, 1320, 1.3, { pose: { ...GRANDMA.carry, cakes, step: walk < 1 ? Math.sin(tc * 9) : 0, worry: .3 + .7 * Math.max(afraid, hush), head: -.1 * afraid } });
+  if (k >= 0) {
+    const tin = back(seg(tc, pt, pt + .45), 1.6), grab = seg(tc, pt + .8, pt + 1.2);
+    const lick = hush > 0 ? .25 + .2 * Math.sin(tc * 8) : 0;
+    tiger(P, 1350 - 610 * tin, 1290, .92, { pose: { ...TIGER.sit, mouth: speaking(['hook'], t) ? flap(tc) : (grab > 0 && grab < 1 ? .9 : .35 + lick), look: -.6, head: -.05 * grab } });
+  }
+  bigText('떡 하나!', 760, 520, 150, t, T.passes[1] + .2, T.passes[1] + 2.6, C.red, -.08);
+  tint('#2A3150', .55 * seg(t, ...T.nightTurn));                       // the colour drains into night
+  wipe(tl);
+}
+
+function night(t) {
+  const tl = t - SEC.night[0], tc = step12(t), inside = t >= T.tear - .8;
+  if (!inside) {
+    cam(1 + .25 * seg(t, 30, 34), 540, 1100);
+    moon(P, 860, 420, 90);
+    cloud(P, 260, 520, .8, 91);
+    pine(P, [[60, 1960], [110, 1500], [60, 1200], [150, 900]], [[[100, 1250], [220, 1200]]], [[160, 890, 90, -1.6], [225, 1195, 70, -1.2], [55, 1100, 70, -2.3]], 92, 80);
+    P.shape([[-200, 1300], [W + 200, 1290], [W + 200, H + 200], [-200, H + 200]], '#CDB57E', { raw: true, seed: 93, w: 5, dir: 0 });
+    house(P, 600, 1360, 1.25, { night: true });
+    const walk = eo(seg(tc, 27.3, 30.8)), tx = -250 + 620 * walk, bob = walk < 1 ? Math.abs(Math.sin(tc * 8)) * 16 : 0;
+    const talking = speaking(['door'], t);
+    tiger(P, tx, 1430 - bob, .78, { flip: true, pose: { ...TIGER.sly, mouth: talking ? flap(tc) : .2, blink: .3 } });
+    scarf(tx, 1430 - bob, .78, true);
+    tint('#2F4680', .55);
+    screen(); cam(1 + .25 * seg(t, 30, 34), 540, 1100);
+    moon(P, 860, 420, 90);                                              // the moon stays bright over the night tint
+    P.shape([[600 - 69, 1360 - 69], [600 + 69, 1360 - 69], [600 + 69, 1360 - 256], [600 - 69, 1360 - 256]], '#F3E3A8', { raw: true, seed: 94, ink: false, tex: false, off: [0, 0] });   // lamplight in the door
+    bigText('쾅쾅', 300, 560, 170, t, T.knock[0], T.knock[0] + 2.0, C.ink, .06);
+  } else {
+    // inside: lamplit paper wall, the two children, a striped paw through the door
+    cam(1, 540, 960);
+    tint('#F3D9A0', .35);
+    house(P, 620, 1500, 3.1, { door: r(tc, T.tear, T.tear + .25) });
+    if (t > T.tear) {
+      const out = eo(seg(tc, T.tear + .1, T.tear + .6));
+      g.save(); g.translate(651, 1128); g.rotate(.3);
+      P.shape([[-40, 0], [40, 0], [44, 120 * out], [-44, 120 * out]], C.ochre, { raw: true, seed: 95, w: 5 });
+      P.shape(ell(0, 120 * out + 20, 62, 46, 12), C.ochre, { seed: 96, w: 5 });
+      for (const cx of [-30, 0, 30]) P.brush([[cx, 120 * out + 50], [cx + 4, 120 * out + 78]], 6, C.white, { seed: 97 + cx });
+      for (let i = 0; i < 3; i++) P.brush([[-40, 30 + i * 32 * out], [0, 22 + i * 32 * out], [40, 30 + i * 32 * out]], 10, C.ink, { seed: 98 + i });
+      g.restore();
+    }
+    const fear = r(t, T.tear + .2, T.tear + .6), talking = speaking(['paw'], t);
+    child(P, 190, 1290, 1.9, { girl: true, pose: { ...CHILD.stand, arms: .4 * fear, head: -.2 * fear, mouth: talking ? flap(tc) : .5 * fear } });
+    child(P, 380, 1300, 1.75, { girl: false, seed: 720, pose: { ...CHILD.stand, arms: .7 * fear, head: -.25 * fear, mouth: .6 * fear } });
+  }
+  wipe(tl);
+}
+
+function ropeScene(t) {
+  const tl = t - SEC.rope[0], tc = step12(t);
+  cam(1, 540, 960 - 120 * eio(seg(t, T.rise[0], T.rise[1])));
+  moon(P, 860, 300, 80);
+  cloud(P, 250, 380, .8, 101);
+  P.shape([[-200, 1500], [W + 200, 1480], [W + 200, H + 400], [-200, H + 400]], '#CDB57E', { raw: true, seed: 102, w: 5, dir: 0 });
+  pine(P, [[300, 1700], [360, 1350], [300, 1050], [380, 800]], [[[360, 900], [560, 840], [720, 860]], [[330, 1200], [160, 1150]]], [[380, 780, 110, -1.6], [600, 830, 90, -1.4], [720, 850, 80, -1.1], [170, 1140, 80, -2.3]], 103, 110);
+  // the children climb to the branch, pray, then rise on the golden rope
+  const climb = eo(seg(tc, ...T.climb)), rise = ei2(seg(tc, ...T.rise)) * 1300, praying = t > SAY[7][1] - .3 && t < T.ropeDown[1];
+  const kx = 560, ky = 840 - 0 + (1 - climb) * 700 - rise;
+  if (t > T.ropeDown[0]) rope(P, kx + 30, ky - 180, { seed: 104, gold: true, reveal: r(t, ...T.ropeDown), sway: t * 2 });
+  const kp = praying ? CHILD.pray : rise > 0 ? CHILD.reach : CHILD.stand, talking = speaking(['pray'], t);
+  child(P, kx - 20, ky, 1.1, { girl: true, pose: { ...kp, mouth: talking ? flap(tc) : kp.mouth } });
+  child(P, kx + 70, ky + 10, 1.0, { girl: false, seed: 720, pose: kp });
+  // the tiger below: looks up, gets the old rope, climbs, falls
+  const snap = seg(t, T.snap, T.snap + .8), climbT = seg(tc, T.oldRope + .6, T.snap) * 260, fall = snap * snap * 520;
+  if (t > T.oldRope) rope(P, 830, 1130 - climbT - 420, { seed: 105, gold: false, reveal: r(t, T.oldRope, T.oldRope + .6), snap });
+  g.save(); g.translate(800, 1400 - climbT + fall); g.rotate(snap * 2.2); g.translate(-800, -(1400 - climbT + fall));
+  tiger(P, 800, 1400 - climbT + fall, .75, { flip: true, pose: { ...TIGER.talk, head: -.35, look: .2, mouth: snap > 0 ? .9 : .4 } });
+  g.restore();
+  bigText('툭!', 760, 760, 220, t, T.snap, T.snap + 1.8, C.red, .1);
+  tint('#3B4A7A', .3);
+  tint(C.paper, seg(t, ...T.hush2), 'source-over');                     // everything fades to empty paper before the peak
+  wipe(tl);
+}
+const ei2 = x => x * x;
+
+function peakScene(t) {
+  const tl = t - SEC.peak[0], tc = step12(t), k = eio(seg(t, SEC.peak[0], SEC.peak[1]));
+  cam(1.15 - .15 * k, 540, 960);
+  const b = T.bloom[0];
+  // the one native move: on empty paper, the sun and the moon are painted in, colour last — and they are the children
+  P.shape(ell(540, 620, 200, 200, 18), C.red, { seed: 111, w: 6, inkCol: C.dred, reveal: r(t, b, b + 1.2) });
+  P.shape(ell(540, 1080, 150, 150, 18), C.white, { seed: 112, w: 6, inkCol: C.grey, reveal: r(t, b + .5, b + 1.7) });
+  const face = (x, y, s, a, warm) => {
+    if (a <= 0) return; g.save(); g.globalAlpha = a;
+    P.brush([[x - 60 * s, y - 10 * s], [x - 40 * s, y - 28 * s], [x - 20 * s, y - 10 * s]], 6, C.ink, { seed: 113 });
+    P.brush([[x + 20 * s, y - 10 * s], [x + 40 * s, y - 28 * s], [x + 60 * s, y - 10 * s]], 6, C.ink, { seed: 114 });
+    P.brush([[x - 30 * s, y + 40 * s], [x, y + 62 * s], [x + 30 * s, y + 40 * s]], 6, C.ink, { seed: 115 });
+    g.fillStyle = warm ? shade(C.red, .5) : C.lpink; g.globalAlpha = a * .5;
+    g.beginPath(); g.arc(x - 70 * s, y + 25 * s, 18 * s, 0, 7); g.arc(x + 70 * s, y + 25 * s, 18 * s, 0, 7); g.fill(); g.restore();
+  };
+  face(540, 620, 1.25, r(t, b + 1.2, b + 1.8), true); face(540, 1080, .95, r(t, b + 1.6, b + 2.2), false);
+  if (t > b + 1.6) { const c = r(t, b + 1.6, b + 2.6); g.save(); g.globalAlpha = c; cloud(P, 210, 860, .9, 116); cloud(P, 870, 880, .8, 117); g.restore(); }
+  wipe(tl);
+}
+
+function close(t) {
+  const tl = t - SEC.close[0], tc = step12(t);
+  const zin = eio(seg(t, ...T.closeFace));                              // push into the tiger's face: the film loops to its first shot
+  const hx = 540 + (150 * .94), hy = 1350 - 430 * .94;
+  cam(1 + 1.4 * zin, 540 + (hx - 540) * zin, 960 + (hy - 960) * zin);
+  P.title('해님 달님', W / 2, 330, 170); P.seal(820, 210, 80, '민화');
+  sun(P, 150, 470, 62); moon(P, 930, 470, 56);
+  pine(P, [[130, 1560], [200, 1250], [160, 980], [330, 720]], [[[300, 760], [520, 700], [760, 740], [940, 700]], [[190, 1100], [60, 1040]]], [[350, 700, 100, -1.7], [560, 660, 90, -1.5], [790, 690, 90, -1.4], [930, 670, 75, -1.1], [70, 1030, 70, -2.4]], 81, 86);
+  const mt = speaking(['moral'], t);
+  magpie(P, 690, 735, 1.35, { pose: mt ? { ...MAGPIEtalk, beak: flap(tc) } : 'sit' });
+  peony(P, 140, 1290, 1.2, 85); peony(P, 930, 1310, 1.1, 86);
+  const gt = speaking(['gag'], t);
+  tiger(P, 540, 1350, .94, { seed: 110, flip: true, pose: gt ? { ...TIGER.talk, mouth: flap(tc), blink: .4 } : (t > SAY[11][1] ? TIGER.sly : TIGER.sit) });
+  wipe(tl);
+}
+
+const SCENES = [['hook', hook], ['title', title], ['pass', pass], ['night', night], ['rope', ropeScene], ['peak', peakScene], ['close', close]];
+window.DUR = DUR;
+window.render = t => {
+  P.begin();
+  const [, fn] = SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1];
+  g.save(); fn(t); g.restore();
+  screen();
+  const sub = SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) P.subtitle(LINES[sub.id].text, { who: LINES[sub.id].who });
+  P.finish();
+};
+// on-screen words the viewer must read (subtitles are checked through the .srt)
+const WORDS = [['해님 달님', T.titleWrite[0] + .7, SEC.title[1]], ['어흥!', .4, 2.6], ['쾅쾅', T.knock[0], T.knock[0] + 2.0], ['떡 하나!', T.passes[1] + .2, T.passes[1] + 2.6], ['툭!', T.snap, T.snap + 1.8], ['해님 달님', SEC.close[0] + .4, T.closeFace[0]]];
+window.TEXTS = t => WORDS.filter(([, a, b]) => t >= a && t < b).map(([text], i) => ({ id: text + i, text, x0: 100, y0: 100, x1: 980, y1: 500 }));
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  ...MUSIC.map(m => ({ t: m.from, type: 'music', ...m })),
+  { t: T.roar, type: 'roar' }, { t: T.titleDraw[0], type: 'brush' }, { t: T.titleWrite[0], type: 'brush' }, { t: T.titleWrite[1], type: 'seal' },
+  { t: T.magpieIn, type: 'flap' },
+  ...T.passes.flatMap(p => [{ t: p - .3, type: 'whoosh' }, { t: p, type: 'pop' }, { t: p + 1.0, type: 'chomp' }]),
+  { t: T.nightTurn[0], type: 'jing' }, { t: 27.3, type: 'steps', to: 30.8 },
+  { t: T.knock[0], type: 'knock' }, { t: T.knock[1], type: 'knock' }, { t: T.tear, type: 'tear' },
+  { t: T.climb[0], type: 'scramble' }, { t: T.ropeDown[0], type: 'rope' }, { t: T.oldRope, type: 'rope_old' },
+  { t: T.snap, type: 'snap' }, { t: T.thud, type: 'thud' },
+  { t: T.bloom[0], type: 'bloom' }, { t: SEC.close[0], type: 'brush' },
+  ...Object.values(SEC).slice(1).map(([a]) => ({ t: a, type: 'page' })),
+];
+window.READY = true;
+</script></body></html>

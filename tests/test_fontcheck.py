@@ -1,0 +1,23 @@
+"""fontcheck.py: every character a film uses must be in each of its fonts."""
+import json, os, shutil, subprocess, tempfile, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PY = os.path.join(ROOT, '.venv', 'bin', 'python')
+TOOL = os.path.join(ROOT, 'core', 'render', 'fontcheck.py')
+DEMO = os.path.join(ROOT, 'styles', 'minhwa', 'demo')
+
+
+class FontCheck(unittest.TestCase):
+    def test_demo_is_covered(self):
+        r = subprocess.run([PY, TOOL, DEMO], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_missing_glyph_fails(self):
+        d = tempfile.mkdtemp(); shutil.copytree(os.path.join(DEMO, 'fonts'), os.path.join(d, 'fonts'))
+        with open(os.path.join(d, 'lines.json'), 'w', encoding='utf-8') as f: json.dump([{"id": "a", "text": "꽃다리 시장"}], f, ensure_ascii=False)
+        r = subprocess.run([PY, TOOL, d], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1); self.assertIn('꽃', r.stdout + r.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()

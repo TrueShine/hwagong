@@ -1,0 +1,9 @@
+해님 달님 (hwagong minhwa demo) — third-party material
+
+Voice: Microsoft Edge text-to-speech via edge-tts (https://github.com/rany2/edge-tts), voices ko-KR-SunHiNeural and ko-KR-InJoonNeural.
+       Generated with Microsoft's online service; check Microsoft's terms before commercial use, or rebuild with Azure Speech (AZURE_SPEECH_KEY).
+Fonts: Nanum Brush Script (Sandoll Communication), SIL Open Font License 1.1 — https://fonts.google.com/specimen/Nanum+Brush+Script
+       Gowun Batang (Yanghee Ryu), SIL Open Font License 1.1 — https://fonts.google.com/specimen/Gowun+Batang
+Music and sound effects: synthesised in code (core/audio), no samples.
+Pictures: drawn in code (core/brush.js, styles/minhwa/motifs.js), no images.
+Story: the Korean folktale "해님 달님" (traditional, public domain).

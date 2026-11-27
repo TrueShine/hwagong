@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head><body>
+<script type="module">
+import { mulberry } from '/core/lib.js';
+const c = document.createElement('canvas'); c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+const g = c.getContext('2d'), R = mulberry(1);
+window.DUR = 1;
+window.render = t => { g.fillStyle = '#EADBBB'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#C13A2C'; g.beginPath(); g.arc(c.width / 2, c.height * (.3 + t * .2), 80 + R() * 0, 0, 7); g.fill(); };
+window.READY = true;
+</script></body></html>

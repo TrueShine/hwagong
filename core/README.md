@@ -1,0 +1,54 @@
+# core/ 명령 모음
+
+모든 명령은 라이브러리 루트(`$LIB`)에서 실행한다. Python은 `$LIB/.venv/bin/python`을 쓴다. `<P>`는 `index.html`이 있는 프로젝트 폴더의 절대경로다.
+
+## 설치
+
+| 명령 | 하는 일 |
+|---|---|
+| `sh plugin/skills/hwagong/scripts/setup.sh` | 라이브러리를 찾거나 받고, `LIB=<경로>`를 출력한다. `HWAGONG_HOME`이 있으면 그 폴더를 그대로 쓴다 |
+| `… setup.sh deps [voice] [music]` | 기본 패키지와 렌더용 브라우저를 깔고, 원하면 음성·음악 단계를 더한다. 이미 깔려 있으면 건너뛴다 |
+
+## 페이지 약속
+
+| 전역 값 | 필수 | 뜻 |
+|---|---|---|
+| `window.READY = true` | 예 | 폰트·이미지가 준비됨 |
+| `window.render(t)` | 예 | t초의 프레임을 그림. 같은 t면 같은 그림 |
+| `window.DUR` | 영상·사건·글자 검사 | 길이(초) |
+| `window.EV` | 아니오 | `[{t, type, …}]` 효과음·큐 사건 |
+| `window.TEXTS(t)` | 글자 검사 | `[{id, text, x0, y0, x1, y1}]` t초에 보이는 글자 전부. 지나가는 간판처럼 다 읽을 필요 없는 글자는 `pass: true` |
+
+## 그림
+
+| 명령 | 하는 일 |
+|---|---|
+| `node core/render/still.mjs <P> <t…> [--range a:b:간격] [--prefix t_] [--out 폴더]` | 정지 화면 JPEG (기본 `<P>/stills/`) |
+| `node core/render/video.mjs <P> [--fps 24] [--workers 3] [--out <P>/out/video.mp4]` | 모든 프레임을 영상으로. 작업자는 최대 6 |
+| `node core/render/events.mjs <P> [--out 파일]` | `{dur, ev}`를 `<P>/events.json`으로 |
+| `node core/render/readcheck.mjs <P>` | 화면 글자가 읽을 시간만큼 머무는지 검사 (한글 4.5자/초 + 1.5초) |
+| `.venv/bin/python core/render/sheet.py out.jpg 이미지… [--cols 4] [--w 480]` | 밀착 인화지 |
+| `.venv/bin/python core/render/srt.py cues.json out.srt [--min 1.8]` | `[{t0, t1, text}]` → 자막 파일. 겹치면 다음 자막 시작에서 자르고, 화면에 1.8초보다 짧게 남는 자막이 있으면 쓰지 않고 1로 끝남 |
+| `.venv/bin/python core/render/fontcheck.py <P>` | `lines.json`의 자막 글자가 `fonts/batang.woff2`에, `titles.txt`의 글자가 모든 `fonts/*.woff2`에 있는지 검사. 0 통과 / 1 빠진 글자 있음 |
+| `sh core/render/mux.sh video.mp4 mix.wav out.mp4 [fps=24] [grain=2]` | 합치기, −14 LUFS 맞추기, true peak −1 dBTP 이하, 측정값 출력. 실패하면 0이 아닌 값으로 끝남 |
+
+네 페이지 도구 모두 `--size WxH`(짝수, 기본 1920x1080: **세로 쇼츠는 꼭 `--size 1080x1920`**)와 `--q 'k=v'`(페이지의 `location.search`)를 받는다. 페이지 오류나 스크립트 로드 실패가 나면 1로 끝난다.
+
+환경변수: `HWAGONG_ANGLE`(macOS 기본 `metal`, 브라우저 그래픽 백엔드), `HWAGONG_COLOR=bt709`(표준 색 범위로 출력), `RENDER_SLOTS`(동시 렌더 수 제한).
+
+## 그리기 도구
+
+| 파일 | 내용 |
+|---|---|
+| `core/lib.js` | 시드 난수 `mulberry`, `hash`, `vnoise`, `clamp`, `lerp`, `seg`, 이징(`ss`, `eio`, `eo`, `ei`, `back`, `spring`), `monotone`/`track` 보간, `env` |
+| `core/brush.js` | `createPainter`(한지, 붓 획, 먹 윤곽, 색면, 낙관, 제목, 안전한 자막), `shade`, `spline`, `strokePoly`, `ell`, `wrapLines`, `SAFE` |
+
+## 소리
+
+| 명령·모듈 | 하는 일 |
+|---|---|
+| `.venv/bin/python core/tts/tts_ko.py lines.json 폴더 [--engine edge\|azure] [--voice …] [--rate …] [--pitch …] [--dry-run]` | 줄마다 `<id>.wav`(24kHz 모노, 앞뒤 무음 제거)와 `dur.json`. 줄 항목: `id, text, voice, rate, pitch, say, style, file`. 종료값 0 성공 / 1 입력·설정 오류 / 2 네트워크·서비스 오류 |
+| `.venv/bin/python core/tts/asr_check.py lines.json 폴더 --lang ko` | Whisper로 받아 적어 대본과 비교(한국어는 자모 단위), `words.json`에 단어 시각. 0 통과 / 1 다른 줄 있음 / 2 실행 불가 |
+| `core/audio/sfx.py` | 효과음 합성과 믹스 도구: `click`, `whoosh`, `thump`, `ding`, `pop`, `rumble`…, `lp`/`hp`/`bp`, `compress`, `limit`, `add(buf, 소리, 시각, gain, pan)` (48kHz) |
+| `core/audio/pluck.py` | 뜯는 현악기 물리 모델: `pluck('gayageum'\|'geomungo'\|…, 음높이, 길이, vel, bend=, vib=)`, `strum` |
+| `core/audio/gugak.py` | 국악기: `janggu`, `buk`, `jing`, `kkwaenggwari`, `moktak`, `daegeum`, `haegeum` |

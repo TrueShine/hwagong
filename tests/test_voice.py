@@ -1,0 +1,73 @@
+"""Korean voice: tts_ko.py (edge-tts default, Azure switch) and asr_check.py --lang ko."""
+import json, os, socket, subprocess, sys, tempfile, unittest
+import soundfile as sf
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PY = os.path.join(ROOT, '.venv', 'bin', 'python')
+TTS = os.path.join(ROOT, 'core', 'tts', 'tts_ko.py')
+ASR = os.path.join(ROOT, 'core', 'tts', 'asr_check.py')
+LINE = [{"id": "a", "text": "옛날 옛적에 호랑이가 살았답니다."}]
+
+
+def online():
+    try:
+        socket.create_connection(("speech.platform.bing.com", 443), timeout=3).close(); return True
+    except OSError:
+        return False
+
+
+def run(args, env=None):
+    e = {k: v for k, v in os.environ.items() if not k.startswith('AZURE_SPEECH_')}
+    e.update(env or {})
+    return subprocess.run([PY, *args], capture_output=True, text=True, env=e, cwd=ROOT)
+
+
+class Voice(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp(); self.lines = os.path.join(self.dir, 'lines.json'); self.out = os.path.join(self.dir, 'out')
+        open(self.lines, 'w').write(json.dumps(LINE, ensure_ascii=False))
+
+    def test_edge_line(self):
+        if not online(): self.skipTest('offline')
+        r = run([TTS, self.lines, self.out, '--engine', 'edge'])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        info = sf.info(os.path.join(self.out, 'a.wav'))
+        self.assertEqual(info.samplerate, 24000)
+        self.assertTrue(1.0 <= info.duration <= 6.0, info.duration)
+        a = run([ASR, self.lines, self.out, '--lang', 'ko'])
+        self.assertEqual(a.returncode, 0, a.stdout + a.stderr)
+
+    def test_offline_message(self):
+        r = run([TTS, self.lines, self.out, '--engine', 'edge'], {'HTTPS_PROXY': 'http://127.0.0.1:9', 'HTTP_PROXY': 'http://127.0.0.1:9', 'ALL_PROXY': 'http://127.0.0.1:9'})
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn('인터넷', r.stderr); self.assertIn('녹음', r.stderr)
+        self.assertFalse(os.path.exists(os.path.join(self.out, 'a.wav')))
+
+    def test_recording_path_is_relative_to_lines(self):
+        import numpy as np
+        sf.write(os.path.join(self.dir, 'rec.wav'), (0.3 * np.sin(np.arange(48000) / 48000 * 2 * np.pi * 220)).astype('float32'), 48000)
+        open(self.lines, 'w').write(json.dumps([{"id": "a", "text": "녹음", "file": "rec.wav"}], ensure_ascii=False))
+        r = run([TTS, self.lines, self.out])   # run() works from the library root, as the skill does
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(sf.info(os.path.join(self.out, 'a.wav')).samplerate, 24000)   # recordings are resampled like every line
+
+    def test_engine_default(self):
+        r = run([TTS, self.lines, self.out, '--dry-run'], {'AZURE_SPEECH_KEY': 'x', 'AZURE_SPEECH_REGION': 'koreacentral'})
+        self.assertEqual(r.stdout.splitlines()[0], 'engine=azure')
+        r = run([TTS, self.lines, self.out, '--dry-run'], {'AZURE_SPEECH_KEY': 'x'})
+        self.assertEqual(r.stdout.splitlines()[0], 'engine=edge')
+
+
+class KoreanCompare(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, os.path.join(ROOT, 'core', 'tts')); import asr_check; self.compare = asr_check.compare
+
+    def test_spelling_by_sound_passes(self):   # Whisper writes 옛적에 as it sounds: 예적의
+        self.assertTrue(self.compare('옛날 옛적에 호랑이가 살았답니다.', '옛날 예적의 호랑이가 살았답니다.', 'ko')[0])
+
+    def test_changed_words_fail(self):
+        self.assertFalse(self.compare('떡 하나 주면 안 잡아먹지', '떡 두 개 주면 잡아먹지', 'ko')[0])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,158 @@
+# 기술 지침: 영상을 코드로 만드는 법
+
+화공의 영상은 전부 코드로 만든다. AI 이미지·영상 생성이나 스톡 영상은 쓰지 않는다. 명령과 옵션은 [`core/README.md`](core/README.md)에 모아 두었다.
+
+```
+timeline.js  ── 모든 시각의 출처
+   ├─ 그림   index.html 의 render(t) ── 헤드리스 크롬이 프레임마다 촬영 ──► out/video.mp4
+   ├─ 음성   lines.json ── tts_ko.py ── asr_check.py 로 검증 ──► voice/*.wav, words.json
+   ├─ 음악   score.py: 국악기 합성 (pluck.py, gugak.py) ──► 악기별 트랙
+   ├─ 효과음 window.EV 의 사건 시각마다 sfx.py / gugak.py
+   └─ 자막   cues.json ── srt.py ──► <이름>.srt  (+ 화면에 직접 그린 자막)
+mix.py (음악 낮추기, 압축, 균형) ──► out/mix.wav ── mux.sh (−14 LUFS 두 번 측정) ──► <이름>.mp4
+```
+
+## 1. 설치
+
+시스템 도구는 사용자가 설치한다: **Node 20+**, **ffmpeg 7+**, **Python 3.11+** 또는 [uv](https://docs.astral.sh/uv/). 나머지는 라이브러리 루트에서 단계별로 깐다.
+
+| 명령 | 깔리는 것 |
+|---|---|
+| `sh plugin/skills/hwagong/scripts/setup.sh deps` | Node 패키지, 렌더용 헤드리스 크롬, Python `.venv`(numpy, scipy, soundfile, soxr, pillow, fonttools) |
+| `… deps voice` | edge-tts, faster-whisper (처음 검증할 때 Whisper small 모델 약 480MB를 받는다) |
+| `… deps music` | numba (`pluck.py`의 가야금·거문고) |
+
+갈래가 따로 요구하는 패키지가 있으면 그 `STYLE.md`에 적혀 있다. 그런 것은 라이브러리의 `.venv`가 아니라 프로젝트 폴더 안에 깐다.
+
+## 2. 그림은 시간의 함수
+
+프로젝트 폴더의 `index.html`이 다음을 내놓는다.
+
+```js
+window.DUR = 62.5;                  // 영상 길이(초)
+window.render = t => { … };         // t초의 프레임을 그린다. 같은 t면 언제나 같은 그림
+window.READY = true;                // 폰트와 이미지가 준비되면
+window.EV = [{ t, type, … }];       // 선택: 효과음·큐 사건, events.mjs 가 events.json 으로 꺼낸다
+window.TEXTS = t => [{ id, text, x0, y0, x1, y1 }];   // 선택: t초에 화면에 있는 글자, readcheck 용
+```
+
+**지켜야 할 것**
+- **결정적으로 그린다.** `Date.now()`를 쓰지 않는다. `Math.random()`은 쓰지 말고 `core/lib.js`의 `mulberry(seed)`를 쓴다. 이전 프레임의 상태를 들고 다니지 않는다. 어느 프레임이든 혼자, 아무 순서로 그릴 수 있어야 여러 작업자가 나눠 찍을 수 있다.
+- **경로:** 페이지 안에서 라이브러리 파일은 절대 URL로 부른다(`/core/brush.js`, `/core/lib.js`, `/styles/minhwa/motifs.js`). 프로젝트 자신의 파일은 상대 경로로 부른다(`fonts/…`, `timeline.js`).
+- **화면 크기:** 기본은 세로 1080×1920이다. 렌더 도구에 `--size`를 주고, 페이지는 `innerWidth`×`innerHeight`로 배치한다.
+- **움직임의 박자:** 인물과 동물은 갈래가 정한 속도(민화는 12fps)로 끊어 움직이고, 카메라와 빛은 24fps로 부드럽게 움직인다. 카메라가 끊기면 화면이 버벅이는 것처럼 보인다.
+- **좌표 변환은 하나로.** 카메라를 따라가는 효과는 모두 '세계 → 화면' 함수 하나를 거친다. 화면 좌표를 손으로 적지 않는다.
+
+**촬영 명령** (라이브러리 루트에서, 프로젝트는 절대경로)
+
+```sh
+node core/render/still.mjs "$P" 0.5 12.0 30.0 --size 1080x1920          # 확인용 정지 화면
+node core/render/still.mjs "$P" --range 0:62:2 --size 1080x1920         # 2초 간격 전체
+node core/render/video.mjs "$P" --fps 24 --workers 4 --size 1080x1920   # 전체 → $P/out/video.mp4
+```
+
+## 3. 붓과 한지: `core/brush.js`
+
+```js
+import { createPainter, shade, ell } from '/core/brush.js';
+const P = createPainter(g, { W, H, seed: 42, paper: '#EADBBB', ink: '#211B15' });
+P.begin();                                             // 한지 깔기
+P.shape(points, '#2E5C8A', { seed: 3 });               // 안료 결이 있는 색면 + 끊어 그린 먹 윤곽
+P.brush(points, 18, '#211B15', { seed: 4, dry: .4 });  // 붓 획 (dry: 끝부분의 비백)
+P.title('옛날 옛적에', W / 2, 300, 170);                 // 붓글씨 제목
+P.seal(x, y, 90, '민화');                               // 낙관
+P.subtitle('떡 하나 주면 안 잡아먹지~', { who: '호랑이' });   // 한지 자막 띠
+P.finish();                                            // 한지 결을 맨 위에 곱하기
+```
+
+- `shape`의 점들은 곡선으로 이어진다. 네모(문, 창, 상자)처럼 모서리가 있어야 하는 모양과 이미 촘촘한 점 목록에는 `{ raw: true }`를 준다. 안 주면 네모가 둥글게 된다.
+- `shape(points, null)`은 색 없이 먹선만 그린다. '먹선만 남은 장면에 색이 번져 드는' 전환에 쓴다.
+- `{ reveal }`(0~1): `brush`는 획이 앞에서부터 그어지고, `shape`는 먹선이 먼저(0~0.6) 그어진 뒤 색이 차오른다(0.4~1).
+- **폰트 이름:** `createPainter`는 제목·낙관에 `'Brush'`, 자막에 `'Batang'`이라는 이름을 쓴다(`titleFont`, `bodyFont`로 바꿀 수 있다). 페이지에서 이 이름으로 불러 둔다:
+  ```js
+  await Promise.all([new FontFace('Brush', 'url(fonts/brush.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })]
+    .map(f => f.load().then(x => document.fonts.add(x))));
+  ```
+- 같은 물체는 언제나 같은 `seed`로 그린다. seed가 프레임마다 바뀌면 붓 자국이 들끓는다.
+- `subtitle`은 2줄을 넘거나(세로 화면에서) 가림 영역에 걸치면 오류를 낸다. 문장을 줄이거나 나눈다.
+- 갈래 고유의 소재(호랑이, 소나무, 구름 등)는 `styles/<갈래>/motifs.js`에 있다.
+
+## 4. 타임라인 하나
+
+구간, 템포, 박, 사건 시각은 `timeline.js` 한 곳에만 둔다. 그림, 악보, 믹스, 자막이 같은 숫자를 읽는다.
+
+```js
+export const BPM = 84;                              // 굿거리 느낌의 느린 4박
+export const SECS = [{ id: 'open', t: 0, beats: 8 }, { id: 'pass', t: 5.7, beats: 16 }, …];
+export const HIT = { roar: ['pass', 9] };           // 구간 + 박
+```
+
+그림 쪽 사건 시각과 음악 큐가 어긋나지 않는지 작은 스크립트로 확인한다. 목표는 0ms다.
+
+## 5. 음성
+
+- **사용자 녹음이 먼저다.** 녹음 파일이 있으면 그 줄에 `"file": "녹음.wav"`를 넣는다. 서비스는 부르지 않고 앞뒤 무음만 잘라 쓴다.
+- **기본은 edge-tts.** 무료이고 인터넷이 필요하다. 한국어 목소리는 `ko-KR-SunHiNeural`(여), `ko-KR-InJoonNeural`(남), `ko-KR-HyunsuMultilingualNeural`(남) 셋이다. `rate`와 `pitch`로 할머니처럼 느리게, 호랑이처럼 낮게 만든다(예: `"rate": "-12%"`, `"pitch": "-14Hz"`).
+- **수익화 영상은 Azure Speech를 권한다.** `AZURE_SPEECH_KEY`와 `AZURE_SPEECH_REGION`을 넣으면 같은 목소리 이름으로 마이크로소프트 공식 API를 부른다. 상업 사용이 가능하고, 한국어 목소리가 더 많고, 감정 스타일(`"style"`)도 쓸 수 있다.
+- `lines.json`에서 숫자는 자막(`text`)에는 숫자로, 읽기(`say`)에는 한글로 쓴다. `who`(말하는 이)는 음성 도구가 쓰지 않고 그대로 두는 항목이라, 페이지가 자막 앞에 이름을 붙일 때 읽으면 된다.
+- 모든 줄을 `asr_check.py --lang ko`로 검증한다. 한국어는 자모 단위로 비교하므로, Whisper가 소리 나는 대로 적은 정도(옛적에 → 예적의)는 통과한다. 통과하지 못한 줄은 다시 만든다.
+- 섞기 전에 음성을 먼저 압축한 다음 RMS로 균형을 맞춘다. 음성은 음악보다 10dB쯤 크게 둔다.
+
+## 6. 국악 소리
+
+```python
+import pluck as P, gugak as G          # sys.path 에 $LIB/core/audio 를 넣고
+P.pluck('gayageum', 'D4', 1.0, vel=.75, vib=(5.5, .25, .3))   # 가야금, 농현은 vib 와 bend 로
+P.pluck('geomungo', 'D3', 1.5)                                # 거문고
+G.janggu('deong'|'kung'|'deok'|'giduk'); G.buk(); G.jing(3.0); G.kkwaenggwari(); G.moktak()
+G.daegeum('A4', 4.0, slide=[(0, -2), (.4, 0)])                # 대금: 숨소리와 청 울림
+G.haegeum('D5', 2.5, slide=[(1.5, 0), (2.2, 2)])              # 해금
+```
+
+- 모두 48kHz 모노 float32를 돌려준다. `sfx.add(buf, 소리, 시각, gain, pan)`으로 버퍼에 얹는다.
+- 음계는 평조(솔·라·도·레·미)나 계면조를 쓰면 국악답게 들린다.
+- 섞은 뒤 저음(20~120Hz)이 나머지보다 크게 튀지 않는지 대역별 에너지를 재 본다.
+
+## 7. 믹스와 마무리
+
+- `sfx.compress`, `sfx.limit`, `sfx.add`로 `out/mix.wav`를 만든다.
+- `sh core/render/mux.sh out/video.mp4 out/mix.wav <이름>.mp4 24 0`: 영상과 소리를 합치고, −14 LUFS로 두 번 측정해 맞추고, 측정값을 출력한다. 한지 질감이 이미 있으므로 필름 그레인은 0으로 둔다.
+- 자막 파일은 `srt.py cues.json <이름>.srt`(cues = `[{t0, t1, text}]`)로 만든다. 화면 자막은 `P.subtitle`로 페이지에 직접 그린다.
+
+## 8. 폰트
+
+OFL 한글 폰트를 쓰는 글자만 잘라 프로젝트 `fonts/`에 넣는다. 렌더할 때 웹폰트를 링크하지 않는다.
+
+```sh
+TXT="영상에 나오는 모든 글자"
+ENC=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$TXT")
+UA='Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/120 Safari/537.36'
+curl -sA "$UA" "https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&text=$ENC" | grep -o 'https://[^)]*' | head -1 | xargs curl -sA "$UA" -o fonts/brush.woff2
+```
+
+같은 방법으로 자막용 `Gowun+Batang:wght@700`을 `fonts/batang.woff2`로 받는다. 제목·낙관·효과 글자(자막 말고 화면에 나오는 모든 글자)는 프로젝트의 `titles.txt`에 적어 둔다. 그러면 `.venv/bin/python core/render/fontcheck.py <P>`가 빠진 글자를 찾아 준다. 빠진 글자가 있으면 그 글자를 넣어 폰트를 다시 받는다. 폰트 폴더에는 두 폰트의 OFL 라이선스(`OFL.txt`)를 함께 둔다.
+
+## 9. `build.sh` 견본
+
+```sh
+#!/bin/sh
+set -e
+LIB=$HOME/hwagong                          # setup.sh 가 출력한 경로
+HERE=$(dirname "$(realpath "$0")")
+cd "$LIB"
+.venv/bin/python core/tts/tts_ko.py "$HERE/lines.json" "$HERE/voice"
+.venv/bin/python core/tts/asr_check.py "$HERE/lines.json" "$HERE/voice" --lang ko
+.venv/bin/python core/render/fontcheck.py "$HERE"
+node core/render/events.mjs "$HERE" --size 1080x1920
+node core/render/video.mjs "$HERE" --fps 24 --workers 4 --size 1080x1920 --out "$HERE/out/video.mp4"
+.venv/bin/python "$HERE/mix.py"
+.venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/<이름>.srt"
+sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/<이름>.mp4" 24 0
+```
+
+## 10. 확인 루틴
+
+1. 2초 간격 정지 화면을 `sheet.py`로 묶어 처음부터 끝까지 두 번 본다.
+2. 넘어짐, 건네기, 부딪힘 같은 핵심 동작은 0.2초 간격으로 확대해 본다.
+3. 완성 파일에서 `ffmpeg -af ebur128`(음량), `blackdetect`(빈 프레임), 음성이 있으면 Whisper를 한 번 더 돌린다.
+4. 소리와 함께 제 속도로 한 번 본다.

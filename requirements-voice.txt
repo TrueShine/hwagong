@@ -1,0 +1,4 @@
+# Voice tier: core/tts/tts_ko.py (edge-tts or Azure Speech REST), asr_check.py (faster-whisper).
+edge-tts
+faster-whisper
+av<19   # av 19 dropped an option faster-whisper 1.2 passes when opening a file

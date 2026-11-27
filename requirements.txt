@@ -1,0 +1,8 @@
+# Core tier: render helpers, sound effects, mix, subtitles, contact sheets.
+numpy
+scipy
+soundfile
+soxr
+pillow
+fonttools
+brotli

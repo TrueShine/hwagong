@@ -1,0 +1,10 @@
+.superpowers/
+node_modules/
+.venv/
+out/
+stills/
+*.mp4
+*.wav
+.cache/
+__pycache__/
+tests/out/

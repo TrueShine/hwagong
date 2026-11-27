@@ -1,0 +1,14 @@
+[
+ {"id": "hook", "who": "호랑이", "text": "떡 하나 주면 안 잡아먹지~", "voice": "ko-KR-InJoonNeural", "rate": "-8%", "pitch": "-14Hz"},
+ {"id": "intro", "who": "까치", "text": "오늘의 옛이야기는 해님 달님이야!", "voice": "ko-KR-SunHiNeural", "rate": "+8%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "옛날 옛적, 떡 팔러 가던 어머니가 고개를 넘는데,", "voice": "ko-KR-SunHiNeural", "rate": "-10%"},
+ {"id": "n2", "text": "고개마다 호랑이가 떡을 하나씩 빼앗았어요.", "voice": "ko-KR-SunHiNeural", "rate": "-6%"},
+ {"id": "n3", "text": "밤이 되자, 호랑이는 어머니 옷을 입고 오누이 집으로 갔지요.", "voice": "ko-KR-SunHiNeural", "rate": "-8%"},
+ {"id": "door", "who": "호랑이", "text": "얘들아, 엄마 왔다. 문 열어라!", "voice": "ko-KR-InJoonNeural", "rate": "-4%", "pitch": "-10Hz"},
+ {"id": "paw", "who": "누이", "text": "엄마 손이 왜 이렇게 털투성이예요?", "voice": "ko-KR-SunHiNeural", "rate": "+4%", "pitch": "+30Hz"},
+ {"id": "pray", "who": "오누이", "text": "하느님, 새 동아줄을 내려 주세요!", "voice": "ko-KR-SunHiNeural", "rate": "+2%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "호랑이가 잡은 동아줄은 그만 툭 끊어졌대요.", "voice": "ko-KR-SunHiNeural", "rate": "-4%"},
+ {"id": "n5", "text": "오누이는 하늘로 올라가 해님과 달님이 되었답니다.", "voice": "ko-KR-SunHiNeural", "rate": "-6%", "asr": "온우인은 하늘로 올라가 혜님과 달림이 되었답니다."},
+ {"id": "moral", "who": "까치", "text": "착한 마음은 하늘도 돕는대!", "voice": "ko-KR-SunHiNeural", "rate": "+6%", "pitch": "+18Hz"},
+ {"id": "gag", "who": "호랑이", "text": "…떡 하나만 줬으면 됐잖아.", "voice": "ko-KR-InJoonNeural", "rate": "-10%", "pitch": "-14Hz"}
+]

@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head><body>
+<script type="module">
+// brush.js checks inside a real page: a failed expectation throws, which makes still.mjs exit 1.
+import { createPainter } from '/core/brush.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Brush', 'url(fonts/brush.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H });
+const throws = (fn, msg) => { try { fn(); } catch (e) { if (!String(e.message).includes(msg)) throw new Error(`expected "${msg}", got "${e.message}"`); return; } throw new Error(`expected a throw: ${msg}`); };
+window.DUR = 1;
+window.render = () => {
+  P.begin();
+  P.shape([[300, 600], [700, 560], [760, 900], [320, 950]], '#2E5C8A', { seed: 3 });
+  P.brush([[200, 400], [500, 360], [800, 420]], 18, '#211B15', { seed: 4, dry: .4 });
+  P.seal(W - 200, 120, 90, '민화');
+  P.title('옛날 옛적에', W / 2, 300, 150);
+  throws(() => P.subtitle('하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열 열하나 열둘 열셋 열넷 열다섯 열여섯'), 'more than 2 lines');
+  if (H > W) throws(() => P.subtitle('떡 하나 주면 안 잡아먹지~', { y: H - 100 }), 'outside safe area');
+  const box = P.subtitle('떡 하나 주면 안 잡아먹지~', { who: '호랑이', seal: '민화' });
+  if (box.x0 < 0 || box.y0 < 0 || box.x1 > W || box.y1 > H) throw new Error('subtitle box outside the frame: ' + JSON.stringify(box));
+  if (H > W) { const s = P.safeBox(); if (box.y1 > s.y1 || box.x1 > s.x1) throw new Error('default subtitle not in safe box'); }
+  // the longest allowed line with a long speaker name must keep its text inside the band, at any frame size
+  { let b2; try { b2 = P.subtitle('가나다라마바사아자차카타파하가나다라마', { who: '이웃집 할머니' }); } catch (e) { if (!/too wide/.test(e.message)) throw e; }
+    if (b2 && !(b2.textX1 <= b2.x1)) throw new Error(`subtitle text runs past its band (${Math.round(b2.textX1)} > ${b2.x1})`); }
+  // reveal: a stroke at reveal 0 leaves the paper untouched, at 1 it is drawn
+  const probe = (fn) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 300, 300); fn(); const d = g.getImageData(0, 0, 300, 300).data; g.restore(); let ink = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) ink++; return ink; };
+  if (probe(() => P.brush([[20, 150], [150, 140], [280, 150]], 20, '#000', { seed: 1, reveal: 0 })) !== 0) throw new Error('reveal 0 drew ink');
+  const half = probe(() => P.brush([[20, 150], [150, 140], [280, 150]], 20, '#000', { seed: 1, reveal: .5 }));
+  const full = probe(() => P.brush([[20, 150], [150, 140], [280, 150]], 20, '#000', { seed: 1, reveal: 1 }));
+  if (!(half > 0 && half < full * .8)) throw new Error(`reveal .5 should draw part of the stroke (${half} of ${full})`);
+  if (probe(() => P.shape([[40, 40], [260, 40], [260, 260], [40, 260]], '#2E5C8A', { seed: 2, reveal: 0 })) !== 0) throw new Error('shape reveal 0 drew');
+  // ink only: fill null draws the outline and leaves the inside as paper
+  { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 300, 300); P.shape([[40, 40], [260, 40], [260, 260], [40, 260]], null, { raw: true, seed: 2 });
+    const mid = g.getImageData(150, 150, 1, 1).data[3], edge = g.getImageData(150, 38, 1, 8).data.filter((v, i) => i % 4 === 3 && v > 0).length; g.restore();
+    if (mid !== 0) throw new Error('fill null painted the inside'); if (!edge) throw new Error('fill null drew no outline'); }
+  // a revealing outline is the same broken strokes as the finished one: at reveal .99 almost all of the final ink is there
+  { const box = [[40, 40], [260, 40], [260, 260], [40, 260]];
+    const done = probe(() => P.shape(box, null, { raw: true, seed: 2 })), almost = probe(() => P.shape(box, null, { raw: true, seed: 2, reveal: .59 }));
+    if (almost < done * .9) throw new Error(`outline jumps at the end of its reveal (${almost} of ${done})`); }
+  P.begin();
+  P.finish();
+};
+window.READY = true;
+</script></body></html>
