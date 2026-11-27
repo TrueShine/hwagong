@@ -120,10 +120,10 @@ export function woman(P, x, y, s, st, { pose: p = 'stand', look = 1, sd = 60, sk
 export function child(P, x, y, s, st, opts = {}) { man(P, x, y, s * .62, st, { kind: 'work', ...opts }); }
 
 // the old man with a lump (혹) on his cheek: lumps 0..2, lump size 0..1.4, jiggle (-1..1) shakes them while he sings
-export function oldman(P, x, y, s, st, { pose: p = 'stand', look = 1, lumps = 1, lump = 1, jiggle = 0, sd = 120 } = {}) {
+export function oldman(P, x, y, s, st, { pose: p = 'stand', look = 1, lumps = 1, lump = 1, jiggle = 0, sd = 120, robe = '#D8CFBA' } = {}) {
   const j = pose(p);
   frame(P, x, y, s, j, look, () => {
-    legs(P, st, '#D8CFBA', j.step, sd); jacket(P, st, sd); sleeves(P, j, st, C.white, sd);
+    legs(P, st, robe, j.step, sd); jacket(P, st, sd); sleeves(P, j, st, C.white, sd);
     head(P, j, () => {
       face(P, 6, -312, st, { smile: j.smile, mouth: j.mouth, sd: sd + 30, beard: true });
       topknot(P, st, sd, true);

@@ -1,0 +1,152 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 혹부리 영감 — pungsokhwa demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter, ell } from '/core/brush.js';
+import { seg, ss, eio, eo, back } from '/core/lib.js';
+import { PALETTE as C, HONG, SHIN, POSES, DOKKAEBI, mix, line, man, woman, child, oldman, storyteller, dokkaebi, pine, hut, moon, treasure } from '/styles/pungsokhwa/motifs.js';
+import { DUR, SEC, SAY, SONG, T, MUSIC } from './timeline.js';
+
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Brush', 'url(fonts/brush.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await (await fetch('voice/dur.json')).json();
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink });
+
+const step12 = t => Math.floor(t * 12) / 12;
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, DURS[id] + .6), next - .05) }; });
+const speaking = (ids, t) => SAY.some(([id, t0]) => ids.includes(id) && t >= t0 && t <= t0 + DURS[id]);
+const singing = t => SONG.find(s => t >= s.from && t <= s.to);
+const flap = t => .3 + .6 * Math.abs(Math.sin(t * 13)) * (.6 + .4 * Math.sin(t * 3.1));
+const r = (t, a, b) => ss(seg(t, a, b));
+const cam = (s, cx, cy) => g.setTransform(s, 0, 0, s, W / 2 - cx * s, H / 2 - cy * s);
+const screen = () => g.setTransform(1, 0, 0, 1, 0, 0);
+function night(a) { if (a <= 0) return; g.save(); screen(); g.globalAlpha = a; g.fillStyle = '#2F3A55'; g.globalCompositeOperation = 'multiply'; g.fillRect(0, 0, W, H); g.restore(); }
+function wipe(tl) {   // the album page turns: the new picture is uncovered from right to left with an ink edge
+  if (tl >= .4) return; const x = W - eio(tl / .4) * (W + 80) + 40;
+  g.save(); screen(); g.beginPath(); g.rect(-40, 0, x + 40, H); g.clip(); P.begin(); g.restore();
+  screen(); line(P, [[x, -20], [x + 12, H * .5], [x - 6, H + 20]], HONG, 2.2, 77);
+}
+function bigText(text, x, y, size, t, t0, t1, col = C.red, rot = -.08) {
+  if (t < t0 || t > t1) return; const k = back(seg(t, t0, t0 + .3), 2.2);
+  g.save(); screen(); g.translate(x, y); g.rotate(rot); g.scale(k, k); P.title(text, 0, 0, size, { color: col }); g.restore();
+}
+const ground = (sd) => { for (const [a, b] of [[[120, 1350], [300, 1342]], [[640, 1362], [930, 1354]], [[340, 1450], [480, 1446]]]) line(P, [a, b], HONG, .5, sd + a[0]); };
+const goodPose = t => { const s = singing(t), tc = step12(t); return s ? { ...POSES.sing, mouth: flap(tc), head: -.12 + .06 * Math.sin(tc * 9) } : null; };
+
+// ── scenes
+function hook(t) {
+  const k = eio(seg(t, ...T.pullback)), s = 2.6 + (1.4 - 2.6) * k;
+  cam(s, 547 + (540 - 547) * k, 945 + (1120 - 945) * k);
+  ground(10);
+  const tc = step12(t);
+  oldman(P, 540, 1330, 1.2, HONG, { pose: goodPose(t) ?? 'stand', lumps: 1, lump: 1.3, jiggle: Math.sin(tc * 18) });
+  bigText('얼쑤!', 760, 420, 200, t, 1.0, 3.2);
+}
+function open(t) {
+  const tc = step12(t), d = r(t, ...T.tellerDraw);
+  cam(1.28, 540, 1150 + 40 * (1 - eo(seg(t, SEC.open[0], SEC.open[0] + 3))));
+  ground(20);
+  child(P, 230, 1360, 1.3, HONG, { pose: 'point', sd: 80 });
+  woman(P, 860, 1350, 1.05, SHIN, { look: -1, pose: { smile: .5 } });
+  if (d > 0) { g.save(); g.globalAlpha = d; storyteller(P, 540, 1330, 1.3, { pose: speaking(['st1'], t) ? { ...POSES.read, mouth: flap(tc), head: .1 + .05 * Math.sin(tc * 5) } : 'read' }); g.restore(); }
+  const w = seg(t, ...T.titleWrite);
+  if (w > 0) { g.save(); screen(); g.beginPath(); g.rect(0, 0, 160 + w * 800, H); g.clip(); P.title('혹부리 영감', 500, 330, 180); g.restore(); }
+  if (t > T.titleWrite[1]) { screen(); P.seal(860, 210, 88, '풍속'); }
+  wipe(t - SEC.open[0]);
+}
+function road(t) {
+  const tc = step12(t), walk = seg(tc, ...T.walk), x = 140 + 420 * walk, dusk = r(t, ...T.dusk);
+  cam(1.3, 540 + 120 * walk, 1130);
+  for (const [px, h, sd] of [[-200, 520, 31], [860, 640, 32], [1300, 560, 33]]) pine(P, px - 220 * walk, 1360, h, HONG, sd);   // trees slide past
+  P.wash([[-200, 1000], [300, 820], [700, 900], [1100, 780], [1500, 960], [1500, 1100], [-200, 1100]], C.slate, { alpha: .35, blur: 8 });   // far hills
+  ground(30);
+  if (t > T.hutIn) { g.save(); g.globalAlpha = r(t, T.hutIn, T.hutIn + .6); hut(P, 960, 1260, .7, HONG, { night: true }); g.restore(); }
+  oldman(P, x, 1330, 1.1, HONG, { pose: { ...POSES.stand, step: walk < 1 ? Math.sin(tc * 9) : 0, smile: .2 - .5 * dusk }, lumps: 1, lump: 1.3, jiggle: walk < 1 ? Math.sin(tc * 9) * .6 : 0 });
+  night(.75 * dusk);
+  if (dusk > .5) { screen(); cam(1.3, 540 + 120 * walk, 1130); g.globalAlpha = r(t, 17, 18.5); moon(P, 1000, 420, 60, HONG); g.globalAlpha = 1; }
+  wipe(t - SEC.road[0]);
+}
+// the same hut, the same framing, twice
+function hutScene(t, greedy) {
+  const tc = step12(t), sec = greedy ? SEC.hut2 : SEC.hut1, pops = greedy ? T.pops2 : T.pops;
+  cam(1.3 + .12 * seg(t, sec[0], sec[1]), 560, 1090);
+  pine(P, 120, 1300, 620, HONG, 41);
+  hut(P, 560, 1010, .85, HONG, { night: true });
+  ground(40);
+  // the old man: sings, answers, loses (or gains) a lump
+  let lumps = 1, lumpSize = 1.3, pose = goodPose(t) ?? (greedy ? { ...POSES.stand, smile: -.2 } : 'stand');
+  if (!greedy) {
+    if (speaking(['o1'], t)) pose = { ...POSES.point, armR: [44, -250, 40, -320], mouth: flap(tc) };
+    if (t >= T.pop1) { lumps = 0; pose = t > T.joy[0] ? { ...POSES.dance, mouth: .5 + .3 * Math.sin(tc * 8), step: Math.sin(tc * 8) } : { ...POSES.stand, smile: 1 }; }
+  } else {
+    const s = singing(t); if (s) pose = { ...POSES.sing, mouth: flap(tc), head: -.12 + .1 * Math.sin(tc * 13) };
+    if (t > T.swing2 - 1.6) pose = { ...POSES.afraid };
+    if (t >= T.slap) { lumps = 2; pose = { ...POSES.afraid, mouth: .9 }; }
+  }
+  oldman(P, 560, 1330, 1.2, HONG, { pose, lumps, lump: lumpSize, jiggle: singing(t) ? Math.sin(tc * (greedy ? 23 : 18)) : 0, sd: greedy ? 150 : 120, robe: greedy ? '#9FA9B0' : '#D8CFBA' });
+  if (!greedy && t > T.gift[0]) treasure(P, 380, 1340, .9 * eo(seg(t, T.gift[0], T.gift[0] + .4)) + .01, HONG);
+  // three dokkaebi pop in, then dance, then one swings his club
+  const dk = [[250, 1310, .95, 1, '#B9573E', 310], [880, 1300, .9, -1, '#5E7891', 330], [830, 1000, .55, -1, '#8E6B3F', 350]];
+  dk.forEach(([x, y, s, look, hue, sd], i) => {
+    const pin = seg(t, pops[i], pops[i] + .35); if (pin <= 0) return;
+    let p = i === 1 ? 'laugh' : 'stand';
+    if ((!greedy && t > T.danceA[0] && t < T.danceA[1]) || (!greedy && t > T.joy[0])) p = { ...DOKKAEBI.dance, step: Math.sin(tc * 10 + i), mouth: .6 + .4 * Math.abs(Math.sin(tc * 7 + i)) };
+    if (greedy && singing(t)) p = { ...DOKKAEBI.angry, mouth: .3, club: 0, head: .2 };
+    if (i === 0 && speaking(greedy ? ['d2'] : ['d1'], t)) p = { ...(greedy ? DOKKAEBI.angry : DOKKAEBI.stand), mouth: flap(tc) };
+    const sw = greedy ? T.swing2 : T.swing1; if (i === 0 && t > sw - .25 && t < sw + .6) p = { ...DOKKAEBI.angry, club: 1 - seg(t, sw, sw + .3) };
+    g.save(); g.globalAlpha = Math.min(1, pin * 2);
+    dokkaebi(P, x, y + (1 - back(pin, 2)) * 60, s * (.6 + .4 * back(pin, 2)), { pose: p, look, hue, sd });
+    g.restore();
+  });
+  night(.55);
+  screen(); cam(1.3 + .12 * seg(t, sec[0], sec[1]), 560, 1090); moon(P, 800, 640, 60, HONG);
+  if (!greedy) bigText('뽁!', 700, 640, 220, t, T.pop1, T.pop1 + 1.8); else bigText('철썩!', 640, 640, 220, t, T.slap, T.slap + 2.2);
+  wipe(t - sec[0]);
+}
+function close(t) {
+  const tc = step12(t);
+  if (t < T.faceIn[0]) {
+    cam(1.3, 540, 1140); ground(50);
+    child(P, 230, 1360, 1.3, HONG, { pose: speaking(['st4'], t) ? 'stand' : 'point', sd: 80 });
+    woman(P, 860, 1350, 1.05, SHIN, { look: -1, pose: { smile: .9, mouth: .4 } });
+    storyteller(P, 540, 1330, 1.3, { pose: speaking(['st4'], t) ? { ...POSES.point, armR: [60, -250, 120, -290], mouth: flap(tc) } : 'read' });
+    wipe(t - SEC.close[0]);
+  } else {   // the greedy man alone on the empty page; push into his two lumps — it loops to the first shot
+    const k = eio(seg(t, T.faceIn[0] + .4, DUR)), s = 1.4 + 1.2 * k;
+    cam(s, 540 + (547 - 540) * k, 1120 + (945 - 1120) * k);
+    ground(60);
+    oldman(P, 540, 1330, 1.2, HONG, { pose: { ...POSES.stand, smile: -.8, head: .08 }, lumps: 2, lump: 1.3, jiggle: .3 * Math.sin(tc * 6), sd: 150, robe: '#9FA9B0' });
+    bigText('얼쑤!', 760, 420, 200, t, SAY[8][1], SAY[8][1] + 2.2);
+    wipe(t - T.faceIn[0]);
+  }
+}
+
+const SCENES = [['hook', hook], ['open', open], ['road', road], ['hut1', t => hutScene(t, false)], ['hut2', t => hutScene(t, true)], ['close', close]];
+window.DUR = DUR;
+window.render = t => {
+  P.begin();
+  const [, fn] = SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1];
+  g.save(); fn(t); g.restore();
+  screen();
+  const sub = SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) P.subtitle(LINES[sub.id].text, { who: LINES[sub.id].who });
+  P.finish();
+};
+const WORDS = [['얼쑤!', 1.0, 3.2], ['혹부리 영감', T.titleWrite[0] + .6, SEC.open[1]], ['뽁!', T.pop1, T.pop1 + 1.8], ['철썩!', T.slap, T.slap + 2.2], ['얼쑤!', SAY[8][1], SAY[8][1] + 2.2]];
+window.TEXTS = t => WORDS.filter(([, a, b]) => t >= a && t < b).map(([text], i) => ({ id: text + i, text, x0: 100, y0: 100, x1: 980, y1: 500 }));
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  ...MUSIC.map(m => ({ t: m.from, type: 'music', ...m })),
+  ...SONG.map(s => ({ t: s.from, type: 'song', ...s })),
+  { t: 1.0, type: 'buk' }, { t: SAY[8][1], type: 'buk' },
+  { t: T.tellerDraw[0], type: 'brush' }, { t: T.titleWrite[0], type: 'brush' }, { t: T.titleWrite[1], type: 'seal' },
+  { t: T.walk[0], type: 'steps', to: T.walk[1] }, { t: T.hutIn, type: 'creak' },
+  ...[...T.pops, ...T.pops2].map(p => ({ t: p, type: 'poof' })),
+  { t: T.swing1, type: 'swing' }, { t: T.pop1, type: 'pop' }, { t: T.gift[0], type: 'coins' },
+  { t: T.swing2, type: 'swing' }, { t: T.slap, type: 'slap' },
+  ...Object.values(SEC).slice(1).map(([a]) => ({ t: a, type: 'page' })), { t: T.faceIn[0], type: 'page' },
+];
+window.READY = true;
+</script></body></html>

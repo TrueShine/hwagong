@@ -1,0 +1,11 @@
+[
+ {"id": "eolssu",  "who": "전기수", "text": "얼쑤!", "say": "얼쑤우!", "voice": "ko-KR-InJoonNeural", "rate": "-15%", "pitch": "-4Hz"},
+ {"id": "st1",     "who": "전기수", "text": "옛날 옛적, 볼에 커다란 혹이 달린 영감이 살았는데,", "voice": "ko-KR-InJoonNeural", "rate": "-6%", "pitch": "-6Hz"},
+ {"id": "st2",     "who": "전기수", "text": "나무하러 갔다가 날이 저물어, 산속 빈집에서 노래를 불렀대요.", "voice": "ko-KR-InJoonNeural", "rate": "-4%", "pitch": "-6Hz"},
+ {"id": "d1",      "who": "도깨비", "text": "그 좋은 노래는 어디서 나오느냐?", "voice": "ko-KR-InJoonNeural", "rate": "+10%", "pitch": "+14Hz"},
+ {"id": "o1",      "who": "영감",   "text": "이 혹에서 나오지요.", "voice": "ko-KR-InJoonNeural", "rate": "-12%", "pitch": "-16Hz"},
+ {"id": "st3",     "who": "전기수", "text": "이 소문을 들은 욕심쟁이 영감이 따라 했다가,", "voice": "ko-KR-InJoonNeural", "rate": "-2%", "pitch": "-6Hz"},
+ {"id": "d2",      "who": "도깨비", "text": "거짓말쟁이! 혹 하나 더 가져가라!", "voice": "ko-KR-InJoonNeural", "rate": "+12%", "pitch": "+10Hz"},
+ {"id": "st4",     "who": "전기수", "text": "혹 떼러 갔다가 혹 붙여 왔답니다.", "voice": "ko-KR-InJoonNeural", "rate": "-8%", "pitch": "-6Hz"},
+ {"id": "eolssu2", "who": "전기수", "text": "얼쑤!", "say": "얼쑤우!", "voice": "ko-KR-InJoonNeural", "rate": "-15%", "pitch": "-4Hz"}
+]
