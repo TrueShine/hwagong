@@ -29,7 +29,8 @@ class Gugak(unittest.TestCase):
             self.assertTrue(2.0 <= len(x) / SR <= 2.35, len(x) / SR)   # dur + the preset's release tail
 
     def test_zero_length_notes(self):
-        for x in (gugak.daegeum('A4', 0), gugak.haegeum('D5', 0)):
+        for x in (gugak.daegeum('A4', 0), gugak.haegeum('D5', 0), gugak.jing(0)):
+            self.assertTrue(np.isfinite(x).all())
             self.assertEqual(x.dtype, np.float32); self.assertEqual(len(x), 0)
 
     def test_unknown_stroke_is_refused(self):

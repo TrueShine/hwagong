@@ -53,13 +53,11 @@ function hook(t) {
   }
 }
 function title(t) {
-  const tc = step12(t);
   cam(1.05, 540, 900);
   fallsWorld(t, r(t, ...T.rocksUp));
   const w = seg(t, ...T.titleWrite);
   if (w > 0) { g.save(); screen(); g.beginPath(); g.rect(0, 0, 120 + w * 860, H); g.clip(); P.title('선녀와 나무꾼', 520, 300, 170); g.restore(); }
   if (t > T.titleWrite[1]) { screen(); P.seal(900, 180, 80, '진경'); }
-  void tc;
 }
 function forest(t) {
   const tc = step12(t);
@@ -72,8 +70,7 @@ function forest(t) {
   const deerHead = speaking(['deer1', 'deer2'], t) ? .15 * Math.sin(tc * 8) : 0;
   if (t > T.deerIn[0]) deer(P, dx, 1290, 1.4, { look: -1, run: run < 1 ? Math.abs(Math.sin(tc * 10)) : 0, head: deerHead });
   pines(P, 300, 1310, 3, 2.2, 44);   // the bush the deer hides behind
-  const talk = speaking(['n2'], t) ? 0 : 0;
-  woodcutter(P, 560, 1320, .9, { pose: t > T.deerHide[0] - .4 && t < T.deerHide[1] + .6 ? 'point' : { ...POSES.stand, smile: .4 + talk } });
+  woodcutter(P, 560, 1320, .9, { pose: t > T.deerHide[0] - .4 && t < T.deerHide[1] + .6 ? 'point' : { ...POSES.stand, smile: .4 } });
 }
 function pondScene(t) {
   const tc = step12(t), hush = eio(seg(t, ...T.hush1));
@@ -99,9 +96,8 @@ function villageScene(t) {
   river(P, 1300, 1420, 56, t);
   if (season === 0) for (let i = 0; i < 26; i++) P.wash(ell(80 + (i * 97) % 900, 1000 + (i * 53) % 120, 6, 5, 6), '#E9B8C0', { alpha: .8, blur: 1 });   // blossoms
   if (season === 2) { shade(C.paper, .35, 'source-over'); for (let i = 0; i < 70; i++) { const x = (i * 131) % W, y = ((i * 89) + t * 90 * (1 + i % 3)) % H; g.save(); screen(); P.wash(ell(x, y, 3, 3, 6), '#FFFFFF', { alpha: .9, blur: .5 }); g.restore(); cam(1.25, 540, 1060); } }
-  const talk = speaking(['n4'], t);
   woodcutter(P, 470, 1260, .7, { jige: season === 0, pose: { ...POSES.stand, smile: .7 } });
-  nymph(P, 620, 1262, .68, { robe: false, sd: 1011, look: -1, pose: { ...POSES.stand, smile: .7, mouth: talk ? 0 : 0 } });
+  nymph(P, 620, 1262, .68, { robe: false, sd: 1011, look: -1, pose: { ...POSES.stand, smile: .7 } });
   if (season >= 1) child(P, 545, 1265, .7, HONG, { pose: { ...POSES.point, step: Math.sin(tc * 6) }, sd: 81 });
   if (season >= 2) child(P, 700, 1268, .6, HONG, { pose: 'stand', sd: 82, look: -1 });
   wipe(t - (si >= 0 ? T.seasons[si] : SEC.village[0]));

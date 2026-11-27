@@ -27,7 +27,9 @@ def _hz(m): return 440.0 * 2 ** ((m - 69) / 12)
 
 
 def _out(x, v=1.0):
-    x = np.asarray(x, np.float64); k = min(len(x), int(.01 * SR))
+    x = np.asarray(x, np.float64)
+    if x.size == 0: return np.zeros(0, np.float32)   # a zero-length note is silence, not an error
+    k = min(len(x), int(.01 * SR))
     if k: x[-k:] *= np.linspace(1, 0, k)   # no click at the end
     pk = np.abs(x).max()
     return (x / pk * .9 * float(np.clip(v, 0, 1)) if pk > 0 else x).astype(np.float32)
@@ -72,6 +74,7 @@ def _metal(partials, d, tau, attack, beat=1.0):
 
 
 def jing(d=3.0, v=1.0):
+    if d <= 0: return np.zeros(0, np.float32)
     f0 = 196.0
     x = _metal([(r, a, f0) for r, a in ((1, 1), (1.49, .55), (2.02, .45), (2.44, .3), (2.97, .22), (3.56, .14), (4.1, .1))], d + .6, d / 2.2, .012)
     t = _t(.08); x[:len(t)] += _lp(_rng.standard_normal(len(t)), 900) * np.exp(-t / .02) * .25   # soft mallet

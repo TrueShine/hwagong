@@ -19,7 +19,7 @@ window.render = () => {
   if (H >= W) throws(() => P.subtitle('떡 하나 주면 안 잡아먹지~', { y: H - 100 }), 'outside safe area');
   const box = P.subtitle('떡 하나 주면 안 잡아먹지~', { who: '호랑이', seal: '민화' });
   if (box.x0 < 0 || box.y0 < 0 || box.x1 > W || box.y1 > H) throw new Error('subtitle box outside the frame: ' + JSON.stringify(box));
-  if (H > W) { const s = P.safeBox(); if (box.y1 > s.y1 || box.x1 > s.x1) throw new Error('default subtitle not in safe box'); }
+  if (H >= W) { const s = P.safeBox(); if (box.y1 > s.y1 || box.x1 > s.x1) throw new Error('default subtitle not in safe box'); }
   // the longest allowed line with a long speaker name must keep its text inside the band, at any frame size
   { let b2; try { b2 = P.subtitle('가나다라마바사아자차카타파하가나다라마', { who: '이웃집 할머니' }); } catch (e) { if (!/too wide/.test(e.message)) throw e; }
     if (b2 && !(b2.textX1 <= b2.x1)) throw new Error(`subtitle text runs past its band (${Math.round(b2.textX1)} > ${b2.x1})`); }
