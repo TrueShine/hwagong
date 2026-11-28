@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Vor langer Zeit setzte ein König seine siebte Tochter Bari auf dem Fluss aus.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Jahre später wurden König und Königin todkrank.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "b1", "text": "Ich hole das Lebenswasser aus der Unterwelt.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n3", "text": "Allein überquerte Bari den wilden Fluss der Unterwelt.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "Du willst Lebenswasser? Arbeite neun Jahre!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n4", "text": "Nach neun Jahren bekam Bari Lebenswasser und Lebensblume.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Mit Blume und Wasser öffneten ihre Eltern wieder die Augen.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Die verstoßene Prinzessin wurde zur Göttin, die die Toten geleitet.", "voice": "de-DE-TanjaNeural", "rate": "+7%", "pitch": "+0Hz"}
+]

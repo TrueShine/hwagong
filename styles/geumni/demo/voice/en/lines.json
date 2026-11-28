@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Long ago, a king set his seventh daughter, Bari, adrift on a river.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Years later, the king and queen fell deathly ill.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "b1", "text": "I'll go to the underworld for the water of life.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n3", "text": "Alone, Bari crossed the wild river of the underworld.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "You want the water of life? Work nine years!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n4", "text": "Nine years on, Bari won the water and the flower of life.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "With the flower and the water, her parents opened their eyes.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "And the abandoned princess became the goddess who guides the dead.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// geumni style frames: t 0..1 the jade box adrift on the river under the title, 1..2 Mujangseung at the gate of the underworld,
+// 2..3 Bari as the goddess over the river of souls, the flowers of life still being drawn in gold.
+import { createPainter } from '/core/brush.js';
+import { paper, ruling, dust, border, goldSubtitle, goldTitle, drawOn } from '/styles/geumni/gold.js';
+import { PALETTE as C, mountains, waves, box, cloud, gate, guardian, bari, flower, lantern } from '/styles/geumni/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.indigo, ink: C.gold, titleFont: 'Title', bodyFont: 'Batang' });
+const L = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => goldSubtitle(P, L[id].text, { who: L[id].who });
+
+function adrift() {
+  cloud(P, 230, 560, 1.1); cloud(P, 820, 640, .9, { look: -1 });
+  mountains(P, [[-40, 980], [140, 820], [300, 900], [470, 760], [640, 880], [820, 790], [1000, 900], [1120, 860]]);
+  waves(P, { y0: 1000, y1: 1460, rows: 7, amp: 24 });
+  box(P, 500, 1130, 1.25, { tilt: -.05 });
+  goldTitle(P, '바리공주', W / 2, 330, 150);
+  dust(P, { n: 34, seed: 7 });
+  say('a');
+}
+function keeper() {
+  gate(P, 520, 1330, 1.25);
+  guardian(P, 560, 1330, 1.55, { mouth: .8, arm: -.5, staff: .08, brow: 1 });
+  bari(P, 200, 1420, .9, { armF: -.4, head: -.25 }, { look: 1 });
+  waves(P, { y0: 1360, y1: 1480, rows: 3, amp: 12 });
+  dust(P, { n: 24, seed: 9 });
+  say('b');
+}
+function goddess() {
+  waves(P, { y0: 1080, y1: 1460, rows: 6, amp: 14 });
+  [[170, 1230], [330, 1310], [760, 1200], [880, 1330], [560, 1420]].forEach(([x, y], i) => lantern(P, x, y, 1, { seed: i }));
+  bari(P, 520, 1140, 2.1, { armF: -1.1, armB: .3, head: -.08 }, { kind: 'goddess', hold: 'flower' });
+  drawOn(.72, () => { flower(P, 180, 760, 1.2, { seed: 2 }); flower(P, 880, 700, 1.1, { seed: 3 }); flower(P, 820, 1000, .8, { seed: 5 }); });
+  dust(P, { n: 40, seed: 12, y1: 1100 });
+  say('c');
+}
+window.DUR = 3;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); paper(P); ruling(P);
+  [adrift, keeper, goddess][Math.min(2, Math.floor(t))]();
+  border(P);
+};
+window.READY = true;
+</script></body></html>

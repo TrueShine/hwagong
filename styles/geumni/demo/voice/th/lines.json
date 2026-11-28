@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "นานมาแล้ว พระราชาทิ้งบารี ธิดาองค์ที่เจ็ดลงแม่น้ำ", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "หลายปีต่อมา พระราชากับพระราชินีประชวรหนัก", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "b1", "text": "หม่อมฉันจะไปเอาน้ำแห่งชีวิตจากยมโลกเอง", "voice": "en-US-AvaMultilingualNeural", "rate": "+6%", "pitch": "+10Hz"},
+ {"id": "n3", "text": "บารีข้ามแม่น้ำเชี่ยวกรากแห่งยมโลกเพียงลำพัง", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "อยากได้น้ำแห่งชีวิต ก็ทำงานเก้าปี!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n4", "text": "เก้าปีต่อมา บารีได้น้ำและดอกไม้แห่งชีวิต", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "พอโปรยดอกไม้และน้ำ พ่อแม่ก็ลืมตาขึ้นอีกครั้ง", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "เจ้าหญิงที่ถูกทิ้งได้เป็นเทพผู้นำทางวิญญาณสู่ยมโลก", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

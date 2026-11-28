@@ -1,0 +1,32 @@
+{
+  "slug": "geumni",
+  "ko": "금니 사경",
+  "en": "Geumni Gold-Ink Sutra",
+  "version": "v0.10",
+  "group": "도자기·공예",
+  "look": "쪽빛 종이에 금니 선만으로 그린 사경 그림, 흐린 금 괘선과 금가루, 두 겹 금선 테두리",
+  "fits": "신화·불교 설화·저승 이야기, 기도와 추모, 고요하고 귀한 느낌의 소개 영상",
+  "demo": {
+    "title": "바리공주",
+    "seconds": 34,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Song Myung",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "indigo": "#1A2150",
+    "deep": "#0E1330",
+    "paper": "#28336E",
+    "gold": "#D9B65E",
+    "bright": "#F4DD8E",
+    "dark": "#9C7A34",
+    "pale": "#F1DFA6",
+    "rule": "#C9A04A",
+    "dust": "#FFF1B8",
+    "glow": "#E2C16A"
+  }
+}

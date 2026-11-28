@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Hace mucho, un rey abandonó en el río a Bari, su séptima hija.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Años después, el rey y la reina enfermaron de muerte.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "b1", "text": "Iré al inframundo por el agua de la vida.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n3", "text": "Sola, Bari cruzó el río bravo del inframundo.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "¿Quieres el agua de la vida? ¡Trabaja nueve años!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n4", "text": "Nueve años después, Bari obtuvo el agua y la flor de la vida.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Con la flor y el agua, sus padres abrieron los ojos.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Y la princesa abandonada se volvió la diosa que guía a los muertos.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

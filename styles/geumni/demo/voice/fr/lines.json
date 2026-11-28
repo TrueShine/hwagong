@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Il y a longtemps, un roi abandonna au fleuve Bari, sa septième fille.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Des années plus tard, le roi et la reine tombèrent gravement malades.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "b1", "text": "J'irai chercher l'eau de la vie chez les morts.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n3", "text": "Seule, Bari traversa le fleuve furieux des morts.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "Tu veux l'eau de la vie ? Travaille neuf ans !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n4", "text": "Neuf ans plus tard, Bari reçut l'eau et la fleur de la vie.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Avec la fleur et l'eau, ses parents rouvrirent les yeux.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Et la princesse abandonnée devint la déesse qui guide les morts.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

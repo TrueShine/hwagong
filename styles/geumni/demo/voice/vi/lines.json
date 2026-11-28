@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Ngày xưa, nhà vua thả cô con gái thứ bảy, Bari, trôi sông.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Nhiều năm sau, vua và hoàng hậu lâm bệnh nặng.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "b1", "text": "Con sẽ xuống âm phủ lấy nước hồi sinh về.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n3", "text": "Bari một mình vượt dòng sông dữ nơi âm phủ.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "Muốn có nước hồi sinh thì làm chín năm!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n4", "text": "Chín năm sau, Bari có được nước và hoa hồi sinh.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Rắc hoa và nước lên, cha mẹ nàng lại mở mắt.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Nàng công chúa bị bỏ rơi trở thành vị thần dẫn đường xuống âm phủ.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]
