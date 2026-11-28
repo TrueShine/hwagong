@@ -22,7 +22,8 @@ if not (subs or titles) or not fonts: print('fontcheck: nothing to check (need l
 sub_font = os.path.join(P, 'fonts', 'batang.woff2')
 bad = 0
 for f in fonts:
-    if lang := lang_of(f): need = set().union(*(ink(L.get(lang) or '') for L in LINES)) if os.path.exists(lp) else set()
+    if (lang := lang_of(f)) and not os.path.exists(lp): print(f'SKIP    {os.path.basename(f)}: no lines.json to check it against'); continue
+    if lang: need = set().union(*(ink(L.get(lang) or '') for L in LINES))
     else: need = titles | (subs if (f == sub_font or not os.path.exists(sub_font)) else set())
     cmap = TTFont(f).getBestCmap()
     miss = sorted(c for c in need if ord(c) not in cmap)

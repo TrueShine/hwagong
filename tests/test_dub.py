@@ -24,6 +24,9 @@ class Rate(unittest.TestCase):
     def test_speed_up_stops_at_the_limit(self):
         self.assertEqual(dub.next_rate(6.0, 3.0, 0, 1.25), 25)
 
+    def test_a_slot_of_nothing_asks_for_the_fastest(self):   # two lines starting GAP apart: no ZeroDivisionError
+        self.assertEqual(dub.next_rate(1.0, 0.0, 0, 1.25), 25)
+
     def test_rate_counts_from_the_rate_already_used(self):   # 3.3 s at +10% means 3.63 s at +0%
         self.assertEqual(dub.next_rate(3.3, 3.0, 10, 1.5), dub.next_rate(3.63, 3.0, 0, 1.5))
 
@@ -80,6 +83,15 @@ class NoAudioRetry(unittest.TestCase):   # edge-tts sometimes sends no audio for
             out = os.path.join(tempfile.mkdtemp(), 'a.mp3'); asyncio.run(tts_ko.synth('x', 'v', '+0%', '+0Hz', out))
             self.assertEqual(len(calls), 2); self.assertTrue(os.path.exists(out))
         finally: del sys.modules['edge_tts']; asyncio.sleep = sleep
+
+
+class DubSh(unittest.TestCase):
+    def test_a_language_that_cannot_be_made_does_not_stop_the_others(self):
+        d = tempfile.mkdtemp(); json.dump([{'id': 'a', 'text': '가', 'voice': 'ko-KR-SunHiNeural', 'ja': 'あ', 'zh': '啊'}], open(os.path.join(d, 'lines.json'), 'w'))
+        json.dump({'dur': 3, 'ev': [{'t': 0, 'type': 'voice', 'id': 'a'}]}, open(os.path.join(d, 'events.json'), 'w'))
+        r = subprocess.run(['sh', os.path.join(ROOT, 'core', 'render', 'dub.sh'), d, 'x', 'ja', 'zh'], capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(r.returncode, 1); self.assertIn('== zh', r.stdout)
+        self.assertRegex(r.stderr, r'not made:.*ja.*zh')
 
 
 class Cli(unittest.TestCase):

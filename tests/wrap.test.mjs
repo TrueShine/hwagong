@@ -17,6 +17,13 @@ test('a line never starts with punctuation', () => {
   assert.equal(L.join(''), 'おまえたち、母さんだよ。戸を開けておくれ！');
 });
 
+test('opening marks go with the word after them, never at a line end', () => {
+  for (const [t, w] of [['El leñador mordió una avellana —¡crac!— ¡y los duendes huyeron!', 260], ['可老虎抓住的那根绳子，“啪”地一声断了。', 120], ['今日の昔話は「お日さまとお月さま」だよ！', 70], ["Le conte d'aujourd'hui, c'est « Le Soleil et la Lune » !", 200]]) {
+    const L = wrapWidth(g, t, w);
+    assert.ok(L.every(l => !/[\p{Ps}\p{Pi}¡¿]$/u.test(l)), L.join('|'));
+  }
+});
+
 test('Thai breaks between words, never inside one', () => {
   const t = 'คนตัดฟืนใจดีเก็บลูกเฮเซลนัตบนภูเขา', L = wrapWidth(g, t, 120);
   assert.ok(L.length > 1); assert.equal(L.join(''), t);

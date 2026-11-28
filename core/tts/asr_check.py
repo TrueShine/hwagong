@@ -222,7 +222,7 @@ def main():
         print(f"asr_check.py: model '{name}' is English-only but the lines are '{lang}'. Use a multilingual model (e.g. --model base or --model small).", file=sys.stderr); sys.exit(2)
     import numpy as np, soundfile as sf, soxr
     m = load_model(name)
-    bad, words = 0, {}
+    bad, words, hinted = 0, {}, []
     for L in lines:
         y, sr = sf.read(os.path.join(a.voices_dir, f"{L['id']}.wav"))
         if y.ndim > 1: y = y.mean(1)
@@ -232,16 +232,18 @@ def main():
         def hear(**kw):   # Whisper sometimes repeats the line inside the trailing pad: drop such no-speech segments
             segs, _ = m.transcribe(audio, beam_size=5, language=lang, word_timestamps=True, **kw)
             segs = [s for s in segs if not (s.no_speech_prob > .5 and s.start > tail)]; return segs, ' '.join(s.text.strip() for s in segs)
-        segs, got = hear(**kw)
+        segs, got = hear(**kw); tag = 'OK  '
         ok, why = compare(want[L['id']], got, lang, a.threshold)
-        if not ok and lang == 'ja':   # Japanese writes the same words in kanji or kana (むかし / 昔): hear again with the line as a spelling hint
-            segs2, got2 = hear(initial_prompt=want[L['id']]); ok2, why2 = compare(want[L['id']], got2, lang, a.threshold)
-            if ok2: segs, got, ok, why = segs2, got2, True, 'with the line as a spelling hint'
+        if not ok and lang == 'ja':   # Japanese writes the same words in kanji or kana (むかし / 昔): hear again with the line as a spelling hint.
+            segs2, got2 = hear(initial_prompt=want[L['id']]); ok2, _ = compare(want[L['id']], got2, lang, a.threshold)
+            # The hint also copies the script's kanji, so a kanji the voice read wrongly (上手 as うわて) passes too: such lines are listed to listen to
+            if ok2: segs, ok, why, tag = segs2, True, f'passed only with the line as a hint; heard without it: {got}', 'HINT'; got = got2; hinted.append(L['id'])
         words[L['id']] = [(w.word.strip(), round(w.start - .6, 3), round(w.end - .6, 3)) for s in segs for w in s.words]
         bad += not ok
-        print(('OK  ' if ok else 'DIFF'), L['id'], '|', want[L['id']], '→', got, f'   ({why})' if why else '')
+        print((tag if ok else 'DIFF'), L['id'], '|', want[L['id']], '→', got, f'   ({why})' if why else '')
     json.dump(words, open(os.path.join(a.voices_dir, 'words.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
     print('mismatches:', bad, f'(lang={lang}, model={name})')
+    if hinted: print(f'listen to these (they passed only with the line as a spelling hint): {" ".join(hinted)}', file=sys.stderr)
     sys.exit(1 if bad else 0)
 
 

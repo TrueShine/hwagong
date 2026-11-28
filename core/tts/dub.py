@@ -29,9 +29,11 @@ def slots(ev, dur):
 
 def next_rate(d, slot, rate, max_speed):
     """The rate (whole percent) to make a line again with: d seconds long at rate %, allowed slot seconds"""
+    cap = round((max_speed - 1) * 100)
     if d <= slot: return rate
+    if slot <= 0: return max(rate, cap)   # two lines start (almost) together: as fast as allowed, and it will still be reported
     need = math.ceil((d * (1 + rate / 100) / (slot * FILL) - 1) * 100)
-    return max(rate, min(need, round((max_speed - 1) * 100)))
+    return max(rate, min(need, cap))
 
 
 def dubbed_lines(lines, lang):
@@ -61,13 +63,14 @@ def main():
     lines = dubbed_lines(json.load(open(os.path.join(a.film, 'lines.json'), encoding='utf-8')), a.lang)
     if missing := [L['id'] for L in lines if L['id'] not in S]: sys.exit(f'dub.py: no voice event for {", ".join(missing)} in {ep}')
     out = os.path.join(a.film, 'voice', a.lang); os.makedirs(out, exist_ok=True); lp = os.path.join(out, 'lines.json')
-    for _ in range(3):
+    for attempt in range(3):
         with open(lp, 'w', encoding='utf-8') as f: f.write('[\n' + ',\n'.join(' ' + json.dumps(L, ensure_ascii=False) for L in lines) + '\n]\n')
         r = subprocess.run([sys.executable, os.path.join(HERE, 'tts_ko.py'), lp, out] + (['--engine', a.engine] if a.engine else []))
         if r.returncode: sys.exit(r.returncode)
         dur = json.load(open(os.path.join(out, 'dur.json'), encoding='utf-8'))
         over = [L for L in lines if dur[L['id']] > S[L['id']]]
         if not over: print(f'dub.py: {len(lines)} {a.lang} lines fit'); return
+        if attempt == 2: break   # no try left: report the lines at the rate they were made with
         changed = False
         for L in over:
             r0 = int(L['rate'].rstrip('%')); r1 = next_rate(dur[L['id']], S[L['id']], r0, a.max_speed)

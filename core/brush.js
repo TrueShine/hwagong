@@ -64,14 +64,17 @@ const pathOf = P => { const p = new Path2D(); P.forEach((q, i) => i ? p.lineTo(q
 const bbox = P => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] of P) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; };
 
 // Translated subtitles: break text into lines no wider than maxW at the context's current font, at word boundaries
-// (Intl.Segmenter, so Thai, Japanese and Chinese without spaces break between words too). Punctuation stays with the word before it.
+// (Intl.Segmenter, so Thai, Japanese and Chinese without spaces break between words too). Punctuation stays with the word before it,
+// except opening marks (「 “ ( ¡ ¿), which go with the word after them.
 export function wrapWidth(g, text, maxW) {
-  const lines = []; let cur = '';
+  const lines = []; let cur = '', open = '';
   for (const { segment: s } of new Intl.Segmenter(undefined, { granularity: 'word' }).segment(text)) {
-    const word = /[\p{L}\p{N}]/u.test(s);
-    if (word && cur.trim() && g.measureText((cur + s).trimEnd()).width > maxW) { lines.push(cur.trimEnd()); cur = s; }
-    else cur += s;
+    if (/^[\p{Ps}\p{Pi}¡¿]+$/u.test(s) || (open && !s.trim())) { open += s; continue; }   // « Le: the space after « goes along
+    const word = /[\p{L}\p{N}]/u.test(s), piece = open + s; open = '';
+    if (word && cur.trim() && g.measureText((cur + piece).trimEnd()).width > maxW) { lines.push(cur.trimEnd()); cur = piece; }
+    else cur += piece;
   }
+  cur += open;
   if (cur.trim()) lines.push(cur.trimEnd());
   return lines.map(l => l.trimStart());
 }

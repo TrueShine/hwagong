@@ -36,7 +36,7 @@ async def synth(text, voice, rate, pitch, path):
                 os.replace(part, path); return
             except Exception as e:
                 last = e
-                await asyncio.sleep(1.5 * (attempt + 1))
+                if attempt < 3: await asyncio.sleep(1.5 * (attempt + 1))
         raise last
     finally:
         if os.path.exists(part): os.remove(part)   # clean up on failure and on Ctrl-C
