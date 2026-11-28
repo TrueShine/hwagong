@@ -10,3 +10,8 @@
 #Shorts #옛이야기 #선녀와나무꾼 #진경산수 #전래동화
 ## 고정 댓글
 여러분이 나무꾼이었다면 날개옷을 돌려줬을까요? 🦌
+## English
+The Fairy and the Woodcutter — a Korean folktale in true-view landscape
+
+A woodcutter saves a deer, hides a fairy's wing robe, and forgets the deer's one warning.
+A one-minute short in the style of Korean true-view landscape painting.

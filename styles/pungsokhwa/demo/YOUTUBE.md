@@ -10,3 +10,8 @@
 #Shorts #옛이야기 #혹부리영감 #풍속화 #도깨비
 ## 고정 댓글
 여러분이라면 도깨비에게 무엇을 팔겠어요? 👹
+## English
+The Old Man with the Lump — a Korean folktale in genre-painting style
+
+An old man sells his singing lump to goblins. His greedy neighbour tries the same trick.
+A one-minute short in the style of Joseon genre painting.

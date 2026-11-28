@@ -10,3 +10,8 @@
 #Shorts #옛이야기 #해님달님 #민화 #전래동화
 ## 고정 댓글
 여러분이 오누이였다면 문을 열어 줬을까요? 🐯
+## English
+The Sun and the Moon — a Korean folktale in folk-painting animation
+
+A tiger takes a mother's rice cakes, one at every hill, then comes knocking at her children's door.
+A one-minute minhwa (Korean folk painting) short.

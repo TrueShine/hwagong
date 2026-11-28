@@ -10,3 +10,8 @@
 #Shorts #옛이야기 #도깨비방망이 #만화영화 #전래동화
 ## 고정 댓글
 도깨비 방망이가 있다면 뭐가 나오라고 할 거예요? 🪄
+## English
+Gold, Come Out! The Goblin's Club — a Korean folktale cartoon
+
+A kind woodcutter's hazelnut scares off a band of goblins. His greedy brother is not so lucky.
+A one-minute short in the style of a 90s TV cartoon.
