@@ -1,0 +1,32 @@
+{
+  "slug": "buncheong",
+  "ko": "분청사기",
+  "en": "Buncheong Ware",
+  "version": "v0.10",
+  "group": "도자기·공예",
+  "look": "회색 흙에 귀얄로 쓱 바른 흰 백토, 긁어 그린 선과 철화 갈색 점, 잔금 간 유약",
+  "fits": "우습고 소박한 옛이야기, 부엌·밥상·음식 이야기, 손맛을 살린 공예·지역 홍보",
+  "demo": {
+    "title": "팥죽할멈과 호랑이",
+    "seconds": 35,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Jua",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "clay": "#6B6E6A",
+    "deep": "#3D403E",
+    "slip": "#E7E2D3",
+    "cream": "#D5CDB8",
+    "iron": "#5B3A26",
+    "rust": "#8C5A36",
+    "glaze": "#B7C6AE",
+    "ash": "#9A9C95",
+    "char": "#2E302E",
+    "bean": "#6E2F22"
+  }
+}

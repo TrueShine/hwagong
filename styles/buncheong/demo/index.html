@@ -1,0 +1,177 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 팥죽할멈과 호랑이 — buncheong demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { seg, ss, eo, eio, lerp, monotone, clamp } from '/core/lib.js';
+import { ground, glaze, carving, slipSubtitle, scratchTitle, ironWord } from '/styles/buncheong/slip.js';
+import { PALETTE as C, granny, tiger, helper, kitchen, yard, river, wrapped, bowl, stars, eggPop, splash, tuft, KITCHEN } from '/styles/buncheong/motifs.js';
+import { DUR, SEC, SAY, ARRIVE, HIT, SWEEPS, T } from './timeline.js';
+
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const LANG = new URLSearchParams(location.search).get('lang');   // a dubbed version (?lang=ja): its subtitles, font and voice lengths
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await (await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json')).json();
+const P = createPainter(g, { W, H, paper: C.slip, ink: C.deep, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' });
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, DURS[id] + .6), next - .05) }; });
+
+const speaking = (ids, t) => SAY.some(([id, t0]) => ids.includes(id) && t >= t0 && t <= t0 + DURS[id]);
+const mouth = t => .25 + .6 * Math.abs(Math.sin(t * 11));
+const cam = (s, cx, cy) => g.setTransform(s, 0, 0, s, W / 2 - cx * s, H / 2 - cy * s);
+const hop = (t, a, d = .6) => { const u = seg(t, a - d, a); return { u, y: -Math.abs(Math.sin(u * Math.PI * 2)) * 70 * (u < 1 ? 1 : 0), squash: Math.max(0, 1 - (t - a) / .25) * (t >= a ? .6 : 0) }; };
+const KINDS = ['egg', 'awl', 'dung', 'millstone', 'mat', 'jige'];
+const SPOT = { egg: 465, awl: 350, dung: 235, millstone: 120, mat: 780, jige: 905 }, ROW = KITCHEN.floor + 25, HS = .8;
+
+// ── scenes. Each draws its slip ground, then its marks inside carving(), so a new scene is scratched in stroke by stroke ──
+function open(t) {   // the tiger, too close, and the title scratched in
+  ground(P, { seed: 3 });
+  const z = lerp(1.3, 1, ss(seg(t, 0, 4.4)));
+  cam(z, 590, 1000);
+  carving(t * 600 + 60, () => {   // the hook: the tiger is all there within a fifth of a second
+    for (let i = 0; i < 6; i++) tuft(P, 60 + i * 170, 1290, 1.1, 30 + i * 3);
+    granny(P, 140, 1300, .55, { mood: 'scared', armF: -1.6, armB: -1.4, lean: -.1 }, { t });
+    tiger(P, 1250, 1620, 2.6, { mouth: speaking(['t1'], t) ? mouth(t) : .15, head: .06 * Math.sin(t * 2), step: 0 }, { look: -1, t });
+  });
+  g.setTransform(1, 0, 0, 1, 0, 0);
+}
+function hearthScene(t, t0, { cry = true } = {}) {
+  ground(P, { seed: 5 });
+  carving((t - t0) * 140, () => {
+    kitchen(P, t);
+    const stir = Math.sin(t * 3);
+    if (cry) granny(P, 620, KITCHEN.floor - 30, 1.25, { mood: 'cry', ladle: true, armF: -1.3 + .12 * stir, lean: .3 + .03 * stir, head: speaking(['h1'], t) ? .2 : .05, mouth: .5 }, { look: -1, t });
+    else granny(P, 620, KITCHEN.floor - 30, 1.25, { mood: 'happy', bowl: true, armF: -1.0, lean: .1, head: -.1, mouth: speaking(['g1'], t) ? mouth(t) : 0 }, { look: 1, t });
+    KINDS.forEach((kd, i) => {
+      if (cry) {
+        const a = ARRIVE[kd]; if (t < a - .6) return;
+        const h = hop(t, a), x = lerp(800, SPOT[kd], eio(h.u));
+        const talk = kd === 'egg' && speaking(['h1'], t);
+        helper(P, kd, x, ROW + h.y, HS, { squash: h.squash, mouth: talk ? mouth(t) : 0, arms: talk ? .8 + .2 * Math.sin(t * 6) : .3, step: h.u < 1 ? Math.sin(t * 14) : 0, eye: h.u < 1 ? 'happy' : 'plain' }, { look: kd === 'egg' ? -1 : 1 });
+      } else {
+        const b = Math.abs(Math.sin(t * 5 + i)) * 24;
+        helper(P, kd, SPOT[kd], ROW - b, HS, { arms: 1, eye: 'happy', mouth: .6 });
+        bowl(P, SPOT[kd], ROW - b - { egg: 140, awl: 200, dung: 160, millstone: 150, mat: 240, jige: 240 }[kd] * HS - 70, .9);
+      }
+    });
+  });
+}
+const kitchenScene = t => hearthScene(t, SEC.kitchen[0]);
+function night(t) {   // sparse slip, much clay: night. The tiger crosses the yard, the camera following.
+  ground(P, { seed: 11, coverage: .5 });
+  const k = seg(t, ...T.walk), x = lerp(60, 520, k);
+  cam(1, lerp(440, 640, ss(k)), 960);
+  carving((t - SEC.night[0]) * 160, () => {
+    yard(P, t);
+    const roar = t >= T.roar[0] && t < T.roar[1];
+    tiger(P, x, 1250, .9, { step: roar ? 0 : Math.sin(t * 7), head: roar ? -.25 : 0, mouth: roar ? .9 : speaking(['t2'], t) ? mouth(t) : 0 }, { t });
+  });
+  g.setTransform(1, 0, 0, 1, 0, 0);
+}
+// the chain: the tiger peers into the fire mouth; egg, dung, awl, millstone, mat and A-frame each get him on a beat
+const tx = monotone([[18.8, 520], [HIT.pop, 520], [HIT.pop + .5, 640], [HIT.slip, 650], [HIT.slip + .35, 720], [HIT.jab, 720], [HIT.thud, 640], [HIT.roll, 640]]);
+const ty = monotone([[HIT.jab, 0], [HIT.jab + .35, -330], [HIT.jab + .55, -330], [HIT.thud, 0]]);
+const tlean = monotone([[HIT.slip - .05, 0], [HIT.slip + .3, -.7], [HIT.jab, -.5], [HIT.jab + .3, .1], [HIT.thud - .2, 0]]);
+function trap(t) {
+  ground(P, { seed: 7 });
+  const z = 1 + .15 * ss(seg(t, HIT.thud - .4, HIT.thud + .2)) - .15 * ss(seg(t, HIT.thud + 1.4, HIT.thud + 1.9));
+  cam(z, 600, 930);
+  carving((t - SEC.trap[0]) * 420, () => {
+    kitchen(P, t, { door: 'night', fire: .6, steam: false });
+    const ms = HIT.thud - .42, mk = seg(t, ms, HIT.thud);   // the millstone: on the lintel, jumps, sits on his head, hops off when the mat comes
+    const headX = tx(t) - 254 * .8, headY = ROW + ty(t) - 300 * .8;
+    const off = seg(t, HIT.roll - .5, HIT.roll);
+    const LY = KITCHEN.door[2] - 30, mx = t < ms ? 800 : off > 0 ? lerp(headX, 420, off) : lerp(800, headX, mk), my = t < ms ? LY : off > 0 ? lerp(headY, ROW, off) - Math.sin(off * Math.PI) * 140 : lerp(LY, headY, mk) - Math.sin(mk * Math.PI) * 120;
+    if (t < HIT.thud + 1.5 || off > 0) helper(P, 'millstone', mx, my, HS, { eye: t < ms ? 'plain' : 'happy', arms: mk > 0 ? 1 : .2, mouth: mk > 0 && mk < 1 ? .8 : 0 });
+    helper(P, 'dung', 740, ROW, HS, { squash: t > HIT.slip ? .8 : 0, eye: t > HIT.slip ? 'pain' : 'plain' });
+    if (t < HIT.heave - .3) helper(P, 'awl', 820, ROW, HS, { eye: t > HIT.jab ? 'happy' : 'plain', arms: t > HIT.jab ? 1 : .2 });
+    const rolled = t >= HIT.roll;
+    if (!rolled) {
+      const dazed = t > HIT.thud, hit = t > HIT.pop;
+      tiger(P, tx(t), ROW + ty(t), .8, {
+        eye: dazed ? 'dizzy' : t > HIT.jab ? 'pain' : hit ? 'shock' : 'mean', mouth: t > HIT.jab && !dazed ? .9 : hit && !dazed ? .5 : 0,
+        lean: tlean(t), squash: dazed ? .45 : 0, splat: hit ? clamp((t - HIT.pop) / .2) * (1 - seg(t, HIT.jab, HIT.jab + .4)) : 0, head: t < HIT.pop ? .15 : 0, tail: t > HIT.jab && t < HIT.thud ? .8 : 0,
+      }, { look: -1, t });
+      if (dazed) stars(P, headX, headY - 120, t);
+      const mrx = lerp(1000, 700, seg(t, HIT.roll - .7, HIT.roll));   // the mat rolls in
+      if (t > HIT.roll - .7) { g.save(); g.translate(mrx, ROW - 70); g.rotate(-(1000 - mrx) / 70); helper(P, 'mat', 0, 70, HS, { eye: 'happy' }); g.restore(); }
+      else helper(P, 'mat', 1000, ROW, HS, {});
+    }
+    eggPop(P, 300, KITCHEN.floor - 90, seg(t, HIT.pop, HIT.pop + .7));
+    if (t < HIT.pop) helper(P, 'egg', 300, KITCHEN.floor - 10, .45, { eye: 'happy' });
+    const jx = lerp(1150, 830, eo(seg(t, HIT.heave - .9, HIT.heave - .1)));
+    if (t > HIT.heave - .9) helper(P, 'jige', jx, ROW, .85, { step: t < HIT.heave - .1 ? Math.sin(t * 12) : 0, arms: 1, mouth: speaking(['n5'], t) ? .7 : 0 });
+    if (rolled) {
+      const lk = eo(seg(t, HIT.heave, HIT.heave + .4));
+      wrapped(P, lerp(660, 840, lk), lerp(ROW, ROW - 190, lk), .75, { spin: (t - HIT.roll) * 6 * (1 - lk), t });
+    }
+  });
+  g.setTransform(1, 0, 0, 1, 0, 0);
+}
+function riverScene(t) {   // thrown in: the camera tilts down after the roll
+  ground(P, { seed: 13 });
+  const t0 = SEC.river[0];
+  cam(1, 540, lerp(900, 1020, ss(seg(t, t0, HIT.splash + .4))));
+  carving((t - t0) * 900, () => {   // a short scene: all there in a tenth of a second
+    river(P, t, { top: 900 });
+    helper(P, 'jige', 300, 860, .8, { arms: 1, eye: 'happy', mouth: .6 });
+    const k = seg(t, t0, HIT.splash);
+    if (k < 1) { g.save(); g.translate(lerp(340, 600, k), lerp(640, 1160, k * k) - Math.sin(k * Math.PI) * 160); g.rotate(k * 4); wrapped(P, 0, 60, .55, { t }); g.restore(); }
+    splash(P, 600, 1160, seg(t, HIT.splash, HIT.splash + 1.1));
+  });
+  g.setTransform(1, 0, 0, 1, 0, 0);
+}
+const endScene = t => hearthScene(t, SEC.end[0] - 2, { cry: false });   // the same kitchen as before, carved in quickly
+
+const SCENES = [['open', open], ['kitchen', kitchenScene], ['night', night], ['trap', trap], ['river', riverScene], ['end', endScene]];
+const GROUND = { kitchen: { seed: 5 }, night: { seed: 11, coverage: .5 }, trap: { seed: 7 }, river: { seed: 13 }, end: { seed: 5 } };
+const sceneAt = t => SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1];
+const draw = t => { const [, fn] = sceneAt(t); g.save(); fn(t); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); };
+
+// big iron words on the hits; each stays 2.3 seconds so it can be read, and they pile up along the chain
+const WORDS = [['펑!', HIT.pop, 250, 700, -.12], ['미끌!', HIT.slip, 760, 640, .1], ['콕!', HIT.jab, 860, 880, -.08], ['쿵!', HIT.thud, 440, 480, .06], ['돌돌!', HIT.roll, 680, 740, -.1], ['영차!', HIT.heave, 560, 420, .08], ['풍덩!', HIT.splash, 560, 560, -.06]];
+const SHOW = 2.3;
+function words(t) {
+  const out = [];
+  for (const [w, t0, x, y, rot] of WORDS) {
+    if (t < t0 || t >= t0 + SHOW) continue;
+    const s = Math.min(1, (t - t0) / .12) * (1 + .25 * Math.max(0, 1 - (t - t0) / .3)), a = 1 - seg(t, t0 + SHOW - .3, t0 + SHOW);
+    g.save(); g.globalAlpha = a; const b = ironWord(P, w, x, y, 170, { s, rot, seed: 70 + Math.round(x) }); g.restore();
+    out.push({ id: `${w}@${t0}`, text: w, ...b });
+  }
+  return out;
+}
+function title(t) {
+  const out = [];
+  for (const [a, b, y] of [[T.title[0], SEC.open[1], 300], [T.titleEnd[0], DUR, 300]]) {
+    if (t < a || t >= b) continue;
+    const box = scratchTitle(P, '팥죽할멈과 호랑이', W / 2, y, 112, { k: seg(t, a, a + 1) });
+    out.push({ id: `title@${a}`, text: '팥죽할멈과 호랑이', ...box });
+  }
+  return out;
+}
+window.DUR = DUR;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const sw = SWEEPS.find(([t0, d]) => t >= t0 - d && t < t0);
+  draw(t);
+  if (sw) { const [nk] = sceneAt(sw[0]); ground(P, { ...GROUND[nk], k: (t - (sw[0] - sw[1])) / sw[1] }); }
+  glaze(P, t);
+  title(t); words(t);
+  const sub = SUBS.find(x => t >= x.t0 && x.t1 > t);
+  if (sub) slipSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+};
+window.TEXTS = t => { const s = g.getTransform(); g.save(); g.globalAlpha = 0; const r = [...title(t), ...words(t)]; g.restore(); g.setTransform(s); return r; };
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: T.title[0], type: 'scrape', d: 1 }, { t: T.titleEnd[0], type: 'scrape', d: 1 },
+  ...SWEEPS.map(([t0, d]) => ({ t: t0 - d, type: 'sweep', d })),
+  { t: .1, type: 'growl' }, { t: SEC.kitchen[0], type: 'fire', d: SEC.kitchen[1] - SEC.kitchen[0] }, { t: SEC.end[0], type: 'fire', d: DUR - SEC.end[0] },
+  ...KINDS.map(k => ({ t: ARRIVE[k], type: 'land', kind: k })),
+  { t: SEC.night[0], type: 'wind', d: SEC.night[1] - SEC.night[0] }, ...Array.from({ length: 7 }, (_, i) => ({ t: 14.9 + i * .55, type: 'step' })),
+  ...Object.entries(HIT).map(([type, t]) => ({ t, type })),
+  { t: SEC.river[0], type: 'water', d: SEC.river[1] - SEC.river[0] }, { t: 32.8, type: 'spoon' },
+];
+window.READY = true;
+</script></body></html>

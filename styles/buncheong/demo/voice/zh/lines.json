@@ -1,0 +1,12 @@
+[
+ {"id": "t1", "text": "老奶奶，今晚我就来吃掉你！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n1", "text": "老奶奶一边哭一边熬红豆粥，", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "老奶奶，给我一碗粥，我就帮你！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+24Hz"},
+ {"id": "n2", "text": "还有锥子、狗屎、石磨、草席和背架！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t2", "text": "老奶奶，你在哪儿？", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n3", "text": "鸡蛋砰！狗屎一滑！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3b", "text": "锥子一扎！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "石磨咚！草席卷呀卷！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "背架嘿哟一背，扑通扔进河里！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "g1", "text": "现在大家尽情喝粥吧！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "-10Hz"}
+]

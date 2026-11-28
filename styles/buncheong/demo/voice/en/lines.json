@@ -1,0 +1,12 @@
+[
+ {"id": "t1", "text": "Granny, tonight I'm coming to eat you!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n1", "text": "Sobbing, Granny cooked her red-bean porridge,", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "Granny, give me a bowl of porridge and I'll help!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+24Hz"},
+ {"id": "n2", "text": "Then an awl, dog poop, a millstone, a mat and an A-frame!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t2", "text": "Roar! Granny, where are you?", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n3", "text": "Pop went the egg! Slip on the poop!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3b", "text": "Jab went the awl!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Thud went the millstone! The mat rolled him up!", "voice": "en-US-AriaNeural", "rate": "+7%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Heave-ho went the A-frame, and splash, into the river!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "g1", "text": "Now let's eat all the porridge we want!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "-10Hz"}
+]

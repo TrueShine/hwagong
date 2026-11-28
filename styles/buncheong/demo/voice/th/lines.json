@@ -1,0 +1,12 @@
+[
+ {"id": "t1", "text": "ยาย คืนนี้ข้าจะมากินเจ้า!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n1", "text": "ยายร้องไห้โฮขณะกวนโจ๊กถั่วแดง", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "ยาย ให้โจ๊กข้าชามหนึ่ง แล้วข้าจะช่วย!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+24Hz"},
+ {"id": "n2", "text": "ทั้งเหล็กหมาด ขี้หมา โม่หิน เสื่อฟาง และไม้แบก!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t2", "text": "ยาย อยู่ไหนน่ะ?", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n3", "text": "ไข่ระเบิด! ลื่นขี้หมา!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3b", "text": "เหล็กหมาดทิ่ม!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "โม่หินตกตุ้บ! เสื่อฟางม้วนกลม!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "ไม้แบกยกฮึบ แล้วโยนลงแม่น้ำตูม!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "g1", "text": "ทีนี้มากินโจ๊กให้อิ่มกันเถอะ!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "-10Hz"}
+]

@@ -1,0 +1,12 @@
+[
+ {"id": "t1", "text": "おばあさん、今夜食べに行くぞ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n1", "text": "おばあさんが泣きながらあずきがゆを煮ていると、", "voice": "ja-JP-NanamiNeural", "rate": "+16%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "あずきがゆ一杯で、助けてあげる！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+24Hz"},
+ {"id": "n2", "text": "きり、犬のうんち、石臼、むしろ、しょいこまで！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t2", "text": "ガオー！おばあさん、どこだ？", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n3", "text": "たまごがパーン！うんちでツルッ！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3b", "text": "きりがチクッ！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "石臼がドスン！むしろがくるくる！", "voice": "ja-JP-NanamiNeural", "rate": "+6%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "しょいこがよいしょ、川にドボン！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "g1", "text": "さあ、あずきがゆをたっぷり食べよう！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "-10Hz"}
+]

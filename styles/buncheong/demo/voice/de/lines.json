@@ -1,0 +1,12 @@
+[
+ {"id": "t1", "text": "Oma, heute Nacht fresse ich dich!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n1", "text": "Weinend kochte Oma ihren Rotbohnenbrei,", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "Oma, für eine Schale Brei helfe ich dir!", "voice": "de-DE-TanjaNeural", "rate": "+7%", "pitch": "+24Hz"},
+ {"id": "n2", "text": "Dann Ahle, Hundehaufen, Mühlstein, Matte und Kraxe!", "voice": "de-DE-TanjaNeural", "rate": "+7%", "pitch": "+0Hz"},
+ {"id": "t2", "text": "Oma! Wo steckst du?", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n3", "text": "Ei: Peng! Hundehaufen: Rutsch!", "voice": "de-DE-TanjaNeural", "rate": "+23%", "pitch": "+0Hz"},
+ {"id": "n3b", "text": "Pieks, die Ahle!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Bumm, der Mühlstein! Die Matte rollt ihn ein!", "voice": "de-DE-TanjaNeural", "rate": "+25%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Hau ruck, die Kraxe, und platsch, in den Fluss!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "g1", "text": "Jetzt essen wir Brei, so viel wir wollen!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "-10Hz"}
+]
