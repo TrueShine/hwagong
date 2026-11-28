@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "In einer verschneiten Winternacht kam ein hungriger Tiger ins Dorf herunter.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "Nicht weinen, sonst kommt der Tiger!", "voice": "de-DE-TanjaNeural", "rate": "+9%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "Doch das Baby weinte einfach weiter.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t1", "text": "Nanu? Es hat keine Angst vor mir?", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "m2", "text": "Hier, iss eine getrocknete Kaki!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "t2", "text": "Eine getrocknete Kaki ist furchterregender als ich?", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n3", "text": "Genau da versteckte sich ein Ochsendieb auf dem Dach.", "voice": "de-DE-TanjaNeural", "rate": "+5%", "pitch": "+0Hz"},
+ {"id": "d1", "text": "Na also, ein schöner fetter Ochse!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "t3", "text": "Aaah! Die getrocknete Kaki hat mich erwischt!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-8Hz"},
+ {"id": "n4", "text": "Der Tiger glaubte, die getrocknete Kaki hätte ihn gepackt, und floh über die Berge.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Und seitdem rennt er schon bei den Worten „getrocknete Kaki“ davon.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

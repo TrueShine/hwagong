@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "ในคืนฤดูหนาวที่หิมะตก เสือหิวโซตัวหนึ่งลงมาที่หมู่บ้าน", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "อย่าร้องนะ เดี๋ยวเสือมา!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "แต่เจ้าตัวเล็กก็ยังร้องไม่หยุด", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t1", "text": "อ้าว? ไม่กลัวข้าหรอกหรือ?", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "m2", "text": "เอ้า กินลูกพลับแห้งนะลูก!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "t2", "text": "ลูกพลับแห้งน่ากลัวกว่าข้างั้นรึ?", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n3", "text": "ตอนนั้นเอง บนหลังคามีโจรขโมยวัวซ่อนอยู่", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d1", "text": "เข้าทางล่ะ วัวอ้วนพีหนึ่งตัว!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "t3", "text": "อ๊ากก ลูกพลับแห้งจับข้าได้แล้ว!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-8Hz"},
+ {"id": "n4", "text": "เสือคิดว่าลูกพลับแห้งกระโจนใส่ จึงวิ่งหนีข้ามภูเขาไป", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "ตั้งแต่นั้นมา แค่ได้ยินคำว่าลูกพลับแห้งก็วิ่งหนีแล้ว", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

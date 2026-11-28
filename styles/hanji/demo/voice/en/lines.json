@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "One snowy winter night, a hungry tiger came down to the village.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "Don’t cry — the tiger’s coming!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "But the baby kept on crying.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t1", "text": "Huh? It’s not afraid of me?", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "m2", "text": "There, have a dried persimmon!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "t2", "text": "A dried persimmon is scarier than me?", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n3", "text": "Just then, an ox thief was hiding on the roof.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d1", "text": "There we go — a nice fat ox!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "t3", "text": "Argh! The dried persimmon’s got me!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-8Hz"},
+ {"id": "n4", "text": "Thinking the dried persimmon had pounced, the tiger fled over the mountains.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Ever since, the tiger runs off at the mere words “dried persimmon.”", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

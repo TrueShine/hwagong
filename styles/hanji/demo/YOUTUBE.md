@@ -13,7 +13,7 @@
 ## English
 The Tiger and the Dried Persimmon — a Korean folktale in cut paper
 
-A crying baby goes quiet at the word "persimmon," and a hungry tiger decides it must be a monster.
+A crying baby goes quiet at the words "dried persimmon," and a hungry tiger decides it must be a monster.
 A one-minute paper puppet show made of layered, backlit hanji.
 
 ## 日本語
@@ -49,4 +49,4 @@ Un bébé qui pleure se tait au seul mot « kaki séché », et un tigre affamé
 ## Deutsch
 Der Tiger und die getrocknete Kaki — ein koreanisches Märchen aus Scherenschnitt
 
-Ein weinendes Baby verstummt beim Wort „Kaki“, und ein hungriger Tiger hält sie für ein Ungeheuer. Ein einminütiges Papierpuppenspiel aus geschichtetem, von hinten beleuchtetem Hanji-Papier.
+Ein weinendes Baby verstummt bei den Worten „getrocknete Kaki“, und ein hungriger Tiger hält sie für ein Ungeheuer. Ein einminütiges Papierpuppenspiel aus geschichtetem, von hinten beleuchtetem Hanji-Papier.

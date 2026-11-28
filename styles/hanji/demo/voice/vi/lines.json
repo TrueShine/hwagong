@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "Một đêm đông tuyết rơi, có con hổ đói bụng mò xuống làng.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "Đừng khóc nữa, hổ đến kìa!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "Nhưng em bé vẫn khóc mãi không thôi.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t1", "text": "Ơ kìa? Nó không sợ ta sao?", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "m2", "text": "Nào, ăn hồng khô đi con!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "t2", "text": "Hồng khô còn đáng sợ hơn cả ta à?", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n3", "text": "Đúng lúc ấy, trên mái nhà có tên trộm bò đang nấp.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d1", "text": "Hay lắm, một con bò béo núc!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "t3", "text": "Á á, hồng khô bắt được ta rồi!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-8Hz"},
+ {"id": "n4", "text": "Hổ tưởng hồng khô vồ lấy mình, bèn chạy trốn qua bên kia núi.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Từ đó về sau, cứ nghe đến “hồng khô” là nó bỏ chạy.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

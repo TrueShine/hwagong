@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "Una noche de invierno con nieve, un tigre hambriento bajó a la aldea.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "¡No llores, que viene el tigre!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "Pero el bebé siguió llorando.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t1", "text": "¿Eh? ¿No me tiene miedo?", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "m2", "text": "¡Toma, cómete un caqui seco!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "t2", "text": "¿Un caqui seco da más miedo que yo?", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n3", "text": "En ese momento, un ladrón de bueyes se escondía en el tejado.", "voice": "es-ES-ElviraNeural", "rate": "+11%", "pitch": "+0Hz"},
+ {"id": "d1", "text": "¡Bien, un buey bien gordo!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "t3", "text": "¡Ay, el caqui seco me ha atrapado!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-8Hz"},
+ {"id": "n4", "text": "El tigre, creyendo que el caqui seco lo atacaba, huyó al otro lado del monte.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Y desde entonces, huye con solo oír «caqui seco».", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

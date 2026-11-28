@@ -19,17 +19,18 @@ export function pin(P, x, y, r = 4.5) { const { g } = P; g.fillStyle = C.pin; g.
 // ── the stage ──
 export function moon(P, x, y, r) {
   const { g } = P; glow(P, x, y, r * 3.4, 'rgba(255,214,140,.9)', .55);
-  g.save(); g.shadowColor = C.glow; g.shadowBlur = 70; layer(P, ell(x, y, r, r, 40), C.moon, { depth: 0, seed: 77, amp: 1.5 }); g.restore();
+  const m = g.getTransform(); g.save(); g.shadowColor = C.glow; g.shadowBlur = 70 * Math.hypot(m.a, m.b); g.fillStyle = C.moon; g.beginPath(); g.arc(x, y, r * .97, 0, 6.283); g.fill(); g.restore();   // the halo, under the paper disc
+  layer(P, ell(x, y, r, r, 40), C.moon, { depth: 0, seed: 77, amp: 1.5 });
 }
-export function stars(P, { seed = 5, n = 60, y1 = 1000 } = {}) { const R = mulberry(seed); for (let i = 0; i < n; i++) punch(P, R() * P.W, R() * y1, 1.4 + R() * 2.2); }
+export function stars(P, { seed = 5, n = 60, y1 = P.H * .52 } = {}) { const R = mulberry(seed); for (let i = 0; i < n; i++) punch(P, R() * P.W, R() * y1, 1.4 + R() * 2.2); }
 // a mountain range cut as one sheet, wide enough to slide sideways (x0..x1)
-export function range(P, y, col, { seed = 1, amp = 160, step = 170, x0 = -500, x1 = 1700, depth = 1 } = {}) {
+export function range(P, y, col, { seed = 1, amp = 160, step = 170, x0 = -500, x1 = P.W + 620, depth = 1 } = {}) {
   const R = mulberry(seed), pts = [[x0, y + 1400]];
   for (let x = x0; x <= x1; x += step) pts.push([x, y - R() * amp]);
   pts.push([x1, y + 1400]);
   return layer(P, pts, col, { depth, seed, amp: 2.5 });
 }
-export function snowField(P, y, { col = C.snow, seed = 2, x0 = -500, x1 = 1700, depth = .6 } = {}) {
+export function snowField(P, y, { col = C.snow, seed = 2, x0 = -500, x1 = P.W + 620, depth = .6 } = {}) {
   const R = mulberry(seed), pts = [[x0, y + 1400]];
   for (let x = x0; x <= x1; x += 220) pts.push([x, y - R() * 26]);
   pts.push([x1, y + 1400]);

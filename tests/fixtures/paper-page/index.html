@@ -32,6 +32,19 @@ window.render = () => {
   if (sb.x0 < 0 || sb.y0 < 0 || sb.x1 > W || sb.y1 > H) throw new Error('subtitle box outside the frame: ' + JSON.stringify(sb));
   if (H >= W) { const s = P.safeBox(); if (sb.y1 > s.y1 || sb.x1 > s.x1) throw new Error('default subtitle not in safe box'); }
   { const t = g.getTransform(); if (!t.isIdentity) throw new Error('paperSubtitle left a transform'); }
+  // a translation (no hangul) breaks by width and may take three lines, like P.subtitle; a fourth line is an error
+  { const b = paperSubtitle(P, 'Thinking the dried persimmon had pounced on its back, the frightened tiger fled over the snowy mountains.');
+    if (!(b.lines >= 2 && b.lines <= 3)) throw new Error(`a long translation should wrap to 2-3 lines, got ${b.lines}`);
+    if (H >= W) { const s = P.safeBox(); if (b.y1 > s.y1 || b.x1 > s.x1) throw new Error('translated subtitle not in safe box'); } }
+  throws(() => paperSubtitle(P, 'Thinking the dried persimmon had pounced on its back, the frightened tiger fled over the snowy mountains and the frozen rivers and the dark forests, and it never, ever came back to that village again. '.repeat(2)), 'more than 3 lines');
+  // the longest allowed Korean line with a long speaker name keeps its text inside the band (or is refused as too wide)
+  { let b2; try { b2 = paperSubtitle(P, '가나다라마바사아자차카타파하가나다라마', { who: '이웃집 할머니' }); } catch (e) { if (!/too wide/.test(e.message)) throw e; }
+    if (b2 && !(b2.textX1 <= b2.x1)) throw new Error(`subtitle text runs past its band (${Math.round(b2.textX1)} > ${b2.x1})`); }
+  if (H >= W) throws(() => paperSubtitle(P, '가나다라마바사아자차카타파하가나다라마', { who: '아주아주아주아주아주아주아주 긴 이름' }), 'too wide');   // a wide frame fits it
+  // the edge stroke ignores the caller's dash pattern
+  { g.save(); g.setLineDash([5, 5]); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 320, 320);
+    layer(P, box, '#E98A3B', { raw: true, depth: 0, fiber: 0, amp: 0 }); const d = g.getImageData(150, 40, 1, 1).data[3]; const dash = g.getLineDash().length; g.restore();
+    if (dash !== 2) throw new Error('layer changed the caller\'s dash pattern'); if (d === 0) throw new Error('edge drawn dashed'); }
   finishPaper(P);
 };
 window.READY = true;

@@ -1,10 +1,10 @@
 // paper.js — cut-hanji drawing for hwagong: sheets of coloured hanji cut with a knife, stacked in layers and lit from behind
 // like a shadow-puppet stage. Every edge wobble and fibre is seeded, so a still scene draws the same on every frame.
-import { spline, wrapLines, shade } from '../../core/brush.js';
+import { spline, wrapLines, wrapWidth, shade } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 
 export const DARK = '#141A33';   // the stage behind the paper, seen through every cut and hole
-export const CREAM = '#F1E3C2';
+export const CREAM = '#F4E3C1';   // = PALETTE.cream
 const pathOf = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
 const scaleOf = g => { const m = g.getTransform(); return Math.hypot(m.a, m.b); };   // shadows and filters ignore the transform
 
@@ -39,17 +39,18 @@ function fibre(g) {
 }
 
 // one sheet of cut paper. depth: how far it stands off the backdrop (bigger shadow). holes: cut-outs, each a point list
-// ({ pts, raw } for a smooth hole). fiber: strength of the fibre texture. Returns the path.
-export function layer(P, pts, col, { raw = false, n = 8, depth = 1, holes = [], seed = 1, amp = 2.2, fiber = .3, shadow = true } = {}) {
+// ({ pts, raw } for a smooth hole). fiber: strength of the fibre texture. scale: extra size factor for shadow and edge when drawing
+// at the identity transform on a frame bigger or smaller than 1080 (subtitles, wipes). Returns the path.
+export function layer(P, pts, col, { raw = false, n = 8, depth = 1, holes = [], seed = 1, amp = 2.2, fiber = .3, shadow = true, scale = 1 } = {}) {
   const { g } = P, p = pathOf(edge(pts, { raw, n, amp, seed }));
   holes.forEach((h, i) => { const hp = Array.isArray(h) ? { pts: h, raw: true } : h; p.addPath(pathOf(edge(hp.pts, { raw: hp.raw ?? true, amp: amp * .5, seed: seed * 31 + i }))); });
-  const rule = holes.length ? 'evenodd' : 'nonzero', k = scaleOf(g);
+  const rule = holes.length ? 'evenodd' : 'nonzero', k = scaleOf(g) * scale;
   g.save();
   if (shadow && depth > 0) { g.shadowColor = 'rgba(4,4,14,.5)'; g.shadowBlur = (5 + depth * 8) * k; g.shadowOffsetX = depth * 3 * k; g.shadowOffsetY = depth * 6 * k; }
   g.fillStyle = col; g.fill(p, rule); g.restore();
   g.save(); g.clip(p, rule);
   if (fiber > 0) { g.globalAlpha *= fiber; g.fillStyle = fibre(g); g.fill(p, rule); g.globalAlpha /= fiber; }
-  g.strokeStyle = shade(col, .22); g.lineWidth = 2.2; g.globalAlpha *= .6; g.stroke(p);   // the thin cut edge lets a little light through
+  g.setLineDash([]); g.strokeStyle = shade(col, .22); g.lineWidth = 2.2 * scale; g.globalAlpha *= .6; g.stroke(p);   // the thin cut edge lets a little light through
   g.restore();
   return p;
 }
@@ -74,20 +75,24 @@ export function punch(P, x, y, r, col = '#FBE9C0') {
   const { g } = P; glow(P, x, y, r * 4, col, .35); g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
 }
 
-// subtitle on a strip of cream hanji with a shadow under it. Same safe-area rules as brush.js: throws on more than two lines,
-// on text too wide even at the smallest size, and (vertical) when the strip would reach into the Shorts UI. Returns the strip's box.
+// subtitle on a strip of cream hanji with a shadow under it. Same rules as brush.js P.subtitle: Korean breaks by characters (two lines at
+// most), a translation (no hangul) by width at about 46px (three lines at most); throws on too many lines, on text too wide even at the
+// smallest size, and (vertical) when the strip would reach into the Shorts UI. Returns the strip's box, its line count and where the text ends.
 export function paperSubtitle(P, text, { who, y } = {}) {
-  const { g, W, H } = P, lines = wrapLines(text);
-  if (lines.length > 2) throw new Error(`subtitle: more than 2 lines: ${text}`);
-  const k = Math.min(W, H) / 1080, sb = P.safeBox(), x0 = Math.round(W * .06), x1 = P.vertical ? sb.x1 - 12 * k : W - x0;
+  const { g, W, H } = P;
+  const k = Math.min(W, H) / 1080, sb = P.safeBox(), x0 = Math.round(W * .06), x1 = P.vertical ? sb.x1 - 12 * k : W - x0, avail = x1 - x0 - 64 * k;
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
   g.font = `700 50px ${P.bodyFont}`;
-  const whoW = who ? g.measureText(who).width + 22 : 0, widest = Math.max(...lines.map(l => g.measureText(l).width)) + whoW, avail = x1 - x0 - 64 * k;
+  const whoW = who ? g.measureText(who).width + 22 : 0, foreign = !/[가-힣]/.test(text);
+  const lines = foreign ? wrapWidth(g, text, avail * 50 / (46 * k) - whoW) : wrapLines(text), most = foreign ? 3 : 2;
+  const fail = m => { g.restore(); throw new Error(m); };
+  if (lines.length > most) fail(`subtitle: more than ${most} lines: ${text}`);
+  const widest = Math.max(...lines.map(l => g.measureText(l).width)) + whoW;
   const fs = Math.max(30 * k, Math.min(50 * k, 50 * avail / widest)), lh = fs * 1.35, h = Math.round(Math.max(104 * k, lines.length * lh + 40 * k));
-  if (widest * fs / 50 > avail + 1) { g.restore(); throw new Error(`subtitle: too wide even at the smallest size; shorten the line or the speaker name: ${text}`); }
+  if (widest * fs / 50 > avail + 1) fail(`subtitle: too wide even at the smallest size; shorten the line or the speaker name: ${text}`);
   const top = y ?? (sb.y1 - h - 40 * k);
-  if (P.vertical && (top + h > sb.y1 || top < 0)) { g.restore(); throw new Error(`subtitle: outside safe area (y ${Math.round(top)}..${Math.round(top + h)}, safe to ${sb.y1})`); }
-  layer(P, [[x0, top], [x1, top + 2 * k], [x1 - 3 * k, top + h], [x0 + 2 * k, top + h - 2 * k]], CREAM, { raw: true, depth: 1.2, seed: 950, amp: 1.6 });
+  if (P.vertical && (top + h > sb.y1 || top < 0)) fail(`subtitle: outside safe area (y ${Math.round(top)}..${Math.round(top + h)}, safe to ${sb.y1})`);
+  layer(P, [[x0, top], [x1, top + 2 * k], [x1 - 3 * k, top + h], [x0 + 2 * k, top + h - 2 * k]], CREAM, { raw: true, depth: 1.2, seed: 950, amp: 1.6 * k, scale: k });
   g.font = `700 ${fs}px ${P.bodyFont}`; g.textAlign = 'left'; g.textBaseline = 'middle';
   const total = widest * fs / 50, tx0 = (x0 + x1) / 2 - total / 2;
   lines.forEach((l, i) => {
@@ -97,7 +102,7 @@ export function paperSubtitle(P, text, { who, y } = {}) {
     g.fillStyle = '#1D2244'; g.fillText(l, tx, ly);
   });
   g.restore();
-  return { x0, y0: top, x1, y1: top + h };
+  return { x0, y0: top, x1, y1: top + h, lines: lines.length, textX1: tx0 + total };
 }
 
 // a title cut out of paper: cream letters with the stage's shadow, optionally lit from behind

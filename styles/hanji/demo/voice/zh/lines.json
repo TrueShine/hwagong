@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "一个下雪的冬夜，一只饥饿的老虎来到了村子里。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "别哭了，老虎来啦！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "可是宝宝还是哭个不停。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t1", "text": "咦？它不怕我？", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "m2", "text": "来，吃个柿饼吧！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "t2", "text": "柿饼比我还可怕？", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n3", "text": "这时，屋顶上正躲着一个偷牛贼。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d1", "text": "好极了，一头肥牛！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "t3", "text": "啊呀，柿饼抓住我了！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-8Hz"},
+ {"id": "n4", "text": "老虎以为是柿饼扑了上来，一溜烟逃到了山那边。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "从那以后，它一听到“柿饼”两个字就拔腿逃跑。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

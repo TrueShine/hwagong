@@ -3,7 +3,7 @@
 예시 하나일 뿐입니다. 이야기·구성·샷·타이밍을 다시 쓰지 마세요. 여기서 배울 것은 기법입니다.
 
 - **영상:** 50초, 세로 1080×1920, 24fps, −14 LUFS. GitHub Release `v0.6.0`의 `hanji-gotgam.mp4`
-- **다시 만들기:** `sh styles/hanji/demo/build.sh` (자막 9개 언어, 썸네일 두 장까지)
+- **다시 만들기:** `sh styles/hanji/demo/build.sh` (자막 9개 언어, 썸네일 두 장까지). 더빙판 여덟 개는 그다음 `sh core/render/dub.sh styles/hanji/demo hanji-gotgam en ja zh th vi es fr de` → `out/hanji-gotgam.<언어>.mp4`
 
 ## 배울 만한 기법
 - **종이 한 겹:** 모든 면이 `layer()` 하나. 가장자리의 흔들림은 씨앗으로 고정되어 같은 시각에는 같은 모양이다(프레임마다 바꾸면 종이가 떨린다).

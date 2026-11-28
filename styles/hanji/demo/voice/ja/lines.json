@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "雪の降る冬の夜、おなかをすかせたトラが村へ下りてきました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "泣かないの、トラが来るよ！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "それでも赤ちゃんは泣きやみませんでした。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t1", "text": "あれ？ おれがこわくないのか？", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "m2", "text": "ほら、干し柿をお食べ！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "t2", "text": "干し柿のほうが、おれよりこわいだと？", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n3", "text": "屋根の上には、牛どろぼうが隠れていました。", "voice": "ja-JP-NanamiNeural", "rate": "+9%", "pitch": "+0Hz"},
+ {"id": "d1", "text": "しめしめ、太った牛が一頭！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "t3", "text": "うわあ、干し柿につかまった！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-8Hz"},
+ {"id": "n4", "text": "トラは干し柿に襲われたと思いこみ、山の向こうへ逃げていったそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "それからは「干し柿」と聞いただけで逃げだすようになったそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

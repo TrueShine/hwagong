@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "Par une nuit d’hiver enneigée, un tigre affamé descendit au village.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "Ne pleure pas, le tigre arrive !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "Mais le bébé continuait de pleurer.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t1", "text": "Hein ? Il n’a pas peur de moi ?", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "m2", "text": "Tiens, mange un kaki séché !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "t2", "text": "Un kaki séché, plus effrayant que moi ?", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n3", "text": "À ce moment-là, un voleur de bœufs se cachait sur le toit.", "voice": "fr-FR-DeniseNeural", "rate": "+7%", "pitch": "+0Hz"},
+ {"id": "d1", "text": "Parfait, un beau bœuf bien gras !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "t3", "text": "Aaah ! Le kaki séché m’a attrapé !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-8Hz"},
+ {"id": "n4", "text": "Croyant que le kaki séché l’attaquait, le tigre s’enfuit par-delà les montagnes.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Et depuis, il s’enfuit rien qu’à entendre « kaki séché ».", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
+]
