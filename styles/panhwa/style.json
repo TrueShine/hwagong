@@ -9,7 +9,7 @@
   "demo": {
     "title": "흥부와 놀부",
     "seconds": 50,
-    "video": null
+    "video": "https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.mp4"
   },
   "size": "1080x1920",
   "fps": 24,

@@ -24,7 +24,7 @@
 <td><img src="styles/panhwa/poster.jpg" width="200" alt="목판화 데모 「흥부와 놀부」"></td>
 </tr>
 <tr>
-<td>「흥부와 놀부」 준비 중</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.mp4">「흥부와 놀부」</a> 50초</td>
 </tr>
 </table>
 <!-- gallery:end -->
@@ -105,7 +105,7 @@ Claude Code에서:
 
 | 버전 | 갈래 |
 |---|---|
-| v0.7~v0.9 | 목판화 · 나전칠기 · 고분벽화 |
+| v0.8~v0.9 | 나전칠기 · 고분벽화 |
 | v0.10 | 금니 사경 · 분청사기 · 옛 극장 간판 그림 · 부적 · 꼭두각시놀음 |
 | v0.11 | 청화백자 · 조각보 · 자수 · 단청 · 고려청자 상감 |
 | v0.12 | 문인화·사군자 · 초충도 · 일월오봉도 · 책가도 · 의궤 반차도 |
@@ -156,8 +156,8 @@ Claude Code에서:
 
 | 언제 | 할 일 |
 |---|---|
-| 지금 | v0.7 목판화 「흥부와 놀부」 마무리, 네 데모의 더빙판 32편 공개 |
-| 다음 | v0.8 나전칠기 「견우와 직녀」, v0.9 고분벽화 「주몽」 |
+| 지금 | v0.8 나전칠기 「견우와 직녀」 |
+| 다음 | v0.9 고분벽화 「주몽」 |
 | 그다음 | v0.10 물결 1부터 v0.17까지 다섯 갈래씩 (위 표의 순서) |
 | 계속 | 더빙 목소리 다듬기(태국어 여자 목소리, 일본어 한자 읽기), 데모 길이와 썸네일 정리 |
 
@@ -176,6 +176,7 @@ Claude Code에서:
 | 진경산수 「선녀와 나무꾼」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.3.0/jingyeong-seonnyeo.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.3.0/jingyeong-seonnyeo.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.3.0/jingyeong-seonnyeo.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.3.0/jingyeong-seonnyeo.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.3.0/jingyeong-seonnyeo.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.3.0/jingyeong-seonnyeo.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.3.0/jingyeong-seonnyeo.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.3.0/jingyeong-seonnyeo.de.mp4) |
 | 90년대 TV 만화 「도깨비 방망이」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.4.1/tvtoon-dokkaebi.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.4.1/tvtoon-dokkaebi.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.4.1/tvtoon-dokkaebi.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.4.1/tvtoon-dokkaebi.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.4.1/tvtoon-dokkaebi.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.4.1/tvtoon-dokkaebi.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.4.1/tvtoon-dokkaebi.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.4.1/tvtoon-dokkaebi.de.mp4) |
 | 한지 오리기 「호랑이와 곶감」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.6.0/hanji-gotgam.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.6.0/hanji-gotgam.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.6.0/hanji-gotgam.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.6.0/hanji-gotgam.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.6.0/hanji-gotgam.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.6.0/hanji-gotgam.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.6.0/hanji-gotgam.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.6.0/hanji-gotgam.de.mp4) |
+| 목판화 「흥부와 놀부」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.de.mp4) |
 
 부탁할 때 "영어·일본어 자막도" 또는 "베트남어로 더빙한 것도"처럼 말하면 됩니다.
 
