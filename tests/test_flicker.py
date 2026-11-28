@@ -19,6 +19,11 @@ class Flicker(unittest.TestCase):
         self.assertLess(abs(a.mean() - b.mean()), .3, 'overall brightness jumps between frames')
         self.assertLess(np.abs(a - b).mean(), 1.0, 'pixels change between frames of a still picture')
 
+    def test_hanji_paper_edges_hold_still(self):
+        # the knife-cut edges and fibres are seeded: a still scene must not shimmer
+        a, b = two_frames(os.path.join(ROOT, 'styles', 'hanji', 'frames'), .5)
+        self.assertLess(np.abs(a - b).mean(), .05, 'paper edges or fibres change between frames of a still picture')   # seeded edges give 0; unseeded give ~0.4
+
 
 if __name__ == '__main__':
     unittest.main()

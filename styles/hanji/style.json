@@ -1,0 +1,36 @@
+{
+  "slug": "hanji",
+  "ko": "한지 오리기",
+  "en": "Hanji Paper Cut",
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Jua",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "stage": "#141B36",
+    "stage2": "#2D2C55",
+    "moon": "#F6E7BE",
+    "glow": "#FFD98A",
+    "far": "#4B5A8E",
+    "near": "#33416F",
+    "snow": "#AEB8D8",
+    "wall": "#1E2340",
+    "roof": "#2A2540",
+    "window": "#FFC768",
+    "tiger": "#E98A3B",
+    "tigerDark": "#C56E2C",
+    "cream": "#F4E3C1",
+    "persimmon": "#E5782C",
+    "jacket": "#33407A",
+    "pants": "#5A4A3A",
+    "skin": "#E6C29A",
+    "red": "#B5481E",
+    "bundle": "#8A5A34",
+    "pine": "#1B2A3E",
+    "shadow": "#6B3A1A",
+    "pin": "#C9A24E",
+    "dawn": "#E8A27A"
+  }
+}

@@ -3,7 +3,7 @@ import glob, json, os, re, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ['en', 'ja', 'zh', 'th', 'vi', 'es', 'fr', 'de']
-DEMOS = ['minhwa', 'pungsokhwa', 'jingyeong', 'tvtoon']
+DEMOS = ['minhwa', 'pungsokhwa', 'jingyeong', 'tvtoon', 'hanji']
 times = lambda p: re.findall(r'^\d\d:\d\d:\d\d,\d{3} --> \d\d:\d\d:\d\d,\d{3}$', open(p, encoding='utf-8').read(), re.M)
 
 

@@ -1,0 +1,43 @@
+1
+00:00:00,600 --> 00:00:06,198
+Una noche de invierno con nieve, un tigre hambriento bajó a la aldea.
+
+2
+00:00:07,000 --> 00:00:09,350
+¡No llores, que viene el tigre!
+
+3
+00:00:09,400 --> 00:00:12,150
+Pero el bebé siguió llorando.
+
+4
+00:00:12,200 --> 00:00:15,818
+¿Eh? ¿No me tiene miedo?
+
+5
+00:00:16,600 --> 00:00:18,917
+¡Toma, cómete un caqui seco!
+
+6
+00:00:20,000 --> 00:00:22,318
+¿Un caqui seco da más miedo que yo?
+
+7
+00:00:25,800 --> 00:00:28,950
+En ese momento, un ladrón de bueyes se escondía en el tejado.
+
+8
+00:00:29,000 --> 00:00:31,991
+¡Bien, un buey bien gordo!
+
+9
+00:00:33,000 --> 00:00:35,965
+¡Ay, el caqui seco me ha atrapado!
+
+10
+00:00:37,200 --> 00:00:41,655
+Creyendo que el caqui seco se le había echado encima, el tigre huyó tras las montañas.
+
+11
+00:00:44,000 --> 00:00:47,495
+Y desde entonces, huye con solo oír «caqui seco».

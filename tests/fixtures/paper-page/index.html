@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head><body>
+<script type="module">
+// paper.js checks inside a real page: a failed expectation throws, which makes still.mjs exit 1.
+import { createPainter } from '/core/brush.js';
+import { edge, layer, paperSubtitle, stage, finishPaper } from '/styles/hanji/paper.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, titleFont: 'Title', bodyFont: 'Batang' });
+const throws = (fn, msg) => { try { fn(); } catch (e) { if (!String(e.message).includes(msg)) throw new Error(`expected "${msg}", got "${e.message}"`); return; } throw new Error(`expected a throw: ${msg}`); };
+const box = [[40, 40], [260, 40], [260, 260], [40, 260]];
+const centre = fn => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 320, 320); fn(); const v = g.getImageData(150, 150, 1, 1).data[3]; g.restore(); return v; };
+window.DUR = 1;
+window.render = () => {
+  stage(P);
+  // the same seed gives the same knife-cut edge (a still scene must not shimmer); another seed gives another
+  const a = JSON.stringify(edge(box, { raw: true, seed: 3 })), b = JSON.stringify(edge(box, { raw: true, seed: 3 })), c = JSON.stringify(edge(box, { raw: true, seed: 4 }));
+  if (a !== b) throw new Error('edge() is not stable for one seed'); if (a === c) throw new Error('edge() ignores its seed');
+  // a hole is cut out; without holes the middle is paper
+  if (centre(() => layer(P, box, '#E98A3B', { raw: true, depth: 0 })) !== 255) throw new Error('layer did not fill');
+  if (centre(() => layer(P, box, '#E98A3B', { raw: true, depth: 0, holes: [[[100, 100], [200, 100], [200, 200], [100, 200]]] })) !== 0) throw new Error('hole not cut');
+  // the caller's alpha is multiplied, and nothing leaks out (alpha, shadow, filter)
+  { const full = centre(() => layer(P, box, '#E98A3B', { raw: true })), half = centre(() => { g.globalAlpha = .5; layer(P, box, '#E98A3B', { raw: true }); });
+    if (!(half > 0 && half < full * .75)) throw new Error(`layer ignores the caller's alpha (${half} vs ${full})`);
+    g.save(); layer(P, box, '#E98A3B', { raw: true, depth: 2, fiber: .4 }); const st = [g.globalAlpha, g.shadowBlur, g.filter]; g.restore();
+    if (st[0] !== 1 || st[1] !== 0 || st[2] !== 'none') throw new Error(`layer left alpha/shadow/filter behind: ${st}`); }
+  // subtitles: same rules as brush.js
+  throws(() => paperSubtitle(P, '하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열 열하나 열둘 열셋 열넷 열다섯 열여섯'), 'more than 2 lines');
+  if (H >= W) throws(() => paperSubtitle(P, '자, 곶감 먹으렴!', { y: H - 100 }), 'outside safe area');
+  const sb = paperSubtitle(P, '곶감이 나보다 무섭다고?', { who: '호랑이' });
+  if (sb.x0 < 0 || sb.y0 < 0 || sb.x1 > W || sb.y1 > H) throw new Error('subtitle box outside the frame: ' + JSON.stringify(sb));
+  if (H >= W) { const s = P.safeBox(); if (sb.y1 > s.y1 || sb.x1 > s.x1) throw new Error('default subtitle not in safe box'); }
+  { const t = g.getTransform(); if (!t.isIdentity) throw new Error('paperSubtitle left a transform'); }
+  finishPaper(P);
+};
+window.READY = true;
+</script></body></html>

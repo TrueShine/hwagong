@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// hanji style frames: t 0..1 the village on a snowy night, 1..2 the shadows behind the window, 2..3 the tiger fleeing at dawn.
+import { createPainter } from '/core/brush.js';
+import { stage, finishPaper, paperSubtitle, paperTitle } from '/styles/hanji/paper.js';
+import { PALETTE as C, moon, stars, range, snowField, pine, snowfall, hut, windowShadows, tiger, thief, tigerRun } from '/styles/hanji/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.cream, ink: C.stage, titleFont: 'Title', bodyFont: 'Batang' });
+const L = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => paperSubtitle(P, L[id].text, { who: L[id].who });
+
+function village() {
+  stage(P); stars(P); moon(P, 790, 600, 120);
+  range(P, 1060, C.far, { seed: 3 }); range(P, 1200, C.near, { seed: 8, amp: 120 });
+  pine(P, 70, 1330, .9); pine(P, 1010, 1300, .7);
+  snowField(P, 1320);
+  hut(P, 720, 1350, .9, { inside: (P, x, y, w, h) => windowShadows(P, x, y, w, h, { cry: 1, t: .3 }) });
+  tiger(P, 290, 1400, .8, { head: -.08, tail: .2, legs: [.15, -.1, -.15, .1] });
+  snowfall(P, 2.0);
+  paperTitle(P, '호랑이와 곶감', W / 2, 300, 150);
+  say('a');
+}
+function windowScene() {
+  stage(P, { top: '#10162E', mid: '#1E2246', bottom: '#14142A' });
+  g.save(); g.translate(540 - 820 * 2.2, 930 - 1250 * 2.2); g.scale(2.2, 2.2);   // close on the window
+  range(P, 1200, C.near, { seed: 8, amp: 120 }); snowField(P, 1320);
+  hut(P, 720, 1350, .9, { inside: (P, x, y, w, h) => windowShadows(P, x, y, w, h, { gotgam: .85, rock: .3 }) });
+  tiger(P, 640, 1362, .34, { head: -.4, tail: -.4, legs: [.2, .1, -.2, -.1] });
+  g.restore();
+  snowfall(P, 4.0, { n: 40 });
+  say('b');
+}
+function flight() {
+  stage(P, { top: '#2D2C55', mid: '#7A5A7E', bottom: C.dawn });
+  moon(P, 860, 520, 70);
+  range(P, 1000, '#5A5A8E', { seed: 12 }); range(P, 1150, '#3D4372', { seed: 15, amp: 140 });
+  pine(P, 140, 1260, .8); snowField(P, 1300, { col: '#C7C3D8', seed: 4 });
+  const run = tigerRun(.18);
+  tiger(P, 520, 1420, .85, { ...run, jaw: .8, head: -.12 });
+  thief(P, 470, 1420 - (192 + run.bob) * .85 + 150 * .7, .7, { legF: -.35, legB: -.15, armF: -1.1, armB: -1.3, head: -.15, mouth: .8, lean: .3 });
+  snowfall(P, 7.0, { n: 30 });
+  say('c');
+}
+window.DUR = 3;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); [village, windowScene, flight][Math.min(2, Math.floor(t))](); finishPaper(P); };
+window.READY = true;
+</script></body></html>

@@ -1,0 +1,43 @@
+1
+00:00:00,600 --> 00:00:06,198
+Par une nuit d’hiver enneigée, un tigre affamé descendit au village.
+
+2
+00:00:07,000 --> 00:00:09,350
+Ne pleure pas, le tigre arrive !
+
+3
+00:00:09,400 --> 00:00:12,150
+Mais le bébé continuait de pleurer.
+
+4
+00:00:12,200 --> 00:00:15,818
+Hein ? Il n’a pas peur de moi ?
+
+5
+00:00:16,600 --> 00:00:18,917
+Tiens, mange un kaki séché !
+
+6
+00:00:20,000 --> 00:00:22,318
+Un kaki séché, plus effrayant que moi ?
+
+7
+00:00:25,800 --> 00:00:28,950
+À ce moment-là, un voleur de bœufs se cachait sur le toit.
+
+8
+00:00:29,000 --> 00:00:31,991
+Parfait, un beau bœuf bien gras !
+
+9
+00:00:33,000 --> 00:00:35,965
+Aaah ! Le kaki séché m’a attrapé !
+
+10
+00:00:37,200 --> 00:00:41,655
+Croyant que le kaki séché lui avait sauté dessus, le tigre s’enfuit par-delà les montagnes.
+
+11
+00:00:44,000 --> 00:00:47,495
+Et depuis, il s’enfuit rien qu’à entendre « kaki séché ».

@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 호랑이와 곶감 — hanji demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { seg, ss, eo, ei, lerp, mulberry } from '/core/lib.js';
+import { stage, finishPaper, paperSubtitle, paperTitle, layer } from '/styles/hanji/paper.js';
+import { PALETTE as C, moon, stars, range, snowField, pine, snowfall, hut, windowShadows, tiger, thief, tigerRun, tigerWalk } from '/styles/hanji/motifs.js';
+import { DUR, SEC, SAY, T } from './timeline.js';
+
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await (await fetch('voice/dur.json')).json();
+const P = createPainter(g, { W, H, paper: C.cream, ink: C.stage, titleFont: 'Title', bodyFont: 'Batang' });
+
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, DURS[id] + .6), next - .05) }; });
+const speaking = (ids, t) => SAY.some(([id, t0]) => ids.includes(id) && t >= t0 && t <= t0 + DURS[id]);
+const jaw = t => .25 + .6 * Math.abs(Math.sin(t * 11));
+const blink = t => (t % 3.3) < .12 ? .1 : 1;
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mixHex = (a, b, k) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * k).toString(16).padStart(2, '0')).join('');
+const shakeAt = (t, t0) => { const k = Math.max(0, 1 - (t - t0) / .3); if (t < t0 || k <= 0) return [0, 0]; const R = mulberry(Math.floor(t * 48)); return [(R() - .5) * 26 * k, (R() - .5) * 26 * k]; };
+// the top edge of the hut's roof (hut at 700, 1350, scale .9): where the thief's feet go while he creeps
+const ROOF = [[-265, -180], [-195, -295], [-15, -355], [155, -315], [260, -200]].map(([x, y]) => [700 + x * .9, 1350 + y * .9]);
+const roofY = x => { for (let i = 1; i < ROOF.length; i++) if (x <= ROOF[i][0]) { const [a, b] = [ROOF[i - 1], ROOF[i]]; return lerp(a[1], b[1], (x - a[0]) / (b[0] - a[0])); } return ROOF[ROOF.length - 1][1]; };
+
+function village(t) {
+  stage(P); stars(P); moon(P, 790, 600, 120);
+  range(P, 1060, C.far, { seed: 3 }); range(P, 1200, C.near, { seed: 8, amp: 120 });
+  pine(P, 70, 1330, .9); pine(P, 1010, 1300, .7);
+  snowField(P, 1320);
+  hut(P, 720, 1350, .9, { inside: (P, x, y, w, h) => windowShadows(P, x, y, w, h, { cry: 1, t, rock: Math.sin(t * 2.4) }) });
+}
+function hook(t) {
+  village(t);
+  const k = ss(seg(t, ...T.tigerIn)), walking = t > T.tigerIn[0] && t < T.tigerIn[1];
+  tiger(P, lerp(-330, 290, k), 1400, .8, walking ? tigerWalk(t) : { head: -.12, tail: .2 + .1 * Math.sin(t * 2), legs: [.15, -.1, -.15, .1], eye: blink(t) });
+  const d = eo(seg(t, ...T.title)); if (d > 0) paperTitle(P, '호랑이와 곶감', W / 2, lerp(-160, 300, d), 150);
+  snowfall(P, t);
+}
+function windowScene(t) {
+  stage(P, { top: '#10162E', mid: '#1E2246', bottom: '#14142A' });
+  const z = lerp(2.0, 2.35, ss(seg(t, ...SEC.window)));
+  g.save(); g.translate(540 - 820 * z, 930 - 1250 * z); g.scale(z, z);
+  range(P, 1200, C.near, { seed: 8, amp: 120 }); snowField(P, 1320);
+  const cry = t < T.cry[0] ? 0 : 1 - seg(t, T.cry[1] - .2, T.cry[1] + .2), got = eo(seg(t, ...T.gotgam)), lit = 1 - seg(t, ...T.lightsOut);
+  hut(P, 720, 1350, .9, { lit, inside: (P, x, y, w, h) => windowShadows(P, x, y, w, h, { cry, gotgam: got, rock: Math.sin(t * 2.4) * (1 - got), t }) });
+  const scared = t > T.gotgam[1], tr = t > T.tremble[0] && t < T.tremble[1] ? Math.sin(t * 60) * 2.4 : 0;
+  tiger(P, 640 + tr, 1362, .34, { head: scared ? -.1 : -.4, tail: scared ? .7 : -.4 + .1 * Math.sin(t * 2), legs: [.2, .1, -.2, -.1], jaw: speaking(['t1', 't2'], t) ? jaw(t) : 0, eye: scared ? 1 : blink(t) });
+  g.restore();
+  snowfall(P, t, { n: 40 });
+}
+function thiefScene(t) {
+  const [sx, sy] = shakeAt(t, T.jump[1]);
+  g.save(); g.translate(sx, sy);
+  stage(P, { top: '#0E1328', mid: '#1C1F40', bottom: '#12122A' }); stars(P, { seed: 9 }); moon(P, 230, 520, 90);
+  range(P, 1060, C.far, { seed: 3 }); range(P, 1200, C.near, { seed: 8, amp: 120 });
+  pine(P, 1010, 1300, .7); snowField(P, 1320);
+  hut(P, 700, 1350, .9, { lit: 0 });
+  const ts = .7, bolting = t > T.bolt, tx = bolting ? lerp(330, 1500, ei(seg(t, T.bolt, T.gone))) : 330;
+  const landed = t >= T.jump[1], run = tigerRun(t);
+  const tp = bolting ? { ...run, jaw: .8 } : landed ? { head: -.25, jaw: speaking(['t3'], t) ? jaw(t) : .9, tail: -.7, legs: [.25, .1, -.25, -.1], bob: Math.abs(Math.sin(t * 30)) * 6 }
+    : { head: .05, tail: .1 * Math.sin(t * 2), legs: [.15, -.1, -.15, .1], eye: blink(t) };
+  tiger(P, tx, 1400, ts, tp);
+  const th = .5, rideY = 1400 - (192 + (tp.bob || 0)) * ts + 150 * th;
+  if (t < T.jump[0]) {   // creeping along the roof
+    const x = lerp(900, 560, ss(seg(t, ...T.creep))), step = Math.sin(t * 5);
+    thief(P, x, roofY(x), th, { lean: .55, legF: .3 + step * .25, legB: -.2 - step * .25, armF: -.9, armB: -.5, mouth: speaking(['d1'], t) ? .3 + .6 * Math.abs(Math.sin(t * 11)) : 0, eye: 1 }, { look: -1 });
+  } else if (!landed) {   // the jump: an arc from the roof onto the tiger's back
+    const k = seg(t, ...T.jump), x = lerp(560, tx - 25, k), y = lerp(roofY(560), rideY, k) - Math.sin(Math.PI * k) * 170;
+    thief(P, x, y, th, { lean: -.2, legF: -.8, legB: .6, armF: -2.4, armB: -2.0, mouth: .5 }, { look: -1 });
+  } else {
+    thief(P, tx - 25, rideY, th, { legF: -.35, legB: -.15, armF: -1.1, armB: -1.3, head: -.1, mouth: .6, lean: .3 });
+  }
+  g.restore();
+}
+function flight(t) {
+  const dk = ss(seg(t, ...T.dawn)), u = t - SEC.flight[0], span = SEC.flight[1] - SEC.flight[0];
+  stage(P, { top: mixHex('#141B36', '#2D2C55', dk), mid: mixHex('#2D2C55', '#7A5A7E', dk), bottom: mixHex('#1A1A33', C.dawn, dk) });
+  if (dk < 1) { g.save(); g.globalAlpha = 1 - dk; stars(P); g.restore(); }
+  moon(P, 860, lerp(520, 780, dk), 70);
+  const slide = (v, f) => { g.save(); g.translate(-u * v, 0); f(1700 + v * span); g.restore(); };   // each sheet slides at its own speed
+  slide(40, x1 => range(P, 1000, mixHex('#4B5A8E', '#5A5A8E', dk), { seed: 12, x1 }));
+  slide(120, x1 => range(P, 1150, mixHex('#33416F', '#3D4372', dk), { seed: 15, amp: 140, x1 }));
+  slide(320, x1 => { snowField(P, 1300, { col: mixHex(C.snow, '#C7C3D8', dk), seed: 4, x1 }); for (let k = 0; k * 640 < x1; k++) pine(P, 300 + k * 640, 1290, .75 + (k % 3) * .1, C.pine, 9 + k); });
+  const run = tigerRun(t), ts = .85, tx = 520 + Math.sin(u * .7) * 20;
+  tiger(P, tx, 1420, ts, { ...run, jaw: .6 + .2 * Math.sin(t * 9) });
+  thief(P, tx - 50, 1420 - (192 + run.bob) * ts + 150 * .7, .7, { legF: -.35 + Math.sin(t * 14) * .15, legB: -.15, armF: -1.1, armB: -1.3, head: -.15 + .1 * Math.sin(t * 14), mouth: .8, lean: .3 });
+  snowfall(P, t, { n: 30, alpha: .85 * (1 - dk * .6) });
+  const e = eo(seg(t, ...T.titleEnd)); if (e > 0) paperTitle(P, '호랑이와 곶감', W / 2, lerp(-160, 330, e), 140);
+}
+// a big sheet of paper slides across from the right and covers the cut between two scenes
+function wipe(t, t0) {
+  const k = seg(t, t0 - .55, t0 + .55); if (k <= 0 || k >= 1) return;
+  const x = lerp(W + 60, -2.2 * W, k), R = mulberry(7), edgeL = [];
+  for (let y = -100; y <= H + 100; y += 160) edgeL.push([x + R() * 90, y]);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  layer(P, [...edgeL, [x + 2.4 * W, H + 100], [x + 2.4 * W, -100]], C.near, { raw: true, depth: 2.5, seed: 70 });
+  layer(P, [...edgeL.map(([a, b]) => [a + 160, b]), [x + 2.4 * W, H + 100], [x + 2.4 * W, -100]], C.far, { raw: true, depth: 1.5, seed: 71 });
+  g.restore();
+}
+
+const SCENES = [['hook', hook], ['window', windowScene], ['thief', thiefScene], ['flight', flight]];
+window.DUR = DUR;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const [, fn] = SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1];
+  g.save(); fn(t); g.restore();
+  T.wipes.forEach(w => wipe(t, w));
+  const sub = SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) paperSubtitle(P, LINES[sub.id].text, { who: LINES[sub.id].who });
+  finishPaper(P);
+};
+const TITLE = { text: '호랑이와 곶감', x0: 150, y0: 200, x1: 930, y1: 420 };
+window.TEXTS = t => [[0, T.title[1], T.wipes[0] - .55], [1, T.titleEnd[1], DUR]].filter(([, a, b]) => t >= a && t < b).map(([i]) => ({ id: `title@${i}`, ...TITLE }));
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: 0, type: 'wind', d: DUR },
+  { t: T.tigerIn[0], type: 'rustle' }, { t: T.title[0], type: 'rustle' }, { t: T.titleEnd[0], type: 'rustle' },
+  ...T.wipes.map(w => ({ t: w - .55, type: 'swipe' })),
+  { t: 4.6, type: 'growl' }, { t: 11.6, type: 'growl' },
+  { t: T.cry[0], type: 'cry', d: T.cry[1] - T.cry[0] }, { t: T.gotgam[1], type: 'hush' },
+  { t: T.tremble[0], type: 'shiver' }, { t: T.lightsOut[0], type: 'puff' },
+  { t: 26.4, type: 'creak' }, { t: 28.2, type: 'creak' }, { t: 30.4, type: 'creak' },
+  { t: T.jump[0], type: 'whoosh' }, { t: T.jump[1], type: 'thump' },
+  { t: T.bolt, type: 'gallop', d: 46 - T.bolt },
+];
+window.READY = true;
+</script></body></html>

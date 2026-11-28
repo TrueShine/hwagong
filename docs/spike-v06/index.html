@@ -1,0 +1,389 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 새 스타일 시안 (일회용 스파이크) — 같은 장면 「호랑이와 곶감」을 네 갈래로 그린다.
+// t 0..1 고분벽화, 1..2 목판화, 2..3 한지 오리기, 3..4 나전칠기. 1080x1920 세로.
+import { spline, strokePoly, ell } from '/core/brush.js';
+import { mulberry } from '/core/lib.js';
+const W = 1080, H = 1920;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Brush', 'url(/docs/spike-minhwa/fonts/brush.woff2)'), new FontFace('Batang', 'url(/docs/spike-minhwa/fonts/batang.woff2)')].map(f => f.load().then(x => document.fonts.add(x))));
+
+// ── 도형 도우미 ──
+const path = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
+function resample(pts, step = 12) {
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
+    for (let k = 0; k < n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+  }
+  return out;
+}
+const jit = (S, a, seed) => { const R = mulberry(seed); return S.map(([x, y]) => [x + (R() - .5) * a, y + (R() - .5) * a]); };
+const openS = (pts, n = 10) => spline(pts, false, n);
+const down = (pts, d) => pts.map(([x, y]) => [x, y + d]);
+function fillP(S, col, alpha = 1) { g.globalAlpha = alpha; g.fillStyle = col; g.fill(path(S)); g.globalAlpha = 1; }
+function line(S, col, w, closed = false, alpha = 1) { g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = w; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(path(S, closed)); g.globalAlpha = 1; }
+function brush(pts, w, col, seed = 1, opt = {}) { g.fillStyle = col; g.fill(path(strokePoly(openS(pts), w, { seed, ...opt }))); }
+function grain(R, n, cols, sz = 2) { for (let i = 0; i < n; i++) { g.fillStyle = cols[i % cols.length]; g.fillRect(R() * W, R() * H, sz, sz); } }
+function blobs(R, n, cols, alpha, r0, r1) {
+  for (let i = 0; i < n; i++) {
+    const r = r0 + R() * (r1 - r0), x = R() * W, y = R() * H;
+    fillP(spline(ell(x, y, r, r * (.5 + R() * .6), 9, R() * 3).map(([a, b]) => [a + (R() - .5) * r * .5, b + (R() - .5) * r * .5]), true, 6), cols[i % cols.length], alpha);
+  }
+}
+function vignette(col, inner = .4) {
+  const v = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * inner, W / 2, H / 2, Math.max(W, H) * .75);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, col); g.fillStyle = v; g.fillRect(0, 0, W, H);
+}
+
+// ── 장면: 달밤, 초가집 처마에 곶감, 집 앞에 웅크린 호랑이 (네 갈래 모두 같은 구도) ──
+const TX = P => P.map(([x, y]) => [x - 50, y]);
+const G = {
+  mtn: { s: true, pts: [[-60, 1090], [110, 910], [250, 990], [420, 830], [600, 970], [770, 880], [950, 1010], [1140, 910], [1140, 1380], [-60, 1380]] },
+  hill: { s: true, pts: [[-60, 1240], [150, 1120], [330, 1180], [520, 1160], [640, 1250], [640, 1380], [-60, 1380]] },
+  ground: { s: false, pts: [[-60, 1370], [1140, 1350], [1140, 1960], [-60, 1960]] },
+  roof: { s: true, pts: [[540, 1195], [610, 1080], [790, 1020], [960, 1060], [1065, 1175], [1040, 1210], [560, 1215]] },
+  wall: { s: false, pts: [[595, 1205], [1005, 1205], [1005, 1395], [595, 1395]] },
+  door: { s: false, pts: [[645, 1250], [745, 1250], [745, 1395], [645, 1395]] },
+  win: { s: false, pts: [[815, 1245], [945, 1245], [945, 1325], [815, 1325]] },
+  body: { s: true, pts: TX([[150, 1300], [230, 1250], [360, 1238], [450, 1258], [505, 1300], [492, 1362], [420, 1384], [300, 1388], [190, 1382], [140, 1350]]) },
+  belly: { s: true, pts: TX([[200, 1362], [320, 1352], [460, 1352], [482, 1372], [420, 1386], [300, 1390], [195, 1384]]) },
+  head: { s: true, pts: TX(ell(548, 1290, 72, 62, 12)) },
+  muzzle: { s: true, pts: TX(ell(592, 1312, 30, 22, 10)) },
+  earL: { s: true, pts: TX([[505, 1242], [515, 1196], [548, 1230]]) },
+  earR: { s: true, pts: TX([[566, 1230], [596, 1200], [606, 1246]]) },
+  legF1: { s: false, pts: TX([[455, 1345], [495, 1345], [505, 1425], [538, 1432], [540, 1450], [470, 1450], [460, 1400]]) },
+  legF2: { s: false, pts: TX([[405, 1350], [440, 1350], [448, 1422], [476, 1430], [478, 1448], [415, 1448], [408, 1400]]) },
+  legB1: { s: false, pts: TX([[175, 1345], [235, 1350], [245, 1424], [275, 1432], [276, 1450], [205, 1450], [185, 1400]]) },
+  legB2: { s: false, pts: TX([[230, 1350], [275, 1352], [285, 1420], [310, 1430], [312, 1448], [250, 1448], [238, 1400]]) },
+};
+const sh = k => G[k].s ? spline(G[k].pts, true, 8) : resample(G[k].pts);
+const TAIL = TX([[152, 1312], [92, 1282], [62, 1212], [82, 1150], [124, 1128]]);
+const tailPoly = () => strokePoly(openS(TAIL), 34, { t0: .05, t1: .5, seed: 3, min: .3, jit: .15 });
+const STRIPES = Array.from({ length: 7 }, (_, i) => { const x = 155 + i * 42; return [[x, 1250], [x + 16, 1292], [x + 4, 1336]]; });
+const HEADSTR = [[[490, 1238], [496, 1258]], [[508, 1236], [506, 1256]], [[525, 1244], [516, 1262]], [[455, 1300], [478, 1306]], [[455, 1318], [480, 1318]]];
+const EYE = [522, 1276], NOSE = [562, 1300];
+const GOTGAM = [962, 1025].flatMap(x => [0, 1, 2, 3].map(k => [x, 1234 + k * 40]));
+const ROOF_STRAW = Array.from({ length: 8 }, (_, i) => [[575 + i * 62, 1205], [640 + i * 50, 1120], [700 + i * 40, 1045]]);
+const RIDGE = G.mtn.pts.slice(0, 8), HRIDGE = G.hill.pts.slice(0, 5);
+
+// st: fill(S, role) · tail(S) · stripe(pts, w) · dot(p, r, role)
+function tiger(st) {
+  st.fill(sh('legB2'), 'legBack'); st.fill(sh('legF2'), 'legBack');
+  st.tail(tailPoly());
+  st.fill(sh('body'), 'body'); st.fill(sh('belly'), 'belly');
+  STRIPES.forEach(s => st.stripe(s, 15));
+  st.fill(sh('legB1'), 'body'); st.fill(sh('legF1'), 'body');
+  st.fill(sh('earL'), 'body'); st.fill(sh('earR'), 'body'); st.fill(sh('head'), 'body'); st.fill(sh('muzzle'), 'belly');
+  HEADSTR.forEach(s => st.stripe(s, 9));
+  st.dot(EYE, 10, 'eye'); st.dot(NOSE, 9, 'nose');
+}
+function title(fill, { edge, label, labelCol, font = 'Brush', shadow } = {}) {
+  g.save(); g.font = `132px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (shadow) { g.shadowColor = shadow; g.shadowBlur = 24; g.shadowOffsetY = 8; }
+  if (edge) { g.lineWidth = 16; g.strokeStyle = edge; g.strokeText('호랑이와 곶감', W / 2, 250); }
+  g.fillStyle = fill; g.fillText('호랑이와 곶감', W / 2, 250);
+  g.shadowColor = 'transparent'; g.font = '40px Batang'; g.fillStyle = labelCol; g.fillText(label, W / 2, 360); g.restore();
+}
+function sub({ box, edge, fg, who, shadow }) {
+  const y = 1490; g.save(); g.font = '46px Batang'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const a = '호랑이  ', b = '"곶감이 그렇게 무섭다고?"', wa = g.measureText(a).width, wb = g.measureText(b).width, x0 = 475 - (wa + wb) / 2;
+  if (box) {
+    if (shadow) { g.shadowColor = shadow; g.shadowBlur = 18; g.shadowOffsetY = 8; }
+    g.fillStyle = box; g.beginPath(); g.roundRect(x0 - 34, y - 44, wa + wb + 68, 88, 8); g.fill(); g.shadowColor = 'transparent';
+    if (edge) { g.lineWidth = 5; g.strokeStyle = edge; g.stroke(); }
+  }
+  g.fillStyle = who; g.fillText(a, x0, y); g.fillStyle = fg; g.fillText(b, x0 + wa, y); g.restore();
+}
+
+// ── A. 고분벽화: 회벽에 흙 안료, 띠 무늬 산, 벗겨진 칠과 금 ──
+function mural() {
+  const R = mulberry(11), red = '#8E3422', blk = '#2A1E16', och = '#B5872F', grn = '#5E7F6C';
+  g.fillStyle = '#D8C5A2'; g.fillRect(0, 0, W, H);
+  blobs(R, 80, ['#CDB894', '#E3D4B4', '#C7AE88'], .35, 60, 260);
+  fillP(ell(770, 600, 140, 140, 48), '#ECE1C6', .9); line(ell(770, 600, 140, 140, 48), red, 9, true, .85); line(ell(770, 600, 112, 112, 48), och, 4, true, .6);
+  fillP(sh('mtn'), och, .22);
+  [red, blk, och, grn].forEach((c, k) => line(openS(down(RIDGE, k * 28)), c, 13 - k * 2, false, .8));
+  fillP(sh('hill'), grn, .3); line(openS(HRIDGE), blk, 7, false, .8); line(openS(down(HRIDGE, 24)), red, 8, false, .7);
+  line(openS([[-60, 1372], [300, 1362], [600, 1378], [900, 1360], [1140, 1368]]), red, 10, false, .75);
+  const HC = { wall: '#E6D6B4', door: red, win: '#D9A63E', roof: och };
+  for (const k of ['wall', 'door', 'win', 'roof']) { const S = jit(sh(k), 2.5, k.length); fillP(S, HC[k], .85); line(S, blk, 4.5, true, .9); }
+  ROOF_STRAW.forEach(p => line(openS(p), blk, 2, false, .45));
+  for (const x of [962, 1025]) line([[x, 1205], [x, 1360]], blk, 2.5, false, .8);
+  GOTGAM.forEach(([x, y]) => { fillP(ell(x, y, 15, 17, 12), '#B4442A', .9); line(ell(x, y, 15, 17, 12), blk, 2.5, true, .8); });
+  const col = { body: '#C4923C', legBack: '#A97A30', belly: '#EADCBD' };
+  tiger({
+    fill: (S, role) => { fillP(S, col[role], .9); line(jit(S, 1.5, 3), blk, 4.5, true, .9); },
+    tail: S => { fillP(S, col.body, .9); line(S, blk, 4, true, .9); },
+    stripe: (p, w) => brush(p, w, blk, 5),
+    dot: (p, r, role) => { if (role === 'eye') { fillP(ell(p[0], p[1], r, r * .8, 12), '#F1E6C9'); fillP(ell(p[0] + 2, p[1], r * .45, r * .6, 10), blk); } else fillP(ell(p[0], p[1], r, r * .7, 10), blk); },
+  });
+  blobs(R, 55, ['#D8C5A2', '#DECDAB'], .78, 8, 55);   // 벗겨진 칠
+  for (let i = 0; i < 16; i++) { let x = R() * W, y = R() * H; const P = [[x, y]]; for (let k = 0; k < 9; k++) { x += (R() - .5) * 140; y += 30 + R() * 90; P.push([x, y]); } line(P, 'rgba(70,45,25,.55)', 1.6); }
+  grain(R, 16000, ['rgba(60,40,20,.14)', 'rgba(255,250,235,.14)']);
+  vignette('rgba(45,28,12,.6)');
+  title(red, { label: 'A · 고분벽화 — 회벽 위 흙 안료, 벗겨진 칠', labelCol: blk });
+  sub({ box: 'rgba(230,214,180,.78)', fg: blk, who: red });
+}
+
+// ── B. 목판화: 먹 판에 칼로 판 흰 선, 별색 주황 한 가지, 살짝 어긋난 판 ──
+function woodcut() {
+  const R = mulberry(23), ink = '#15110E', pap = '#EEE5CF', spot = '#DD5E26';
+  g.fillStyle = pap; g.fillRect(0, 0, W, H);
+  g.save(); g.beginPath(); g.rect(0, 0, W, 1372); g.clip();
+  g.fillStyle = ink; g.fillRect(0, 0, W, 1372);
+  for (let r = 175; r < 1150; r += 30) {
+    const n = Math.ceil(r / 18);
+    for (let k = 0; k < n; k++) {
+      if (R() < .35) continue;
+      const a0 = k / n * 6.283 + R() * .1, a1 = a0 + 6.283 / n * (.4 + R() * .45);
+      const P = Array.from({ length: 6 }, (_, i) => { const a = a0 + (a1 - a0) * i / 5; return [770 + Math.cos(a) * r, 600 + Math.sin(a) * r]; });
+      g.fillStyle = pap; g.fill(path(strokePoly(P, 5 + R() * 3, { seed: k + r, t0: .3, t1: .3, min: .1 })));
+    }
+  }
+  fillP(jit(ell(770, 600, 140, 140, 60), 3, 2), pap);
+  for (let i = 0; i < 5; i++) brush([[690 + i * 10, 510 + i * 22], [672 + i * 10, 600], [690 + i * 10, 690 - i * 22]], 7, ink, 40 + i);
+  fillP(jit(sh('mtn'), 4, 5), ink);
+  for (let k = 0; k < 4; k++) { g.fillStyle = pap; g.fill(path(strokePoly(openS(down(RIDGE, 12 + k * 34)), 8 - k * 1.5, { seed: k + 9, t0: .03, t1: .03, jit: .6, min: .5 }))); }
+  fillP(jit(sh('hill'), 4, 6), ink);
+  g.fillStyle = pap; g.fill(path(strokePoly(openS(down(HRIDGE, 10)), 6, { seed: 3, t0: .03, t1: .03, jit: .6, min: .5 })));
+  g.restore();
+  brush([[-60, 1374], [400, 1366], [800, 1378], [1140, 1364]], 12, ink, 2, { t0: .02, t1: .02, min: .6 });
+  for (let i = 0; i < 70; i++) { const x = R() * W, y = R() < .4 ? 1395 + R() * 40 : 1545 + R() * 360; brush([[x, y], [x + 20 + R() * 40, y + (R() - .5) * 6]], 4 + R() * 3, ink, i); }
+  const roof = jit(sh('roof'), 3, 7); fillP(roof, ink);
+  ROOF_STRAW.forEach((p, i) => brush(p, 5, pap, 60 + i, { jit: .5 }));
+  const wall = jit(sh('wall'), 3, 8); fillP(wall, pap); line(wall, ink, 9, true);
+  fillP(jit(sh('door'), 3, 9), ink);
+  const win = jit(sh('win'), 3, 10); fillP(win, spot); line(win, ink, 7, true); line([[880, 1247], [880, 1323]], ink, 4); line([[817, 1285], [943, 1285]], ink, 4);
+  for (const x of [962, 1025]) line([[x, 1205], [x, 1360]], ink, 3);
+  GOTGAM.forEach(([x, y], i) => { const S = jit(ell(x, y, 15, 17, 12), 2, i); g.save(); g.translate(5, 4); fillP(S, spot); g.restore(); line(S, ink, 4, true); });
+  tiger({
+    fill: (S, role) => {
+      const J = jit(S, 3, 12);
+      if (role === 'belly') { fillP(J, pap); line(J, ink, 6, true); return; }
+      g.save(); g.translate(7, 5); fillP(J, role === 'legBack' ? '#B8481C' : spot); g.restore(); line(J, ink, 9, true);
+    },
+    tail: S => { g.save(); g.translate(7, 5); fillP(S, spot); g.restore(); line(jit(S, 3, 4), ink, 8, true); },
+    stripe: (p, w) => brush(p, w * 1.4, ink, 7, { jit: .5 }),
+    dot: (p, r, role) => { if (role === 'eye') { fillP(ell(p[0], p[1], r + 3, r, 12), pap); fillP(ell(p[0] + 2, p[1], r * .5, r * .7, 10), ink); } else fillP(ell(p[0], p[1], r, r * .7, 10), ink); },
+  });
+  grain(R, 9000, ['rgba(238,229,207,.30)', 'rgba(21,17,14,.10)'], 2);
+  title(pap, { label: 'B · 목판화 — 칼로 판 흰 선, 별색 하나', labelCol: '#CFC3A6' });
+  sub({ box: pap, edge: ink, fg: ink, who: spot });
+}
+
+// ── C. 한지 오리기: 겹겹이 오린 색 한지, 뒤에서 비추는 달빛, 오려 낸 구멍 ──
+function papercut() {
+  const R = mulberry(37);
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#141B36'); bg.addColorStop(.6, '#2D2C55'); bg.addColorStop(1, '#1A1A33'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const gl = g.createRadialGradient(770, 600, 100, 770, 600, 760); gl.addColorStop(0, 'rgba(255,214,140,.55)'); gl.addColorStop(1, 'rgba(255,190,120,0)'); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++) fillP(ell(R() * W, R() * 1000, 1.5 + R() * 2.5, 1.5 + R() * 2.5, 8), '#FBE9C0', .4 + R() * .6);
+  const layer = (S, col, d = 10, blur = 22, rule) => { g.save(); g.shadowColor = 'rgba(5,5,15,.55)'; g.shadowBlur = blur; g.shadowOffsetY = d; g.shadowOffsetX = d * .4; g.fillStyle = col; rule ? g.fill(S, rule) : g.fill(path(S)); g.restore(); };
+  g.save(); g.shadowColor = '#FFD98A'; g.shadowBlur = 90; fillP(jit(ell(770, 600, 140, 140, 70), 2, 3), '#F6E7BE'); g.restore();
+  layer(jit(sh('mtn'), 2.5, 4), '#4B5A8E');
+  layer(jit(sh('hill'), 2.5, 5), '#33416F');
+  layer(jit(sh('ground'), 2.5, 6), '#222A4E');
+  g.save(); g.shadowColor = '#FFB54A'; g.shadowBlur = 60; fillP(sh('win'), '#FFC768'); g.restore();
+  layer(jit(sh('roof'), 2, 7), '#161B34');
+  const wp = new Path2D(); wp.addPath(path(jit(sh('wall'), 2, 8))); wp.addPath(path(sh('win'))); layer(wp, '#161B34', 10, 22, 'evenodd');
+  line([[880, 1245], [880, 1325]], '#161B34', 6); line([[815, 1285], [945, 1285]], '#161B34', 6);
+  for (let i = 0; i < 9; i++) { const x = 600 + i * 50; fillP([[x, 1196], [x + 12, 1176], [x + 24, 1196]], 'rgba(255,200,120,.55)'); }   // 처마 아래 오린 세모
+  for (const x of [962, 1025]) line([[x, 1205], [x, 1360]], '#161B34', 3);
+  GOTGAM.forEach(([x, y], i) => layer(jit(ell(x, y, 15, 17, 14), 1.5, i), '#E5782C', 4, 8));
+  const col = { body: '#E98A3B', legBack: '#C56E2C', belly: '#F4E3C1' };
+  tiger({
+    fill: (S, role) => layer(jit(S, 1.5, role.length), col[role], 8, 16),
+    tail: S => layer(S, col.body, 8, 16),
+    stripe: (p, w) => brush(p, w, '#1D2244', 8),
+    dot: (p, r, role) => { if (role === 'eye') { fillP(ell(p[0], p[1], r, r * .75, 12), '#FFD98A'); fillP(ell(p[0] + 2, p[1], r * .25, r * .7, 8), '#1D2244'); } else fillP(ell(p[0], p[1], r, r * .7, 10), '#1D2244'); },
+  });
+  for (let i = 0; i < 2600; i++) { const x = R() * W, y = R() * H, a = R() * 6.283, l = 6 + R() * 16; line([[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l]], 'rgba(255,240,210,.06)', 1); }
+  grain(R, 8000, ['rgba(255,240,210,.05)', 'rgba(0,0,0,.08)']);
+  title('#F6E7BE', { label: 'C · 한지 오리기 — 겹친 색 한지, 뒤에서 비추는 빛', labelCol: '#E8D8B0', shadow: 'rgba(0,0,0,.6)' });
+  sub({ box: '#F1E3C2', fg: '#1D2244', who: '#C9561E', shadow: 'rgba(0,0,0,.55)' });
+}
+
+// ── D. 나전칠기: 검은 옻칠 바탕에 무지갯빛 자개를 오려 박고, 금 테두리 ──
+function najeon() {
+  const R = mulberry(51), lac = '#0B0705';
+  const lg = g.createRadialGradient(300, 300, 50, 540, 960, 1300); lg.addColorStop(0, '#2B1A12'); lg.addColorStop(.5, '#120B08'); lg.addColorStop(1, '#060403'); g.fillStyle = lg; g.fillRect(0, 0, W, H);
+  const tex = document.createElement('canvas'); tex.width = W; tex.height = H; const t = tex.getContext('2d');
+  const hues = ['#EAF4F4', '#BCD8EC', '#D9C8EE', '#F3DCD3', '#C9EDDC', '#F1EFD0', '#A9CBE6', '#E8D2F2'];
+  t.fillStyle = '#DDE9EE'; t.fillRect(0, 0, W, H);
+  for (let i = 0; i < 260; i++) { const x = R() * W, y = R() * H, r = 30 + R() * 160, gr = t.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, hues[i % 8]); gr.addColorStop(1, 'rgba(255,255,255,0)'); t.globalAlpha = .7; t.fillStyle = gr; t.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 50; i++) { t.save(); t.translate(R() * W, R() * H); t.rotate(R() * 3.14); t.globalAlpha = .14; t.fillStyle = hues[i % 8]; t.fillRect(-W, -6, 2 * W, 4 + R() * 14); t.restore(); }
+  t.globalAlpha = 1; t.strokeStyle = 'rgba(20,12,8,.75)'; t.lineWidth = 1.3;
+  for (let i = 0; i < 1100; i++) { const x = R() * W, y = R() * H, a = R() * 6.283, l = 10 + R() * 34; t.beginPath(); t.moveTo(x, y); t.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); t.stroke(); }   // 자개 조각 사이 틈
+  const shell = g.createPattern(tex, 'no-repeat');
+  const inlay = (S, tint) => {
+    g.save(); g.fillStyle = shell; g.fill(path(S));
+    if (tint) { g.globalCompositeOperation = 'multiply'; g.fillStyle = tint; g.fill(path(S)); g.globalCompositeOperation = 'source-over'; }
+    g.strokeStyle = lac; g.lineWidth = 3; g.stroke(path(S)); g.restore();
+  };
+  const strip = (S, w, closed = false) => { g.save(); g.strokeStyle = shell; g.lineWidth = w; g.lineCap = 'butt'; g.lineJoin = 'miter'; g.stroke(path(S, closed)); g.restore(); };
+  inlay(ell(770, 600, 140, 140, 70)); [100, 60].forEach(r => line(ell(770, 600, r, r, 60), lac, 3, true));
+  [0, 1, 2].forEach(k => strip(openS(down(RIDGE, k * 22)), 9 - k * 2));
+  [0, 1].forEach(k => strip(openS(down(HRIDGE, k * 20)), 7 - k * 2));
+  strip(openS([[-60, 1372], [400, 1364], [800, 1376], [1140, 1362]]), 6);
+  for (let i = 0; i < 40; i++) { const x = R() * W, y = R() < .4 ? 1395 + R() * 40 : 1545 + R() * 340; strip([[x, y], [x + 18 + R() * 40, y]], 4); }   // 끊음질
+  inlay(sh('roof')); ROOF_STRAW.forEach(p => line(openS(p), lac, 3));
+  strip(sh('wall'), 6, true); strip(sh('door'), 5, true);
+  const wg = g.createLinearGradient(815, 1245, 945, 1325); wg.addColorStop(0, '#E8C76A'); wg.addColorStop(1, '#9C7430'); g.fillStyle = wg; g.fill(path(sh('win')));
+  line([[880, 1245], [880, 1325]], lac, 4); line([[815, 1285], [945, 1285]], lac, 4);
+  for (const x of [962, 1025]) line([[x, 1205], [x, 1360]], '#B8903F', 2.5);
+  GOTGAM.forEach(([x, y]) => inlay(ell(x, y, 15, 17, 14), '#E58A55'));
+  const tint = { body: '#F0D3A8', legBack: '#C9B79A', belly: null };
+  tiger({
+    fill: (S, role) => inlay(S, tint[role]),
+    tail: S => inlay(S, tint.body),
+    stripe: (p, w) => brush(p, w, lac, 9),
+    dot: (p, r, role) => { fillP(ell(p[0], p[1], r, r * .75, 12), role === 'eye' ? '#D8B25A' : lac); if (role === 'eye') fillP(ell(p[0] + 2, p[1], r * .3, r * .65, 8), lac); },
+  });
+  g.lineWidth = 36; g.strokeStyle = '#5A1A10'; g.strokeRect(18, 18, W - 36, H - 36);
+  g.lineWidth = 3; g.strokeStyle = '#B8903F'; g.strokeRect(44, 44, W - 88, H - 88);
+  const gs = g.createLinearGradient(0, 0, W, H * .6); gs.addColorStop(0, 'rgba(255,255,255,0)'); gs.addColorStop(.45, 'rgba(255,255,255,.07)'); gs.addColorStop(.5, 'rgba(255,255,255,0)'); g.fillStyle = gs; g.fillRect(0, 0, W, H);
+  title(shell, { edge: '#3A2212', label: 'D · 나전칠기 — 옻칠 바탕에 박은 자개', labelCol: '#D9B45A' });
+  sub({ fg: '#E9D9B0', who: '#D9B45A' });
+}
+
+const spiral = (cx, cy, r, turns = 1.6, n = 30, dir = 1) => Array.from({ length: n }, (_, i) => { const s = i / (n - 1), a = dir * s * turns * 6.283; return [cx + Math.cos(a) * r * (1 - s * .85), cy + Math.sin(a) * r * (1 - s * .85)]; });
+const rectP = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+
+// ── E. 청화백자: 흰 유약 위에 코발트 한 색, 번지는 선, 위아래 넝쿨 띠 ──
+function porcelain() {
+  const R = mulberry(61), co = '#1E3C8A', wash = '#5A7BC2';
+  const bg = g.createRadialGradient(380, 520, 80, 540, 960, 1300); bg.addColorStop(0, '#FBFCFA'); bg.addColorStop(1, '#E3E9E8'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const washF = (S, a) => { g.save(); g.filter = 'blur(3px)'; fillP(S, wash, a); g.restore(); };
+  const lineC = (S, w, closed = true) => { g.save(); g.filter = 'blur(.7px)'; line(S, co, w, closed, .95); g.restore(); };
+  for (const [y0, y1] of [[70, 150], [1600, 1680]]) {
+    lineC([[0, y0], [W, y0]], 5, false); lineC([[0, y1], [W, y1]], 5, false);
+    for (let x = 40, k = 0; x < W; x += 110, k++) { lineC(spiral(x, (y0 + y1) / 2, 30, 1.5, 30, k % 2 ? 1 : -1), 4, false); washF(ell(x + 55, (y0 + y1) / 2, 14, 9, 10), .6); }
+  }
+  washF(ell(770, 600, 140, 140, 60), .18); lineC(ell(770, 600, 140, 140, 60), 6);
+  washF(sh('mtn'), .32); lineC(openS(RIDGE), 5, false); lineC(openS(down(RIDGE, 40)), 2.5, false);
+  for (let i = 0; i < 90; i++) { const x = R() * W, y = 960 + R() * 380; brush([[x, y], [x + 6, y + 14]], 4, co, i); }
+  washF(sh('hill'), .5); lineC(openS(HRIDGE), 4, false);
+  lineC(openS([[-60, 1372], [400, 1366], [800, 1378], [1140, 1364]]), 4, false);
+  washF(sh('roof'), .42); lineC(sh('roof'), 4); ROOF_STRAW.forEach((p, i) => brush(p, 3, co, i));
+  washF(sh('wall'), .08); lineC(sh('wall'), 4); washF(sh('door'), .75); lineC(sh('door'), 3);
+  washF(sh('win'), .2); lineC(sh('win'), 3); lineC([[880, 1245], [880, 1325]], 3, false); lineC([[815, 1285], [945, 1285]], 3, false);
+  for (const x of [962, 1025]) lineC([[x, 1205], [x, 1360]], 2, false);
+  GOTGAM.forEach(([x, y]) => { washF(ell(x, y, 15, 17, 12), .6); lineC(ell(x, y, 15, 17, 12), 2.5); });
+  const a = { body: .42, legBack: .62, belly: 0 };
+  tiger({
+    fill: (S, role) => { g.fillStyle = '#F7F9F7'; g.fill(path(S)); if (a[role]) washF(S, a[role]); lineC(S, 4); },
+    tail: S => { washF(S, .42); lineC(S, 4); },
+    stripe: (p, w) => brush(p, w, co, 5),
+    dot: (p, r, role) => { if (role === 'eye') { lineC(ell(p[0], p[1], r, r * .75, 12), 2.5); fillP(ell(p[0] + 2, p[1], r * .4, r * .6, 10), co); } else fillP(ell(p[0], p[1], r, r * .7, 10), co); },
+  });
+  g.save(); g.filter = 'blur(40px)'; fillP(ell(300, 420, 180, 90, 20, -.5), '#FFFFFF', .55); g.restore();   // 유약 광택
+  grain(R, 5000, ['rgba(30,60,138,.06)']);
+  title(co, { label: 'E · 청화백자 — 흰 유약 위 코발트 한 색', labelCol: co });
+  sub({ box: 'rgba(251,252,250,.8)', edge: co, fg: co, who: co });
+}
+
+// ── F. 조각보: 모시 조각을 이어 붙인 바탕, 천 조각으로 오린 장면, 바늘땀 ──
+function jogakbo() {
+  const R = mulberry(71), cols = ['#E9DFC8', '#D7C29A', '#C8D6CF', '#E7C9C3', '#B9C7D9', '#DDD3A8', '#CFE0D2', '#F0E6D2'];
+  const rects = [], split = (x, y, w, h, d) => {
+    if (d > 5 || (w < 200 && h < 200) || (d > 2 && R() < .22)) { rects.push([x, y, w, h]); return; }
+    if (w > h) { const s = w * (.3 + R() * .4); split(x, y, s, h, d + 1); split(x + s, y, w - s, h, d + 1); }
+    else { const s = h * (.3 + R() * .4); split(x, y, w, s, d + 1); split(x, y + s, w, h - s, d + 1); }
+  };
+  split(0, 0, W, H, 0);
+  rects.forEach(([x, y, w, h], i) => { fillP(rectP(x, y, w, h), cols[(i * 5) % cols.length]); line(rectP(x + 5, y + 5, w - 10, h - 10), 'rgba(90,74,54,.35)', 1.5, true); line(rectP(x, y, w, h), 'rgba(90,74,54,.6)', 2.5, true); });
+  g.save(); g.globalCompositeOperation = 'multiply'; fillP(rectP(0, 0, W, 1372), '#3A4A7E', .75); g.restore();   // 밤하늘: 쪽물 들인 조각
+  for (let i = 0; i < 1400; i++) { const y = R() * H; line([[0, y], [W, y]], 'rgba(255,250,240,.035)', 1); }
+  const piece = (S, col) => {
+    g.save(); g.shadowColor = 'rgba(40,30,20,.35)'; g.shadowBlur = 6; g.shadowOffsetY = 3; fillP(S, col); g.restore();
+    g.save(); g.setLineDash([9, 7]); line(S, 'rgba(250,244,230,.85)', 2, true); g.restore(); line(S, 'rgba(60,45,30,.45)', 1.5, true);
+  };
+  piece(ell(770, 600, 140, 140, 60), '#F3E7C4'); piece(ell(770, 600, 70, 70, 40), '#EADBB0');
+  piece(sh('mtn'), '#5E7FA8'); piece(sh('hill'), '#4D6B8E');
+  piece(sh('roof'), '#C9A35E'); ROOF_STRAW.forEach(p => { g.save(); g.setLineDash([6, 6]); line(openS(p), '#8A6A32', 2); g.restore(); });
+  piece(sh('wall'), '#EFE6D0'); piece(sh('door'), '#7A4B3A'); piece(sh('win'), '#E9B74F');
+  line([[880, 1245], [880, 1325]], '#7A4B3A', 4); line([[815, 1285], [945, 1285]], '#7A4B3A', 4);
+  for (const x of [962, 1025]) line([[x, 1205], [x, 1360]], '#7A4B3A', 2);
+  GOTGAM.forEach(([x, y]) => piece(ell(x, y, 15, 17, 12), '#D9692E'));
+  const col = { body: '#E08A3E', legBack: '#B96A2C', belly: '#F3E7CC' };
+  tiger({
+    fill: (S, role) => piece(S, col[role]),
+    tail: S => piece(S, col.body),
+    stripe: (p, w) => brush(p, w, '#3B2E2A', 6, { t0: .1, t1: .1, min: .5 }),
+    dot: (p, r, role) => fillP(ell(p[0], p[1], r * (role === 'eye' ? .7 : 1), r * .7, 10), '#3B2E2A'),
+  });
+  title('#F6EEDC', { edge: '#3B2E2A', label: 'F · 조각보 — 이어 붙인 모시 조각과 바늘땀', labelCol: '#F0E6D2' });
+  g.save(); g.setLineDash([10, 7]); sub({ box: '#F3EAD6', edge: '#8A6A32', fg: '#3B2E2A', who: '#B5502A' }); g.restore();
+}
+
+// ── G. 자수: 비단 바탕에 공단수 실결, 금사로 두른 테두리, 매듭 별 ──
+function embroidery() {
+  const R = mulberry(81);
+  g.fillStyle = '#1C2438'; g.fillRect(0, 0, W, H);
+  const sg = g.createLinearGradient(0, 0, W, H); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.35, 'rgba(160,180,230,.10)'); sg.addColorStop(.6, 'rgba(255,255,255,0)'); g.fillStyle = sg; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 900; i++) { const x = R() * W * 1.6 - W * .3; line([[x, 0], [x + 600, H]], 'rgba(200,210,240,.025)', 1); }
+  const satin = (S, cols, ang, gap = 3.2) => {
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of S) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, d = Math.hypot(x1 - x0, y1 - y0) / 2 + 4;
+    g.save(); g.clip(path(S)); g.translate(cx, cy); g.rotate(ang);
+    for (let o = -d, k = 0; o < d; o += gap, k++) { g.strokeStyle = cols[k % cols.length]; g.globalAlpha = .85 + R() * .15; g.lineWidth = gap * .9; g.beginPath(); g.moveTo(-d, o + (R() - .5)); g.lineTo(d, o + (R() - .5)); g.stroke(); }
+    g.globalAlpha = 1; g.restore();
+    line(S, '#C9A44C', 3.5, true); g.save(); g.setLineDash([2, 6]); line(S, '#6E521C', 3.5, true); g.restore();
+  };
+  for (let i = 0; i < 40; i++) { const x = R() * W, y = R() * 900; fillP(ell(x, y, 4, 4, 8), '#E9DDB8'); fillP(ell(x - 1, y - 1, 1.5, 1.5, 6), '#FFFFFF'); }
+  satin(ell(770, 600, 140, 140, 60), ['#F2E8CF', '#E6D8B6', '#FBF4E2'], .3);
+  satin(sh('mtn'), ['#3C5A7A', '#47678C', '#33506E'], -.5);
+  satin(sh('hill'), ['#3F6B55', '#4B7A61', '#365E4A'], .4);
+  for (let i = 0; i < 60; i++) { const x = R() * W, y = R() < .4 ? 1395 + R() * 40 : 1545 + R() * 340; line([[x, y], [x + 20 + R() * 40, y + (R() - .5) * 4]], '#E8E4DA', 3, false, .8); }
+  satin(sh('roof'), ['#C9A060', '#B88F52', '#D8B272'], 1.2); satin(sh('wall'), ['#EDE3CC', '#E2D6BA'], 0); satin(sh('door'), ['#6E4630', '#5E3B28'], 1.57); satin(sh('win'), ['#F2C15A', '#E8B04A'], .2);
+  line([[880, 1245], [880, 1325]], '#6E4630', 4); line([[815, 1285], [945, 1285]], '#6E4630', 4);
+  for (const x of [962, 1025]) line([[x, 1205], [x, 1360]], '#C9A44C', 2);
+  GOTGAM.forEach(([x, y]) => satin(ell(x, y, 15, 17, 12), ['#E57A35', '#D46A2A'], .8, 2.5));
+  const col = { body: ['#E48A3A', '#D47A30', '#EE9A48'], legBack: ['#B96A2C', '#A85E26'], belly: ['#F1E5C8', '#E6D8B6'] };
+  tiger({
+    fill: (S, role) => satin(S, col[role], role === 'belly' ? 0 : .25),
+    tail: S => satin(S, col.body, 1.1),
+    stripe: (p, w) => brush(p, w, '#241A14', 6),
+    dot: (p, r, role) => { fillP(ell(p[0], p[1], r, r * .75, 12), role === 'eye' ? '#D8B25A' : '#241A14'); if (role === 'eye') fillP(ell(p[0] + 2, p[1], r * .3, r * .65, 8), '#241A14'); },
+  });
+  title('#E9CF84', { edge: '#3A2A12', label: 'G · 자수 — 비단 위 실결과 금사 테두리', labelCol: '#E9CF84' });
+  sub({ fg: '#F1E5C8', who: '#E9CF84' });
+}
+
+// ── H. 단청: 군청·뇌록·주홍 색 띠, 모든 면에 흰 분선과 먹선, 머리초 띠 ──
+function dancheong() {
+  const blue = '#22407A', grn = '#3F8E6E', red = '#B5362A', yel = '#E3B23C', wht = '#F4EFE2', blk = '#1A1A1A';
+  g.fillStyle = blue; g.fillRect(0, 0, W, H);
+  fillP(rectP(0, 1372, W, H), '#2C6A52');
+  const dc = (S, col) => { fillP(S, col); line(S, wht, 9, true); line(S, blk, 3, true); };
+  for (const [y0, h] of [[0, 130], [1600, 320]]) {
+    fillP(rectP(0, y0, W, h), red); line([[0, y0 + 6], [W, y0 + 6]], wht, 5); line([[0, y0 + h - 6], [W, y0 + h - 6]], wht, 5);
+    for (let x = 60; x < W + 60; x += 140) {
+      [[44, grn], [34, wht], [26, blue], [14, yel]].forEach(([r, c]) => { fillP(ell(x, y0 + 65, r, r, 30), c); line(ell(x, y0 + 65, r, r, 30), blk, 2, true); });
+      for (let k = 0; k < 3; k++) line([[x + 55 + k * 12, y0 + 25], [x + 70 + k * 12, y0 + 65], [x + 55 + k * 12, y0 + 105]], [grn, wht, yel][k], 6);
+    }
+  }
+  [[140, yel], [118, red], [92, grn], [66, wht], [40, blue], [18, yel]].forEach(([r, c]) => dc(ell(770, 600, r, r, 60), c));
+  for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283; dc(ell(770 + Math.cos(a) * 129, 600 + Math.sin(a) * 129, 9, 9, 10), red); }
+  dc(sh('mtn'), grn); line(openS(down(RIDGE, 34)), '#7DC2A0', 18); line(openS(down(RIDGE, 60)), wht, 5);
+  dc(sh('hill'), '#2F7A5C'); line(openS(down(HRIDGE, 28)), '#6FB290', 12);
+  dc(sh('roof'), '#C9893A'); ROOF_STRAW.forEach(p => line(openS(p), blk, 2.5)); dc(sh('wall'), '#E8DCC0'); dc(sh('door'), '#7E2A22'); dc(sh('win'), yel);
+  line([[880, 1245], [880, 1325]], blk, 4); line([[815, 1285], [945, 1285]], blk, 4);
+  for (const x of [962, 1025]) line([[x, 1205], [x, 1360]], wht, 2.5);
+  GOTGAM.forEach(([x, y]) => { fillP(ell(x, y, 15, 17, 12), '#D9652A'); line(ell(x, y, 15, 17, 12), wht, 5, true); line(ell(x, y, 15, 17, 12), blk, 2, true); });
+  const col = { body: '#E8933A', legBack: '#C27530', belly: wht };
+  tiger({
+    fill: (S, role) => dc(S, col[role]),
+    tail: S => dc(S, col.body),
+    stripe: (p, w) => brush(p, w, blk, 6),
+    dot: (p, r, role) => { if (role === 'eye') { fillP(ell(p[0], p[1], r, r * .75, 12), wht); line(ell(p[0], p[1], r, r * .75, 12), blk, 2, true); fillP(ell(p[0] + 2, p[1], r * .4, r * .6, 10), blk); } else fillP(ell(p[0], p[1], r, r * .7, 10), blk); },
+  });
+  title(wht, { edge: blk, label: 'H · 단청 — 색 띠와 흰 분선, 머리초 무늬', labelCol: yel });
+  sub({ box: wht, edge: red, fg: blk, who: red });
+}
+
+window.DUR = 8;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); [mural, woodcut, papercut, najeon, porcelain, jogakbo, embroidery, dancheong][Math.min(7, Math.floor(t))](); };
+window.READY = true;
+</script></body></html>
