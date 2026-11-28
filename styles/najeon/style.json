@@ -1,0 +1,32 @@
+{
+  "slug": "najeon",
+  "ko": "나전칠기",
+  "en": "Najeon Lacquer",
+  "version": "v0.8",
+  "group": "도자기·공예",
+  "look": "검은 옻칠 위에 박은 무지갯빛 자개, 끊음질과 금선, 붉은 옻칠 테두리",
+  "fits": "사랑·별·하늘 이야기, 명절과 기념일 인사, 고급스러운 홍보",
+  "demo": {
+    "title": "견우와 직녀",
+    "seconds": 56,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Nanum Myeongjo",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "lacquer": "#0B0705",
+    "red": "#5A1A10",
+    "gold": "#C9A04A",
+    "pale": "#E9D9B0",
+    "warm": "#F0D3A8",
+    "rose": "#F2C4CC",
+    "sky": "#C8D8F0",
+    "jade": "#BFE3D0",
+    "amber": "#E8B878",
+    "dusk": "#2B1A12"
+  }
+}

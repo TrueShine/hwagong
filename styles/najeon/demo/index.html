@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 견우와 직녀 — najeon demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { seg, ss, eo, eio, lerp, mulberry } from '/core/lib.js';
+import { lacquer, finishBox, shellSubtitle, shellTitle, wire, LACQUER, GOLD } from '/styles/najeon/shell.js';
+import { PALETTE as C, stars, milkyWay, cloud, rain, person, ox, loom, bird, bridge } from '/styles/najeon/motifs.js';
+import { DUR, SEC, SAY, T } from './timeline.js';
+
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const LANG = new URLSearchParams(location.search).get('lang');   // a dubbed version (?lang=ja): its subtitles, font and voice lengths
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)', { weight: '800' }), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await (await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json')).json();
+const P = createPainter(g, { W, H, paper: C.pale, ink: C.lacquer, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' });
+
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, DURS[id] + .6), next - .05) }; });
+const speaking = (ids, t) => SAY.some(([id, t0]) => ids.includes(id) && t >= t0 && t <= t0 + DURS[id]);
+const mouth = t => .2 + .6 * Math.abs(Math.sin(t * 10));
+const sh = t => Math.sin(t * .4) * 40;   // the light moving slowly over the lid: the shell's colours drift
+const cam = (s, cx, cy) => g.setTransform(s, 0, 0, s, W / 2 - cx * s, H / 2 - cy * s);
+
+function sky(t, o = {}) { lacquer(P); stars(P, { t }); milkyWay(P, { t, ...o }); }
+function open(t) {
+  sky(t);
+  const work = t > SAY[1][1], step = work ? Math.sin(t * 4) : 0;
+  ox(P, 250 + (work ? (t - 4.6) * 14 : 0), 1150, .7, { step, head: work ? Math.sin(t * 2) * .08 : 0, shift: sh(t) });
+  person(P, 200 + (work ? (t - 4.6) * 14 : 0), 1340, 1.1, { armF: -.5, step, mouth: 0 }, { kind: 'gyeonu', shift: sh(t) });
+  loom(P, 820, 760, .8, { shuttle: work ? .5 + .5 * Math.sin(t * 3) : .5, shift: sh(t) });
+  person(P, 870, 960, 1.0, { armF: work ? -.6 + .2 * Math.sin(t * 3) : -.6, head: .1 }, { kind: 'jiknyeo', look: -1, shift: sh(t) });
+  const a = eo(seg(t, ...T.title));
+  if (a > 0) { g.save(); g.globalAlpha = a; shellTitle(P, '견우와 직녀', W / 2, 260, 130, { shift: sh(t) }); g.restore(); }
+}
+function love(t) {
+  const z = lerp(1, 1.12, ss(seg(t, ...SEC.love)));
+  cam(z, 540, 960); sky(t, { y0: 1500, y1: 500 });
+  ox(P, 160 - (t - 8) * 18, 1300, .6, { step: Math.sin(t * 3), head: .15, look: -1, shift: sh(t) });   // the ox wanders off
+  loom(P, 900, 820, .7, { shuttle: .1, shift: sh(t) });   // the loom stands still
+  const sway = Math.sin(t * 1.6) * .05;
+  person(P, 470, 1240, 1.25, { armF: -1.25, head: .12 + sway, lean: sway }, { kind: 'gyeonu', shift: sh(t) });
+  person(P, 640, 1240, 1.15, { armF: -1.25, head: .12 - sway, lean: -sway }, { kind: 'jiknyeo', look: -1, shift: sh(t) });
+}
+function anger(t) {
+  if (t < T.apart[0]) {
+    lacquer(P); stars(P, { seed: 9, t });
+    const flash = Math.max(0, 1 - (t - T.thunder) / .5);
+    if (t > T.thunder && flash > 0) { g.save(); g.globalAlpha = flash * .5; g.fillStyle = GOLD; g.fillRect(0, 0, W, H); g.restore(); wire(P, [[700, 200], [640, 360], [720, 400], [620, 620]], 8 * flash + 2, { smooth: false }); }
+    cloud(P, 210, 560, 1.1, { shift: sh(t) }); cloud(P, 860, 420, .9, { shift: sh(t) });
+    cloud(P, 540, 1040, 2.4, { tint: C.pale, shift: sh(t) });
+    const talk = speaking(['s1'], t);
+    person(P, 540, 1000, 1.55, { armF: talk ? -1.9 : -.4, armB: -.4, mouth: talk ? mouth(t) : .1, head: -.05 }, { kind: 'king', shift: sh(t) });
+    return;
+  }
+  sky(t, { width: lerp(220, 360, ss(seg(t, ...T.apart))) });   // the river widens between them
+  const k = eio(seg(t, ...T.apart));
+  person(P, lerp(470, 200, k), lerp(1240, 1400, k), lerp(1.2, .95, k), { armF: -1.4 * (1 - k) - .3, head: .15 }, { kind: 'gyeonu', shift: sh(t) });
+  person(P, lerp(640, 860, k), lerp(1240, 760, k), lerp(1.1, .85, k), { armF: -1.4 * (1 - k) - .3, head: .15 }, { kind: 'jiknyeo', look: -1, shift: sh(t) });
+}
+function tears(t) {
+  sky(t, { width: 360 });
+  const weep = Math.sin(t * 5) * .04;
+  person(P, 200, 1400, .95, { armF: -2.2, armB: -2.0, head: .35 + weep }, { kind: 'gyeonu', shift: sh(t) });
+  person(P, 860, 760, .85, { armF: -2.2, armB: -2.0, head: .35 - weep }, { kind: 'jiknyeo', look: -1, shift: sh(t) });
+  const r = seg(t, T.rain[0], T.rain[0] + 1.5);
+  if (r > 0) rain(P, t, { alpha: r });
+  const b = seg(t, T.birds[0], T.birds[1]);
+  if (b > 0) for (let i = 0; i < 12; i++) { const R = mulberry(300 + i), x = R() * W, y = H + 100 - (b * (1.2 + R() * .6)) * (H + 200) + R() * 300; bird(P, x, y, .5 + R() * .2, { wing: Math.sin(t * 14 + i), kind: i % 3 ? 'magpie' : 'crow', look: R() < .5 ? 1 : -1, shift: sh(t) }); }
+  if (t > T.magpie[0] && t < T.magpie[1]) bird(P, 560, 900, 2.4, { wing: Math.sin(t * 9) * .5, look: -1, shift: sh(t) });
+}
+function meet(t) {
+  lacquer(P); stars(P, { seed: 11, t }); milkyWay(P, { x0: -100, y0: 940, x1: 1180, y1: 800, width: 260, t });
+  bridge(P, seg(t, ...T.bridge), { x0: 60, x1: 1020, y: 1300, rise: 300, n: 18, t, shift: sh(t) });
+  const k = eo(seg(t, ...T.walk)), arch = u => 1300 - Math.sin(Math.PI * u) * 300 + 10;
+  const ug = lerp(.12, .44, k), uj = lerp(.88, .58, k), xg = 60 + 960 * ug, xj = 60 + 960 * uj;
+  person(P, xg, arch(ug), .95, { armF: k > .95 ? -1.3 : -.4, head: .1, mouth: speaking(['g1'], t) ? mouth(t) : 0, step: k < 1 ? Math.sin(t * 6) : 0 }, { kind: 'gyeonu', shift: sh(t) });
+  person(P, xj, arch(uj), .9, { armF: k > .95 ? -1.3 : -.4, head: .1, mouth: speaking(['j1'], t) ? mouth(t) : 0 }, { kind: 'jiknyeo', look: -1, shift: sh(t) });
+  const j = seg(t, T.joy[0], T.joy[0] + 1.2); if (j > 0) rain(P, t, { alpha: j * .7, n: 40, seed: 44 });
+  const a = eo(seg(t, T.titleEnd, T.titleEnd + 1)); if (a > 0) { g.save(); g.globalAlpha = a; shellTitle(P, '칠월 칠석', W / 2, 300, 120, { shift: sh(t) }); g.restore(); }
+}
+
+const SCENES = [['open', open], ['love', love], ['anger', anger], ['tears', tears], ['meet', meet]];
+const scene = t => { const [, fn] = SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1]; g.save(); fn(t); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); };
+// a coat of lacquer sweeps across on a slant; behind it the next scene is already inlaid
+function sweep(t, t0) {
+  const c = lerp(-.4 * H, W + .9 * H, (t - (t0 - .45)) / .9), band = 120;
+  scene(Math.max(t, t0));
+  g.save(); g.beginPath(); g.moveTo(c, 0); g.lineTo(W + H, 0); g.lineTo(W + H, H); g.lineTo(c - .5 * H, H); g.closePath(); g.clip(); scene(Math.min(t, t0 - .01)); g.restore();
+  g.save(); const gr = g.createLinearGradient(c - band, 0, c + band, 0);
+  gr.addColorStop(0, 'rgba(11,7,5,0)'); gr.addColorStop(.35, LACQUER); gr.addColorStop(.62, '#3A2418'); gr.addColorStop(.7, 'rgba(255,240,210,.35)'); gr.addColorStop(.78, LACQUER); gr.addColorStop(1, 'rgba(11,7,5,0)');
+  g.fillStyle = gr; g.beginPath(); g.moveTo(c - band, 0); g.lineTo(c + band, 0); g.lineTo(c + band - .5 * H, H); g.lineTo(c - band - .5 * H, H); g.closePath(); g.fill(); g.restore();
+}
+window.DUR = DUR;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const s = T.sweeps.find(w => t >= w - .45 && t < w + .45);
+  if (s !== undefined) sweep(t, s); else scene(t);
+  const sub = SUBS.find(x => t >= x.t0 && x.t1 > t);
+  if (sub) shellSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+  finishBox(P, t);
+};
+const WORDS = [['견우와 직녀', T.title[1], SEC.open[1] - .45, [190, 180, 890, 340]], ['칠월 칠석', T.titleEnd + 1, DUR, [250, 230, 830, 370]]];
+window.TEXTS = t => WORDS.map((w, i) => [w, i]).filter(([[, a, b]]) => t >= a && t < b).map(([[text, , , [x0, y0, x1, y1]], i]) => ({ id: `${text}@${i}`, text, x0, y0, x1, y1 }));
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: T.title[0], type: 'glint' }, { t: T.titleEnd, type: 'glint' },
+  ...T.sweeps.map(w => ({ t: w - .45, type: 'sweep' })),
+  { t: 4.6, type: 'loom', d: 3.4 }, { t: T.thunder, type: 'thunder' }, { t: T.apart[0], type: 'apart' },
+  { t: T.rain[0], type: 'rain', d: T.rain[1] - T.rain[0] }, { t: T.birds[0], type: 'wings', d: 4.2 }, { t: T.bridge[0], type: 'wings', d: 4.0 },
+  { t: T.bridge[1], type: 'glint' }, { t: T.joy[0], type: 'rain', d: DUR - T.joy[0] },
+];
+window.READY = true;
+</script></body></html>

@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head><body>
+<script type="module">
+// shell.js checks inside a real page: a failed expectation throws, which makes still.mjs exit 1.
+import { createPainter } from '/core/brush.js';
+import { inlay, strip, wire, engrave, shellSubtitle, shellTitle, lacquer, finishBox } from '/styles/najeon/shell.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)', { weight: '800' }), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, titleFont: 'Title', bodyFont: 'Batang' });
+const DEMO = await (await fetch('/styles/najeon/demo/lines.json')).json(), LANGS = ['en', 'ja', 'zh', 'th', 'vi', 'es', 'fr', 'de'];
+await Promise.all(LANGS.map(k => new FontFace(`Sub_${k}`, `url(/styles/najeon/demo/fonts/sub-${k}.woff2)`, { weight: '700' }).load().then(x => document.fonts.add(x))));   // measure with the dub's own fonts
+const throws = (fn, msg) => { try { fn(); } catch (e) { if (!String(e.message).includes(msg)) throw new Error(`expected "${msg}", got "${e.message}"`); return; } throw new Error(`expected a throw: ${msg}`); };
+const box = [[40, 40], [260, 40], [260, 260], [40, 260]];
+const grab = fn => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 320, 320); fn(); const d = g.getImageData(0, 0, 320, 320).data; g.restore(); return d; };
+window.DUR = 1;
+window.render = () => {
+  lacquer(P);
+  // the same shift draws the same shell; another shift moves the colours
+  const a = grab(() => inlay(P, box, { raw: true, shift: 10 })), b = grab(() => inlay(P, box, { raw: true, shift: 10 })), c = grab(() => inlay(P, box, { raw: true, shift: 30 }));
+  if (a.join() !== b.join()) throw new Error('inlay is not stable for one shift'); if (a.join() === c.join()) throw new Error('shift does not move the shell colours');
+  // a tint is multiplied in: the piece gets darker, never lighter
+  { const plain = grab(() => inlay(P, box, { raw: true, rim: 0 })), tinted = grab(() => inlay(P, box, { raw: true, rim: 0, tint: '#E8B878' })), i = (150 * 320 + 150) * 4;
+    if (!(tinted[i] <= plain[i] && tinted[i + 2] < plain[i + 2])) throw new Error('tint is not multiplied in'); }
+  // nothing leaks: dash, composite, alpha, transform
+  g.save(); g.setLineDash([4, 4]); inlay(P, box, { raw: true, tint: '#F2C4CC' }); strip(P, [[0, 0], [100, 100]], 6); wire(P, [[0, 0], [90, 20]]); engrave(P, [[0, 0], [50, 50]]);
+  const st = [g.getLineDash().join(), g.globalCompositeOperation, g.globalAlpha]; g.restore();
+  if (st[0] !== '4,4' || st[1] !== 'source-over' || st[2] !== 1) throw new Error(`state leaked: ${st}`);
+  // subtitles: the same rules as brush.js
+  throws(() => shellSubtitle(P, '하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열 열하나 열둘 열셋 열넷 열다섯 열여섯'), 'more than 2 lines');
+  if (H >= W) throws(() => shellSubtitle(P, '칠월 칠석', { y: H - 100 }), 'outside safe area');
+  const sb = shellSubtitle(P, '게으른 것들! 은하수 건너 따로 살아라!', { who: '옥황상제' });
+  if (H >= W) { const s = P.safeBox(); if (sb.y1 > s.y1 || sb.x1 > s.x1) throw new Error('default subtitle not in safe box'); }
+  if (!(sb.textX1 <= sb.x1)) throw new Error('subtitle text runs past its plaque');
+  { const b2 = shellSubtitle(P, 'So every year, on the seventh night of the seventh month, they meet on the bridge of crows and magpies.');
+    if (!(b2.lines >= 2 && b2.lines <= 3)) throw new Error(`a long translation should wrap to 2-3 lines, got ${b2.lines}`); }
+  throws(() => shellSubtitle(P, 'So every year, on the seventh night of the seventh month, they meet on the bridge of crows and magpies, and the rain that falls that night is their tears of joy. '.repeat(2)), 'more than 3 lines');
+  if (H >= W) throws(() => shellSubtitle(P, '가나다라마바사아자차카타파하가나다라마', { who: '아주아주아주아주아주아주아주 긴 이름' }), 'too wide');
+  // every translated line of the demo fits as a subtitle (a line that wraps to four lines stops the dubbed render)
+  for (const k of LANGS) { const f = P.bodyFont; P.bodyFont = `Sub_${k}`;
+    try { for (const l of DEMO) { try { shellSubtitle(P, l[k]); } catch (e) { throw new Error(`demo line ${l.id} (${k}) does not fit: ${e.message}`); } } } finally { P.bodyFont = f; } }
+  shellTitle(P, '견우와 직녀', W / 2, 200, 100);
+  { const t = g.getTransform(); if (!t.isIdentity) throw new Error('subtitle or title left a transform'); }
+  for (const t of [0, 24, 40]) finishBox(P, t);   // the glint never throws (colour stops stay in 0..1)
+};
+window.READY = true;
+</script></body></html>

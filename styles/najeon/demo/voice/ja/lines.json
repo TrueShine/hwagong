@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "天の川のほとりに、彦星と織姫が住んでいました。", "voice": "ja-JP-NanamiNeural", "rate": "+13%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "彦星は牛を追い、織姫は機を織っていました。", "voice": "ja-JP-NanamiNeural", "rate": "+7%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "ふたりは恋に落ち、仕事をすっかり忘れてしまいました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "怠け者どもめ！天の川をへだてて別れて暮らせ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n4", "text": "天の川をはさんで、ふたりは毎日泣きました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "涙が雨になって地上をぬらすと、カラスとカササギが空へ舞い上がりました。", "voice": "ja-JP-NanamiNeural", "rate": "+21%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "わたしたちが橋をかけてあげる！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+20Hz"},
+ {"id": "j1", "text": "彦星さま、会いたかった！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "g1", "text": "織姫、わたしも会いたかった！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "n6", "text": "それで毎年七夕の夜、ふたりはカササギの橋で会うのだそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+13%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "七夕に降る雨は、ふたりのうれし涙なのだそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

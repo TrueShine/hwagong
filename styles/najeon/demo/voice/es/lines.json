@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "Junto a la Vía Láctea vivían el pastor Gyeonu y la tejedora Jiknyeo.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Gyeonu cuidaba su buey y Jiknyeo tejía su tela.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Se enamoraron y se olvidaron por completo de su trabajo.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "¡Holgazanes! ¡Vivid separados, a cada lado de la Vía Láctea!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n4", "text": "Con la Vía Láctea entre ellos, lloraban cada día.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Sus lágrimas cayeron como lluvia, y los cuervos y las urracas volaron al cielo.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "¡Nosotros os haremos un puente!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+20Hz"},
+ {"id": "j1", "text": "¡Gyeonu, cuánto te he echado de menos!", "voice": "es-ES-ElviraNeural", "rate": "+14%", "pitch": "+6Hz"},
+ {"id": "g1", "text": "¡Jiknyeo, yo también te he echado de menos!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "n6", "text": "Cada séptima noche del séptimo mes, se ven en el puente de pájaros.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Y la lluvia que cae esa noche son sus lágrimas de alegría.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

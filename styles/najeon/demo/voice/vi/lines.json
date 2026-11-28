@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "Bên bờ sông Ngân có chàng Ngưu Lang và nàng Chức Nữ.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Ngưu Lang chăn bò, còn Chức Nữ dệt vải.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Hai người yêu nhau say đắm, quên sạch cả công việc.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Đồ lười biếng! Hãy sống cách nhau hai bờ sông Ngân!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n4", "text": "Cách nhau dòng sông Ngân, ngày nào hai người cũng khóc.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Nước mắt hóa mưa rơi xuống trần gian, quạ và chim khách bay vút lên trời.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "Chúng tôi sẽ bắc cầu cho hai người!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+20Hz"},
+ {"id": "j1", "text": "Ngưu Lang ơi, thiếp nhớ chàng lắm!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "g1", "text": "Chức Nữ, ta cũng nhớ nàng!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "n6", "text": "Vì thế, cứ mỗi năm đêm mùng bảy tháng bảy, hai người lại gặp nhau trên cầu Ô Thước.", "voice": "vi-VN-HoaiMyNeural", "rate": "+11%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Mưa rơi đêm mùng bảy tháng bảy chính là nước mắt hạnh phúc của hai người.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "银河边上住着牛郎和织女。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "牛郎放牛，织女织布。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "两人坠入爱河，把活儿全忘了。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "懒惰的家伙！隔着银河分开过吧！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n4", "text": "隔着银河，两人天天哭泣。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "泪水化作雨落到人间，乌鸦和喜鹊便飞上了天。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "我们来给你们搭桥！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+20Hz"},
+ {"id": "j1", "text": "牛郎，我好想你！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "g1", "text": "织女，我也好想你！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "n6", "text": "于是每年七夕，两人就在鹊桥上相会。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "七夕那天落下的雨，就是他们喜悦的泪水。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

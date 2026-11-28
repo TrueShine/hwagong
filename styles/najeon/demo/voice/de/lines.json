@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "An der Milchstraße lebten Hirte Gyeonu und Weberin Jiknyeo.", "voice": "de-DE-TanjaNeural", "rate": "+20%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Gyeonu hütete seinen Ochsen, und Jiknyeo webte ihr Tuch.", "voice": "de-DE-TanjaNeural", "rate": "+13%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Die beiden verliebten sich und vergaßen ihre ganze Arbeit.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Ihr Faulpelze! Lebt getrennt, jeder auf einer Seite der Milchstraße!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n4", "text": "Mit der Milchstraße zwischen sich weinten sie jeden Tag.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Ihre Tränen fielen als Regen, und Raben und Elstern flogen in den Himmel.", "voice": "de-DE-TanjaNeural", "rate": "+17%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "Wir bauen euch eine Brücke!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+20Hz"},
+ {"id": "j1", "text": "Gyeonu, ich habe dich so vermisst!", "voice": "de-DE-TanjaNeural", "rate": "+21%", "pitch": "+6Hz"},
+ {"id": "g1", "text": "Jiknyeo, ich habe dich auch vermisst!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "n6", "text": "Jedes Jahr in der siebten Nacht des siebten Monats treffen sie sich auf der Vogelbrücke.", "voice": "de-DE-TanjaNeural", "rate": "+11%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Und der Regen in dieser Nacht sind ihre Freudentränen.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "By the Milky Way lived Gyeonu the herdsman and Jiknyeo the weaver.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Gyeonu tended his ox, and Jiknyeo wove her cloth.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "They fell in love and forgot all about their work.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "You idle pair! Live apart, across the Milky Way!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n4", "text": "With the Milky Way between them, they wept every day.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Their tears fell as rain, so the crows and magpies flew up into the sky.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "We’ll make you a bridge!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+20Hz"},
+ {"id": "j1", "text": "Gyeonu, I missed you so!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "g1", "text": "Jiknyeo, I missed you too!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "n6", "text": "Now, every seventh night of the seventh month, they meet on the bridge of birds.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "And the rain that falls that night is their tears of joy.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

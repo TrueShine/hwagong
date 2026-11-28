@@ -29,6 +29,11 @@ class Flicker(unittest.TestCase):
         a, b = two_frames(os.path.join(ROOT, 'styles', 'panhwa', 'frames'), .5)
         self.assertLess(np.abs(a - b).mean(), .05, 'the print changes between frames of a still picture')
 
+    def test_najeon_lid_holds_still(self):
+        # the shell, its cracks and the glint depend on t only: two frames of a still lid are the same
+        a, b = two_frames(os.path.join(ROOT, 'styles', 'najeon', 'frames'), .5)
+        self.assertLess(np.abs(a - b).mean(), .05, 'the lid changes between frames of a still picture')
+
 
 if __name__ == '__main__':
     unittest.main()

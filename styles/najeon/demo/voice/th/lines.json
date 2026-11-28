@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "ริมทางช้างเผือกมีคย็อนอูคนเลี้ยงวัวกับจิกนยอสาวทอผ้าอาศัยอยู่", "voice": "en-US-AvaMultilingualNeural", "rate": "+22%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "คย็อนอูต้อนวัว ส่วนจิกนยอก็ทอผ้า", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "ทั้งสองตกหลุมรักกันจนลืมงานไปหมด", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "พวกขี้เกียจ! จงแยกกันอยู่คนละฝั่งทางช้างเผือก!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n4", "text": "ทั้งสองร้องไห้ทุกวันโดยมีทางช้างเผือกกั้นกลาง", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "น้ำตากลายเป็นฝนตกลงมา อีกาและนกกางเขนจึงบินขึ้นไปบนฟ้า", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "พวกเราจะสร้างสะพานให้เอง!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+20Hz"},
+ {"id": "j1", "text": "คย็อนอู ข้าคิดถึงท่านเหลือเกิน!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "g1", "text": "จิกนยอ ข้าก็คิดถึงเจ้า!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "n6", "text": "ทุกปีในคืนวันที่เจ็ดเดือนเจ็ด ทั้งสองจึงได้พบกันบนสะพานอีกาและนกกางเขน", "voice": "en-US-AvaMultilingualNeural", "rate": "+19%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "ฝนที่ตกในคืนนั้นคือน้ำตาแห่งความสุขของทั้งสอง", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

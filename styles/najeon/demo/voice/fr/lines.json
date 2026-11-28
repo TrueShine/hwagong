@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "Au bord de la Voie lactée vivaient le bouvier Gyeonu et la tisserande Jiknyeo.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Gyeonu menait son bœuf, et Jiknyeo tissait sa toile.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Ils tombèrent amoureux et oublièrent tout leur travail.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Paresseux ! Vivez séparés, de part et d’autre de la Voie lactée !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n4", "text": "La Voie lactée entre eux, ils pleuraient chaque jour.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Leurs larmes tombèrent en pluie, et corbeaux et pies s’envolèrent vers le ciel.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "Nous allons vous faire un pont !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+20Hz"},
+ {"id": "j1", "text": "Gyeonu, tu m’as tant manqué !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "g1", "text": "Jiknyeo, toi aussi tu m’as manqué !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "n6", "text": "Chaque année, la septième nuit du septième mois, ils se retrouvent sur le pont des oiseaux.", "voice": "fr-FR-DeniseNeural", "rate": "+4%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Et la pluie qui tombe cette nuit-là, ce sont leurs larmes de joie.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
+]
