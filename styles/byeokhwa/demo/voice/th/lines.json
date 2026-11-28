@@ -1,0 +1,12 @@
+[
+ {"id": "n1", "text": "จูมงผู้เกิดจากไข่ เป็นนักยิงธนูฝีมือเยี่ยม", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "j1", "text": "ยิงร้อยครั้ง ก็ถูกเป้าร้อยครั้ง!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n2", "text": "เหล่าเจ้าชายแห่งพูยออิจฉาจูมง", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "p1", "text": "จับจูมงไว้!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "จูมงขี่ม้าหนีลงไปทางใต้", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "j2", "text": "แม่น้ำขวางทางไว้แล้ว!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "j3", "text": "ข้าคือบุตรแห่งสวรรค์! จงสร้างสะพานให้ข้า!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "แล้วปลากับเต่าก็ลอยขึ้นมาเรียงเป็นสะพาน", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "พอจูมงข้ามไปได้ สะพานก็แตกกระจาย ทหารจึงข้ามตามไปไม่ได้", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "จูมงตั้งอาณาจักรขึ้นที่ชลบน นั่นคืออาณาจักรโคกูรยอ", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

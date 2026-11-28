@@ -1,0 +1,12 @@
+[
+ {"id": "n1", "text": "从蛋里出生的朱蒙，箭术非常高超。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "j1", "text": "射一百次，就中一百次！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n2", "text": "夫余的王子们都嫉妒朱蒙。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "p1", "text": "抓住朱蒙！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "朱蒙骑上马向南逃去。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "j2", "text": "大河挡住了去路！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "j3", "text": "我是天之子！给我搭桥！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "于是鱼和鳖浮上水面，搭成了一座桥。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "朱蒙一过河，桥就散了，追兵过不去了。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "朱蒙在卒本建立了国家，那就是高句丽。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

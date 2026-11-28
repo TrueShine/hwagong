@@ -40,6 +40,11 @@ class Flicker(unittest.TestCase):
         a, b = (one_frame(os.path.join(ROOT, 'styles', 'najeon', 'demo'), 20.0) for _ in range(2))
         self.assertLess(np.abs(a - b).mean(), .05, 'the same moment draws differently')
 
+    def test_byeokhwa_same_moment_draws_the_same(self):
+        # flakes, cracks and pigment blotches are seeded and the torch moves only with t: one moment drawn twice is the same
+        a, b = (one_frame(os.path.join(ROOT, 'styles', 'byeokhwa', 'demo'), 22.0) for _ in range(2))
+        self.assertLess(np.abs(a - b).mean(), .05, 'the same moment draws differently')
+
 
 if __name__ == '__main__':
     unittest.main()

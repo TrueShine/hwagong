@@ -1,0 +1,12 @@
+[
+ {"id": "n1", "text": "Jumong, que nació de un huevo, era un arquero extraordinario.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "j1", "text": "¡Cien flechas, cien aciertos!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n2", "text": "Los príncipes de Buyeo le tenían envidia.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "p1", "text": "¡Atrapad a Jumong!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "Jumong huyó al sur a caballo.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "j2", "text": "¡Un río nos cierra el paso!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "j3", "text": "¡Soy el hijo del Cielo! ¡Hacedme un puente!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "Entonces peces y tortugas subieron y formaron un puente.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "En cuanto cruzó, el puente se deshizo y los soldados no pudieron seguirlo.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Jumong fundó un reino en Jolbon: Goguryeo.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

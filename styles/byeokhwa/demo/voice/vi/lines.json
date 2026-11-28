@@ -1,0 +1,12 @@
+[
+ {"id": "n1", "text": "Chu Mông sinh ra từ một quả trứng và bắn cung rất giỏi.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "j1", "text": "Bắn trăm phát, trúng cả trăm!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n2", "text": "Các hoàng tử nước Phù Dư ghen tị với Chu Mông.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "p1", "text": "Bắt lấy Chu Mông!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "Chu Mông lên ngựa chạy về phương nam.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "j2", "text": "Dòng sông chắn ngang lối đi!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "j3", "text": "Ta là con của trời! Hãy bắc cầu cho ta!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "Thế là cá và ba ba nổi lên, kết thành cây cầu.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Chu Mông vừa qua, cầu liền tan, quân lính không thể đuổi theo.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Chu Mông lập nước ở Tốt Bản, đó chính là Cao Câu Ly.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

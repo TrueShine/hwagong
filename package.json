@@ -1,9 +1,9 @@
 {
   "name": "hwagong",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
-  "description": "Korean painting (minhwa, pungsokhwa, jingyeong, tvtoon, hanji, panhwa, najeon) films made in code, as a Claude Code skill.",
+  "description": "Korean painting (minhwa, pungsokhwa, jingyeong, tvtoon, hanji, panhwa, najeon, byeokhwa) films made in code, as a Claude Code skill.",
   "engines": { "node": ">=20" },
   "license": "MIT",
   "scripts": {

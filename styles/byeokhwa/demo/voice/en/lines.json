@@ -1,0 +1,12 @@
+[
+ {"id": "n1", "text": "Jumong, who was born from an egg, was a wonderful archer.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "j1", "text": "Shoot a hundred times, hit a hundred times!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n2", "text": "The princes of Buyeo grew jealous of him.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "p1", "text": "Seize Jumong!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "Jumong rode south on his horse.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "j2", "text": "A river blocks the way!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "j3", "text": "I am the son of Heaven! Make me a bridge!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "Then fish and turtles rose up and made a bridge.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Once he was across, the bridge broke up, and the soldiers could not follow.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Jumong founded a kingdom at Jolbon: Goguryeo.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head><body>
+<script type="module">
+// plaster.js checks inside a real page: a failed expectation throws, which makes still.mjs exit 1.
+import { createPainter } from '/core/brush.js';
+import { wall, pigment, brush, paint, bands, decay, torch, muralSubtitle, muralTitle } from '/styles/byeokhwa/plaster.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, titleFont: 'Title', bodyFont: 'Batang' });
+const DEMO = await (await fetch('/styles/byeokhwa/demo/lines.json')).json(), LANGS = ['en', 'ja', 'zh', 'th', 'vi', 'es', 'fr', 'de'];
+await Promise.all(LANGS.map(k => new FontFace(`Sub_${k}`, `url(/styles/byeokhwa/demo/fonts/sub-${k}.woff2)`, { weight: '700' }).load().then(x => document.fonts.add(x))));
+const throws = (fn, msg) => { try { fn(); } catch (e) { if (!String(e.message).includes(msg)) throw new Error(`expected "${msg}", got "${e.message}"`); return; } throw new Error(`expected a throw: ${msg}`); };
+const box = [[40, 40], [260, 40], [260, 260], [40, 260]];
+const grab = fn => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 320, 320); fn(); const d = g.getImageData(0, 0, 320, 320).data; g.restore(); return d.join(); };
+window.DUR = 1;
+window.render = () => {
+  wall(P);
+  // the same seed paints the same; another seed differs
+  { const A = grab(() => pigment(P, box, '#8E3422', { raw: true, seed: 3 })).split(','), B = grab(() => pigment(P, box, '#8E3422', { raw: true, seed: 3 })).split(','); let n = 0, mx = 0; for (let i = 0; i < A.length; i++) if (A[i] !== B[i]) { n++; mx = Math.max(mx, Math.abs(A[i] - B[i])); } if (n > 20 || mx > 2) throw new Error(`pigment is not stable for one seed (${n} values differ, up to ${mx})`); }   // a value off by one is the rasteriser, not the seed
+  if (grab(() => pigment(P, box, '#8E3422', { raw: true, seed: 3 })) === grab(() => pigment(P, box, '#8E3422', { raw: true, seed: 4 }))) throw new Error('pigment ignores its seed');
+  // the caller's alpha is multiplied, also for the blotches inside
+  { const at = (fn) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 320, 320); fn(); let s = 0; const d = g.getImageData(40, 40, 220, 220).data; for (let i = 3; i < d.length; i += 4) s += d[i]; g.restore(); return s; };
+    const full = at(() => pigment(P, box, '#8E3422', { raw: true, seed: 3 })), half = at(() => { g.globalAlpha = .3; pigment(P, box, '#8E3422', { raw: true, seed: 3 }); });
+    if (!(half < full * .5)) throw new Error(`pigment ignores the caller's alpha (${half} vs ${full})`); }
+  // nothing leaks: alpha, composite, transform
+  g.save(); g.globalAlpha = .5; paint(P, box, '#B5872F', { raw: true }); brush(P, [[0, 0], [100, 60]], 6); bands(P, [[0, 100], [100, 40], [200, 100]]); decay(P); torch(P, 200, 200, 300);
+  const st = [g.globalAlpha, g.globalCompositeOperation, g.getTransform().isIdentity]; g.restore();
+  if (st[0] !== .5 || st[1] !== 'source-over' || !st[2]) throw new Error(`state leaked: ${st}`);
+  // subtitles: the same rules as brush.js
+  throws(() => muralSubtitle(P, '하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열 열하나 열둘 열셋 열넷 열다섯 열여섯'), 'more than 2 lines');
+  if (H >= W) throws(() => muralSubtitle(P, '주몽을 잡아라!', { y: H - 100 }), 'outside safe area');
+  const sb = muralSubtitle(P, '나는 하늘의 아들이다! 다리를 놓아라!', { who: '주몽' });
+  if (H >= W) { const s = P.safeBox(); if (sb.y1 > s.y1 || sb.x1 > s.x1) throw new Error('default subtitle not in safe box'); }
+  if (!(sb.textX1 <= sb.x1)) throw new Error('subtitle text runs past its panel');
+  throws(() => muralSubtitle(P, 'Once he was across, the bridge broke up, and the soldiers could not follow him over the wide river to the south. '.repeat(3)), 'more than 3 lines');
+  if (H >= W) throws(() => muralSubtitle(P, '가나다라마바사아자차카타파하가나다라마', { who: '아주아주아주아주아주아주아주 긴 이름' }), 'too wide');
+  // every translated line of the demo fits as a subtitle, measured with that language's own font
+  for (const k of LANGS) { const f = P.bodyFont; P.bodyFont = `Sub_${k}`;
+    try { for (const l of DEMO) { try { muralSubtitle(P, l[k]); } catch (e) { throw new Error(`demo line ${l.id} (${k}) does not fit: ${e.message}`); } } } finally { P.bodyFont = f; } }
+  muralTitle(P, '주몽', W / 2, 200, 150);
+  { const t = g.getTransform(); if (!t.isIdentity) throw new Error('subtitle or title left a transform'); }
+};
+window.READY = true;
+</script></body></html>

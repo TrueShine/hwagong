@@ -1,6 +1,6 @@
 ---
 name: hwagong
-description: 한국화(민화·풍속화·진경산수), 90년대 TV 만화, 한지 오리기(종이 인형극), 목판화, 나전칠기 스타일의 짧은 영상을 코드로 기획·작화·작곡·믹싱해 만든다. 사용자가 한국화, 민화, 풍속화, 진경산수, 한지, 붓그림, 옛날 TV 만화영화, 종이 오리기·그림자극, 판화, 자개 느낌의 영상·쇼츠·애니메이션·옛이야기·홍보 영상·설명 영상을 원할 때, 화공으로 만들어 달라고 할 때, 어떤 갈래가 있는지 물을 때, 아무 말 없이 이 스킬을 시작했을 때 쓴다. Korean painting films (minhwa folk painting, genre painting, true-view landscape, 90s TV cartoon, hanji paper cut, woodcut print, najeon lacquer) for YouTube Shorts or 16:9. 이미 가진 영상 파일을 자르거나 편집·변환하는 데에는 쓰지 않는다.
+description: 한국화(민화·풍속화·진경산수), 90년대 TV 만화, 한지 오리기(종이 인형극), 목판화, 나전칠기, 고분벽화 스타일의 짧은 영상을 코드로 기획·작화·작곡·믹싱해 만든다. 사용자가 한국화, 민화, 풍속화, 진경산수, 한지, 붓그림, 옛날 TV 만화영화, 종이 오리기·그림자극, 판화, 자개, 고분벽화 느낌의 영상·쇼츠·애니메이션·옛이야기·홍보 영상·설명 영상을 원할 때, 화공으로 만들어 달라고 할 때, 어떤 갈래가 있는지 물을 때, 아무 말 없이 이 스킬을 시작했을 때 쓴다. Korean painting films (minhwa folk painting, genre painting, true-view landscape, 90s TV cartoon, hanji paper cut, woodcut print, najeon lacquer, Goguryeo tomb mural) for YouTube Shorts or 16:9. 이미 가진 영상 파일을 자르거나 편집·변환하는 데에는 쓰지 않는다.
 ---
 
 # 화공 (hwagong)

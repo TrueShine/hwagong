@@ -1,0 +1,33 @@
+{
+  "slug": "byeokhwa",
+  "ko": "고분벽화",
+  "en": "Goguryeo Tomb Mural",
+  "version": "v0.9",
+  "group": "돌·벽·건축",
+  "look": "석회 회벽에 흙 안료와 붓선, 띠 두른 산, 날듯이 달리는 말, 벗겨진 칠과 금, 횃불 빛",
+  "fits": "건국 신화·역사 이야기, 박물관·문화재 소개, 웅장한 홍보",
+  "demo": {
+    "title": "주몽",
+    "seconds": 52,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Nanum Brush Script",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "plaster": "#D8C5A2",
+    "red": "#8E3422",
+    "ochre": "#B5872F",
+    "black": "#2A1E16",
+    "green": "#5E7F6C",
+    "white": "#ECE1C6",
+    "blue": "#4E6A7A",
+    "skin": "#E8C9A0",
+    "horse": "#EAE0CC",
+    "water": "#6E8F8A",
+    "gold": "#C9993A"
+  }
+}
