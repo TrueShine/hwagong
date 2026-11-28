@@ -1,5 +1,5 @@
 [
- {"id": "n1", "text": "Vor langer, langer Zeit kamen Feen zu einem Teich unter einem Wasserfall tief in den Bergen herab.", "voice": "de-DE-TanjaNeural", "rate": "+0%"},
+ {"id": "n1", "text": "Vor langer Zeit kamen Feen zu einem Teich unter einem Wasserfall in den Bergen.", "voice": "de-DE-TanjaNeural", "rate": "+0%"},
  {"id": "n2", "text": "Ein Holzfäller versteckte einen Hirsch, der vor einem Jäger floh.", "voice": "de-DE-TanjaNeural", "rate": "+0%"},
  {"id": "deer1", "text": "Geh in der Vollmondnacht zum Teich.", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+8Hz"},
  {"id": "deer2", "text": "Gib ihr das Flügelgewand nicht zurück, bevor sie drei Kinder hat!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+8Hz"},
