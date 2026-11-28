@@ -2,7 +2,7 @@
  {"id": "g1", "text": "Ich darf meinen Vater nicht einmal „Vater“ nennen …", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-2Hz"},
  {"id": "n1", "text": "Sohn eines Edelmanns … doch Sohn einer Magd.", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-12Hz"},
  {"id": "f1", "text": "Nenn mich nie wieder „Vater“!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-22Hz"},
- {"id": "n2", "text": "Ein gieriger Beamter raubt den Reis.", "voice": "de-DE-ChristophNeural", "rate": "+7%", "pitch": "-12Hz"},
+ {"id": "n2", "text": "Ein gieriger Vogt raubt dem Volk den Reis.", "voice": "de-DE-ChristophNeural", "rate": "+23%", "pitch": "-12Hz"},
  {"id": "v1", "text": "Hehe, der ganze Reis gehört mir!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-4Hz"},
  {"id": "g2", "text": "Ich, Hong Gil-dong, bestrafe die Gierigen!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-4Hz"},
  {"id": "n3", "text": "Schnell wie der Wind hilft er den Armen!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-12Hz"},

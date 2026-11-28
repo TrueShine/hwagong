@@ -73,7 +73,7 @@ export function face(P, x, y, s, e = {}, { kind = 'gildong', look = 1, bust = fa
         g.save(); g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(tx - 3, ty, 2.6, 0, 6.283); g.fill(); g.restore();
       }
       // the brow: angry brows come down at the nose, sad ones go up
-      const bc = kind === 'old' ? '#E8E2D8' : kind === 'father' ? '#2A2422' : INK, bw = kind === 'father' ? 24 : kind === 'villain' ? 16 : 20;
+      const bc = kind === 'old' ? '#E8E2D8' : kind === 'father' ? '#2A2422' : INK, bw = kind === 'father' ? 24 : kind === 'villain' ? 28 : 20;
       smear(P, [[cx - sx * 42, -60 + E.brow * 20], [cx + sx * 2, -80 - E.brow * 3], [cx + sx * 46, -70 - E.brow * 12]], bw, bc, { seed: 27 + sx, t0: .05, t1: .7, min: .25 });
     }
     // the nose: its far side in shade, a highlight down the bridge on the key side, the wings and nostrils, the shadow it throws on the lip
@@ -91,17 +91,20 @@ export function face(P, x, y, s, e = {}, { kind = 'gildong', look = 1, bust = fa
   });
 }
 function mouthOf(P, kind, E, tn, sk) {
-  const { g } = P, mx = tn * 1.1, my = 120, cw = kind === 'villain' ? 56 : 48, up = E.smile * 14;
+  const { g } = P, mx = tn * 1.1, my = 120, cw = kind === 'villain' ? 52 : 48, up = E.smile * 14;
+  const upL = kind === 'villain' ? up * 1.6 : up, upR = kind === 'villain' ? -up * .3 : up;   // the villain smirks: one corner up, the other down
   if (E.mouth > .05) {
-    const oh = 8 + 44 * E.mouth, S = [[mx - cw, my - up], [mx - cw * .5, my - 6 - up * .3], [mx + cw * .5, my - 6 - up * .3], [mx + cw, my - up], [mx + cw * .6, my + oh], [mx, my + oh * 1.15], [mx - cw * .6, my + oh]];
+    const oh = 8 + 44 * E.mouth, S = [[mx - cw, my - upL], [mx - cw * .5, my - 6 - upL * .3], [mx + cw * .5, my - 6 - upR * .3], [mx + cw, my - upR], [mx + cw * .6, my + oh], [mx, my + oh * 1.15], [mx - cw * .6, my + oh]];
     const mp = daub(P, S, '#3A0C0A', { seed: 40, form: .2, rim: 0, shadow: 0, line: 2 });
     g.save(); g.clip(mp); daub(P, [[mx - cw, my - 14], [mx + cw, my - 14], [mx + cw, my + 7], [mx - cw, my + 7]], '#F4ECDC', { raw: true, seed: 41, form: .2, rim: 0, shadow: .5, line: 0 });
-    daub(P, ell(mx, my + oh * 1.1, cw * .55, oh * .45, 12), '#B03838', { raw: true, seed: 42, rim: 0, line: 0 }); g.restore();
-    smear(P, [[mx - cw - 4, my - up], [mx, my - 10], [mx + cw + 4, my - up]], 9, '#8A3028', { seed: 43, ridge: .3 });
+    daub(P, ell(mx, my + oh * 1.1, cw * .55, oh * .45, 12), '#B03838', { raw: true, seed: 42, rim: 0, line: 0 });
+    if (kind === 'villain') daub(P, [[mx - 30, my - 12], [mx - 14, my - 12], [mx - 15, my + 6], [mx - 29, my + 6]], C.gold, { raw: true, seed: 48, form: .5, rim: 0, shadow: .3, line: 1 });   // a gold tooth
+    g.restore();
+    smear(P, [[mx - cw - 4, my - upL], [mx, my - 10], [mx + cw + 4, my - upR]], 9, '#8A3028', { seed: 43, ridge: .3 });
   } else {
-    daub(P, [[mx - cw, my - up], [mx - 18, my - 9], [mx, my - 5], [mx + 18, my - 9], [mx + cw, my - up], [mx, my + 3]], mix(sk, '#7A2420', .55), { raw: true, seed: 46, form: .3, rim: 0, shadow: 0, line: 0 });
+    daub(P, [[mx - cw, my - upL], [mx - 18, my - 9], [mx, my - 5], [mx + 18, my - 9], [mx + cw, my - upR], [mx, my + 3]], mix(sk, '#7A2420', .55), { raw: true, seed: 46, form: .3, rim: 0, shadow: 0, line: 0 });
     daub(P, [[mx - cw * .7, my + 1 - up * .5], [mx + cw * .7, my + 1 - up * .5], [mx + 20, my + 17], [mx - 20, my + 17]], mix(sk, '#C0503C', .5), { seed: 47, form: .5, rim: 0, shadow: 0, line: 0 });
-    smear(P, [[mx - cw, my - up], [mx, my + 3], [mx + cw, my - up]], 6, '#4A1410', { seed: 44, ridge: 0, t0: .1, t1: .1 });
+    smear(P, [[mx - cw, my - upL], [mx, my + 3], [mx + cw, my - upR]], 6, '#4A1410', { seed: 44, ridge: 0, t0: .1, t1: .1 });
     g.save(); g.globalAlpha *= .4; smear(P, [[mx - 22, my + 30], [mx, my + 34], [mx + 22, my + 30]], 14, mix(sk, '#3A1A48', .5), { seed: 45, ridge: 0 }); g.restore();   // the shadow under the lip
   }
 }
@@ -134,9 +137,15 @@ function beardOf(P, kind, E, tn) {
     for (let i = -2; i <= 2; i++) smear(P, [[tn + i * 14, 160 + o], [tn + i * 12, 240 + o], [tn + i * 8, end + 20]], 5, mix(bc, '#FFFFFF', .25), { seed: 71 + i, ridge: 0 });
     for (const sx of [-1, 1]) smear(P, [[tn + sx * 6, 92], [tn + sx * 40, 100], [tn + sx * 60, 134], [tn + sx * 58, 170]], 12, bc, { seed: 76 + sx });
   }
-  if (kind === 'villain') {   // a thin mustache curling up at the ends, and a pointed tuft on the chin
-    for (const sx of [-1, 1]) smear(P, [[tn + sx * 8, 96], [tn + sx * 48, 100], [tn + sx * 84, 86], [tn + sx * 98, 64]], 10, INK, { seed: 78 + sx, t0: .1, t1: .7, min: .1 });
-    daub(P, [[tn - 16, 192], [tn + 16, 192], [tn + 4, 260], [tn - 4, 260]], INK, { raw: true, seed: 80 });
+  if (kind === 'villain') {   // a short bushy mustache drooping over the mouth corners, no beard, and a hairy mole on the cheek
+    const mc = '#2A1E24';
+    for (const sx of [-1, 1]) {
+      daub(P, [[tn + sx * 4, 88], [tn + sx * 40, 86], [tn + sx * 66, 104], [tn + sx * 74, 142], [tn + sx * 60, 150], [tn + sx * 46, 120], [tn + sx * 8, 110]], mc, { seed: 78 + sx, form: .4, sz: 7, dir: Math.PI / 2 });
+      for (let i = 0; i < 4; i++) smear(P, [[tn + sx * (10 + i * 14), 92 + i * 2], [tn + sx * (30 + i * 12), 108 + i * 4], [tn + sx * (40 + i * 10), 128 + i * 6]], 4, mix(mc, '#8A7A90', .5), { seed: 81 + i + sx * 5, ridge: 0 });
+    }
+    const ox = tn - 96, oy = 70;   // the mole and its one long hair
+    daub(P, ell(ox, oy, 11, 10, 10), '#3A2018', { raw: true, seed: 87, form: .5, rim: 0, shadow: .3, line: 1 });
+    smear(P, [[ox, oy], [ox - 10, oy + 16], [ox - 6, oy + 34]], 2.5, INK, { seed: 88, ridge: 0 });
   }
 }
 function hatOf(P, kind) {
