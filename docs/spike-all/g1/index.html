@@ -1,0 +1,353 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 묶음 g1 시안 (일회용 스파이크) — 공용 장면 「호랑이와 곶감」(core/sample-scene.js)을 여섯 갈래로.
+// t 0..1 문인화·사군자, 1..2 초충도, 2..3 일월오봉도, 3..4 책가도, 4..5 의궤 반차도, 5..6 고려청자 상감. 1080x1920 세로.
+import { createPainter, spline, strokePoly, ell, shade } from '/core/brush.js';
+import { mulberry } from '/core/lib.js';
+import { drawSample, MOON, ROOF_STRAW } from '/core/sample-scene.js';
+const W = 1080, H = 1920;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(/styles/hanji/frames/fonts/title.woff2)'), new FontFace('Batang', 'url(/styles/hanji/frames/fonts/batang.woff2)', { weight: '700' }), new FontFace('Brush', 'url(/docs/spike-minhwa/fonts/brush.woff2)')].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, titleFont: 'Title', bodyFont: 'Batang' });
+const PM = createPainter(g, { W, H, seed: 11, paper: '#F2EDE0', ink: '#1B1916', titleFont: 'Title', bodyFont: 'Batang' });
+
+const path = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
+const jit = (S, a, seed) => { const R = mulberry(seed); return S.map(([x, y]) => [x + (R() - .5) * a, y + (R() - .5) * a]); };
+const openS = (pts, n = 10) => spline(pts, false, n);
+const down = (pts, d) => pts.map(([x, y]) => [x, y + d]);
+function fillP(S, col, a = 1) { g.globalAlpha = a; g.fillStyle = col; g.fill(path(S)); g.globalAlpha = 1; }
+function line(S, col, w, closed = true, a = 1) { g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(path(S, closed)); g.globalAlpha = 1; }
+function brush(pts, w, col, seed = 1, o = {}) { g.fillStyle = col; g.fill(path(strokePoly(openS(pts), w, { seed, ...o }))); }
+function grain(R, n, cols, sz = 2) { for (let i = 0; i < n; i++) { g.fillStyle = cols[i % cols.length]; g.fillRect(R() * W, R() * H, sz, sz); } }
+function label(text, col, y = 360) { g.save(); g.font = '40px Batang'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = col; g.fillText(text, W / 2, y); g.restore(); }
+function title(fill, { edge, font = 'Brush', size = 132, y = 250, shadow } = {}) {
+  g.save(); g.font = `${size}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (shadow) { g.shadowColor = shadow; g.shadowBlur = 22; g.shadowOffsetY = 6; }
+  if (edge) { g.lineWidth = size * .14; g.strokeStyle = edge; g.strokeText('호랑이와 곶감', W / 2, y); }
+  g.fillStyle = fill; g.fillText('호랑이와 곶감', W / 2, y); g.restore();
+}
+function sub({ box, edge, fg, who, font = 'Batang' }) {
+  const y = 1490; g.save(); g.font = `46px ${font}`; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const a = '호랑이  ', b = '"곶감이 그렇게 무섭다고?"', wa = g.measureText(a).width, wb = g.measureText(b).width, x0 = 475 - (wa + wb) / 2;
+  if (box) { g.fillStyle = box; g.beginPath(); g.roundRect(x0 - 34, y - 44, wa + wb + 68, 88, 8); g.fill(); if (edge) { g.lineWidth = 5; g.strokeStyle = edge; g.stroke(); } }
+  g.fillStyle = who; g.fillText(a, x0, y); g.fillStyle = fg; g.fillText(b, x0 + wa, y); g.restore();
+}
+const at = (x, y, rot, s, fn) => { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); fn(); g.restore(); };
+const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+
+// ── 1. 문인화·사군자: 먹 하나, 넓은 여백. 매화 가지·대·난, 몇 획의 범, 붉은 인장 ──
+function munin() {
+  const ink = '#1B1916', R = mulberry(41); PM.begin();
+  const inkA = a => `rgba(27,25,22,${a})`;
+  drawSample(PM, {
+    sky: () => {},
+    moon: () => {   // 달은 종이로 남기고 둘레만 옅게 바림 (홍운탁월)
+      const gr = g.createRadialGradient(MOON.x, MOON.y, MOON.r, MOON.x, MOON.y, 330); gr.addColorStop(0, inkA(.2)); gr.addColorStop(1, inkA(0));
+      g.fillStyle = gr; g.beginPath(); g.arc(MOON.x, MOON.y, 330, 0, 6.29); g.arc(MOON.x, MOON.y, MOON.r, 0, 6.29, true); g.fill();
+    },
+    mountain: (S, ridge) => { g.save(); g.clip(path(S)); const gr = g.createLinearGradient(0, 830, 0, 1120); gr.addColorStop(0, inkA(.13)); gr.addColorStop(1, inkA(0)); g.fillStyle = gr; g.fillRect(0, 800, W, 400); g.restore(); brush(ridge.slice(3), 5, inkA(.4), 3, { jit: .7, min: .2 }); },
+    hill: (S, ridge) => { PM.brush(ridge, 9, ink, { seed: 4, jit: .7, min: .2, dry: .6, a: .7 }); for (let i = 0; i < 9; i++) { const q = ridge[1 + (i % 3)]; fillP(ell(q[0] + (R() - .5) * 120, q[1] - 6 + R() * 10, 4, 3, 6), ink, .8); } },
+    ground: () => { PM.brush([[20, 1452], [300, 1446], [640, 1460]], 7, ink, { seed: 5, dry: .8, a: .6 }); },
+    house: (part, S) => {
+      if (part === 'roof') { PM.wash(S, ink, { alpha: .1, raw: true }); ROOF_STRAW.forEach((p, i) => i % 2 || brush(p, 3, inkA(.55), 20 + i)); PM.outline(S, 8, 9, ink); }
+      else if (part === 'wall') { PM.brush([[600, 1212], [598, 1395]], 6, ink, { seed: 31 }); PM.brush([[1000, 1212], [1003, 1395]], 6, ink, { seed: 32 }); }
+      else if (part === 'door') PM.outline(S, 4, 12, ink);
+      else line(S, inkA(.6), 2.2);
+    },
+    gotgam: (x, y) => { fillP(ell(x, y, 12, 14, 12), ink, .5); fillP(ell(x, y - 13, 3, 3, 6), ink); },
+    tiger: (S, role) => { if (role === 'body') PM.outline(S, 9, S.length, ink); else if (role === 'legBack') PM.wash(S, ink, { alpha: .22, raw: true }); },
+    tail: S => fillP(S, ink, .85),
+    stripe: (p, w) => PM.brush(p, w * .9, ink, { seed: p[0][0], t0: .1, t1: .6, dry: .5 }),
+    dot: ([x, y], r) => fillP(ell(x, y, r * .7, r * .6, 10), ink),
+  });
+  // 매화: 왼쪽 위에서 뻗는 늙은 가지
+  PM.brush([[-20, 470], [110, 520], [230, 505], [330, 580], [420, 600]], 30, ink, { seed: 51, jit: .8, min: .25, dry: .7 });
+  PM.brush([[110, 520], [150, 640], [130, 760]], 13, ink, { seed: 52, jit: .7, dry: .6 });
+  PM.brush([[230, 505], [290, 440], [380, 430]], 10, ink, { seed: 53, jit: .7 });
+  [[330, 580, 1], [420, 600, 1], [290, 440, 1], [380, 430, 0], [150, 640, 1], [130, 760, 0], [205, 515, 1], [470, 615, 0], [260, 600, 1]].forEach(([x, y, open], k) => {
+    if (!open) { fillP(ell(x, y, 7, 7, 8), ink); return; }
+    for (let i = 0; i < 5; i++) { const a = i / 5 * 6.28 + k; line(ell(x + Math.cos(a) * 13, y + Math.sin(a) * 13, 10, 10, 12), ink, 2); }
+    for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28; fillP(ell(x + Math.cos(a) * 6, y + Math.sin(a) * 6, 1.8, 1.8, 5), ink); }
+  });
+  // 대: 오른쪽 아래, 마디 있는 줄기와 칼잎
+  for (const [bx, lean, top] of [[930, 30, 1560], [1000, -20, 1600]]) {
+    for (let y = 1900; y > top; y -= 90) { const x = bx + lean * (1900 - y) / 340; PM.brush([[x, y - 4], [x + lean * .26, y - 84]], 15, ink, { seed: y, t0: .04, t1: .04, min: .75, jit: .1, a: .9 }); }
+  }
+  [[925, 1600, -2.4], [935, 1640, -2.9], [1005, 1620, -.7], [990, 1680, -.3], [950, 1700, -2.1], [1010, 1740, -1.0]].forEach(([x, y, a], i) => PM.brush([[x, y], [x + Math.cos(a) * 70, y + Math.sin(a) * 70 + 20], [x + Math.cos(a) * 150, y + Math.sin(a) * 150 + 50]], 26, ink, { seed: 70 + i, t0: .12, t1: .85, min: .05 }));
+  // 난: 왼쪽 아래, 길게 휘는 잎
+  [[[90, 1900], [140, 1740], [300, 1640], [430, 1660]], [[100, 1900], [80, 1760], [150, 1640]], [[110, 1900], [220, 1790], [420, 1780]], [[95, 1900], [40, 1800], [30, 1700]]].forEach((p, i) => PM.brush(p, 11, ink, { seed: 90 + i, t0: .1, t1: .8, jit: .6, min: .08 }));
+  [[200, 1700], [230, 1690]].forEach(([x, y], i) => { PM.brush([[x, y], [x - 14, y - 26]], 7, ink, { seed: 99 + i }); PM.brush([[x, y], [x + 18, y - 22]], 7, ink, { seed: 97 + i }); fillP(ell(x, y - 4, 3, 3, 6), ink); });
+  // 화제와 인장: 오른쪽 위 세로줄
+  g.save(); g.font = '50px Brush'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink;
+  [...'달밝은밤범이온다'].forEach((c, i) => g.fillText(c, 1010, 440 + i * 56)); g.restore();
+  PM.seal(984, 900, 54, '月');
+  PM.seal(470, 1670, 70, '寒石');
+  PM.finish();
+  title(ink); label('1 · 문인화·사군자 — 먹 하나와 넓은 여백', '#4A443C');
+  sub({ fg: ink, who: '#B0301F' });
+}
+
+// ── 2. 초충도: 비단 바탕에 고운 색, 가는 윤곽. 오이 덩굴·꽃·나비·풀벌레가 앞에 크게 ──
+function chochung() {
+  const R = mulberry(7), lc = '#4E4030';
+  const bg = g.createRadialGradient(540, 900, 200, 540, 960, 1250); bg.addColorStop(0, '#E7D7B1'); bg.addColorStop(1, '#C9B488'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  for (let y = 0; y < H; y += 3) line([[0, y], [W, y]], 'rgba(120,96,60,.05)', 1, false);
+  for (let x = 0; x < W; x += 4) line([[x, 0], [x, H]], 'rgba(255,250,235,.05)', 1, false);
+  for (let i = 0; i < 18; i++) { const x = R() * W, y = R() * H, r = 80 + R() * 220, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(140,100,50,.10)'); gr.addColorStop(1, 'rgba(140,100,50,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  const fo = (S, col, a = .85, w = 1.6) => { fillP(S, col, a); line(S, lc, w, true, .85); };
+  drawSample(P, {
+    sky: () => { const gr = g.createLinearGradient(0, 380, 0, 1100); gr.addColorStop(0, 'rgba(70,80,110,.28)'); gr.addColorStop(1, 'rgba(70,80,110,0)'); g.fillStyle = gr; g.fillRect(0, 380, W, 720); },
+    moon: S => { fo(S, '#F5EDD3', .95, 1.4); },
+    mountain: S => fo(S, '#9DAE98', .55), hill: S => fo(S, '#AEBB86', .6), ground: S => fillP(S, '#D8C496', .35),
+    house: (part, S) => { fo(S, { wall: '#EBDDBC', door: '#9A7A58', win: '#EED49A', roof: '#C9AE78' }[part], .9); if (part === 'roof') ROOF_STRAW.forEach(p => line(openS(p), lc, 1, false, .5)); },
+    gotgam: (x, y) => { line([[x, y - 20], [x, y - 14]], lc, 1.2, false); fo(ell(x, y, 13, 15, 14), '#D98A48', .95, 1.2); },
+    tiger: (S, role) => fo(S, { body: '#D9A462', legBack: '#BF8C50', belly: '#F3E6C6' }[role], .92, 1.8),
+    tail: S => fo(S, '#D9A462', .92, 1.6),
+    stripe: (p, w) => brush(p, w * .6, '#4A3626', 5, { jit: .2 }),
+    dot: ([x, y], r, role) => fillP(ell(x, y, r * .7, r * .6, 10), '#3A2A1E'),
+  });
+  const leaf = (x, y, r, rot, col = '#7C9A56') => at(x, y, rot, 1, () => {
+    const S = Array.from({ length: 50 }, (_, i) => { const a = i / 50 * 6.28, rr = r * (.72 + .28 * Math.abs(Math.cos(a * 2.5))) * (1 - .18 * Math.cos(a)); return [Math.cos(a) * rr, Math.sin(a) * rr * .9]; });
+    fo(S, col, .9, 1.6); for (let k = 0; k < 5; k++) { const a = (k - 2) * .6; line([[-r * .5, 0], [Math.cos(a) * r * .85, Math.sin(a) * r * .8]], '#4A5A30', 1.2, false, .8); }
+  });
+  const flower = (x, y, r, col = '#F2C440') => { for (let i = 0; i < 5; i++) { const a = i / 5 * 6.28; at(x + Math.cos(a) * r * .55, y + Math.sin(a) * r * .55, a, 1, () => fo(ell(0, 0, r * .55, r * .38, 12), col, .95, 1.2)); } fillP(ell(x, y, r * .2, r * .2, 8), '#B0702A'); };
+  const curl = (x, y, s) => line(openS([[x, y], [x + 10 * s, y - 30], [x + 34 * s, y - 34], [x + 34 * s, y - 14], [x + 20 * s, y - 14]]), '#5E7A3A', 2, false);
+  // 오이 덩굴: 아래 띠
+  line(openS([[-20, 1700], [200, 1640], [420, 1690], [640, 1620], [860, 1680], [1100, 1600]]), '#5E7A3A', 5, false);
+  [[90, 1720, .3, 70], [330, 1640, -.5, 80], [560, 1700, .9, 66], [790, 1610, -.2, 84], [1000, 1700, .5, 70]].forEach(([x, y, a, r]) => leaf(x, y, r, a));
+  const cucumber = (pts, w) => { const S = strokePoly(openS(pts), w, { t0: .3, t1: .3, min: .45, jit: .05, seed: 3 }); fo(S, '#6C8E45', .95, 1.6); fillP(strokePoly(openS(pts), w * .35, { t0: .3, t1: .3, min: .4, seed: 4 }), '#B9CC84', .45); openS(pts, 8).forEach(([x, y], i) => i % 2 || fillP(ell(x + (R() - .5) * w * .5, y + (R() - .5) * w * .5, 2.2, 2.2, 5), '#2E3A1C', .8)); };
+  cucumber([[420, 1700], [470, 1790], [560, 1840], [660, 1850]], 56);
+  cucumber([[860, 1690], [880, 1770], [930, 1830]], 40);
+  [[230, 1620, 30], [700, 1600, 26], [1020, 1610, 24], [150, 1800, 22]].forEach(([x, y, r]) => flower(x, y, r));
+  curl(260, 1650, 1); curl(740, 1630, -1); curl(980, 1640, 1);
+  // 패랭이꽃 한 줄기: 오른쪽 끝
+  line(openS([[1050, 1600], [1035, 1350], [1048, 1130]]), '#5E7A3A', 3, false);
+  [[1040, 1450, -2.4], [1038, 1320, -.6], [1044, 1220, -2.5]].forEach(([x, y, a], i) => brush([[x, y], [x + Math.cos(a) * 50, y + Math.sin(a) * 30 + 10]], 10, '#6E8A48', 40 + i, { t0: .2, t1: .8 }));
+  [[1048, 1120, 26], [1020, 1250, 20]].forEach(([x, y, r]) => { for (let i = 0; i < 5; i++) { const a = i / 5 * 6.28; at(x + Math.cos(a) * r * .5, y + Math.sin(a) * r * .5, a, 1, () => fo(ell(0, 0, r * .6, r * .42, 14), '#E07A8C', .95, 1.1)); } fillP(ell(x, y, r * .2, r * .2, 8), '#9A2A3A'); });
+  // 나비 둘, 잠자리 하나, 방아깨비 하나
+  const butterfly = (x, y, s, rot, c1, c2) => at(x, y, rot, s, () => {
+    for (const d of [-1, 1]) { at(0, 0, 0, 1, () => { g.scale(d, 1); fo(ell(36, -26, 38, 28, 18, -.5), c1, .92, 1.4); fo(ell(26, 22, 24, 20, 16, .4), c2, .92, 1.4); fillP(ell(52, -38, 8, 6, 8), '#3A2A1E', .7); fillP(ell(30, 26, 6, 5, 8), '#3A2A1E', .6); }); }
+    fo(ell(0, 0, 5, 30, 10), '#4A3A28', 1, 1); line(openS([[-2, -28], [-14, -58], [-24, -66]]), lc, 1.4, false); line(openS([[2, -28], [14, -58], [24, -66]]), lc, 1.4, false);
+  });
+  butterfly(250, 660, 1.6, -.3, '#F0B444', '#E8D07A'); butterfly(520, 470, 1.0, .4, '#F2F0E6', '#E9C8D0');
+  at(930, 930, -.2, 1.2, () => { [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([dx, dy]) => fo(ell(dx * 44, dy * 9 - 2, 44, 9, 14), 'rgba(230,236,240,1)', .45, 1)); fo(strokePoly([[0, -10], [0, 30], [0, 90]], 10, { t0: .1, t1: .9, min: .3 }), '#B0442A', .95, 1); fo(ell(0, -14, 9, 8, 10), '#7A3020', 1, 1); });
+  at(960, 1470, -.15, 1.1, () => { fo(ell(0, 0, 46, 9, 16), '#8AA84E', .95, 1.3); fo(ell(-50, -3, 10, 7, 10), '#7A9844', .95, 1.2); line([[-10, 4], [20, -30], [52, 12]], lc, 2, false); line([[-20, 6], [-30, 24]], lc, 1.6, false); line([[-56, -6], [-100, -40]], lc, 1.2, false); line([[-56, -8], [-96, -50]], lc, 1.2, false); });
+  P.seal(70, 470, 56, '草蟲');
+  title('#4A3626', { font: 'Brush' }); label('2 · 초충도 — 비단 위 오이·꽃·나비와 풀벌레', '#5A4630');
+  sub({ box: 'rgba(245,236,212,.85)', edge: '#8A7050', fg: '#3A2A1E', who: '#A0402A' });
+}
+
+// ── 3. 일월오봉도: 좌우가 맞서는 다섯 봉우리, 붉은 해와 흰 달, 물결과 붉은 소나무, 어좌 병풍 ──
+function ilwol() {
+  const R = mulberry(13), lc = '#12302A';
+  const sky = g.createLinearGradient(0, 0, 0, 1200); sky.addColorStop(0, '#16284A'); sky.addColorStop(1, '#2E5A6E'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  const sunG = g.createRadialGradient(310, 600, 10, 310, 600, 112); sunG.addColorStop(0, '#F0452A'); sunG.addColorStop(1, '#C0201A'); g.fillStyle = sunG; g.fill(path(ell(310, 600, 112, 112, 60)));
+  const peak = (cx, top, hw, base) => { const S = spline([[cx - hw, base], [cx - hw * .55, top + 120], [cx - hw * .2, top + 8], [cx + hw * .2, top + 8], [cx + hw * .55, top + 120], [cx + hw, base]], false, 10); return S; };
+  const PK = [[540, 640, 230], [300, 770, 190], [780, 770, 190], [80, 880, 170], [1000, 880, 170]];
+  const pine = (x, dir) => {
+    brush([[x, 1400], [x + dir * 10, 1150], [x - dir * 14, 950], [x + dir * 6, 800]], 26, '#A2402A', 80 + x, { t0: .02, t1: .3, min: .5, jit: .2 });
+    [[0, 800, 70], [dir * 50, 880, 80], [-dir * 30, 960, 70], [dir * 40, 1050, 60]].forEach(([dx, y, r], i) => { const S = ell(x + dx, y, r, r * .38, 20); fillP(S, '#1F4A2E'); line(S, '#0E2A18', 2); for (let k = -3; k <= 3; k++) line([[x + dx, y + r * .2], [x + dx + k * r * .28, y - r * .3]], '#4E8A52', 2, false, .8); });
+  };
+  drawSample(P, {
+    sky: () => {},
+    moon: S => { g.save(); g.shadowColor = 'rgba(255,255,255,.5)'; g.shadowBlur = 40; fillP(S, '#F6F4EA'); g.restore(); },
+    mountain: () => {
+      PK.slice().reverse().forEach(([cx, top, hw], i) => {
+        const S = peak(cx, top, hw, 1250), gr = g.createLinearGradient(0, top, 0, 1250); gr.addColorStop(0, '#3FA08A'); gr.addColorStop(.5, '#2A7A78'); gr.addColorStop(1, '#1E4E6A');
+        g.fillStyle = gr; g.fill(path(S)); line(S, '#0E2A30', 3);
+        for (let k = 1; k < 4; k++) line(peak(cx, top + k * 90, hw * (1 - k * .2), 1250).slice(0, -1), 'rgba(200,240,220,.35)', 2, false);
+        for (let k = 0; k < 8; k++) fillP(ell(cx + (R() - .5) * hw * .9, top + 140 + R() * 300, 7, 4, 6), '#1A4A3A', .8);
+      });
+      for (const x of [420, 660]) { fillP([[x - 9, 920], [x + 9, 920], [x + 12, 1250], [x - 12, 1250]], '#EAF4F0', .85); for (let y = 940; y < 1250; y += 26) line([[x - 6, y], [x + 6, y + 10]], '#9CC8C0', 1.4, false); }
+    },
+    hill: (S) => { const B = [[-60, 1360], [-60, 1200], [160, 1160], [330, 1230], [540, 1200], [750, 1230], [920, 1160], [1140, 1200], [1140, 1360]]; const Sb = spline(B, true, 8); fillP(Sb, '#4E7A3E'); line(Sb, lc, 3); pine(70, 1); pine(1010, -1); },
+    ground: () => {
+      fillP(spline([[-60, 1350], [300, 1330], [700, 1345], [1140, 1330], [1140, 1470], [-60, 1470]], true, 6), '#B79A5A'); line([[-60, 1350], [300, 1332], [700, 1345], [1140, 1330]], lc, 3, false);
+      g.fillStyle = '#1E4A7A'; g.fillRect(0, 1460, W, H - 1460);
+      for (let r = 0, y = 1470; y < H + 40; r++, y += 46) for (let x = (r % 2) * 45 - 45; x < W + 90; x += 90) {
+        const arc = Array.from({ length: 14 }, (_, i) => { const a = Math.PI + i / 13 * Math.PI; return [x + Math.cos(a) * 46, y + 30 + Math.sin(a) * 34]; });
+        fillP([...arc, [x + 46, y + 60], [x - 46, y + 60]], r % 2 ? '#2A5E92' : '#245488'); line(arc, '#F2F6F4', 3, false); line(arc.map(([px, py]) => [x + (px - x) * .62, y + 30 + (py - y - 30) * .62]), '#BFD8E8', 2, false, .9);
+      }
+    },
+    house: (part, S) => { fillP(S, { wall: '#EEE2C4', door: '#7A3A22', win: '#F2C45A', roof: '#C9A050' }[part]); line(S, lc, 2.5); if (part === 'roof') ROOF_STRAW.forEach(p => line(openS(p), '#7A5A2A', 1.6, false)); },
+    gotgam: (x, y) => { fillP(ell(x, y, 15, 17, 12), '#E8701E'); line(ell(x, y, 15, 17, 12), '#5A2A10', 1.5); },
+    tiger: (S, role) => { fillP(S, { body: '#E8A030', legBack: '#C07A20', belly: '#F8ECD0' }[role]); line(S, '#2A1A0A', 3); },
+    tail: S => { fillP(S, '#E8A030'); line(S, '#2A1A0A', 3); },
+    stripe: (p, w) => brush(p, w, '#1E140C', 9),
+    dot: ([x, y], r) => fillP(ell(x, y, r * .8, r * .65, 10), '#1E140C'),
+  });
+  for (const x of [270, 540, 810]) { line([[x, 40], [x, H - 40]], 'rgba(0,0,0,.35)', 3, false); line([[x + 3, 40], [x + 3, H - 40]], 'rgba(255,240,200,.14)', 2, false); }   // 병풍 폭 이음
+  g.fillStyle = '#4A1410'; g.fillRect(0, 0, W, 40); g.fillRect(0, H - 40, W, 40); g.fillRect(0, 0, 40, H); g.fillRect(W - 40, 0, 40, H);
+  line(rect(40, 40, W - 40, H - 40), '#D8B060', 4); line(rect(52, 52, W - 52, H - 52), '#D8B060', 1.5, true, .7);
+  for (const [x, y] of [[20, 20], [W - 20, 20], [20, H - 20], [W - 20, H - 20]]) fillP(ell(x, y, 14, 14, 12), '#D8B060');
+  title('#F2D27A', { edge: '#5A1A10', font: 'Title', size: 128, y: 230, shadow: 'rgba(0,0,0,.5)' }); label('3 · 일월오봉도 — 해와 달, 다섯 봉우리의 병풍', '#F2E2B0', 350);
+  sub({ box: 'rgba(246,238,214,.94)', edge: '#A0302A', fg: '#2A1A10', who: '#A0302A' });
+}
+
+// ── 4. 책가도: 책장 칸 안에 장면, 둘레 칸에 책·병·붓. 납작한 색, 어긋난 비스듬한 원근 ──
+function chaekgado() {
+  const lc = '#2A1E16', wood = '#6A3F22', back = '#EADCB6', wall = '#CDB07A', floor = '#DCC28C', ob = [16, -11];
+  g.fillStyle = '#3A2418'; g.fillRect(0, 0, W, H);
+  const fl = (S, col) => { fillP(S, col); line(S, lc, 1.6); };
+  const comp = (x0, y0, x1, y1, dir) => {   // 칸: 뒷판, 한쪽 옆벽, 바닥 — 칸마다 기울기가 달라 어긋난 원근
+    g.save(); g.clip(path(rect(x0, y0, x1, y1))); fillP(rect(x0, y0, x1, y1), back);
+    const sw = 26, d = 30, xs = dir > 0 ? x0 : x1, xi = xs + dir * sw;
+    fl([[xs, y0], [xi, y0 + 18], [xi, y1 - d], [xs, y1]], wall); fl([[xs, y1], [xi, y1 - d], [dir > 0 ? x1 + 30 : x0 - 30, y1 - d], [dir > 0 ? x1 : x0, y1]], floor); g.restore();
+  };
+  const box = (x, y, w, h, front, top, side) => {
+    fl(rect(x, y - h, x + w, y), front); fl([[x, y - h], [x + ob[0], y - h + ob[1]], [x + w + ob[0], y - h + ob[1]], [x + w, y - h]], top); fl([[x + w, y - h], [x + w + ob[0], y - h + ob[1]], [x + w + ob[0], y + ob[1]], [x + w, y]], side);
+  };
+  const books = (x, y, list) => { let yy = y; list.forEach(([w, h, col], i) => { box(x + (i % 2) * 6, yy, w, h, col, shade(col, .25), '#F4EAD0'); fillP(rect(x + (i % 2) * 6 + w * .3, yy - h - 6, x + (i % 2) * 6 + w * .5, yy - h - 2), '#F6F0E0'); yy -= h; }); };
+  const vase = (cx, y, h, body, deco) => { const pr = [[0, 0], [h * .18, -h * .02], [h * .3, -h * .35], [h * .26, -h * .7], [h * .1, -h * .86], [h * .12, -h]]; const S = spline([...pr, ...pr.slice().reverse().map(([x, yy]) => [-x, yy])], true, 6).map(([x, yy]) => [cx + x, y + yy]); fl(S, body); line(openS([[cx - h * .26, y - h * .45], [cx, y - h * .5], [cx + h * .26, y - h * .45]]), deco, 3, false); fillP(ell(cx, y - h * .3, h * .08, h * .08, 10), deco); };
+  const brushes = (cx, y) => { [[-18, -150], [-4, -170], [10, -160], [22, -140]].forEach(([dx, h], i) => { line([[cx + dx * .4, y - 60], [cx + dx, y + h]], '#8A5A2A', 4, false); brush([[cx + dx, y + h], [cx + dx * 1.1, y + h - 26]], 9, '#1A1410', i + 3, { t0: .1, t1: .9 }); }); fl([[cx - 30, y], [cx - 34, y - 80], [cx + 34, y - 80], [cx + 30, y]], '#5A7A9A'); line([[cx - 32, y - 40], [cx + 32, y - 40]], '#F2E8D0', 3, false); };
+  const fruit = (cx, y) => { fl([[cx - 70, y - 20], [cx + 70, y - 20], [cx + 40, y], [cx - 40, y]], '#E8E4D8'); [[-34, -40], [0, -48], [34, -40], [-16, -70], [18, -70]].forEach(([dx, dy]) => { fl(ell(cx + dx, y + dy, 20, 18, 14), '#E8701E'); fillP(ell(cx + dx, y + dy - 17, 6, 3, 6), '#3A5A2A'); }); };
+  const scrolls = (x, y) => { [[0, 0, '#C9A060'], [10, -26, '#B05A3A'], [-6, -52, '#C9A060']].forEach(([dx, dy, c]) => { fl(rect(x + dx, y + dy - 22, x + dx + 90, y + dy), c); fl(ell(x + dx, y + dy - 11, 7, 11, 10), '#F2E8D0'); }); };
+  // 칸 그리기 (위 줄, 장면 칸, 옆 칸, 서랍 줄, 아래 줄)
+  const C = [[30, 410, 330, 560, 1], [330, 410, 720, 560, -1], [720, 410, 1050, 560, 1], [30, 560, 150, 990, -1], [30, 990, 150, 1420, 1], [930, 560, 1050, 990, 1], [930, 990, 1050, 1420, -1], [30, 1560, 380, 1890, 1], [380, 1560, 700, 1890, -1], [700, 1560, 1050, 1890, 1]];
+  C.forEach(c => comp(...c));
+  books(70, 540, [[180, 26, '#2E5A8A'], [170, 22, '#B03A2E'], [176, 24, '#3E7A4A'], [160, 20, '#E8B83A']]); vase(500, 545, 120, '#F2F0E8', '#2E4E8A'); brushes(640, 545); scrolls(780, 545); fruit(950, 545);
+  books(40, 960, [[80, 24, '#B03A2E'], [76, 22, '#2E5A8A']]); vase(92, 930, 220, '#9FC0A8', '#2E5A4A');
+  books(40, 1400, [[84, 28, '#E8B83A'], [80, 24, '#3E7A4A'], [84, 26, '#2E5A8A'], [78, 22, '#B03A2E']]); vase(90, 1280, 120, '#F2F0E8', '#B03A2E');
+  books(950, 960, [[70, 28, '#3E7A4A'], [66, 24, '#E8B83A'], [72, 26, '#B03A2E']]); brushes(990, 870);
+  books(950, 1400, [[72, 24, '#2E5A8A'], [70, 26, '#B03A2E']]); vase(990, 1340, 200, '#F2F0E8', '#2E4E8A');
+  books(70, 1870, [[220, 30, '#2E5A8A'], [210, 26, '#B03A2E'], [216, 28, '#E8B83A'], [200, 24, '#3E7A4A'], [212, 28, '#2E5A8A']]); vase(310, 1870, 260, '#9FC0A8', '#2E5A4A');
+  fruit(540, 1870); brushes(560, 1760); vase(800, 1870, 240, '#F2F0E8', '#B03A2E'); books(880, 1870, [[130, 30, '#3E7A4A'], [124, 26, '#E8B83A'], [130, 28, '#B03A2E']]);
+  // 가운데 칸: 장면을 칸 크기로 줄여 넣는다
+  comp(150, 560, 930, 1420, -1);
+  g.save(); g.clip(path(rect(168, 575, 904, 1392)));
+  const k = .7, ox = 168 - 12 * k, oy = 1392 - 1452 * k; g.translate(ox, oy); g.scale(k, k);
+  drawSample(P, {
+    sky: () => { g.fillStyle = '#26365E'; g.fillRect(0, 0, W, 1452); },
+    moon: S => { fillP(S, '#F4E6B8'); line(S, lc, 3); },
+    mountain: S => { fillP(S, '#3E7468'); line(S, lc, 3); }, hill: S => { fillP(S, '#2E5A4E'); line(S, lc, 3); }, ground: S => { fillP(S, '#D8C08A'); line(S, lc, 3); },
+    house: (part, S) => { fillP(S, { wall: '#F0E2C0', door: '#7A3A22', win: '#F2C45A', roof: '#C9A050' }[part]); line(S, lc, 3); },
+    gotgam: (x, y) => { fillP(ell(x, y, 15, 17, 12), '#E8701E'); line(ell(x, y, 15, 17, 12), lc, 2); },
+    tiger: (S, role) => { fillP(S, { body: '#E8902E', legBack: '#C06A1E', belly: '#F8ECD0' }[role]); line(S, lc, 3.5); },
+    tail: S => { fillP(S, '#E8902E'); line(S, lc, 3.5); }, stripe: (p, w) => brush(p, w, '#1E140C', 9), dot: ([x, y], r) => fillP(ell(x, y, r * .8, r * .65, 10), '#1E140C'),
+  });
+  g.restore();
+  line(rect(168, 575, 904, 1392), lc, 2);
+  // 틀: 나무 기둥과 선반, 서랍 줄
+  const bar = (x0, y0, x1, y1) => { fillP(rect(x0, y0, x1, y1), wood); line(rect(x0, y0, x1, y1), lc, 1.6); };
+  fillP(rect(30, 1420, 1050, 1560), '#8A5A32'); for (const x of [30, 540]) { line(rect(x + 8, 1430, x + 502, 1550), '#4A2A18', 2); fillP(ell(x + 40, 1490, 12, 12, 12), '#D8B060'); fillP(ell(x + 470, 1490, 12, 12, 12), '#D8B060'); }
+  [[18, 398, 1062, 412], [18, 556, 1062, 566], [18, 1414, 1062, 1426], [18, 1554, 1062, 1566], [18, 1886, 1062, 1900]].forEach(b => bar(...b));
+  [[18, 398, 32, 1900], [1048, 398, 1062, 1900], [146, 560, 154, 1420], [926, 560, 934, 1420], [326, 404, 334, 560], [716, 404, 724, 560], [376, 1560, 384, 1890], [696, 1560, 704, 1890], [30, 986, 150, 994], [930, 986, 1050, 994]].forEach(b => bar(...b));
+  title('#F2D27A', { edge: '#6A1A10', font: 'Title', size: 128, y: 220 }); label('4 · 책가도 — 책장 칸 속 장면, 책·병·붓', '#F2E2B0', 340);
+  sub({ box: '#F4ECD6', edge: '#2A1E16', fg: '#2A1E16', who: '#B03A2E' });
+}
+
+// ── 5. 의궤 반차도: 위에서 내려다본 기록화. 가는 선, 옅은 색, 길을 따라 굽이치는 작은 행렬 ──
+function banchado() {
+  const R = mulberry(29), lc = '#2A2622', red = '#E3A898', blue = '#A6C0D8', grn = '#B6CFA2', yel = '#EBD596';
+  g.fillStyle = '#F3EEE2'; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1600; i++) { const x = R() * W, y = R() * H, a = R() * 6.28, l = 6 + R() * 24; line([[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l]], 'rgba(150,130,100,.08)', 1, false); }
+  const fo = (S, col, a = .85, w = 1.4) => { fillP(S, col, a); line(S, lc, w, true, .9); };
+  const ROAD = [[[-30, 470], [460, 470], [580, 560], [540, 720], [300, 790], [120, 900], [200, 1050], [600, 1070], [900, 1000], [1120, 990]], [[1120, 1620], [640, 1610], [220, 1660], [120, 1760], [520, 1840], [1120, 1830]]];
+  const fig = (x, y, col, hat = '#1A1A1A') => { fo([[x - 5, y - 10], [x + 5, y - 10], [x + 7, y + 8], [x - 7, y + 8]], col, .95, .9); fo(ell(x, y - 14, 4, 4, 8), '#F3E3C8', 1, .8); fillP(ell(x, y - 17, 6, 2.2, 8), hat); };
+  const unit = (x, y, type, i) => {
+    if (type === 'flag') { line([[x + 7, y + 6], [x + 7, y - 42]], lc, 1.2, false); fo([[x + 7, y - 42], [x + 26, y - 37], [x + 7, y - 30]], [red, blue, yel, grn][i % 4], 1, .8); fig(x, y, yel); }
+    else if (type === 'horse') { fo(ell(x, y + 2, 16, 7, 12), '#D8C3A0', 1, .9); fo(ell(x + 17, y - 4, 6, 4, 8), '#D8C3A0', 1, .9); for (const d of [-10, -4, 6, 12]) line([[x + d, y + 7], [x + d, y + 14]], lc, 1, false); fig(x - 2, y - 8, red); }
+    else fig(x, y, type === 'off' ? red : blue);
+  };
+  const ORDER = ['flag', 'flag', 'sol', 'sol', 'sol', 'off', 'horse', 'sol', 'sol', 'flag', 'off', 'off', 'sol', 'horse', 'sol', 'sol'];
+  const parade = (pts, n0) => {
+    const S = openS(pts, 16); let acc = 0, n = n0, notes = [];
+    for (let i = 1; i < S.length; i++) {
+      const [x0, y0] = S[i - 1], [x1, y1] = S[i], d = Math.hypot(x1 - x0, y1 - y0); acc += d; if (acc < 36) continue; acc = 0;
+      if (x1 < -10 || x1 > W + 10) continue;
+      const nx = -(y1 - y0) / d, ny = (x1 - x0) / d;
+      if (n % 37 === 18) {   // 가마: 가운데 하나, 메는 이 넷
+        fo(rect(x1 - 16, y1 - 22, x1 + 16, y1 + 6), '#D98A7A', 1, 1); fillP(rect(x1 - 19, y1 - 27, x1 + 19, y1 - 20), '#5A2A20'); line([[x1 - 36, y1 - 2], [x1 + 36, y1 - 2]], lc, 2, false);
+        for (const dx of [-30, 30]) for (const s of [-1, 1]) fig(x1 + dx + s * nx * 6, y1 + 10 + s * ny * 6, blue);
+        notes.push([x1, y1 - 40, '가마']);
+      } else for (const s of [-1, 1]) unit(x1 + nx * 14 * s, y1 + ny * 14 * s, ORDER[n % ORDER.length], n);
+      if (n === n0 + (n0 ? 9 : 1)) notes.push([x1, y1 - 50, n0 ? '후미 행렬' : '선두 기수']);
+      n++;
+    }
+    notes.forEach(([x0, y, t]) => { const x = Math.max(120, Math.min(960, x0)); g.save(); g.font = '24px Batang'; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(t).width + 16; fillP(rect(x - w / 2, y - 16, x + w / 2, y + 16), '#FBF8F0', .95); line(rect(x - w / 2, y - 16, x + w / 2, y + 16), '#A0302A', 1.2); g.fillStyle = '#A0302A'; g.fillText(t, x, y); g.restore(); });
+    return n;
+  };
+  drawSample(P, {
+    sky: () => { const gr = g.createLinearGradient(0, 360, 0, 1000); gr.addColorStop(0, 'rgba(110,125,160,0)'); gr.addColorStop(.3, 'rgba(110,125,160,.14)'); gr.addColorStop(1, 'rgba(110,125,160,0)'); g.fillStyle = gr; g.fillRect(0, 360, W, 640); },
+    moon: S => fo(S, '#F6EBC2', .95, 1.2),
+    mountain: (S, ridge) => { fo(S, grn, .55); for (let k = 1; k < 4; k++) line(openS(down(ridge, k * 40)), lc, 1, false, .4); for (let i = 0; i < 70; i++) { const x = R() * W, y = 930 + R() * 300; fo(ell(x, y, 6, 5, 8), '#8FB07A', .9, .7); line([[x, y + 5], [x, y + 10]], lc, .8, false); } },
+    hill: S => fo(S, '#C6D6A6', .6),
+    ground: S => {
+      fillP(S, '#E6D8B0', .4);
+      ROAD.forEach(p => { const S2 = openS(p, 16); line(S2, '#D9C58E', 64, false, .7); line(S2.map(([x, y], i, A) => { const b = A[Math.min(A.length - 1, i + 1)], a = A[Math.max(0, i - 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [x - (b[1] - a[1]) / d * 32, y + (b[0] - a[0]) / d * 32]; }), lc, 1, false, .6); line(S2.map(([x, y], i, A) => { const b = A[Math.min(A.length - 1, i + 1)], a = A[Math.max(0, i - 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [x + (b[1] - a[1]) / d * 32, y - (b[0] - a[0]) / d * 32]; }), lc, 1, false, .6); });
+      const n = parade(ROAD[0], 0); parade(ROAD[1], n);
+    },
+    house: (part, S) => { fo(S, { wall: '#F2EAD4', door: '#C9A888', win: yel, roof: '#DCC898' }[part], .95, 1.2); if (part === 'roof') ROOF_STRAW.forEach(p => line(openS(p), lc, .8, false, .5)); },
+    gotgam: (x, y) => fo(ell(x, y, 12, 14, 12), '#E8A070', 1, 1),
+    tiger: (S, role) => fo(S, { body: '#E8C088', legBack: '#D8AC74', belly: '#F6EEDC' }[role], .95, 1.4),
+    tail: S => fo(S, '#E8C088', .95, 1.3),
+    stripe: (p, w) => line(openS(p), '#4A3A2A', w * .35, false),
+    dot: ([x, y], r) => fillP(ell(x, y, r * .6, r * .5, 10), lc),
+  });
+  g.fillStyle = '#F3EEE2'; g.fillRect(0, 0, W, 22); g.fillRect(0, H - 22, W, 22); g.fillRect(0, 0, 8, H); g.fillRect(W - 22, 0, 22, H);   // 장첩의 여백
+  line(rect(8, 22, W - 22, H - 22), lc, 1.6); line(rect(30, 30, W - 30, H - 30), lc, .8, true, .5);
+  title(lc, { font: 'Title', size: 120, y: 200 }); label('5 · 의궤 반차도 — 내려다본 기록화, 굽이치는 행렬', '#6A3A2A', 310);
+  sub({ box: 'rgba(251,248,240,.92)', edge: '#A0302A', fg: lc, who: '#A0302A' });
+}
+
+// ── 6. 고려청자 상감: 비색 유약, 흰·검은 상감선, 운학문, 매병 모양 테두리, 잔 빙렬 ──
+function cheongja() {
+  const R = mulberry(37), wh = '#F2F0E6', bk = '#1E2620';
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1E2224'); bg.addColorStop(1, '#2C3230'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const half = [[600, 400], [612, 450], [660, 482], [820, 530], [985, 640], [1052, 800], [1062, 1000], [1038, 1250], [988, 1500], [905, 1720], [830, 1870], [825, 1900]];
+  const VS = spline([...half, ...half.slice().reverse().map(([x, y]) => [W - x, y])], true, 8);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 50; g.shadowOffsetX = 14; fillP(VS, '#6E9C88'); g.restore();
+  g.save(); g.clip(path(VS));
+  const gl = g.createLinearGradient(0, 0, W, 0); gl.addColorStop(0, '#4E7E6C'); gl.addColorStop(.3, '#8FBAA4'); gl.addColorStop(.42, '#A6CCB6'); gl.addColorStop(.7, '#7FAA94'); gl.addColorStop(1, '#4A7866'); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+  const pool = g.createRadialGradient(540, 1100, 300, 540, 1100, 900); pool.addColorStop(0, 'rgba(40,70,60,0)'); pool.addColorStop(1, 'rgba(30,60,50,.35)'); g.fillStyle = pool; g.fillRect(0, 0, W, H);
+  const inl = (S, closed = true, w = 3) => { line(S, bk, w + 2.4, closed, .9); line(S, wh, w, closed, .95); };
+  const band = (y) => { line([[0, y], [W, y]], bk, 3, false); line([[0, y + 7], [W, y + 7]], wh, 2.4, false); };
+  // 어깨 띠: 여의두문
+  band(545); band(640);
+  for (let x = 120; x < 980; x += 86) { const S = spline([[x - 30, 640], [x - 34, 600], [x - 14, 572], [x, 588], [x + 14, 572], [x + 34, 600], [x + 30, 640]], false, 6); inl(S, false, 2.4); fillP(ell(x, 610, 4, 4, 6), bk); }
+  // 장면 (조금 줄여 매병 몸 안에)
+  g.save(); g.translate(540, 1110); g.scale(.85, .85); g.translate(-540, -1110);
+  drawSample(P, {
+    sky: () => {},
+    moon: S => { fillP(S, wh, .92); line(S, bk, 4); line(ell(MOON.x, MOON.y, MOON.r + 16, MOON.r + 16, 60), bk, 2.5); line(ell(MOON.x, MOON.y, MOON.r + 26, MOON.r + 26, 60), wh, 2.5); },
+    mountain: (S, ridge) => { inl(openS(ridge), false, 3.4); inl(openS(down(ridge, 34)), false, 1.8); },
+    hill: (S, ridge) => inl(openS(ridge), false, 3),
+    ground: () => { for (let i = 0; i < 9; i++) { const x = 80 + i * 110; inl([[x, 1400], [x + 18, 1384], [x + 36, 1400]], false, 2.2); } },
+    house: (part, S) => { if (part === 'win') fillP(S, bk, .85); else if (part === 'door') fillP(S, bk, .7); else if (part === 'wall') fillP(S, wh, .55); else { fillP(S, wh, .8); ROOF_STRAW.forEach(p => line(openS(p), bk, 1.6, false, .8)); } line(S, bk, 3.2); },
+    gotgam: (x, y) => { fillP(ell(x, y, 13, 15, 12), bk, .9); fillP(ell(x - 3, y - 4, 4, 4, 6), wh, .8); },
+    tiger: (S, role) => { fillP(S, wh, role === 'legBack' ? .6 : role === 'belly' ? .5 : .88); line(S, bk, 3.6); },
+    tail: S => { fillP(S, wh, .88); line(S, bk, 3.2); },
+    stripe: (p, w) => brush(p, w * .85, bk, 11, { jit: .2 }),
+    dot: ([x, y], r) => fillP(ell(x, y, r * .75, r * .6, 10), bk),
+  });
+  g.restore();
+  // 운학: 학과 구름
+  const crane = (x, y, rot, s) => at(x, y, rot, s, () => {
+    const wing1 = spline([[-6, -6], [-26, -50], [-8, -92], [18, -70], [16, -8]], true, 6), wing2 = spline([[-2, 6], [-40, 34], [-22, 62], [12, 10]], true, 6);
+    fillP(wing2, wh, .9); line(wing2, bk, 2); fillP(wing1, wh, .95); line(wing1, bk, 2.2);
+    for (let k = 0; k < 4; k++) line([[-20 + k * 8, -60 + k * 6], [-10 + k * 8, -82 + k * 8]], bk, 2, false);
+    fillP(ell(0, 0, 30, 10, 16), wh); line(ell(0, 0, 30, 10, 16), bk, 2);
+    line(openS([[26, -4], [44, -14], [60, -22]]), bk, 6, false); line(openS([[26, -4], [44, -14], [60, -22]]), wh, 3.4, false);
+    fillP(ell(63, -23, 6, 5, 8), wh); line(ell(63, -23, 6, 5, 8), bk, 1.6); line([[68, -23], [88, -18]], bk, 2.4, false);
+    line([[-28, 2], [-76, 12]], bk, 2, false); line([[-28, 4], [-74, 18]], bk, 2, false);
+  });
+  const cloud = (x, y, s) => at(x, y, 0, s, () => { [[0, 0, 14], [20, -6, 11], [36, 2, 9]].forEach(([dx, dy, r]) => inl(Array.from({ length: 16 }, (_, i) => { const a = i / 16 * 5.4; return [dx + Math.cos(a) * r * (1 - i / 32), dy + Math.sin(a) * r * (1 - i / 32)]; }), false, 2)); inl(openS([[-12, 6], [-40, 14], [-70, 8]]), false, 2); });
+  crane(250, 760, -.25, 1.3); crane(470, 960, .15, .9); crane(930, 960, -.1, .85);
+  [[130, 900], [380, 720], [600, 860], [880, 760], [190, 1080]].forEach(([x, y], i) => cloud(x, y, .9 + (i % 2) * .3));
+  // 굽 띠: 연판문
+  band(1640);
+  for (let x = 140; x < 960; x += 74) { const S = spline([[x - 32, 1652], [x - 26, 1740], [x, 1790], [x + 26, 1740], [x + 32, 1652]], false, 6); inl(S, false, 2.2); line(openS([[x - 12, 1662], [x, 1740], [x + 12, 1662]]), bk, 1.6, false); }
+  // 빙렬
+  for (let i = 0; i < 260; i++) { let x = R() * W, y = 380 + R() * 1540; const Pt = [[x, y]]; for (let k = 0; k < 4; k++) { x += (R() - .5) * 90; y += (R() - .5) * 90; Pt.push([x, y]); } line(Pt, 'rgba(30,50,40,.28)', .9, false); }
+  const sh = g.createLinearGradient(300, 0, 480, 0); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(.5, 'rgba(255,255,255,.16)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(300, 480, 180, 1400);   // 유약 광
+  g.restore();
+  line(VS, 'rgba(20,40,32,.7)', 3);
+  title('#BFD8C6', { font: 'Brush', size: 128, y: 210, shadow: 'rgba(0,0,0,.6)' }); label('6 · 고려청자 상감 — 비색 유약에 흰·검은 운학', '#A8C8B4', 320);
+  sub({ box: 'rgba(30,44,38,.82)', edge: '#E8EEE4', fg: '#F2F0E6', who: '#BFD8C6' });
+}
+
+window.DUR = 6;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); [munin, chochung, ilwol, chaekgado, banchado, cheongja][Math.min(5, Math.floor(t))](); };
+window.READY = true;
+</script></body></html>

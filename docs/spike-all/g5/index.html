@@ -1,0 +1,259 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// g5 시안 (일회용 스파이크) — 공용 장면 「호랑이와 곶감」(core/sample-scene.js)을 여섯 갈래로.
+// t 0..1 색동, 1..2 발묵, 2..3 숯 드로잉, 3..4 보자기 접기, 4..5 쌀·곡식 그림, 5..6 매듭. 1080x1920 세로.
+import { createPainter, spline, strokePoly, ell, shade } from '/core/brush.js';
+import { mulberry } from '/core/lib.js';
+import { drawSample, MOON, ROOF_STRAW, GOTGAM } from '/core/sample-scene.js';
+const W = 1080, H = 1920;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(/styles/hanji/frames/fonts/title.woff2)'), new FontFace('Batang', 'url(/styles/hanji/frames/fonts/batang.woff2)', { weight: '700' }), new FontFace('Brush', 'url(/docs/spike-minhwa/fonts/brush.woff2)')].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, titleFont: 'Title', bodyFont: 'Batang' });
+
+const path = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
+const jit = (S, a, seed) => { const R = mulberry(seed); return S.map(([x, y]) => [x + (R() - .5) * a, y + (R() - .5) * a]); };
+const openS = (pts, n = 10) => spline(pts, false, n);
+const down = (pts, d) => pts.map(([x, y]) => [x, y + d]);
+function fillP(S, col, a = 1) { g.globalAlpha = a; g.fillStyle = col; g.fill(path(S)); g.globalAlpha = 1; }
+function line(S, col, w, closed = true, a = 1) { g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(path(S, closed)); g.globalAlpha = 1; }
+function brush(pts, w, col, seed = 1, o = {}) { g.fillStyle = col; g.fill(path(strokePoly(openS(pts), w, { seed, ...o }))); }
+function grain(R, n, cols, sz = 2) { for (let i = 0; i < n; i++) { g.fillStyle = cols[i % cols.length]; g.fillRect(R() * W, R() * H, sz, sz); } }
+function label(text, col, y = 360) { g.save(); g.font = '40px Batang'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = col; g.fillText(text, W / 2, y); g.restore(); }
+function title(fill, { edge, font = 'Brush', size = 132, y = 250, shadow } = {}) {
+  g.save(); g.font = `${size}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (shadow) { g.shadowColor = shadow; g.shadowBlur = 22; g.shadowOffsetY = 6; }
+  if (edge) { g.lineWidth = size * .14; g.strokeStyle = edge; g.strokeText('호랑이와 곶감', W / 2, y); }
+  g.fillStyle = fill; g.fillText('호랑이와 곶감', W / 2, y); g.restore();
+}
+function sub({ box, edge, fg, who, font = 'Batang' }) {
+  const y = 1490; g.save(); g.font = `46px ${font}`; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const a = '호랑이  ', b = '"곶감이 그렇게 무섭다고?"', wa = g.measureText(a).width, wb = g.measureText(b).width, x0 = 475 - (wa + wb) / 2;
+  if (box) { g.fillStyle = box; g.beginPath(); g.roundRect(x0 - 34, y - 44, wa + wb + 68, 88, 8); g.fill(); if (edge) { g.lineWidth = 5; g.strokeStyle = edge; g.stroke(); } }
+  g.fillStyle = who; g.fillText(a, x0, y); g.fillStyle = fg; g.fillText(b, x0 + wa, y); g.restore();
+}
+const bbox = S => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of S) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return { x0, y0, x1, y1 }; };
+const resamp = (S, step, closed = true) => { const Q = closed ? [...S, S[0]] : S, out = []; for (let i = 0; i < Q.length - 1; i++) { const [ax, ay] = Q[i], [bx, by] = Q[i + 1], n = Math.max(1, Math.round(Math.hypot(bx - ax, by - ay) / step)); for (let k = 0; k < n; k++) out.push([ax + (bx - ax) * k / n, ay + (by - ay) * k / n]); } if (!closed) out.push(Q[Q.length - 1]); return out; };
+const FULL = [[0, 0], [W, 0], [W, H], [0, H]];
+
+// ── 1. 색동: 모든 면을 오색 줄무늬로, 짙은 윤곽선, 색동 테두리 ──
+const SD = ['#D8322E', '#F2C230', '#2F5FB0', '#2E9A4E', '#F6F1E6', '#E77BA6'];
+function bands(S, w, ang, a = 1, off = 0) {
+  const b = bbox(S), cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, R = Math.hypot(b.x1 - b.x0, b.y1 - b.y0) / 2 + w;
+  g.save(); g.clip(path(S)); g.globalAlpha = a; g.translate(cx, cy); g.rotate(ang);
+  for (let i = 0, y = -R; y < R; y += w, i++) { g.fillStyle = SD[(i + off) % SD.length]; g.fillRect(-R, y, 2 * R, w + 1); }
+  g.restore();
+}
+function saekdong() {
+  const R = mulberry(5), ink = '#1A1426';
+  g.fillStyle = '#18203E'; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++) { const x = R() * W, y = 420 + R() * 520, r = 3 + R() * 5; fillP([[x, y - r], [x + r * .6, y], [x, y + r], [x - r * .6, y]], SD[i % 6], .9); }
+  const out = S => line(S, ink, 6);
+  drawSample(P, {
+    sky: () => {},
+    moon: () => { for (let r = 140, i = 0; r > 0; r -= 20, i++) fillP(ell(MOON.x, MOON.y, r, r, 60), SD[(i + 1) % 6]); line(ell(MOON.x, MOON.y, 140, 140, 60), ink, 7); },
+    mountain: S => { bands(S, 54, -.55, .8); out(S); },
+    hill: S => { bands(S, 36, .3, .6, 2); out(S); },
+    ground: S => { fillP(S, '#2A2448'); bands(S, 46, 0, .35, 4); },
+    house: (part, S) => { bands(S, { wall: 20, door: 14, win: 12, roof: 28 }[part], { wall: Math.PI / 2, door: 0, win: Math.PI / 2, roof: -.4 }[part], 1, part.length); out(S); if (part === 'win') { line([[880, 1245], [880, 1325]], ink, 4, false); line([[815, 1285], [945, 1285]], ink, 4, false); } },
+    gotgam: (x, y) => { fillP(ell(x, y, 15, 17, 14), '#F07A22'); line(ell(x, y, 15, 17, 14), ink, 4); fillP([[x - 7, y - 16], [x, y - 22], [x + 7, y - 16], [x, y - 12]], '#2E9A4E'); },
+    tiger: (S, role) => { if (role === 'belly') fillP(S, '#F6F1E6'); else bands(S, 22, Math.PI / 2 + .15, 1, role === 'legBack' ? 3 : 0); out(S); },
+    tail: S => { bands(S, 18, .9, 1, 1); out(S); },
+    stripe: (p, w) => brush(p, w * 1.1, ink, 7),
+    dot: ([x, y], r, role) => { if (role === 'eye') { fillP(ell(x, y, r * 1.3, r, 12), '#FFFFFF'); fillP(ell(x + 2, y, r * .55, r * .8, 10), ink); line(ell(x, y, r * 1.3, r, 12), ink, 3); } else fillP(ell(x, y, r, r * .75, 10), ink); },
+  });
+  for (let i = 0; i < 6; i++) { const d = i * 10; g.strokeStyle = SD[i]; g.lineWidth = 10; g.strokeRect(5 + d, 5 + d, W - 10 - 2 * d, H - 10 - 2 * d); }   // 색동 테두리
+  line([[64, 64], [W - 64, 64], [W - 64, H - 64], [64, H - 64]], ink, 4);
+  for (let i = 0; i < 6; i++) fillP([[140 + i * 135, 330], [270 + i * 135, 330], [270 + i * 135, 342], [140 + i * 135, 342]], SD[i]);   // 제목 밑 색동 띠
+  title('#FFFFFF', { edge: ink, font: 'Title', size: 128, y: 230, shadow: 'rgba(0,0,0,.4)' }); label('색동 — 오색 줄무늬로 채운 그림', '#F2C230', 400);
+  sub({ box: '#F6F1E6', edge: ink, fg: ink, who: '#D8322E' });
+}
+
+// ── 2. 발묵: 젖은 종이에 번지는 먹, 홍운탁월로 남긴 달, 몇 군데 또렷한 획 ──
+function bloom(S, col, a, blur, seed, n = 3) {
+  const R = mulberry(seed);
+  for (let k = 0; k < n; k++) { g.filter = `blur(${blur * (1 + k * .7)}px)`; fillP(jit(S, blur * 1.6, seed + k), col, a / (k + 1)); }
+  g.filter = 'none';
+  for (let i = 0; i < S.length; i += 3) { const [x, y] = S[i], r = blur * (1.2 + R() * 2.5), gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = a * (.15 + R() * .25); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }   // 깃털처럼 번진 가장자리
+  g.globalAlpha = 1;
+}
+function balmuk() {
+  const R = mulberry(11), ink = '#141414', paper = '#EFE8D8';
+  g.fillStyle = paper; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1400; i++) { const x = R() * W, y = R() * H, a = R() * 6.28, l = 6 + R() * 22; line([[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l]], 'rgba(120,100,70,.08)', 1, false); }
+  drawSample(P, {
+    sky: () => { g.filter = 'blur(50px)'; for (let i = 0; i < 26; i++) { const x = R() * W, y = 380 + R() * 620; fillP(ell(x, y, 160 + R() * 200, 70 + R() * 80, 16), ink, .1 + R() * .1); } g.filter = 'none'; },
+    moon: () => { g.filter = 'blur(16px)'; fillP(ell(MOON.x, MOON.y, 150, 150, 60), paper); g.filter = 'none'; },   // 먹을 피해 남긴 달
+    mountain: (S, ridge) => { bloom(S, ink, .7, 12, 3); brush(ridge.slice(1, 5), 9, ink, 31, { jit: .7, min: .05 }); g.filter = 'blur(40px)'; fillP([[-100, 1080], [W + 100, 1060], [W + 100, 1420], [-100, 1420]], paper, .92); g.filter = 'none'; },   // 산허리를 감추는 안개
+    hill: S => bloom(S, ink, .28, 10, 4),
+    ground: () => { g.filter = 'blur(24px)'; fillP(ell(300, 1470, 420, 50, 16), ink, .12); g.filter = 'none'; },
+    house: (part, S) => { bloom(S, ink, { wall: .12, door: .75, win: .0, roof: .45 }[part], 7, part.length + 20, 2); if (part === 'roof') { brush([[548, 1205], [800, 1214], [1058, 1180]], 10, ink, 33); ROOF_STRAW.forEach((p, i) => i % 2 || brush(p, 4, ink, 40 + i, { jit: .6 })); } },
+    gotgam: (x, y) => { g.filter = 'blur(2px)'; fillP(ell(x, y, 13, 15, 12), '#B5452A', .9); g.filter = 'none'; fillP(ell(x, y - 15, 4, 3, 8), ink); },
+    tiger: (S, role) => { if (role !== 'belly') bloom(S, ink, role === 'legBack' ? .55 : .4, 6, role.length + S.length, 2); else bloom(S, paper, .9, 4, 9, 1); },
+    tail: S => bloom(S, ink, .45, 5, 21, 2),
+    stripe: (p, w) => brush(p, w * 1.1, ink, 13, { jit: .5 }),
+    dot: ([x, y], r, role) => { if (role === 'eye') { fillP(ell(x, y, r * 1.2, r * .9, 12), paper); fillP(ell(x + 2, y, r * .5, r * .7, 10), ink); } else fillP(ell(x, y, r, r * .75, 10), ink); },
+  });
+  for (let i = 0; i < 40; i++) { const x = 60 + R() * 420, y = 1560 + R() * 260, r = 2 + R() * 9; fillP(ell(x, y, r, r * (.7 + R() * .3), 10), ink, .5 + R() * .5); }   // 튄 먹
+  g.filter = 'blur(3px)'; title(ink, { size: 136 }); g.filter = 'none'; title('#0A0A0A', { size: 132 });
+  label('발묵 — 젖은 종이에 번지는 먹', '#3A3530'); P.seal(880, 1640, 96, '호곶');
+  sub({ box: 'rgba(239,232,216,.88)', edge: 'rgba(20,20,20,.5)', fg: ink, who: '#8A2A1E' });
+}
+
+// ── 3. 숯 드로잉: 거친 종이결, 겹친 숯선, 손으로 문지른 그늘, 지우개로 낸 빛 ──
+function sutt() {
+  const R = mulberry(19), ch = '#171513', paper = '#D3CFC6', lite = 'rgba(238,234,226,.8)';
+  g.fillStyle = paper; g.fillRect(0, 0, W, H);
+  const cline = (S, w, closed = true, a = 1, seed = 1) => { const r = mulberry(seed); for (let k = 0; k < 5; k++) line(jit(S, 5, seed * 7 + k), ch, w * (.35 + r() * .5), closed, a * (.22 + r() * .2)); };
+  const smudge = (S, a, blur = 14) => { g.filter = `blur(${blur}px)`; fillP(S, '#2A2724', a); g.filter = 'none'; };
+  const hatch = (S, ang, gap, a, seed) => { const b = bbox(S), r = mulberry(seed), L = Math.hypot(b.x1 - b.x0, b.y1 - b.y0); g.save(); g.clip(path(S)); g.translate((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2); g.rotate(ang); for (let y = -L / 2; y < L / 2; y += gap * (.6 + r() * .8)) line([[-L / 2, y], [L / 2, y + (r() - .5) * 8]], ch, .8 + r() * 1.6, false, a * (.4 + r() * .6)); g.restore(); };
+  const erase = (pts, w, seed) => brush(pts, w, lite, seed, { jit: .6, min: .2 });
+  drawSample(P, {
+    sky: () => { const sk = g.createLinearGradient(0, 0, 0, 1200); sk.addColorStop(0, 'rgba(30,28,26,.75)'); sk.addColorStop(1, 'rgba(30,28,26,.2)'); g.fillStyle = sk; g.fillRect(0, 0, W, 1300); hatch([[0, 380], [W, 380], [W, 1300], [0, 1300]], -.7, 9, .35, 3); },
+    moon: S => { g.filter = 'blur(28px)'; fillP(ell(MOON.x, MOON.y, 200, 200, 40), paper, .55); g.filter = 'blur(4px)'; fillP(S, '#EEEAE2'); g.filter = 'none'; cline(S, 3, true, .8, 2); for (let i = 0; i < 7; i++) { const a = -.9 + i * .3; erase([[MOON.x + Math.cos(a) * 170, MOON.y + Math.sin(a) * 170], [MOON.x + Math.cos(a) * 300, MOON.y + Math.sin(a) * 300]], 10, 50 + i); } },
+    mountain: (S, ridge) => { smudge(S, .55); hatch(S, .9, 12, .5, 4); cline(openS(ridge), 7, false, 1, 5); },
+    hill: (S, ridge) => { smudge(S, .55, 10); hatch(S, -.4, 10, .6, 6); cline(openS(ridge), 6, false, 1, 7); },
+    ground: S => { fillP(S, '#C9C4BA'); for (let i = 0; i < 14; i++) { const y = 1380 + i * 38 + R() * 20, x = R() * 500; cline([[x, y], [x + 300 + R() * 400, y + (R() - .5) * 10]], 3, false, .6, 70 + i); } smudge(ell(300, 1450, 360, 40, 16), .35, 18); },
+    house: (part, S) => { if (part === 'win') { fillP(S, '#EEEAE2'); g.filter = 'blur(14px)'; fillP(S, '#F4F0E6', .7); g.filter = 'none'; } else smudge(S, { wall: .18, door: .8, roof: .4 }[part], 6); if (part === 'roof') ROOF_STRAW.forEach((p, i) => cline(openS(p), 3, false, .8, 80 + i)); cline(S, part === 'roof' ? 6 : 4, true, 1, part.length + 30); },
+    gotgam: (x, y) => { smudge(ell(x, y, 14, 16, 12), .85, 2); cline(ell(x, y, 14, 16, 12), 2, true, .8, x + y); fillP(ell(x - 5, y - 6, 4, 3, 8), '#EEEAE2', .8); },
+    tiger: (S, role) => { if (role === 'belly') { fillP(S, '#E8E4DA', .85); cline(S, 3, true, .7, 41); return; } fillP(S, '#BDB7AC'); smudge(S, role === 'legBack' ? .5 : .28, 5); cline(S, 6, true, 1, S.length); },
+    tail: S => { fillP(S, '#BDB7AC'); smudge(S, .3, 4); cline(S, 5, true, 1, 61); },
+    stripe: (p, w) => { brush(p, w * 1.2, 'rgba(23,21,19,.9)', 15, { jit: .7 }); cline(openS(p), 3, false, .6, p[0][0]); },
+    dot: ([x, y], r, role) => { if (role === 'eye') { fillP(ell(x, y, r * 1.2, r * .9, 12), '#F2EEE6'); fillP(ell(x + 2, y, r * .5, r * .75, 10), ch); } else fillP(ell(x, y, r, r * .75, 10), ch); },
+  });
+  erase([[150, 1236], [300, 1196], [420, 1206]], 14, 90); erase([[455, 1222], [500, 1214]], 9, 91);   // 등줄기에 지우개 빛
+  for (let i = 0; i < 70000; i++) { g.fillStyle = i % 3 ? 'rgba(232,228,218,.5)' : 'rgba(20,18,16,.18)'; g.fillRect(R() * W, R() * H, 1 + (i % 2), 1 + (i % 2)); }   // 종이결
+  g.filter = 'blur(6px)'; title('rgba(20,18,16,.6)', { size: 138 }); g.filter = 'none'; title('#EEEAE2', { size: 132, edge: ch });
+  label('숯 드로잉 — 거친 종이에 문지른 숯', '#E8E4DA', 400);
+  sub({ box: 'rgba(225,221,212,.92)', edge: ch, fg: ch, who: '#4A4640' });
+}
+
+// ── 4. 보자기 접기: 비단을 접은 세모·네모 조각, 접힌 자리의 그늘, 위의 매듭, 비단 윤기 ──
+function facets(S, col, cell, seed, edge = true) {
+  const b = bbox(S), R = mulberry(seed);
+  g.save(); g.clip(path(S));
+  for (let j = 0, y = b.y0 - cell; y < b.y1 + cell; y += cell, j++) for (let i = 0, x = b.x0 - cell; x < b.x1 + cell; x += cell, i++) {
+    const A = [x, y], B = [x + cell, y], C = [x + cell, y + cell], D = [x, y + cell], tris = (i + j) % 2 ? [[A, B, C], [A, C, D]] : [[A, B, D], [B, C, D]];
+    tris.forEach((T, k) => { const s = (R() - .5) * .16 + (k ? -.12 : .1), gr = g.createLinearGradient(T[0][0], T[0][1], T[2][0], T[2][1]); gr.addColorStop(0, shade(col, Math.max(-.9, Math.min(.9, s + .14)))); gr.addColorStop(1, shade(col, Math.max(-.9, Math.min(.9, s - .14)))); g.fillStyle = gr; g.fill(path(T)); line(T, 'rgba(255,255,255,.22)', 1.4); });
+  }
+  g.restore(); if (edge) line(S, shade(col, -.5), 3.5);
+}
+function bojagi() {
+  const R = mulberry(29), silk = '#1A4E4C';
+  const C = [540, 980];   // 네 귀를 가운데로 접은 큰 보
+  [[[0, 0], [W, 0]], [[W, 0], [W, H]], [[W, H], [0, H]], [[0, H], [0, 0]]].forEach(([a, b], i) => { const gr = g.createLinearGradient(a[0], a[1], C[0], C[1]); gr.addColorStop(0, shade(silk, [.12, -.1, -.25, .02][i])); gr.addColorStop(1, shade(silk, [-.2, -.35, -.45, -.3][i])); g.fillStyle = gr; g.fill(path([a, b, C])); });
+  [[0, 0], [W, 0], [W, H], [0, H]].forEach(p => line([p, C], 'rgba(255,255,255,.18)', 2, false));
+  for (let i = 0; i < 260; i++) { const y = R() * H; line([[0, y], [W, y + 30]], 'rgba(255,255,255,.025)', 2, false); }   // 비단 결
+  drawSample(P, {
+    sky: () => {},
+    moon: () => { const n = 8; for (let i = 0; i < n; i++) { const a0 = i / n * 6.283, a1 = (i + 1) / n * 6.283, r = 140, T = [[MOON.x, MOON.y], [MOON.x + Math.cos(a0) * r, MOON.y + Math.sin(a0) * r], [MOON.x + Math.cos(a1) * r * .98, MOON.y + Math.sin(a1) * r * .98]]; fillP(T, i % 2 ? '#E8BE3E' : '#F6DA7A'); line(T, 'rgba(120,80,10,.35)', 2); } },   // 바람개비 접기 달
+    mountain: S => facets(S, '#5A3A7A', 95, 3), hill: S => facets(S, '#3E7A4A', 72, 4), ground: S => facets(S, '#D8CDB4', 110, 6, false),
+    house: (part, S) => { facets(S, { wall: '#EDE3CC', door: '#7A3A2A', win: '#F2C845', roof: '#C9963A' }[part], { wall: 50, door: 36, win: 40, roof: 44 }[part], part.length + 10); if (part === 'roof') ROOF_STRAW.forEach(p => line(openS(p), 'rgba(90,60,20,.45)', 2, false)); },
+    gotgam: (x, y) => { const r = 17, D = [[x, y - r], [x + r, y], [x, y + r], [x - r, y]]; fillP([D[0], D[1], D[2]], '#E86A24'); fillP([D[0], D[2], D[3]], '#F79A4A'); line(D, '#8A3A10', 2); },
+    tiger: (S, role) => facets(S, { body: '#E8862A', legBack: '#B8601E', belly: '#F4E6C8' }[role], role === 'belly' ? 26 : 36, S.length + role.length),
+    tail: S => facets(S, '#E8862A', 28, 21),
+    stripe: (p, w) => { const S = strokePoly(openS(p), w * 1.1, { seed: 3, jit: 0, min: .4 }); fillP(S, '#1E1A30'); line(S, 'rgba(255,255,255,.25)', 1.2); },
+    dot: ([x, y], r, role) => { if (role === 'eye') { fillP([[x - r * 1.3, y], [x, y - r], [x + r * 1.3, y], [x, y + r]], '#FFFFFF'); fillP(ell(x + 2, y, r * .5, r * .7, 8), '#1E1A30'); } else fillP([[x - r, y - r * .6], [x + r, y - r * .6], [x, y + r * .7]], '#1E1A30'); },
+  });
+  // 위의 매듭: 두 귀를 묶은 보자기 매듭
+  const k = '#C8365A', kx = 540, ky = 92;
+  [[-1, -.35], [1, .35]].forEach(([d, rot]) => { const E = [[kx, ky], [kx + d * 150, ky - 70], [kx + d * 190, ky - 20], [kx + d * 120, ky + 30]]; facets(spline(E, true, 6), k, 34, d > 0 ? 7 : 8); });
+  facets(ell(kx, ky, 46, 40, 16), shade(k, -.1), 22, 9);
+  [[-1], [1]].forEach(([d]) => line([[kx + d * 30, ky + 30], [kx + d * 180, ky + 120], [kx + d * 420, ky + 160]], 'rgba(255,255,255,.2)', 3, false));
+  const sh = g.createLinearGradient(0, 0, W, H); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(.42, 'rgba(255,250,235,.14)'); sh.addColorStop(.5, 'rgba(255,255,255,0)'); sh.addColorStop(.75, 'rgba(255,250,235,.08)'); sh.addColorStop(.85, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(0, 0, W, H);   // 비단 윤기
+  title('#F6E7C4', { edge: '#6A1830', font: 'Title', size: 124, y: 260, shadow: 'rgba(0,0,0,.4)' }); label('보자기 접기 — 접은 비단 세모·네모', '#F2D8A8', 380);
+  sub({ box: '#F4E6C8', edge: '#C8365A', fg: '#2A1A20', who: '#C8365A' });
+}
+
+// ── 5. 쌀·곡식 그림: 흰쌀·팥·검은콩·노란 좁쌀·녹두 알을 하나하나 놓아 만든 그림, 짚 돗자리 바탕 ──
+const RICE = { c: '#F3EEDC', h: '#FFFFFF', rx: 6.5, ry: 3.4 }, RED = { c: '#8A2420', h: '#C0584A', rx: 6, ry: 4.4 }, BLACK = { c: '#1C1A1E', h: '#5A5664', rx: 7, ry: 5.4 },
+  MILLET = { c: '#E3B532', h: '#FFE07A', rx: 3.7, ry: 3.3 }, MUNG = { c: '#4E8A34', h: '#8CC060', rx: 4.6, ry: 3.7 };
+function grains(S, mix, step, seed, glue = '#4A3A22') {
+  const b = bbox(S), R = mulberry(seed); g.save(); g.clip(path(S)); g.fillStyle = glue; g.fill(path(S));
+  for (let j = 0, y = b.y0; y < b.y1 + step; y += step * .86, j++) for (let x = b.x0 + (j % 2) * step / 2; x < b.x1 + step; x += step) {
+    let r = R(), k = mix[0][0]; for (const [m, p] of mix) if ((r -= p) < 0) { k = m; break; }
+    const a = R() * 3.14, px = x + (R() - .5) * step * .35, py = y + (R() - .5) * step * .35;
+    g.fillStyle = k.c; g.beginPath(); g.ellipse(px, py, k.rx, k.ry, a, 0, 6.283); g.fill();
+    g.fillStyle = k.h; g.beginPath(); g.ellipse(px - k.rx * .25, py - k.ry * .3, k.rx * .35, k.ry * .3, a, 0, 6.283); g.fill();
+  }
+  g.restore();
+}
+function edgeBeans(S, k, step, closed = true) { for (const [x, y] of resamp(S, step, closed)) { g.fillStyle = k.c; g.beginPath(); g.ellipse(x, y, k.rx * .9, k.ry * .9, Math.atan2(y, x), 0, 6.283); g.fill(); g.fillStyle = k.h; g.beginPath(); g.ellipse(x - 1.5, y - 1.5, k.rx * .3, k.ry * .3, 0, 0, 6.283); g.fill(); } }
+function gokssik() {
+  g.fillStyle = '#C4A060'; g.fillRect(0, 0, W, H);   // 짚 돗자리: 가로·세로로 엮은 띠
+  const c = 36; for (let j = 0; j * c < H; j++) for (let i = 0; i * c < W; i++) { const x = i * c, y = j * c, hor = (i + j) % 2; for (let s = 0; s < 4; s++) { const o = s * c / 4; g.fillStyle = s % 2 ? '#D2B272' : '#BE9A58'; hor ? g.fillRect(x, y + o + 1, c, c / 4 - 2) : g.fillRect(x + o + 1, y, c / 4 - 2, c); } g.fillStyle = 'rgba(80,55,20,.25)'; g.fillRect(x, y, c, 1); g.fillRect(x, y, 1, c); }
+  const PANEL = [[56, 420], [W - 56, 420], [W - 56, H - 56], [56, H - 56]];
+  g.save(); g.clip(path(PANEL));
+  drawSample(P, {
+    sky: () => grains(PANEL, [[BLACK, .965], [RICE, .035]], 12.5, 1, '#0E0C10'),
+    moon: S => grains(S, [[RICE, 1]], 8.5, 2, '#B8AE94'),
+    mountain: S => grains(S, [[MUNG, .82], [BLACK, .18]], 9, 3, '#1E2A14'),
+    hill: S => grains(S, [[MUNG, .45], [BLACK, .55]], 9.5, 4, '#141A10'),
+    ground: S => grains(S, [[RICE, .7], [MILLET, .3]], 8.5, 6, '#8A7A58'),
+    house: (part, S) => { grains(S, { wall: [[RICE, .9], [MILLET, .1]], door: [[RED, 1]], win: [[MILLET, 1]], roof: [[MILLET, .7], [RED, .1], [RICE, .2]] }[part], part === 'win' ? 7 : 8.5, part.length + 9); edgeBeans(S, BLACK, 11); },
+    gotgam: (x, y) => { grains(ell(x, y, 16, 18, 12), [[RED, .35], [MILLET, .65]], 6.5, x + y, '#5A1A10'); edgeBeans(ell(x, y, 16, 18, 12), RED, 9); },
+    tiger: (S, role) => { grains(S, role === 'belly' ? [[RICE, 1]] : role === 'legBack' ? [[MILLET, .55], [RED, .45]] : [[MILLET, .8], [RED, .2]], 7.5, S.length + role.length, '#6A3A12'); edgeBeans(S, BLACK, 10.5); },
+    tail: S => { grains(S, [[MILLET, .8], [RED, .2]], 7.5, 21, '#6A3A12'); edgeBeans(S, BLACK, 10.5); },
+    stripe: (p, w) => { for (const [x, y] of resamp(openS(p), 9, false)) for (const d of w > 10 ? [-4, 4] : [0]) { g.fillStyle = BLACK.c; g.beginPath(); g.ellipse(x + d, y, 6, 4.6, .3, 0, 6.283); g.fill(); g.fillStyle = BLACK.h; g.beginPath(); g.ellipse(x + d - 1.5, y - 1.5, 2, 1.4, 0, 0, 6.283); g.fill(); } },
+    dot: ([x, y], r, role) => { if (role === 'eye') { edgeBeans(ell(x, y, r * 1.2, r * .9, 8), RICE, 6); } g.fillStyle = role === 'eye' ? BLACK.c : RED.c; g.beginPath(); g.ellipse(x, y, r * .7, r * .55, 0, 0, 6.283); g.fill(); },
+  });
+  g.restore();
+  line(PANEL, '#5A3A16', 8); line(PANEL.map(([x, y]) => [x + (x < W / 2 ? 12 : -12), y + (y < H / 2 ? 12 : -12)]), '#E8D49A', 2);
+  title('#8A2420', { edge: '#F6EEDA', size: 128, y: 220, shadow: 'rgba(60,30,0,.35)' });
+  g.save(); g.fillStyle = 'rgba(246,238,218,.85)'; g.beginPath(); g.roundRect(270, 322, 540, 58, 10); g.fill(); g.restore();
+  label('쌀·곡식 그림 — 낟알로 놓은 모자이크', '#3A2410', 366);
+  sub({ box: 'rgba(246,238,218,.94)', edge: '#5A3A16', fg: '#2A1A0A', who: '#8A2420' });
+}
+
+// ── 6. 매듭: 꼰 명주 끈으로 그린 윤곽, 모서리마다 국화매듭, 늘어진 술, 짙은 바탕 ──
+function cord(S, col, w, closed = true) {
+  const Q = resamp(S, w * .75, closed), dark = shade(col, -.35), lite = shade(col, .4);
+  line(Q, shade(col, -.65), w + 3, closed); line(Q, col, w, closed);
+  const pl = new Path2D(), pd = new Path2D();
+  for (let i = 0; i < Q.length - 1; i++) { const [ax, ay] = Q[i], [bx, by] = Q[i + 1], dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1, tx = dx / d, ty = dy / d, nx = -ty, ny = tx, h = w * .45, s = w * .3;
+    pl.moveTo(ax - nx * h - tx * s, ay - ny * h - ty * s); pl.lineTo(ax + nx * h + tx * s, ay + ny * h + ty * s);
+    const mx = (ax + bx) / 2, my = (ay + by) / 2; pd.moveTo(mx - nx * h - tx * s, my - ny * h - ty * s); pd.lineTo(mx + nx * h + tx * s, my + ny * h + ty * s); }
+  g.lineCap = 'round'; g.lineWidth = w * .2; g.strokeStyle = lite; g.stroke(pl); g.strokeStyle = dark; g.stroke(pd);
+}
+function knot(x, y, col, r = 22) { for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; cord(ell(x + Math.cos(a) * r * .75, y + Math.sin(a) * r * .75, r * .55, r * .38, 12, a), col, r * .28); } cord(ell(x, y, r * .35, r * .35, 10), shade(col, .2), r * .3); }   // 국화매듭
+function tassel(x, y, col, len = 220, wd = 44) {
+  const R = mulberry(x * 7 + y);
+  for (let i = 0; i < 46; i++) { const u = i / 45 - .5, x0 = x + u * wd * .5, x1 = x + u * wd * (1 + R() * .3); line([[x0, y + 40], [x1, y + len + R() * 14]], shade(col, (R() - .5) * .5), 2.2, false); }
+  fillP([[x - wd * .35, y + 24], [x + wd * .35, y + 24], [x + wd * .4, y + 52], [x - wd * .4, y + 52]], '#E2BC5A'); line([[x - wd * .4, y + 38], [x + wd * .4, y + 38]], '#8A6A20', 2, false);
+  knot(x, y, col, 18);
+}
+function maedeup() {
+  const R = mulberry(37), red = '#C8283A', blue = '#3A6AC0', yel = '#E8B83A', grn = '#3C9A5A', pink = '#E06A9A', gold = '#E2BC5A', org = '#E88A2E', cream = '#EFE2C4';
+  const bg = g.createRadialGradient(540, 900, 100, 540, 960, 1300); bg.addColorStop(0, '#3A1430'); bg.addColorStop(1, '#16081A'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  for (let y = 0; y < H; y += 4) line([[0, y], [W, y]], 'rgba(255,220,240,.03)', 1, false);   // 명주 결
+  drawSample(P, {
+    sky: () => {},
+    moon: () => { const S = []; for (let a = 0; a < 9.2 * 6.283; a += .06) { const r = 140 - a * 2.3; if (r < 6) break; S.push([MOON.x + Math.cos(a) * r, MOON.y + Math.sin(a) * r]); } cord(S, gold, 12, false); },   // 감아 놓은 끈 달
+    mountain: (S, ridge) => { fillP(S, '#22183E', .55); cord(openS(ridge), blue, 15, false); cord(openS(down(ridge, 34)), '#6A4AA0', 9, false); },
+    hill: (S, ridge) => { fillP(S, '#14261C', .6); cord(openS(ridge), grn, 13, false); },
+    ground: () => cord(openS([[-60, 1374], [540, 1362], [1140, 1366]]), '#B07A40', 11, false),
+    house: (part, S) => {
+      if (part === 'win') fillP(S, '#E8B83A', .25);
+      cord(S, { wall: cream, door: '#A0603A', win: yel, roof: yel }[part], part === 'roof' ? 14 : 9);
+      if (part === 'roof') { ROOF_STRAW.forEach(p => cord(openS(p), '#C8962E', 5, false)); [962, 1025].forEach(x => cord([[x, 1200], [x, 1372]], '#C8B080', 4, false)); }
+    },
+    gotgam: (x, y) => { fillP(ell(x, y, 13, 15, 12), org, .35); cord(ell(x, y, 13, 15, 14), org, 7); fillP(ell(x, y - 16, 5, 4, 8), grn); },
+    tiger: (S, role) => { fillP(S, role === 'belly' ? cream : org, role === 'belly' ? .18 : .22); cord(S, role === 'belly' ? cream : role === 'legBack' ? '#B8601E' : org, role === 'belly' ? 8 : 12); },
+    tail: S => cord(S, org, 9),
+    stripe: (p, w) => cord(openS(p), '#3A2418', w * .62, false),
+    dot: ([x, y], r, role) => role === 'eye' ? knot(x, y, cream, 14) : cord(ell(x, y, r * .6, r * .45, 10), '#3A2418', 6),
+  });
+  knot(540, 1195, red, 20); knot(1060, 1175, red, 20);   // 처마 끝 매듭
+  tassel(1040, 1205, red, 150, 34);
+  const F = [[40, 40], [W - 40, 40], [W - 40, H - 40], [40, H - 40]]; cord(F, red, 14); cord(F.map(([x, y]) => [x + (x < W / 2 ? 22 : -22), y + (y < H / 2 ? 22 : -22)]), blue, 7);
+  F.forEach(([x, y]) => knot(x, y, yel, 30));
+  tassel(92, 70, pink, 380, 46); tassel(W - 92, 70, blue, 380, 46);   // 양옆에 늘어진 술
+  knot(540, 1640, red, 34); cord([[540, 1600], [540, 1560]], red, 8, false); tassel(540, 1700, red, 120, 60); knot(470, 1680, grn, 18); knot(610, 1680, blue, 18);   // 아래 노리개
+  title(gold, { edge: '#2A0818', font: 'Title', size: 124, y: 240, shadow: 'rgba(0,0,0,.5)' }); label('매듭 — 꼰 명주 끈과 술', cream, 370);
+  sub({ box: 'rgba(30,8,24,.88)', edge: gold, fg: cream, who: pink });
+}
+
+window.DUR = 6;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; g.clearRect(0, 0, W, H); [saekdong, balmuk, sutt, bojagi, gokssik, maedeup][Math.max(0, Math.min(5, Math.floor(t)))](); };
+window.READY = true;
+</script></body></html>
