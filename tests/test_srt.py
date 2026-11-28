@@ -31,6 +31,32 @@ class Srt(unittest.TestCase):
         r, _ = run([{'t0': 0, 't1': 1.2, 'text': '가'}], '--min', '1.0')
         self.assertEqual(r.returncode, 0, r.stderr)
 
+    def _lines(self, rows):
+        d = tempfile.mkdtemp(); p = os.path.join(d, 'lines.json')
+        with open(p, 'w', encoding='utf-8') as f: json.dump(rows, f, ensure_ascii=False)
+        return p
+
+    def test_lang_writes_the_translation_at_the_same_times(self):
+        L = self._lines([{'id': 'a', 'text': '가', 'en': 'Ga'}, {'id': 'b', 'text': '나', 'en': 'Na'}])
+        r, o = run([{'t0': 0, 't1': 2.0, 'text': '가'}, {'t0': 2.0, 't1': 4.5, 'text': '나'}], '--lang', 'en', '--lines', L)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        s = open(o, encoding='utf-8').read()
+        self.assertIn('00:00:00,000 --> 00:00:02,000\nGa', s); self.assertIn('00:00:02,000 --> 00:00:04,500\nNa', s); self.assertNotIn('가', s)
+
+    def test_lang_missing_translation_fails_and_names_every_line(self):
+        L = self._lines([{'id': 'a', 'text': '가'}, {'id': 'b', 'text': '나', 'en': 'Na'}, {'id': 'c', 'text': '다'}])
+        r, o = run([{'t0': 0, 't1': 2.0, 'text': '가'}, {'t0': 2.0, 't1': 4.0, 'text': '나'}, {'t0': 4.0, 't1': 6.0, 'text': '다'}], '--lang', 'en', '--lines', L)
+        self.assertEqual(r.returncode, 1); self.assertIn('가', r.stderr); self.assertIn('다', r.stderr); self.assertFalse(os.path.exists(o))
+
+    def test_lang_cue_not_in_lines_fails(self):
+        L = self._lines([{'id': 'a', 'text': '가', 'en': 'Ga'}])
+        r, _ = run([{'t0': 0, 't1': 2.0, 'text': '없는 줄'}], '--lang', 'en', '--lines', L)
+        self.assertEqual(r.returncode, 1); self.assertIn('없는 줄', r.stderr)
+
+    def test_lang_needs_lines(self):
+        r, _ = run([{'t0': 0, 't1': 2.0, 'text': '가'}], '--lang', 'en')
+        self.assertEqual(r.returncode, 2)
+
 
 if __name__ == '__main__':
     unittest.main()

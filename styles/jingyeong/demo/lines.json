@@ -1,11 +1,11 @@
 [
- {"id": "n1",    "text": "옛날 옛적, 깊은 산 폭포 아래 연못에 선녀들이 내려왔대요.", "voice": "ko-KR-SunHiNeural", "rate": "-8%"},
- {"id": "n2",    "text": "나무꾼은 사냥꾼에게 쫓기던 사슴을 숨겨 주었어요.", "voice": "ko-KR-SunHiNeural", "rate": "-6%"},
- {"id": "deer1", "who": "사슴", "text": "보름날 밤, 연못에 가 보세요.", "voice": "ko-KR-InJoonNeural", "rate": "-6%", "pitch": "+8Hz"},
- {"id": "deer2", "who": "사슴", "text": "아이 셋을 낳기 전엔 날개옷을 돌려주지 마세요!", "voice": "ko-KR-InJoonNeural", "rate": "-2%", "pitch": "+8Hz"},
- {"id": "n3",    "text": "나무꾼은 선녀의 날개옷을 몰래 감추었지요.", "voice": "ko-KR-SunHiNeural", "rate": "-8%"},
- {"id": "n4",    "text": "선녀는 나무꾼과 아이 둘을 낳고 살았답니다.", "voice": "ko-KR-SunHiNeural", "rate": "-6%"},
- {"id": "wc1",   "who": "나무꾼", "text": "여보, 날개옷 여기 있어요.", "say": "여보, 날개 옷, 여기 있어요.", "voice": "ko-KR-InJoonNeural", "rate": "-10%", "pitch": "-6Hz"},
- {"id": "n5",    "text": "선녀는 아이들을 안고 하늘로 올라갔대요.", "voice": "ko-KR-SunHiNeural", "rate": "-10%"},
- {"id": "wc2",   "who": "나무꾼", "text": "사슴 말을 들을걸…", "voice": "ko-KR-InJoonNeural", "rate": "-14%", "pitch": "-8Hz"}
+ {"id": "n1", "text": "옛날 옛적, 깊은 산 폭포 아래 연못에 선녀들이 내려왔대요.", "voice": "ko-KR-SunHiNeural", "rate": "-8%", "en": "Long, long ago, fairies came down to a pond below a waterfall deep in the mountains."},
+ {"id": "n2", "text": "나무꾼은 사냥꾼에게 쫓기던 사슴을 숨겨 주었어요.", "voice": "ko-KR-SunHiNeural", "rate": "-6%", "en": "A woodcutter hid a deer that was running from a hunter."},
+ {"id": "deer1", "who": "사슴", "text": "보름날 밤, 연못에 가 보세요.", "voice": "ko-KR-InJoonNeural", "rate": "-6%", "pitch": "+8Hz", "en": "On the night of the full moon, go to the pond."},
+ {"id": "deer2", "who": "사슴", "text": "아이 셋을 낳기 전엔 날개옷을 돌려주지 마세요!", "voice": "ko-KR-InJoonNeural", "rate": "-2%", "pitch": "+8Hz", "en": "Don't give back her wing robe until she has three children!"},
+ {"id": "n3", "text": "나무꾼은 선녀의 날개옷을 몰래 감추었지요.", "voice": "ko-KR-SunHiNeural", "rate": "-8%", "en": "The woodcutter secretly hid the fairy's wing robe."},
+ {"id": "n4", "text": "선녀는 나무꾼과 아이 둘을 낳고 살았답니다.", "voice": "ko-KR-SunHiNeural", "rate": "-6%", "en": "The fairy lived with the woodcutter and bore him two children."},
+ {"id": "wc1", "who": "나무꾼", "text": "여보, 날개옷 여기 있어요.", "say": "여보, 날개 옷, 여기 있어요.", "voice": "ko-KR-InJoonNeural", "rate": "-10%", "pitch": "-6Hz", "en": "Dear, here is your wing robe."},
+ {"id": "n5", "text": "선녀는 아이들을 안고 하늘로 올라갔대요.", "voice": "ko-KR-SunHiNeural", "rate": "-10%", "en": "The fairy took the children in her arms and flew up to the sky."},
+ {"id": "wc2", "who": "나무꾼", "text": "사슴 말을 들을걸…", "voice": "ko-KR-InJoonNeural", "rate": "-14%", "pitch": "-8Hz", "en": "I should have listened to the deer…"}
 ]
