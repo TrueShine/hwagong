@@ -134,15 +134,17 @@ export function border(P) {
   g.globalAlpha = .75; g.lineWidth = 1.4 * k; g.strokeRect(58 * k, 58 * k, W - 116 * k, H - 116 * k);
   g.restore();
 }
-// a column of "writing": abstract gold strokes in the rhythm of a copied sutra. Not script: each sign is three or four short seeded strokes.
+// a column of "writing": gold scribble in the even rhythm of a copied sutra seen from afar. Never letters: each sign is one smooth wavy
+// stroke on a slant (no straight bars, no corners, no crossings, no closed loops, never upright or level) with a dot at one or both ends. Seeded.
 export function script(P, x, y0, y1, { size = 26, seed = 1, w = 2.2 } = {}) {
-  const R = mulberry(seed);
-  for (let y = y0; y + size <= y1; y += size * 1.35) {
-    const n = 3 + Math.floor(R() * 2);
-    for (let k = 0; k < n; k++) {
-      const v = R() < .5, ax = x + (R() - .5) * size * .7, ay = y + R() * size * .8, l = size * (.35 + R() * .45);
-      gline(P, v ? [[ax, ay], [ax + (R() - .5) * 4, ay + l]] : [[ax - l / 2, ay], [ax + l / 2, ay + (R() - .5) * 5]], w, { smooth: false, seed: k + y });
-    }
+  const R = mulberry(seed), s = size;
+  for (let y = y0; y + s <= y1; y += s * 1.35) {
+    const a = (R() < .5 ? -1 : 1) * (.45 + R() * .4), sa = Math.sin(a), ca = Math.cos(a);   // slant off the vertical, 26..49 degrees
+    const amp = s * (.06 + R() * .05), ph = R() * 6.283, L = s * (.75 + R() * .2), cx = x + (R() - .5) * s * .15, cy = y + s / 2;
+    const at = (u, v) => [cx + u * sa + v * ca, cy + u * ca - v * sa];   // u along the slant, v across it
+    gline(P, Array.from({ length: 13 }, (_, i) => at((i / 12 - .5) * L, Math.sin(ph + i * .75) * amp)), w, { seed: y });
+    const e = R() < .5 ? -1 : 1, two = R() < .35;   // dots trail the stroke along its slant, never beside it (that would read as ン or ㅏ)
+    for (const end of two ? [e, -e] : [e]) dot(P, ...at(end * (L / 2 + s * (.13 + R() * .06)), (R() - .5) * s * .1), w * .8);
   }
 }
 
