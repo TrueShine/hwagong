@@ -143,7 +143,7 @@ G.haegeum('D5', 2.5, slide=[(1.5, 0), (2.2, 2)])              # 해금
 - `sfx.compress`, `sfx.limit`, `sfx.add`로 `out/mix.wav`를 만든다.
 - `sh core/render/mux.sh out/video.mp4 out/mix.wav <이름>.mp4 24 0`: 영상과 소리를 합치고, −14 LUFS로 두 번 측정해 맞추고, 측정값을 출력한다. 한지 질감이 이미 있으므로 필름 그레인은 0으로 둔다.
 - 자막 파일은 `srt.py cues.json <이름>.srt`(cues = `[{t0, t1, text}]`)로 만든다. 화면 자막은 `P.subtitle`로 페이지에 직접 그린다.
-- **영어 자막**(사용자가 해외 시청자를 원할 때): `lines.json`의 줄마다 `"en"`에 자연스러운 영어를 쓴다. 직역하지 말고, 이야기 제목·인물 이름은 뜻이 통하는 영어로(해님 달님 → The Sun and the Moon), 의성어는 소리 나는 대로(뚝딱 → Ttukddak) 쓴다. 그다음 `srt.py cues.json <이름>.en.srt --lang en --lines lines.json`이 한국어 자막과 같은 시각으로 만든다. `en`이 빠진 줄이 있으면 그 줄들을 알리고 1로 끝난다. 화면에는 굽지 않고, 유튜브에 언어별 자막 파일로 올린다.
+- **영어 자막**(사용자가 해외 시청자를 원할 때): `lines.json`의 줄마다 `"en"`에 자연스러운 영어를 쓴다. 직역하지 말고, 이야기 제목·인물 이름은 뜻이 통하는 영어로(해님 달님 → The Sun and the Moon), 의성어는 소리 나는 대로(뚝딱 → Ttuk-ttak) 쓴다. 그다음 `srt.py cues.json <이름>.en.srt --lang en --lines lines.json`이 한국어 자막과 같은 시각으로 만든다. `en`이 빠진 줄이 있으면 그 줄들을 알리고 1로 끝난다. 화면에는 굽지 않고, 유튜브에 언어별 자막 파일로 올린다.
 
 ## 8. 폰트
 

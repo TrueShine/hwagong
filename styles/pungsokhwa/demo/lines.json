@@ -1,7 +1,7 @@
 [
  {"id": "eolssu", "who": "전기수", "text": "얼쑤!", "say": "얼쑤우!", "voice": "ko-KR-InJoonNeural", "rate": "-15%", "pitch": "-4Hz", "en": "Eolssu!"},
  {"id": "st1", "who": "전기수", "text": "옛날 옛적, 볼에 커다란 혹이 달린 영감이 살았는데,", "voice": "ko-KR-InJoonNeural", "rate": "-6%", "pitch": "-6Hz", "en": "Long, long ago, there lived an old man with a big lump on his cheek."},
- {"id": "st2", "who": "전기수", "text": "나무하러 갔다가 날이 저물어, 산속 빈집에서 노래를 불렀대요.", "voice": "ko-KR-InJoonNeural", "rate": "-4%", "pitch": "-6Hz", "en": "Out gathering wood, night fell, so he sang in an empty house in the mountains."},
+ {"id": "st2", "who": "전기수", "text": "나무하러 갔다가 날이 저물어, 산속 빈집에서 노래를 불렀대요.", "voice": "ko-KR-InJoonNeural", "rate": "-4%", "pitch": "-6Hz", "en": "While he was out gathering wood, night fell, so he sang in an empty house in the mountains."},
  {"id": "d1", "who": "도깨비", "text": "그 좋은 노래는 어디서 나오느냐?", "voice": "ko-KR-InJoonNeural", "rate": "+10%", "pitch": "+14Hz", "en": "Where does that fine song come from?"},
  {"id": "o1", "who": "영감", "text": "이 혹에서 나오지요.", "voice": "ko-KR-InJoonNeural", "rate": "-12%", "pitch": "-16Hz", "en": "From this lump, of course."},
  {"id": "st3", "who": "전기수", "text": "이 소문을 들은 욕심쟁이 영감이 따라 했다가,", "voice": "ko-KR-InJoonNeural", "rate": "-2%", "pitch": "-6Hz", "en": "A greedy old man heard the story and tried the same trick,"},

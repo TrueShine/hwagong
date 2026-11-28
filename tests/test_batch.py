@@ -1,5 +1,5 @@
 """batch.py builds several films one after another and keeps going past a failure."""
-import os, subprocess, sys, tempfile, unittest
+import os, shlex, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BATCH = os.path.join(ROOT, 'core', 'render', 'batch.py')
@@ -35,6 +35,17 @@ class Batch(unittest.TestCase):
         self.assertIn('boom', open(os.path.join(a, 'out', 'build.log')).read())
         rerun = [l for l in r.stdout.splitlines() if 'batch.py' in l][-1]   # the line that rebuilds only the failed films
         self.assertIn(a, rerun); self.assertNotIn(b, rerun)
+
+    def test_rerun_command_survives_quotes_and_dollars(self):
+        a = film(self.root, 'ep 01 "q" $HOME `x`', 'exit 1\n')
+        r = run(a)
+        argv = shlex.split([l for l in r.stdout.splitlines() if 'batch.py' in l][-1].split(': ', 1)[1])
+        self.assertEqual(argv[-1], a); self.assertTrue(os.path.isabs(argv[0])); self.assertTrue(os.path.isabs(argv[1]))
+
+    def test_not_a_directory_fails_without_creating_it(self):
+        d = os.path.join(self.root, 'ep*')
+        r = run(d)
+        self.assertEqual(r.returncode, 1); self.assertIn('not a directory', r.stdout); self.assertFalse(os.path.exists(d))
 
     def test_missing_build_sh_is_a_failure(self):
         d = os.path.join(self.root, 'empty'); os.makedirs(d)

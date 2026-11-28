@@ -12,13 +12,18 @@ def opt(name):
     if name not in args: return None
     i = args.index(name); v = args[i + 1]; del args[i:i + 2]; return v
 LANG, LINES = opt('--lang'), opt('--lines')
-if len(args) < 2 or (LANG and not LINES): print('usage: python core/render/srt.py cues.json out.srt [--min 1.8] [--lang en --lines lines.json]', file=sys.stderr); sys.exit(2)
+if len(args) < 2 or bool(LANG) != bool(LINES): print('usage: python core/render/srt.py cues.json out.srt [--min 1.8] [--lang en --lines lines.json]', file=sys.stderr); sys.exit(2)
 def fail():
     if os.path.exists(args[1]): os.remove(args[1])   # never leave an old file that looks current
     sys.exit(1)
 cues = sorted(json.load(open(args[0], encoding='utf-8')), key=lambda c: c['t0'])
 if LANG:
-    tr = {l['text']: l.get(LANG) for l in json.load(open(LINES, encoding='utf-8'))}
+    tr, clash = {}, set()
+    for l in json.load(open(LINES, encoding='utf-8')):
+        v = l.get(LANG)
+        if l['text'] in tr and v and tr[l['text']] and v != tr[l['text']]: clash.add(l['text']); print(f"srt.py: same line, two \"{LANG}\": {l['text']} → {tr[l['text']]} / {v}", file=sys.stderr)
+        tr[l['text']] = tr.get(l['text']) or v   # a repeated line needs the same translation once
+    if clash: fail()
     missing = [c['text'] for c in cues if not tr.get(c['text'])]
     for m in missing: print(f"srt.py: no \"{LANG}\" for: {m}" if m in tr else f"srt.py: not in {LINES}: {m}", file=sys.stderr)
     if missing: fail()

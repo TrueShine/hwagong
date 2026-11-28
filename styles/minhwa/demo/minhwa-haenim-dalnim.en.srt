@@ -4,7 +4,7 @@ Give me a rice cake, and I won't eat you~
 
 2
 00:00:08,000 --> 00:00:10,725
-Today's old tale is The Sun and the Moon!
+Today's folktale is The Sun and the Moon!
 
 3
 00:00:11,400 --> 00:00:15,916
@@ -44,4 +44,4 @@ Even the heavens help a kind heart!
 
 12
 00:01:02,000 --> 00:01:04,372
-…I only asked for one rice cake.
+…You should've just given me one rice cake.

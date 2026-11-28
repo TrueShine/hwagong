@@ -13,5 +13,5 @@
 ## English
 The Old Man with the Lump — a Korean folktale in genre-painting style
 
-An old man sells his singing lump to goblins. His greedy neighbour tries the same trick.
+An old man sells his singing lump to goblins. His greedy neighbor tries the same trick.
 A one-minute short in the style of Joseon genre painting.

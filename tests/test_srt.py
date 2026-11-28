@@ -53,6 +53,16 @@ class Srt(unittest.TestCase):
         r, _ = run([{'t0': 0, 't1': 2.0, 'text': '없는 줄'}], '--lang', 'en', '--lines', L)
         self.assertEqual(r.returncode, 1); self.assertIn('없는 줄', r.stderr)
 
+    def test_lang_same_text_two_translations_fails(self):
+        L = self._lines([{'id': 'a', 'text': '얼쑤!', 'en': 'Eolssu!'}, {'id': 'b', 'text': '얼쑤!', 'en': "Eolssu, that's the tale!"}])
+        r, _ = run([{'t0': 0, 't1': 2.0, 'text': '얼쑤!'}], '--lang', 'en', '--lines', L)
+        self.assertEqual(r.returncode, 1); self.assertIn('Eolssu!', r.stderr); self.assertIn("that's the tale", r.stderr)
+
+    def test_lines_without_lang_is_usage(self):   # would otherwise write Korean into an .en.srt
+        L = self._lines([{'id': 'a', 'text': '가', 'en': 'Ga'}])
+        r, _ = run([{'t0': 0, 't1': 2.0, 'text': '가'}], '--lines', L)
+        self.assertEqual(r.returncode, 2)
+
     def test_lang_needs_lines(self):
         r, _ = run([{'t0': 0, 't1': 2.0, 'text': '가'}], '--lang', 'en')
         self.assertEqual(r.returncode, 2)
