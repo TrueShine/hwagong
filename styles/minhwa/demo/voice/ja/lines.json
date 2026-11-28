@@ -1,0 +1,14 @@
+[
+ {"id": "hook", "text": "餅をひとつくれたら、食べないでやるよ〜", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "intro", "text": "今日の昔話は「お日さまとお月さま」だよ！", "voice": "ja-JP-NanamiNeural", "rate": "+12%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "むかしむかし、餅を売りに行く母さんが峠を越えていると、", "voice": "ja-JP-NanamiNeural", "rate": "+0%"},
+ {"id": "n2", "text": "峠ごとに虎が餅をひとつずつ奪っていきました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%"},
+ {"id": "n3", "text": "夜になると、虎は母さんの服を着て、兄妹の家へ行きました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%"},
+ {"id": "door", "text": "おまえたち、母さんだよ。戸を開けておくれ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "paw", "text": "母さん、どうして手がそんなに毛むくじゃらなの？", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "pray", "text": "神さま、新しい綱を下ろしてください！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "虎がつかんだ綱は、ぷつりと切れてしまったそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%"},
+ {"id": "n5", "text": "兄妹は空へのぼって、お日さまとお月さまになりました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%"},
+ {"id": "moral", "text": "やさしい心は、天も助けるよ！", "voice": "ja-JP-NanamiNeural", "rate": "+5%", "pitch": "+18Hz"},
+ {"id": "gag", "text": "…餅をひとつくれればよかったのに。", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-14Hz"}
+]

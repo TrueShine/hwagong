@@ -29,14 +29,13 @@ async def synth(text, voice, rate, pitch, path):
     part = path + '.part'
     last = None
     try:
-        for attempt in range(3):   # retry twice on occasional network hiccups
-            try:
+        for attempt in range(4):   # retry on network hiccups, and on "no audio": besides a wrong voice name it also comes now and then
+            try:                   # for a good line (seen with the Thai and Vietnamese voices), and a retry gets the audio
                 await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, proxy=PROXY).save(part)
                 if os.path.getsize(part) == 0: raise OSError('the service returned an empty file')
                 os.replace(part, path); return
             except Exception as e:
                 last = e
-                if type(e).__name__ == 'NoAudioReceived': break   # wrong voice name/text; retrying won't help
                 await asyncio.sleep(1.5 * (attempt + 1))
         raise last
     finally:

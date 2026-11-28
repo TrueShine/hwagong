@@ -1,0 +1,11 @@
+[
+ {"id": "b1", "text": "むかし、むかし、そのむかし〜！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "b2", "text": "やさしい木こりが、山でハシバミの実を拾ったんだって！", "voice": "ja-JP-NanamiNeural", "rate": "+17%", "pitch": "+22Hz"},
+ {"id": "w1", "text": "これは父さんに、これは母さんに！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "o1", "text": "金よ出ろ、トゥクタク！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "o1b", "text": "銀よ出ろ、トゥクタク！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b3", "text": "木こりがハシバミをカリッとかんだら、トッケビたちが逃げていったんだって！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "g1", "text": "おれも金持ちになるぞ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "o2", "text": "また だませると思ったか？ 痛い目にあわせてやる！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b4", "text": "欲ばると痛い目にあうよ〜！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+22Hz"}
+]

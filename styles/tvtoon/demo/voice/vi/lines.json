@@ -1,0 +1,11 @@
+[
+ {"id": "b1", "text": "Ngày xửa ngày xưa, xưa thật là xưa~!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "b2", "text": "Chàng tiều phu tốt bụng nhặt được hạt phỉ trên núi!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "w1", "text": "Hạt này biếu cha, hạt này biếu mẹ!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "o1", "text": "Vàng ra đây, tuk-tak!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "o1b", "text": "Bạc ra đây, tuk-tak!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b3", "text": "Chàng tiều phu cắn hạt phỉ cái rắc! Thế là lũ yêu tinh bỏ chạy!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "g1", "text": "Ta cũng phải giàu to!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "o2", "text": "Tưởng bọn ta lại mắc lừa à? Cho ngươi biết tay!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b4", "text": "Tham thì thâm đấy~!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+22Hz"}
+]

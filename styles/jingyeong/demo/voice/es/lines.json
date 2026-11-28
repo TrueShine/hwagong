@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "Hace mucho, mucho tiempo, unas hadas bajaron a un estanque al pie de una cascada, en lo hondo de la montaña.", "voice": "es-ES-ElviraNeural", "rate": "+0%"},
+ {"id": "n2", "text": "Un leñador escondió a un ciervo que huía de un cazador.", "voice": "es-ES-ElviraNeural", "rate": "+0%"},
+ {"id": "deer1", "text": "La noche de luna llena, ve al estanque.", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "deer2", "text": "¡No le devuelvas su manto de alas hasta que tenga tres hijos!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n3", "text": "El leñador escondió en secreto el manto de alas del hada.", "voice": "es-ES-ElviraNeural", "rate": "+0%"},
+ {"id": "n4", "text": "El hada vivió con el leñador y le dio dos hijos.", "voice": "es-ES-ElviraNeural", "rate": "+0%"},
+ {"id": "wc1", "text": "Querida, aquí está tu manto de alas.", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "El hada tomó a los niños en brazos y voló hacia el cielo.", "voice": "es-ES-ElviraNeural", "rate": "+0%"},
+ {"id": "wc2", "text": "Debí hacerle caso al ciervo…", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-8Hz"}
+]

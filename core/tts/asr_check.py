@@ -1,4 +1,5 @@
-"""Whisper line-by-line check: python core/tts/asr_check.py lines.json voices_dir [--lang en|zh|ja|ko|auto] [--model base|small|…] [--threshold 0.92]
+"""Whisper line-by-line check: python core/tts/asr_check.py lines.json voices_dir [--lang en|zh|ja|ko|th|vi|es|fr|de|auto] [--model base|small|…] [--threshold 0.92]
+Dubbing languages (give --lang; auto only tells en, zh, ja and ko apart): th by character; vi, es, fr, de by word (a word left out or added fails).
 Compares each line's text with its transcription (0.6 s of silence is padded on both sides first; short lines are misheard without it) and
 writes per-word timestamps to voices_dir/words.json (for lip sync and line breaks).
 A line in lines.json may carry an "asr" field that overrides the expected text (proper names, onomatopoeia, a word Whisper always hears as another).
@@ -162,8 +163,36 @@ def compare(want, got, lang, threshold=0.92):
                 if op in ('insert', 'delete'):   # a merged or respelled syllable (지요 → 죠) is a replace and is judged by the jamo similarity above
                     return False, f"syllables differ: {a[i1:i2] or '-'} → {b[j1:j2] or '-'}"
         return best
+    if lang == 'th': return char_check(want, got, threshold)
+    if lang in WORD_LANGS: return word_check(want, got, threshold)
     a, b = norm_en(want), norm_en(got)
     return a == b, ''
+
+
+WORD_LANGS = {'vi', 'es', 'fr', 'de'}   # dubbing languages written with spaces; Thai (no spaces) goes by character
+
+
+def _letters(s): return [c for c in unicodedata.normalize('NFC', s.lower()) if unicodedata.category(c)[0] in 'LMN']
+
+
+def char_check(want, got, threshold):
+    """Thai: letters, vowel and tone marks and digits only, then a character similarity"""
+    r = difflib.SequenceMatcher(None, _letters(want), _letters(got), autojunk=False).ratio()
+    return r >= threshold, '' if r >= threshold else f'similarity {r:.3f} < {threshold}'
+
+
+def word_check(want, got, threshold):
+    """Vietnamese, Spanish, French, German: lower case, punctuation, apostrophes and hyphens dropped (D'où = D où, tuk-tak = tuk tak).
+    A word left out or added fails (nicht, no, pas change the meaning); words heard differently pass only when they are spelled nearly
+    the same (a lost accent, two words written as one) and the whole line stays above the threshold."""
+    split = lambda s: ''.join(c if unicodedata.category(c)[0] in 'LMN' else ' ' for c in unicodedata.normalize('NFC', s.lower())).split()
+    a, b = split(want), split(got)
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        x, y = ''.join(a[i1:i2]), ''.join(b[j1:j2])
+        if op in ('insert', 'delete') or (op == 'replace' and difflib.SequenceMatcher(None, x, y).ratio() < .8):
+            return False, f"words differ: {' '.join(a[i1:i2]) or '-'} → {' '.join(b[j1:j2]) or '-'}"
+    r = difflib.SequenceMatcher(None, ''.join(a), ''.join(b), autojunk=False).ratio()
+    return r >= threshold, '' if r >= threshold else f'similarity {r:.3f} < {threshold}'
 
 
 def load_model(name):
@@ -199,11 +228,17 @@ def main():
         if y.ndim > 1: y = y.mean(1)
         y = soxr.resample(y, sr, 16000, quality='HQ'); pad = np.zeros(int(.6 * 16000))   # same as librosa's default soxr_hq
         kw = dict(initial_prompt='以下是普通话的句子。') if lang == 'zh' else {}          # prompt in Simplified Chinese so the transcription doesn't come out in Traditional
-        segs, _ = m.transcribe(np.concatenate([pad, y, pad]).astype(np.float32), beam_size=5, language=lang, word_timestamps=True, **kw)
-        tail = (len(y) + len(pad)) / 16000 - .5   # Whisper sometimes repeats the line inside the trailing pad: drop such no-speech segments
-        segs = [s for s in segs if not (s.no_speech_prob > .5 and s.start > tail)]; got = ' '.join(s.text.strip() for s in segs)
+        audio, tail = np.concatenate([pad, y, pad]).astype(np.float32), (len(y) + len(pad)) / 16000 - .5
+        def hear(**kw):   # Whisper sometimes repeats the line inside the trailing pad: drop such no-speech segments
+            segs, _ = m.transcribe(audio, beam_size=5, language=lang, word_timestamps=True, **kw)
+            segs = [s for s in segs if not (s.no_speech_prob > .5 and s.start > tail)]; return segs, ' '.join(s.text.strip() for s in segs)
+        segs, got = hear(**kw)
+        ok, why = compare(want[L['id']], got, lang, a.threshold)
+        if not ok and lang == 'ja':   # Japanese writes the same words in kanji or kana (むかし / 昔): hear again with the line as a spelling hint
+            segs2, got2 = hear(initial_prompt=want[L['id']]); ok2, why2 = compare(want[L['id']], got2, lang, a.threshold)
+            if ok2: segs, got, ok, why = segs2, got2, True, 'with the line as a spelling hint'
         words[L['id']] = [(w.word.strip(), round(w.start - .6, 3), round(w.end - .6, 3)) for s in segs for w in s.words]
-        ok, why = compare(want[L['id']], got, lang, a.threshold); bad += not ok
+        bad += not ok
         print(('OK  ' if ok else 'DIFF'), L['id'], '|', want[L['id']], '→', got, f'   ({why})' if why else '')
     json.dump(words, open(os.path.join(a.voices_dir, 'words.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
     print('mismatches:', bad, f'(lang={lang}, model={name})')

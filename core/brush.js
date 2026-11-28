@@ -63,6 +63,19 @@ export function wrapLines(text, maxChars = 18) {
 const pathOf = P => { const p = new Path2D(); P.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); return p; };
 const bbox = P => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] of P) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; };
 
+// Translated subtitles: break text into lines no wider than maxW at the context's current font, at word boundaries
+// (Intl.Segmenter, so Thai, Japanese and Chinese without spaces break between words too). Punctuation stays with the word before it.
+export function wrapWidth(g, text, maxW) {
+  const lines = []; let cur = '';
+  for (const { segment: s } of new Intl.Segmenter(undefined, { granularity: 'word' }).segment(text)) {
+    const word = /[\p{L}\p{N}]/u.test(s);
+    if (word && cur.trim() && g.measureText((cur + s).trimEnd()).width > maxW) { lines.push(cur.trimEnd()); cur = s; }
+    else cur += s;
+  }
+  if (cur.trim()) lines.push(cur.trimEnd());
+  return lines.map(l => l.trimStart());
+}
+
 export function createPainter(g, { W, H, seed = 42, paper = '#EADBBB', ink = '#211B15', titleFont = 'Brush', bodyFont = 'Batang' }) {
   const vertical = H >= W;   // Shorts shows its UI on square videos too
 
@@ -187,13 +200,15 @@ export function createPainter(g, { W, H, seed = 42, paper = '#EADBBB', ink = '#2
     // when it can't fit even at the smallest size, or when
     // (vertical only) the band would reach into the Shorts UI. Returns the band's box.
     subtitle(text, { who, y, seal } = {}) {
-      const lines = wrapLines(text);
-      if (lines.length > 2) throw new Error(`subtitle: more than 2 lines: ${text}`);
       const k = Math.min(W, H) / 1080;   // sizes are designed for a 1080-wide (or -high) frame
       const sb = P.safeBox(), x0 = Math.round(W * .06), x1 = vertical ? sb.x1 - Math.round(12 * k) : W - x0;
       const sealSz = 64 * k, textX = x0 + 28 * k + (seal ? sealSz + 22 * k : 0), avail = x1 - 24 * k - textX;
       g.font = `700 50px ${bodyFont}`;   // measure at 50px, then scale
-      const whoW50 = who ? g.measureText(who).width + 20 : 0, widest50 = Math.max(...lines.map(l => g.measureText(l).width)) + whoW50;
+      const whoW50 = who ? g.measureText(who).width + 20 : 0;
+      // Korean by characters (wrapLines); a translation (no hangul) by width, at about 46px, up to three lines
+      const foreign = !/[가-힣]/.test(text), lines = foreign ? wrapWidth(g, text, avail * 50 / (46 * k) - whoW50) : wrapLines(text);
+      if (lines.length > (foreign ? 3 : 2)) throw new Error(`subtitle: more than ${foreign ? 3 : 2} lines: ${text}`);
+      const widest50 = Math.max(...lines.map(l => g.measureText(l).width)) + whoW50;
       const fs = Math.max(30 * k, Math.min(50 * k, 50 * avail / widest50)), lh = fs * 1.35, h = Math.round(Math.max(110 * k, lines.length * lh + 44 * k));
       const textX1 = textX + widest50 * fs / 50;
       if (textX1 > x1 - 12 * k) throw new Error(`subtitle: too wide even at the smallest size; shorten the line or the speaker name: ${text}`);

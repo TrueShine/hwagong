@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "むかしむかし、深い山の滝の下の池に、天女たちが舞い降りたそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%"},
+ {"id": "n2", "text": "木こりは、猟師に追われていた鹿をかくまってやりました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%"},
+ {"id": "deer1", "text": "満月の夜、池へ行ってごらんなさい。", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "deer2", "text": "子どもが三人生まれるまで、羽衣を返してはいけません！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n3", "text": "木こりは天女の羽衣をこっそり隠しました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%"},
+ {"id": "n4", "text": "天女は木こりと暮らし、子どもを二人産みました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%"},
+ {"id": "wc1", "text": "おまえ、羽衣はここにあるよ。", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "天女は子どもたちを抱いて、空へのぼっていきました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%"},
+ {"id": "wc2", "text": "鹿の言うことを聞けばよかった…", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-8Hz"}
+]

@@ -1,0 +1,11 @@
+[
+ {"id": "b1", "text": "Once upon a long, long time ago~!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "b2", "text": "A kind woodcutter picked up hazelnuts on the mountain!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "w1", "text": "This one's for Father, and this one's for Mother!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "o1", "text": "Gold! Ttuk-ttak!", "voice": "en-US-GuyNeural", "rate": "+11%", "pitch": "-14Hz"},
+ {"id": "o1b", "text": "Silver! Ttuk-ttak!", "voice": "en-US-GuyNeural", "rate": "+16%", "pitch": "-14Hz"},
+ {"id": "b3", "text": "The woodcutter bit a hazelnut — crack! — and the goblins ran away!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "g1", "text": "I'm going to get rich too!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "o2", "text": "Think we'll be fooled again? You'll get what's coming!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b4", "text": "Be greedy and you'll be sorry~!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+22Hz"}
+]

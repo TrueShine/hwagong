@@ -1,0 +1,11 @@
+[
+ {"id": "eolssu", "text": "¡Eolssu!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "st1", "text": "Hace mucho, mucho tiempo, vivía un anciano con un gran bulto en la mejilla.", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "st2", "text": "Fue a buscar leña, se le hizo de noche y cantó en una casa vacía en el monte.", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d1", "text": "¿De dónde sale esa canción tan bonita?", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "o1", "text": "De este bulto, claro.", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "st3", "text": "Un anciano codicioso oyó la historia e intentó lo mismo,", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d2", "text": "¡Mentiroso! ¡Llévate otro bulto!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "st4", "text": "Fue a quitarse un bulto y volvió con dos.", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "eolssu2", "text": "¡Eolssu!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-4Hz"}
+]

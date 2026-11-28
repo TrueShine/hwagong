@@ -1,0 +1,11 @@
+[
+ {"id": "eolssu", "text": "Eolssu!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "st1", "text": "Ngày xửa ngày xưa, có một ông lão má mọc một cái bướu to.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "st2", "text": "Ông đi đốn củi, trời tối, bèn cất tiếng hát trong một căn nhà hoang giữa núi.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d1", "text": "Bài hát hay thế kia phát ra từ đâu vậy?", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "o1", "text": "Từ cái bướu này đấy ạ.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "st3", "text": "Một ông lão tham lam nghe chuyện, cũng bắt chước làm theo,", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d2", "text": "Đồ nói dối! Mang thêm một cái bướu về đi!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "st4", "text": "Đi cắt bướu, ai ngờ lại mang thêm bướu về.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "eolssu2", "text": "Eolssu!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-4Hz"}
+]

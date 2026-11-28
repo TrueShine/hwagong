@@ -1,0 +1,14 @@
+[
+ {"id": "hook", "text": "给我一块年糕，我就不吃你～", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "intro", "text": "今天的民间故事是《太阳和月亮》！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "很久很久以前，一位母亲翻山越岭去卖年糕，", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%"},
+ {"id": "n2", "text": "每过一座山，老虎就抢走她一块年糕。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%"},
+ {"id": "n3", "text": "天黑了，老虎穿上母亲的衣服，来到兄妹俩的家。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%"},
+ {"id": "door", "text": "孩子们，妈妈回来了，快开门！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "paw", "text": "妈妈，你的手怎么毛茸茸的？", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "pray", "text": "老天爷，请给我们放下一根新绳子吧！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "可老虎抓住的那根绳子，“啪”地一声断了。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%"},
+ {"id": "n5", "text": "兄妹俩升上天空，变成了太阳和月亮。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%"},
+ {"id": "moral", "text": "善良的心，连老天都会帮忙！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "gag", "text": "……给我一块年糕不就好了嘛。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-14Hz"}
+]

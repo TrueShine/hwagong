@@ -1,0 +1,14 @@
+[
+ {"id": "hook", "text": "Give me a rice cake, and I won't eat you~", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "intro", "text": "Today's folktale is The Sun and the Moon!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "Long, long ago, a mother was crossing the hills to sell rice cakes,", "voice": "en-US-AriaNeural", "rate": "+0%"},
+ {"id": "n2", "text": "and at every hill, a tiger took one rice cake from her.", "voice": "en-US-AriaNeural", "rate": "+0%"},
+ {"id": "n3", "text": "When night fell, the tiger put on the mother's clothes and went to the children's house.", "voice": "en-US-AriaNeural", "rate": "+0%"},
+ {"id": "door", "text": "Children, Mother's home. Open the door!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "paw", "text": "Mother, why is your hand so hairy?", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "pray", "text": "Heaven, please send us down a new rope!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "But the rope the tiger grabbed snapped in two.", "voice": "en-US-AriaNeural", "rate": "+0%"},
+ {"id": "n5", "text": "The brother and sister rose into the sky and became the Sun and the Moon.", "voice": "en-US-AriaNeural", "rate": "+0%"},
+ {"id": "moral", "text": "Even the heavens help a kind heart!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "gag", "text": "…You should've just given me one rice cake.", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-14Hz"}
+]

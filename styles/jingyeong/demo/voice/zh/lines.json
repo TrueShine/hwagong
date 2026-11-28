@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "很久很久以前，仙女们下凡，来到深山瀑布下的池塘边。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%"},
+ {"id": "n2", "text": "樵夫把一只被猎人追赶的鹿藏了起来。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%"},
+ {"id": "deer1", "text": "月圆之夜，你去池塘看看吧。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "deer2", "text": "在她生下三个孩子之前，千万别把羽衣还给她！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n3", "text": "樵夫偷偷藏起了仙女的羽衣。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%"},
+ {"id": "n4", "text": "仙女和樵夫一起生活，生了两个孩子。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%"},
+ {"id": "wc1", "text": "娘子，你的羽衣在这儿。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "仙女抱起孩子们，飞回了天上。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%"},
+ {"id": "wc2", "text": "早该听鹿的话……", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-8Hz"}
+]

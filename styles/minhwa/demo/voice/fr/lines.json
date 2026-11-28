@@ -1,0 +1,14 @@
+[
+ {"id": "hook", "text": "Donne-moi un gâteau de riz, et je ne te mangerai pas~", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "intro", "text": "Le conte d'aujourd'hui, c'est « Le Soleil et la Lune » !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "Il y a très, très longtemps, une mère franchissait les collines pour vendre des gâteaux de riz,", "voice": "fr-FR-DeniseNeural", "rate": "+0%"},
+ {"id": "n2", "text": "et à chaque colline, un tigre lui prenait un gâteau.", "voice": "fr-FR-DeniseNeural", "rate": "+0%"},
+ {"id": "n3", "text": "À la nuit tombée, le tigre enfila les vêtements de la mère et se rendit chez les enfants.", "voice": "fr-FR-DeniseNeural", "rate": "+0%"},
+ {"id": "door", "text": "Les enfants, c'est maman. Ouvrez la porte !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "paw", "text": "Maman, pourquoi ta main est-elle si poilue ?", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "pray", "text": "Ciel, envoie-nous une corde neuve !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "Mais la corde que saisit le tigre se rompit net.", "voice": "fr-FR-DeniseNeural", "rate": "+0%"},
+ {"id": "n5", "text": "Le frère et la sœur montèrent au ciel et devinrent le Soleil et la Lune.", "voice": "fr-FR-DeniseNeural", "rate": "+0%"},
+ {"id": "moral", "text": "Même le ciel aide les cœurs bons !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "gag", "text": "…Il suffisait de me donner un gâteau de riz.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-14Hz"}
+]

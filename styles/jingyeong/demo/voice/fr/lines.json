@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "Il y a très, très longtemps, des fées descendirent vers un étang au pied d'une cascade, au cœur des montagnes.", "voice": "fr-FR-DeniseNeural", "rate": "+0%"},
+ {"id": "n2", "text": "Un bûcheron cacha un cerf poursuivi par un chasseur.", "voice": "fr-FR-DeniseNeural", "rate": "+0%"},
+ {"id": "deer1", "text": "La nuit de la pleine lune, va à l'étang.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "deer2", "text": "Ne lui rends pas sa robe ailée avant qu'elle ait trois enfants !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n3", "text": "Le bûcheron cacha en secret la robe ailée de la fée.", "voice": "fr-FR-DeniseNeural", "rate": "+0%"},
+ {"id": "n4", "text": "La fée vécut avec le bûcheron et lui donna deux enfants.", "voice": "fr-FR-DeniseNeural", "rate": "+0%"},
+ {"id": "wc1", "text": "Ma chérie, voici ta robe ailée.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "La fée prit les enfants dans ses bras et s'envola vers le ciel.", "voice": "fr-FR-DeniseNeural", "rate": "+0%"},
+ {"id": "wc2", "text": "J'aurais dû écouter le cerf…", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-8Hz"}
+]

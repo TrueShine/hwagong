@@ -1,0 +1,11 @@
+[
+ {"id": "b1", "text": "Es war einmal, vor langer, langer Zeit~!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "b2", "text": "Ein guter Holzfäller sammelte Haselnüsse auf dem Berg!", "voice": "de-DE-TanjaNeural", "rate": "+5%", "pitch": "+22Hz"},
+ {"id": "w1", "text": "Die ist für Vater, und die für Mutter!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "o1", "text": "Gold her! Ttuk-ttak!", "voice": "de-DE-ChristophNeural", "rate": "+9%", "pitch": "-14Hz"},
+ {"id": "o1b", "text": "Silber her! Ttuk-ttak!", "voice": "de-DE-ChristophNeural", "rate": "+19%", "pitch": "-14Hz"},
+ {"id": "b3", "text": "Der Holzfäller biss auf eine Haselnuss — knack! — und die Kobolde rannten davon!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "g1", "text": "Ich werde auch reich!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "o2", "text": "Glaubst du, wir fallen nochmal darauf rein? Jetzt setzt es was!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b4", "text": "Wer gierig ist, wird bestraft~!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+22Hz"}
+]

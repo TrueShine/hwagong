@@ -1,0 +1,11 @@
+[
+ {"id": "b1", "text": "กาลครั้งหนึ่ง นานแสนนานมาแล้ว~!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "b2", "text": "คนตัดฟืนใจดีเก็บลูกเฮเซลนัตบนภูเขา!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "w1", "text": "อันนี้ให้พ่อ อันนี้ให้แม่!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "o1", "text": "ทองจงออกมา ตุ๊กตั๊ก!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "o1b", "text": "เงินจงออกมา ตุ๊กตั๊ก!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b3", "text": "คนตัดฟืนกัดลูกเฮเซลนัตดังกร๊อบ! พวกปีศาจทกเกบีก็วิ่งหนีไปหมด!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "g1", "text": "ข้าก็จะรวยบ้าง!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "o2", "text": "คิดว่าจะหลอกพวกข้าได้อีกหรือ? เจอดีแน่!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b4", "text": "โลภมากลาภหาย~!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+22Hz"}
+]

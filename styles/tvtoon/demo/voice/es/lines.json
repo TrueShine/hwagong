@@ -1,0 +1,11 @@
+[
+ {"id": "b1", "text": "¡Érase una vez, hace muchísimo tiempo~!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "b2", "text": "¡Un leñador bondadoso recogió avellanas en la montaña!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "w1", "text": "¡Esta para papá y esta para mamá!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "o1", "text": "¡Oro, sal! ¡Ttuk-ttak!", "voice": "es-ES-AlvaroNeural", "rate": "+25%", "pitch": "-14Hz"},
+ {"id": "o1b", "text": "¡Plata, sal! ¡Ttuk-ttak!", "voice": "es-ES-AlvaroNeural", "rate": "+21%", "pitch": "-14Hz"},
+ {"id": "b3", "text": "El leñador mordió una avellana —¡crac!— ¡y los duendes huyeron!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "g1", "text": "¡Yo también me haré rico!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "o2", "text": "¿Creías que nos engañarías otra vez? ¡Ahora verás!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b4", "text": "¡La avaricia rompe el saco~!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+22Hz"}
+]

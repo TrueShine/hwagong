@@ -194,3 +194,19 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+=== Noto Serif === (a subset, for dubbed subtitles)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+SIL Open Font License 1.1, https://openfontlicense.org
+
+=== Zen Old Mincho === (a subset, for dubbed subtitles)
+Copyright 2021 The Zen Old Mincho Project Authors (https://github.com/googlefonts/zen-oldmincho)
+SIL Open Font License 1.1, https://openfontlicense.org
+
+=== Noto Serif SC === (a subset, for dubbed subtitles)
+(c) 2017-2024 Adobe (http://www.adobe.com/).
+SIL Open Font License 1.1, https://openfontlicense.org
+
+=== Noto Serif Thai === (a subset, for dubbed subtitles)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
+SIL Open Font License 1.1, https://openfontlicense.org

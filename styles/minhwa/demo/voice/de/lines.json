@@ -1,0 +1,14 @@
+[
+ {"id": "hook", "text": "Gib mir einen Reiskuchen, dann fresse ich dich nicht~", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "intro", "text": "Das heutige Märchen heißt „Sonne und Mond“!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "Vor langer, langer Zeit ging eine Mutter über die Hügel, um Reiskuchen zu verkaufen,", "voice": "de-DE-TanjaNeural", "rate": "+18%"},
+ {"id": "n2", "text": "und auf jedem Hügel nahm ihr ein Tiger einen Reiskuchen weg.", "voice": "de-DE-TanjaNeural", "rate": "+0%"},
+ {"id": "n3", "text": "Als es Nacht wurde, zog der Tiger die Kleider der Mutter an und ging zum Haus der Kinder.", "voice": "de-DE-TanjaNeural", "rate": "+10%"},
+ {"id": "door", "text": "Kinder, Mama ist da. Macht die Tür auf!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "paw", "text": "Mama, warum ist deine Hand so haarig?", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "pray", "text": "Lieber Gott, lass ein neues Seil zu uns herab!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "Doch das Seil, das der Tiger packte, riss entzwei.", "voice": "de-DE-TanjaNeural", "rate": "+0%"},
+ {"id": "n5", "text": "Die Geschwister stiegen in den Himmel und wurden zu Sonne und Mond.", "voice": "de-DE-TanjaNeural", "rate": "+0%"},
+ {"id": "moral", "text": "Selbst der Himmel hilft einem guten Herzen!", "voice": "de-DE-TanjaNeural", "rate": "+4%", "pitch": "+18Hz"},
+ {"id": "gag", "text": "…Hättest du mir doch einfach einen Reiskuchen gegeben.", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-14Hz"}
+]

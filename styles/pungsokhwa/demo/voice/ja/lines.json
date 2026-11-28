@@ -1,0 +1,11 @@
+[
+ {"id": "eolssu", "text": "オルス！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "st1", "text": "むかしむかし、頬に大きなこぶのあるおじいさんが住んでいました。", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "st2", "text": "薪を取りに行って日が暮れたので、山の中の空き家で歌を歌ったそうです。", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d1", "text": "そのいい歌は、どこから出てくるんだ？", "voice": "ja-JP-KeitaNeural", "rate": "+10%", "pitch": "+14Hz"},
+ {"id": "o1", "text": "このこぶから出てくるんですよ。", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "st3", "text": "この噂を聞いた欲ばりじいさんがまねをしたら、", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d2", "text": "うそつきめ！こぶをもうひとつ持っていけ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "st4", "text": "こぶを取りに行って、こぶを付けて帰ってきたとさ。", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "eolssu2", "text": "オルス！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-4Hz"}
+]

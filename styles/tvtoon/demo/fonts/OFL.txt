@@ -190,3 +190,19 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+=== Baloo 2 === (a subset, for dubbed subtitles)
+Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+SIL Open Font License 1.1, https://openfontlicense.org
+
+=== M PLUS Rounded 1c === (a subset, for dubbed subtitles)
+Copyright 2016 The Rounded M+ Project Authors.
+SIL Open Font License 1.1, https://openfontlicense.org
+
+=== Noto Sans SC === (a subset, for dubbed subtitles)
+(c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+SIL Open Font License 1.1, https://openfontlicense.org
+
+=== Mitr === (a subset, for dubbed subtitles)
+Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)
+SIL Open Font License 1.1, https://openfontlicense.org

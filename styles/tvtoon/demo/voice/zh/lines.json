@@ -1,0 +1,11 @@
+[
+ {"id": "b1", "text": "很久很久很久以前～！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "b2", "text": "一个善良的樵夫在山上捡到了榛子！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "w1", "text": "这个给爹，这个给娘！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+2Hz"},
+ {"id": "o1", "text": "金子出来吧，嘟哒！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "o1b", "text": "银子出来吧，嘟哒！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b3", "text": "樵夫“咔嚓”一口咬开榛子，鬼怪们全吓跑了！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "g1", "text": "我也要发大财！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "o2", "text": "以为我们还会上当？看我们教训你！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b4", "text": "贪心可是会吃苦头的～！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+22Hz"}
+]

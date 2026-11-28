@@ -1,0 +1,14 @@
+[
+ {"id": "hook", "text": "Dame un pastel de arroz y no te comeré~", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "intro", "text": "¡El cuento de hoy es «El Sol y la Luna»!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "Hace mucho, mucho tiempo, una madre cruzaba las colinas para vender pasteles de arroz,", "voice": "es-ES-ElviraNeural", "rate": "+0%"},
+ {"id": "n2", "text": "y en cada colina, un tigre le quitaba un pastel.", "voice": "es-ES-ElviraNeural", "rate": "+0%"},
+ {"id": "n3", "text": "Al caer la noche, el tigre se puso la ropa de la madre y fue a la casa de los niños.", "voice": "es-ES-ElviraNeural", "rate": "+0%"},
+ {"id": "door", "text": "Niños, mamá ya llegó. ¡Abran la puerta!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "paw", "text": "Mamá, ¿por qué tienes la mano tan peluda?", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "pray", "text": "¡Dios del cielo, mándanos una cuerda nueva!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "Pero la cuerda que agarró el tigre se rompió en dos.", "voice": "es-ES-ElviraNeural", "rate": "+0%"},
+ {"id": "n5", "text": "Los hermanos subieron al cielo y se convirtieron en el Sol y la Luna.", "voice": "es-ES-ElviraNeural", "rate": "+0%"},
+ {"id": "moral", "text": "¡Hasta el cielo ayuda a un corazón bondadoso!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "gag", "text": "…Bastaba con darme un pastel de arroz.", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-14Hz"}
+]

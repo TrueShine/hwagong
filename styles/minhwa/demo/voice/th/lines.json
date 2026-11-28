@@ -1,0 +1,14 @@
+[
+ {"id": "hook", "text": "ให้ขนมต๊อกมาชิ้นหนึ่ง แล้วข้าจะไม่กินเจ้า~", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "intro", "text": "นิทานพื้นบ้านวันนี้คือเรื่อง \"พระอาทิตย์กับพระจันทร์\"!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "กาลครั้งหนึ่งนานมาแล้ว แม่คนหนึ่งเดินข้ามเขาไปขายขนมต๊อก", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%"},
+ {"id": "n2", "text": "และทุกเนินเขา เสือก็แย่งขนมต๊อกไปทีละชิ้น", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%"},
+ {"id": "n3", "text": "พอตกกลางคืน เสือก็สวมเสื้อผ้าของแม่ แล้วไปที่บ้านของสองพี่น้อง", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%"},
+ {"id": "door", "text": "ลูกจ๋า แม่กลับมาแล้ว เปิดประตูหน่อย!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "paw", "text": "แม่จ๋า ทำไมมือแม่ขนเยอะจัง?", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "pray", "text": "ฟ้าเบื้องบน โปรดหย่อนเชือกเส้นใหม่ลงมาด้วยเถิด!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "แต่เชือกที่เสือคว้าไว้กลับขาดผึง", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%"},
+ {"id": "n5", "text": "สองพี่น้องลอยขึ้นสู่ท้องฟ้า แล้วกลายเป็นพระอาทิตย์กับพระจันทร์", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%"},
+ {"id": "moral", "text": "คนใจดี ฟ้าก็ช่วยนะ!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "gag", "text": "…ก็แค่ให้ขนมต๊อกข้าสักชิ้นก็จบแล้วแท้ๆ", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-14Hz"}
+]

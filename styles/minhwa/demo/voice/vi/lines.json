@@ -1,0 +1,14 @@
+[
+ {"id": "hook", "text": "Cho ta một cái bánh tteok thì ta không ăn thịt ngươi~", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "intro", "text": "Truyện cổ hôm nay là \"Mặt Trời và Mặt Trăng\"!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "Ngày xửa ngày xưa, có người mẹ vượt đèo đi bán bánh tteok,", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%"},
+ {"id": "n2", "text": "và ở mỗi con đèo, một con hổ lại cướp của bà một chiếc bánh.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%"},
+ {"id": "n3", "text": "Khi đêm xuống, con hổ mặc quần áo của người mẹ rồi tìm đến nhà hai anh em.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%"},
+ {"id": "door", "text": "Các con ơi, mẹ về rồi. Mở cửa ra nào!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "paw", "text": "Mẹ ơi, sao tay mẹ nhiều lông thế?", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "pray", "text": "Ông Trời ơi, xin thả xuống cho chúng con một sợi dây mới!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "Nhưng sợi dây con hổ nắm lại đứt phựt.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%"},
+ {"id": "n5", "text": "Hai anh em bay lên trời, hóa thành Mặt Trời và Mặt Trăng.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%"},
+ {"id": "moral", "text": "Lòng tốt thì trời cũng giúp đấy!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "gag", "text": "…Cứ cho ta một cái bánh là xong rồi mà.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-14Hz"}
+]

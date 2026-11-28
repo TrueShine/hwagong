@@ -1,0 +1,11 @@
+[
+ {"id": "eolssu", "text": "Eolssu !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "st1", "text": "Il y a très, très longtemps vivait un vieil homme avec une grosse bosse sur la joue.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "st2", "text": "Parti chercher du bois, surpris par la nuit, il chanta dans une maison vide de la montagne.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d1", "text": "D'où sort ce beau chant ?", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "o1", "text": "De cette bosse, pardi.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "st3", "text": "Un vieil homme avide entendit l'histoire et tenta la même ruse,", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d2", "text": "Menteur ! Emporte une bosse de plus !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "st4", "text": "Parti perdre une bosse, il en revint avec deux.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "eolssu2", "text": "Eolssu !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-4Hz"}
+]

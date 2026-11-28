@@ -1,0 +1,11 @@
+[
+ {"id": "eolssu", "text": "Eolssu!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "st1", "text": "Vor langer, langer Zeit lebte ein alter Mann mit einer großen Beule an der Wange.", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "st2", "text": "Beim Holzsammeln wurde es Nacht, und so sang er in einem leeren Haus in den Bergen.", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d1", "text": "Woher kommt dieses schöne Lied?", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "o1", "text": "Aus dieser Beule natürlich.", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "st3", "text": "Ein gieriger Alter hörte davon und versuchte denselben Trick,", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d2", "text": "Lügner! Nimm noch eine Beule mit!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "st4", "text": "Er wollte eine Beule loswerden und kam mit zweien heim.", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "eolssu2", "text": "Eolssu!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-4Hz"}
+]

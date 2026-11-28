@@ -1,0 +1,11 @@
+[
+ {"id": "eolssu", "text": "Eolssu!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "st1", "text": "Long, long ago, there lived an old man with a big lump on his cheek.", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "st2", "text": "While he was out gathering wood, night fell, so he sang in an empty house in the mountains.", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d1", "text": "Where does that fine song come from?", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "o1", "text": "From this lump, of course.", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "st3", "text": "A greedy old man heard the story and tried the same trick,", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d2", "text": "Liar! Take another lump with you!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "st4", "text": "He went to lose a lump and came home with two.", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "eolssu2", "text": "Eolssu!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-4Hz"}
+]

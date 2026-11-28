@@ -1,0 +1,11 @@
+[
+ {"id": "eolssu", "text": "เอิลซู!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "st1", "text": "กาลครั้งหนึ่งนานมาแล้ว มีชายชราคนหนึ่งที่มีก้อนเนื้อโตอยู่บนแก้ม", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "st2", "text": "เขาไปหาฟืนจนค่ำ เลยร้องเพลงอยู่ในบ้านร้างกลางป่าเขา", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d1", "text": "เพลงเพราะๆ นั่นออกมาจากไหนกัน?", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "o1", "text": "ออกมาจากก้อนนี้แหละขอรับ", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "st3", "text": "ชายชราขี้โลภได้ยินเรื่องนี้ ก็ทำตามบ้าง", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d2", "text": "เจ้าคนโกหก! เอาก้อนไปอีกก้อน!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "st4", "text": "ไปเพื่อเอาก้อนออก กลับได้ก้อนเพิ่มมาอีก", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "eolssu2", "text": "เอิลซู!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-4Hz"}
+]

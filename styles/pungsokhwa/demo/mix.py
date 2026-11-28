@@ -12,7 +12,9 @@ SR = S.SR
 EV = json.load(open(os.path.join(HERE, 'events.json'), encoding='utf-8'))
 DUR, ev = EV['dur'], EV['ev']
 LINES = {l['id']: l for l in json.load(open(os.path.join(HERE, 'lines.json'), encoding='utf-8'))}
-VDUR = json.load(open(os.path.join(HERE, 'voice', 'dur.json'), encoding='utf-8'))
+LANG = sys.argv[sys.argv.index('--lang') + 1] if '--lang' in sys.argv else None   # a dubbed mix (--lang ja): voice/ja/ → out/mix.ja.wav; cues.json stays Korean
+VDIR = os.path.join(HERE, 'voice', *([LANG] if LANG else []))
+VDUR = json.load(open(os.path.join(VDIR, 'dur.json'), encoding='utf-8'))
 N = int((DUR + 1.5) * SR)
 music, fx, amb, voice = (np.zeros((N, 2), np.float32) for _ in range(4))
 rng = np.random.default_rng(9)
@@ -101,12 +103,12 @@ bed(17, 44, cr, .05)
 cues = []
 starts = [e for e in ev if e['type'] == 'voice']
 for i, e in enumerate(starts):
-    x, sr = sf.read(os.path.join(HERE, 'voice', e['id'] + '.wav'), dtype='float32')
+    x, sr = sf.read(os.path.join(VDIR, e['id'] + '.wav'), dtype='float32')
     x = S.compress(S.norm(soxr.resample(x, sr, SR).astype(np.float32), .9), thr=.3, ratio=3).astype(np.float32)
     S.add(voice, x, e['t'], .55, 0)
     nxt = starts[i + 1]['t'] if i + 1 < len(starts) else DUR
     cues.append({'t0': round(e['t'], 3), 't1': round(min(e['t'] + max(1.8, VDUR[e['id']] + .6), nxt - .05), 3), 'text': LINES[e['id']]['text']})
-json.dump(cues, open(os.path.join(HERE, 'cues.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+if not LANG: json.dump(cues, open(os.path.join(HERE, 'cues.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # ── mix
 from scipy.ndimage import maximum_filter1d, uniform_filter1d   # noqa: E402
@@ -116,5 +118,5 @@ music *= (rms(voice) / rms(music)) * 10 ** (-9 / 20)
 out = music * (1 - .5 * duck)[:, None] + amb * (1 - .3 * duck)[:, None] + fx * .9 + voice
 out = np.stack([S.limit(out[:, c], .95) for c in range(2)], axis=1)
 os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
-sf.write(os.path.join(HERE, 'out', 'mix.wav'), out[:int(DUR * SR)], SR, subtype='PCM_24')
+sf.write(os.path.join(HERE, 'out', f'mix.{LANG}.wav' if LANG else 'mix.wav'), out[:int(DUR * SR)], SR, subtype='PCM_24')
 print(f'mix: {DUR:.1f}s, cues {len(cues)}')

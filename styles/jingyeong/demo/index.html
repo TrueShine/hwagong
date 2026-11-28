@@ -10,10 +10,11 @@ import { DUR, SEC, SAY, T } from './timeline.js';
 const W = innerWidth, H = innerHeight;
 const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
 const g = cv.getContext('2d');
-await Promise.all([new FontFace('Brush', 'url(fonts/brush.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const LANG = new URLSearchParams(location.search).get('lang');   // a dubbed version (?lang=ja): its subtitles, font and voice lengths
+await Promise.all([new FontFace('Brush', 'url(fonts/brush.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
 const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
-const DURS = await (await fetch('voice/dur.json')).json();
-const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink });
+const DURS = await (await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json')).json();
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink, ...(LANG ? { bodyFont: 'SubL' } : {}) });
 
 const step12 = t => Math.floor(t * 12) / 12;
 const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, DURS[id] + .6), next - .05) }; });
@@ -134,7 +135,7 @@ window.render = t => {
   g.save(); fn(t); g.restore();
   screen();
   const sub = SUBS.find(s => t >= s.t0 && t < s.t1);
-  if (sub) P.subtitle(LINES[sub.id].text, LINES[sub.id].who ? { who: LINES[sub.id].who } : {});
+  if (sub) P.subtitle(LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : LINES[sub.id].who ? { who: LINES[sub.id].who } : {});
   P.finish();
 };
 window.TEXTS = t => (t >= T.titleWrite[0] + .7 && t < SEC.title[1]) ? [{ id: 'title', text: '선녀와 나무꾼', x0: 100, y0: 150, x1: 980, y1: 360 }] : [];

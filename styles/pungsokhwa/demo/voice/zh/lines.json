@@ -1,0 +1,11 @@
+[
+ {"id": "eolssu", "text": "好！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "st1", "text": "很久很久以前，有个脸颊上长着大肉瘤的老爷爷。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "st2", "text": "他上山砍柴，天黑了，就在山里的空屋子里唱起了歌。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d1", "text": "那么好听的歌，是从哪儿出来的？", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "o1", "text": "从这个肉瘤里出来的呀。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "st3", "text": "一个贪心的老头听说了，也跑去照着做，", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "d2", "text": "骗子！再给你一个肉瘤！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "st4", "text": "本想去掉肉瘤，结果又多带回来一个。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "eolssu2", "text": "好！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-4Hz"}
+]

@@ -1,6 +1,6 @@
 // cel.js — 90s TV cartoon drawing for hwagong: flat cel fills with one shadow tone and an even ink line,
 // watercolour backgrounds, TV-style subtitles, and an old-TV screen pass. Uses brush.js for the washes and the safe area.
-import { spline, wrapLines, shade } from '../../core/brush.js';
+import { spline, wrapLines, wrapWidth, shade } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 
 export const LINE = '#1A1410';
@@ -47,19 +47,22 @@ export function bg(P, pts, col, sd = 1, { alpha = .85, blur = 6 } = {}) {
   g.restore();
 }
 
-// a TV subtitle (font family 'TvSub'): white letters with a thick dark edge, name in yellow; same safe-area rules as brush.js subtitles
+// a TV subtitle (the painter's body font, 'TvSub' in the demo): white letters with a thick dark edge, name in yellow; same safe-area rules
+// as brush.js subtitles. A translation (no hangul) breaks by width, at about 50px, up to three lines.
 export function tvSubtitle(P, text, { who, y } = {}) {
-  const { g, W, H } = P, lines = wrapLines(text);
-  if (lines.length > 2) throw new Error(`subtitle: more than 2 lines: ${text}`);
+  const { g, W, H } = P, F = P.bodyFont || 'TvSub';
   const sb = P.safeBox(), k = Math.min(W, H) / 1080, x0 = Math.round(W * .06), x1 = P.vertical ? sb.x1 - 12 * k : W - x0;
-  g.font = `54px TvSub`;
-  const whoW = who ? g.measureText(who + ' ').width : 0, widest = Math.max(...lines.map(l => g.measureText(l).width)) + whoW;
+  g.font = `54px ${F}`;
+  const whoW = who ? g.measureText(who + ' ').width : 0, foreign = !/[가-힣]/.test(text);
+  const lines = foreign ? wrapWidth(g, text, (x1 - x0) * 54 / (50 * k) - whoW) : wrapLines(text);
+  if (lines.length > (foreign ? 3 : 2)) throw new Error(`subtitle: more than ${foreign ? 3 : 2} lines: ${text}`);
+  const widest = Math.max(...lines.map(l => g.measureText(l).width)) + whoW;
   const fs = Math.max(30 * k, Math.min(56 * k, 54 * (x1 - x0) / widest)), lh = fs * 1.3, h = lines.length * lh + 24 * k;
   if (x0 + widest * fs / 54 > x1) throw new Error(`subtitle: too wide even at the smallest size: ${text}`);
   const top = y ?? (sb.y1 - h - 40 * k);
   if (P.vertical && (top + h > sb.y1 || top < 0)) throw new Error(`subtitle: outside safe area (y ${Math.round(top)}..${Math.round(top + h)}, safe to ${sb.y1})`);
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-  g.font = `${fs}px TvSub`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.font = `${fs}px ${F}`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   const total = widest * fs / 54, cx = (x0 + x1) / 2;
   lines.forEach((l, i) => {
     const ly = top + 12 * k + lh * (i + .5); let tx = cx - total / 2;
