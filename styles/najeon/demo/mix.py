@@ -18,7 +18,6 @@ VDUR = json.load(open(os.path.join(VDIR, 'dur.json'), encoding='utf-8'))
 N = int((DUR + 1.5) * SR)
 music, fx, voice = (np.zeros((N, 2), np.float32) for _ in range(3))
 
-rng = np.random.default_rng(51)
 def line(a, b, beat, notes, inst='geomungo', gain=.4, pan=-.2, vel=.65):
     t = a; i = 0
     while t < b - 1e-6:

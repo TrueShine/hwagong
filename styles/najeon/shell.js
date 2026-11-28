@@ -8,25 +8,31 @@ export const LACQUER = '#0B0705', RED = '#5A1A10', GOLD = '#C9A04A', PALE = '#E9
 const pathOf = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
 const scaleOf = g => { const m = g.getTransform(); return Math.hypot(m.a, m.b); };
 
-// the shell: one large seeded texture of pearly colours with the cracks of hand-cut pieces, made once per frame size
-const TEX = new Map();
-function texture(W, H) {
+// the shell: two seeded textures made once per frame size, a little larger than the frame (PAD on every side) so a shifted shell never shows
+// an edge: pearly colours, and the cracks between hand-cut pieces. Both are fixed to the screen, not to the figure drawn with them.
+const TEX = new Map(), PAD = 120;
+function textures(W, H) {
   const key = `${W}x${H}`; if (TEX.has(key)) return TEX.get(key);
-  const c = document.createElement('canvas'); c.width = W; c.height = H; const t = c.getContext('2d'), R = mulberry(5151), a = W * H / (1080 * 1920);
-  const hues = ['#EAF4F4', '#BCD8EC', '#D9C8EE', '#F3DCD3', '#C9EDDC', '#F1EFD0', '#A9CBE6', '#E8D2F2'];
-  t.fillStyle = '#DDE9EE'; t.fillRect(0, 0, W, H);
-  for (let i = 0; i < 260 * a; i++) { const x = R() * W, y = R() * H, r = 30 + R() * 160, gr = t.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, hues[i % 8]); gr.addColorStop(1, 'rgba(255,255,255,0)'); t.globalAlpha = .7; t.fillStyle = gr; t.fillRect(x - r, y - r, 2 * r, 2 * r); }
-  for (let i = 0; i < 50 * a; i++) { t.save(); t.translate(R() * W, R() * H); t.rotate(R() * 3.14); t.globalAlpha = .14; t.fillStyle = hues[i % 8]; t.fillRect(-W, -6, 2 * W, 4 + R() * 14); t.restore(); }
-  t.globalAlpha = 1; t.strokeStyle = 'rgba(20,12,8,.7)'; t.lineWidth = 1.2;
-  for (let i = 0; i < 1100 * a; i++) { const x = R() * W, y = R() * H, ang = R() * 6.283, l = 10 + R() * 34; t.beginPath(); t.moveTo(x, y); t.lineTo(x + Math.cos(ang) * l, y + Math.sin(ang) * l); t.stroke(); }   // cracks between the pieces
-  TEX.set(key, c); return c;
+  const w = W + 2 * PAD, h = H + 2 * PAD, R = mulberry(5151), a = w * h / (1080 * 1920);
+  const col = document.createElement('canvas'), crk = document.createElement('canvas'); col.width = crk.width = w; col.height = crk.height = h;
+  const t = col.getContext('2d'), hues = ['#EAF4F4', '#BCD8EC', '#D9C8EE', '#F3DCD3', '#C9EDDC', '#F1EFD0', '#A9CBE6', '#E8D2F2'];
+  t.fillStyle = '#DDE9EE'; t.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260 * a; i++) { const x = R() * w, y = R() * h, r = 30 + R() * 160, gr = t.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, hues[i % 8]); gr.addColorStop(1, 'rgba(255,255,255,0)'); t.globalAlpha = .7; t.fillStyle = gr; t.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 50 * a; i++) { t.save(); t.translate(R() * w, R() * h); t.rotate(R() * 3.14); t.globalAlpha = .14; t.fillStyle = hues[i % 8]; t.fillRect(-w, -6, 2 * w, 4 + R() * 14); t.restore(); }
+  const c = crk.getContext('2d'); c.strokeStyle = 'rgba(20,12,8,.7)'; c.lineWidth = 1.2;
+  for (let i = 0; i < 1100 * a; i++) { const x = R() * w, y = R() * h, ang = R() * 6.283, l = 10 + R() * 34; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(ang) * l, y + Math.sin(ang) * l); c.stroke(); }
+  const out = { col, crk }; TEX.set(key, out); return out;
 }
-// the shell as a fill: shift (px) slides the colours a little, as when the light or the viewer moves
-export function shell(P, shift = 0) {
-  const { g, W, H } = P, p = g.createPattern(texture(W, H), 'repeat');
-  p.setTransform(new DOMMatrix([1, 0, 0, 1, shift, shift * .6]));
+// a texture as a pattern fixed to the screen, whatever the current transform (a figure's joint, a camera): (dx, dy) in screen pixels
+function screenPattern(g, img, dx, dy) {
+  const p = g.createPattern(img, 'no-repeat'), m = g.getTransform();
+  p.setTransform(m.inverse().multiply(new DOMMatrix([1, 0, 0, 1, dx - PAD, dy - PAD])));
   return p;
 }
+// the shell's colours as a fill: shift (screen px, keep it within ±PAD) slides them a little, as when the light or the viewer moves
+export function shell(P, shift = 0) { const { g, W, H } = P; return screenPattern(g, textures(W, H).col, shift, shift * .6); }
+// the cracks between the pieces: they belong to the inlay, so they never move with the light
+function cracks(P) { const { g, W, H } = P; return screenPattern(g, textures(W, H).crk, 0, 0); }
 
 // the ground: black-brown lacquer with a soft depth (lacquer is the material here, so this gradient belongs to it)
 export function lacquer(P) {
@@ -37,7 +43,7 @@ export function lacquer(P) {
 // a piece of shell laid into the lacquer: the pattern, an optional tint multiplied in (warm, rosy, gold shell), a lacquer rim
 export function inlay(P, pts, { raw = false, n = 8, tint, shift = 0, rim = 3 } = {}) {
   const { g } = P, p = pathOf(raw ? pts : spline(pts, true, n));
-  g.save(); g.fillStyle = shell(P, shift); g.fill(p);
+  g.save(); g.fillStyle = shell(P, shift); g.fill(p); g.fillStyle = cracks(P); g.fill(p);
   if (tint) { g.globalCompositeOperation = 'multiply'; g.fillStyle = tint; g.fill(p); }
   g.globalCompositeOperation = 'source-over';
   if (rim > 0) { g.setLineDash([]); g.strokeStyle = LACQUER; g.lineWidth = rim; g.lineJoin = 'round'; g.stroke(p); }
@@ -94,7 +100,7 @@ export function shellSubtitle(P, text, { who, y } = {}) {
   const total = widest * fs / 50, tx0 = (x0 + x1) / 2 - total / 2;
   lines.forEach((l, i) => {
     const ly = top + h / 2 + (i - (lines.length - 1) / 2) * lh + 2 * k; let tx = tx0;
-    if (who && i === 0) { g.fillStyle = '#E0B95A'; g.fillText(who, tx, ly); }
+    if (who && i === 0) { g.fillStyle = GOLD; g.fillText(who, tx, ly); }
     if (who) tx += whoW * fs / 50;
     g.fillStyle = PALE; g.fillText(l, tx, ly);
   });

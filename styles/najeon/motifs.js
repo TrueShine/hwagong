@@ -27,8 +27,9 @@ export function milkyWay(P, { x0 = -100, y0 = 1250, x1 = 1180, y1 = 250, width =
   const R = mulberry(seed), dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
   for (let i = 0; i < n; i++) {
     const u = (R() + t * .004 * (.5 + R())) % 1, v = (R() + R() + R() - 1.5) / 1.5 * width / 2, r = 4 + R() * 12;
-    const cx = x0 + dx * u - uy * v, cy = y0 + dy * u + ux * v, a = R() * 6.28, f = [R(), R(), R(), R(), R()];
-    inlay(P, f.map((q, k) => [cx + Math.cos(a + k * 1.26) * r * (.6 + q * .5), cy + Math.sin(a + k * 1.26) * r * (.6 + q * .5)]), { raw: true, rim: 1.2, shift: t * 6 });
+    const cx = x0 + dx * u - uy * v, cy = y0 + dy * u + ux * v, a = R() * 6.28, f = [R(), R(), R(), R(), R()], end = Math.min(1, Math.min(u, 1 - u) * 12);   // flakes shrink away at both ends, so one wrapping round never jumps
+    if (end <= .05) continue;
+    inlay(P, f.map((q, k) => [cx + Math.cos(a + k * 1.26) * r * end * (.6 + q * .5), cy + Math.sin(a + k * 1.26) * r * end * (.6 + q * .5)]), { raw: true, rim: 1.2, shift: t * 6 });
   }
   for (const side of [-1, 1]) strip(P, [[x0 - uy * side * width * .6, y0 + ux * side * width * .6], [(x0 + x1) / 2 - uy * side * width * .55, (y0 + y1) / 2 + ux * side * width * .55], [x1 - uy * side * width * .6, y1 + ux * side * width * .6]], 4, { shift: t * 6 });
 }
@@ -125,7 +126,7 @@ export function bridge(P, k, { x0 = 140, x1 = 940, y = 900, rise = 260, n = 14, 
   const R = mulberry(77);
   for (let i = 0; i < n; i++) {
     const u = (i + .5) / n, bx = x0 + (x1 - x0) * u, by = y - Math.sin(Math.PI * u) * rise, late = R() * .15;
-    const arrive = Math.min(1, Math.max(0, (k - i / n * .6 - late) / .4));
+    const arrive = Math.min(1, Math.max(0, (k - i / n * .6 * (1 - .4 / n) - late) / (.4 - late)));   // the last bird lands by k = 1
     if (arrive <= 0) continue;
     const from = i % 2 ? 1 : -1, sx = bx + from * (1 - arrive) * 700, sy = by - (1 - arrive) * 400;
     bird(P, sx, sy, .62, { wing: arrive < 1 ? Math.sin(t * 14 + i) : Math.sin(t * 3 + i) * .25, kind: i % 3 ? 'magpie' : 'crow', look: from > 0 ? -1 : 1, shift });

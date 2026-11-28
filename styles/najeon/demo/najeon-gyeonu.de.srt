@@ -1,6 +1,6 @@
 1
 00:00:00,800 --> 00:00:04,050
-An der Milchstraße lebten Hirte Gyeonu und Weberin Jiknyeo.
+Am Himmelsfluss lebten Gyeonu und Jiknyeo.
 
 2
 00:00:04,600 --> 00:00:08,491
@@ -40,4 +40,4 @@ Jedes Jahr in der siebten Nacht des siebten Monats treffen sie sich auf der Voge
 
 11
 00:00:51,200 --> 00:00:55,547
-Und der Regen in dieser Nacht sind ihre Freudentränen.
+Und der Regen in dieser Nacht – das sind ihre Freudentränen.

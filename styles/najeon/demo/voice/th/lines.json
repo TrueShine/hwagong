@@ -1,5 +1,5 @@
 [
- {"id": "n1", "text": "ริมทางช้างเผือกมีคย็อนอูคนเลี้ยงวัวกับจิกนยอสาวทอผ้าอาศัยอยู่", "voice": "en-US-AvaMultilingualNeural", "rate": "+22%", "pitch": "+0Hz"},
+ {"id": "n1", "text": "ริมทางช้างเผือกมีหนุ่มเลี้ยงวัวกับสาวทอผ้าอาศัยอยู่", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n2", "text": "คย็อนอูต้อนวัว ส่วนจิกนยอก็ทอผ้า", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n3", "text": "ทั้งสองตกหลุมรักกันจนลืมงานไปหมด", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "s1", "text": "พวกขี้เกียจ! จงแยกกันอยู่คนละฝั่งทางช้างเผือก!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-16Hz"},

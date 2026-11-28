@@ -13,6 +13,12 @@ def two_frames(page, t):
     return a, b
 
 
+def one_frame(page, t):
+    out = tempfile.mkdtemp()
+    subprocess.run(['node', 'core/render/still.mjs', page, f'{t:.4f}', '--size', '540x960', '--out', out], cwd=ROOT, check=True, capture_output=True)
+    return np.asarray(Image.open(os.path.join(out, os.listdir(out)[0])).convert('L'), np.float32)
+
+
 class Flicker(unittest.TestCase):
     def test_tvtoon_frames_hold_still(self):
         a, b = two_frames(os.path.join(ROOT, 'styles', 'tvtoon', 'frames'), .5)
@@ -29,10 +35,10 @@ class Flicker(unittest.TestCase):
         a, b = two_frames(os.path.join(ROOT, 'styles', 'panhwa', 'frames'), .5)
         self.assertLess(np.abs(a - b).mean(), .05, 'the print changes between frames of a still picture')
 
-    def test_najeon_lid_holds_still(self):
-        # the shell, its cracks and the glint depend on t only: two frames of a still lid are the same
-        a, b = two_frames(os.path.join(ROOT, 'styles', 'najeon', 'frames'), .5)
-        self.assertLess(np.abs(a - b).mean(), .05, 'the lid changes between frames of a still picture')
+    def test_najeon_same_moment_draws_the_same(self):
+        # the shell's drift, the river and the glint depend on t only: the demo drawn twice at one moment, in two browser runs, is the same
+        a, b = (one_frame(os.path.join(ROOT, 'styles', 'najeon', 'demo'), 20.0) for _ in range(2))
+        self.assertLess(np.abs(a - b).mean(), .05, 'the same moment draws differently')
 
 
 if __name__ == '__main__':

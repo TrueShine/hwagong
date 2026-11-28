@@ -19,6 +19,11 @@ window.render = () => {
   // the same shift draws the same shell; another shift moves the colours
   const a = grab(() => inlay(P, box, { raw: true, shift: 10 })), b = grab(() => inlay(P, box, { raw: true, shift: 10 })), c = grab(() => inlay(P, box, { raw: true, shift: 30 }));
   if (a.join() !== b.join()) throw new Error('inlay is not stable for one shift'); if (a.join() === c.join()) throw new Error('shift does not move the shell colours');
+  // the shell is fixed to the screen, not to the figure: a piece drawn inside a moved (or scaled) figure shows the same shell as one drawn in place
+  { const moved = grab(() => { g.translate(100, 50); inlay(P, [[0, 0], [160, 0], [160, 160], [0, 160]], { raw: true, rim: 0, shift: 12 }); });
+    const placed = grab(() => inlay(P, [[100, 50], [260, 50], [260, 210], [100, 210]], { raw: true, rim: 0, shift: 12 }));
+    let diff = 0; for (let i = 0; i < moved.length; i += 4) diff += Math.abs(moved[i] - placed[i]);
+    if (diff / (moved.length / 4) > 1) throw new Error(`the shell moves with the figure (mean difference ${(diff / (moved.length / 4)).toFixed(1)})`); }
   // a tint is multiplied in: the piece gets darker, never lighter
   { const plain = grab(() => inlay(P, box, { raw: true, rim: 0 })), tinted = grab(() => inlay(P, box, { raw: true, rim: 0, tint: '#E8B878' })), i = (150 * 320 + 150) * 4;
     if (!(tinted[i] <= plain[i] && tinted[i + 2] < plain[i + 2])) throw new Error('tint is not multiplied in'); }
