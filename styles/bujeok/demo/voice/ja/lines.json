@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "むかしむかし、深い山に九本の尾をもつ狐が住んでいました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "人になりたかった狐は、美しい娘に化けました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "ある月夜、ひとりの若者が峠道を越えていました。", "voice": "ja-JP-NanamiNeural", "rate": "+5%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "若さま、ご一緒させてください。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "n4", "text": "ところが、月明かりに映る影には……尾が九本！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "y1", "text": "おばあさんがくれたお札だ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "お札が赤く光ると、狐は山へ逃げていきました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "それから村の人たちは、戸口ごとにお札を貼ったそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

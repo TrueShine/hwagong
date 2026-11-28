@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Ngày xửa ngày xưa, trong núi sâu có một con cáo chín đuôi.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Muốn làm người, con cáo hóa thành một cô gái xinh đẹp.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Một đêm trăng, có chàng trai đang băng qua đèo.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "Công tử ơi, cho em đi cùng với.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "n4", "text": "Nhưng dưới ánh trăng, bóng cô ấy có… chín cái đuôi!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "y1", "text": "Lá bùa bà cho đây rồi!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Lá bùa rực đỏ, con cáo liền chạy trốn vào núi.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Từ đó, dân làng dán bùa lên mọi cánh cửa.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

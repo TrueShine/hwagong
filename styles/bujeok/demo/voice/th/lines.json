@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "นานมาแล้ว บนภูเขาลึกมีจิ้งจอกเก้าหางอาศัยอยู่", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "จิ้งจอกอยากเป็นมนุษย์ จึงแปลงร่างเป็นหญิงสาวแสนสวย", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "คืนเดือนหงายคืนหนึ่ง ชายหนุ่มคนหนึ่งกำลังเดินข้ามช่องเขา", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "คุณชายคะ ให้ข้าไปด้วยนะคะ", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "n4", "text": "แต่เงาของนางใต้แสงจันทร์… มีเก้าหาง!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "y1", "text": "ยันต์ที่ยายให้มา!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "ยันต์เปล่งแสงสีแดง จิ้งจอกก็หนีกลับขึ้นภูเขาไป", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "ตั้งแต่นั้นมา ชาวบ้านก็ติดยันต์ไว้ที่ประตูทุกบ้าน", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

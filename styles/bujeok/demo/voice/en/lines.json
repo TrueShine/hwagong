@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Long ago, deep in the mountains, there lived a fox with nine tails.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Wishing to be human, the fox turned herself into a lovely young woman.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "One moonlit night, a young man was crossing the mountain pass.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "Young sir, let me walk with you.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "n4", "text": "But in her shadow under the moon… nine tails!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "y1", "text": "The talisman Grandma gave me!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "The talisman glowed red, and the fox fled back to the mountains.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Since then, the villagers have hung a talisman on every door.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Hace mucho, en lo hondo de las montañas, vivía una zorra de nueve colas.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Deseando ser humana, la zorra se convirtió en una bella muchacha.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Una noche de luna, un joven cruzaba el paso de montaña.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "Joven señor, déjeme ir con usted.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "n4", "text": "Pero en su sombra, bajo la luna… ¡nueve colas!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "y1", "text": "¡El talismán que me dio la abuela!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "El talismán brilló rojo y la zorra huyó a las montañas.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Desde entonces, los aldeanos ponen un talismán en cada puerta.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

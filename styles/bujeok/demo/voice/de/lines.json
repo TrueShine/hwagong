@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Vor langer Zeit lebte tief in den Bergen eine Füchsin mit neun Schwänzen.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Die Füchsin wollte ein Mensch sein und wurde zu einer schönen jungen Frau.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "In einer Mondnacht ging ein junger Mann über den Bergpass.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "Junger Herr, lasst mich mit Euch gehen.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "n4", "text": "Doch in ihrem Schatten im Mondlicht … neun Schwänze!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "y1", "text": "Großmutters Talisman!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Der Talisman leuchtete rot, und die Füchsin floh in die Berge.", "voice": "de-DE-TanjaNeural", "rate": "+5%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Seitdem hängen die Dorfleute an jede Tür einen Talisman.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

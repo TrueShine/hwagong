@@ -1,0 +1,122 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 구미호 — bujeok demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { seg, ss, eio, lerp, back } from '/core/lib.js';
+import { paper, border, column, seal, glow, drawScene, drawOn, brushTitle, talismanSubtitle } from '/styles/bujeok/cinnabar.js';
+import { PALETTE as C, moon, stars, ridges, path, pine, house, wind, tails, fox, shadow, person } from '/styles/bujeok/motifs.js';
+import { DUR, SEC, SAY, T } from './timeline.js';
+
+const W = innerWidth, H = innerHeight, K = W / 1080;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const LANG = new URLSearchParams(location.search).get('lang');   // a dubbed version (?lang=ja): its subtitles, font and voice lengths
+const CLEAN = new URLSearchParams(location.search).has('clean');   // ?clean=1: no title and no subtitles (the thumbnail frame)
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await (await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json')).json();
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.red, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' });
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, DURS[id] + .6), next - .05) }; });
+const speaking = (id, t) => SAY.some(([i, t0]) => i === id && t >= t0 && t <= t0 + DURS[id]);
+const mouth = t => .25 + .6 * Math.abs(Math.sin(t * 11));
+const cam = (z, cx, cy) => g.setTransform(z * K, 0, 0, z * K, W / 2 - cx * z * K, H / 2 - cy * z * K);
+let LVL = 1;   // the current scene's level: 1, or less while a transition draws it on or takes it back
+
+// 1. the fox under the moon: nine tails brushed on, then the tails whirl and the fox is taken back and drawn again as a young woman
+function foxScene(t) {
+  const u = ss(seg(t, 0, 5.3)); cam(lerp(1, 1.14, u) + .05 * ss(seg(t, 5.3, 10.3)), lerp(540, 560, u), lerp(960, 1010, u));
+  drawOn(seg(t, .2, 1.6)); moon(P, 790, 520, 140); stars(P, { seed: 7 }); ridges(P, 1150, { seed: 2, amp: 160 });
+  drawOn(1); wind(P, t, { n: 5, y0: 420, y1: 1250 });
+  const whirl = ss(seg(t, ...T.whirl)), un = seg(t, ...T.unwhirl), rx = lerp(437, 560, whirl), ry = lerp(1034, 930, whirl);
+  glow(P, 560, 960, 520, .35 * Math.min(seg(t, 6.2, 7.2), 1 - seg(t, 8.2, 9.2)));
+  drawOn(1); tails(P, rx, ry, 1.3, { t, reveal: seg(t, ...T.tails) * (1 - un), whirl, wave: 1 + whirl });
+  drawOn(seg(t, ...T.foxOn) * (1 - seg(t, ...T.foxOff)), 40); fox(P, 600, 1180, 1.7, { head: -.05 + .04 * Math.sin(t * 1.3), eye: t > 4.6 && t < 4.75 ? .2 : 1 }, { tl: { reveal: 0 } });
+  const w = seg(t, ...T.womanOn);
+  if (w > 0) { drawOn(w, 40); person(P, 560, 1180, 1.45, { armF: .15, armB: -.15, head: .08 * ss(seg(t, 9.0, 9.8)), smile: ss(seg(t, 8.8, 9.6)) }, { kind: 'agassi' }); }
+  if (!CLEAN) g.setTransform(K, 0, 0, K, 0, 0), brushTitle(P, '구미호', 540, 250, 210, { reveal: seg(t, ...T.title) * (1 - seg(t, ...T.titleOff)) });
+}
+// 2. the pass at night: the young man walks up with his lantern (the camera goes along), she waits under the pine
+const pathY = x => 1312 - x * .04;
+function roadScene(t) {
+  const u = ss(seg(t, 10.3, 17.3)); cam(1, lerp(540, 800, u), 960);
+  moon(P, 330, 400, 110, { seed: 5 }); stars(P, { seed: 11, x0: 0, x1: 1500, y0: 150, y1: 700, n: 34 });
+  ridges(P, 860, { seed: 4, amp: 120, x0: -300, x1: 1700 });
+  house(P, 1180, 1010, .42, { win: 1, seed: 21 }); house(P, 1420, 990, .38, { win: 1, seed: 25 });
+  path(P, [[-300, 1330], [300, 1300], [700, 1284], [1100, 1268], [1700, 1240]], { w: 70 });
+  pine(P, 1170, 1262, 1.15, { seed: 8 });
+  wind(P, t, { n: 4, seed: 15, y0: 500, y1: 1100 });
+  const wk = seg(t, ...T.walk), mx = lerp(200, 800, wk), walking = wk > 0 && wk < 1, heard = ss(seg(t, 15.0, 15.6));
+  person(P, mx, pathY(mx), 1.3, { step: walking ? Math.sin(t * 6) * .8 : 0, armF: -.55, head: -.05 + .1 * heard, smile: heard }, { kind: 'chonggak', hold: 'lantern' });
+  const bk = ss(seg(t, ...T.beckon)) * (1 - ss(seg(t, 16.6, 17.2)));
+  person(P, 1060, pathY(1060), 1.25, { armF: .15 - 1.3 * bk + .25 * bk * Math.sin(t * 3), head: .06, mouth: speaking('f1', t) ? mouth(t) * .6 : 0, smile: .8 }, { kind: 'agassi', look: -1 });
+}
+// 3. side by side on the path under the moon: the camera tilts down to their shadows, and hers has nine tails
+function shadowScene(t) {
+  const e = eio(seg(t, ...T.tilt)), slide = (t - 17.3) * 26, stop = ss(seg(t, 21.4, 21.9)), walk = (1 - stop) * Math.sin(t * 5);
+  cam(lerp(1, 1.22, e), lerp(540, 760, e), lerp(920, 1170, e));
+  moon(P, 210, 380, 100, { seed: 6 }); stars(P, { seed: 13, n: 20 });
+  ridges(P, 930, { seed: 9, amp: 130, x0: -400 - slide, x1: 1500 - slide });
+  g.save(); g.translate(-slide, 0); path(P, [[-200, 1180], [400, 1172], [900, 1168], [1600, 1160]], { w: 80, seed: 14 }); g.restore();
+  shadow(P, 360, 1172, 1.3, { t }); shadow(P, 640, 1170, 1.3, { k: ss(seg(t, ...T.shadowTails)), t });
+  person(P, 360, 1172, 1.3, { step: walk * .7, armF: -.55, head: .3 * stop, eye: 1 + .7 * stop, mouth: .5 * stop }, { kind: 'chonggak', hold: 'lantern' });
+  person(P, 640, 1170, 1.3, { armF: .2, lean: .02 * walk, head: -.04, smile: .5, glint: seg(t, T.glint, T.glint + .2) * (1 - seg(t, T.glint + .8, T.glint + 1.2)) }, { kind: 'agassi' });
+}
+// 4. the talisman: he holds it up, a column of strokes runs down the sheet itself, the seal comes down, and the fox flees
+function charmScene(t) {
+  cam(1, 540, 960);
+  moon(P, 540, 430, 95, { seed: 4 }); ridges(P, 1010, { seed: 6, amp: 150 });
+  const raise = back(seg(t, ...T.raise)) * (1 - ss(seg(t, 27.6, 28.6)) * .6), hk = seg(t, ...T.charmOn);
+  const g1 = Math.min(seg(t, T.stamp, T.stamp + .15), 1 - seg(t, 25.4, 27.4)), a = lerp(.1, -2.5, raise), hx = 330 + 44.8 - 147 * Math.sin(a), hy = 959 + 147 * Math.cos(a);
+  glow(P, hx, hy - 83, 760, .55 * g1);
+  person(P, 330, 1330, 1.6, { armF: a, armB: -.2, lean: -.04 * raise, mouth: speaking('y1', t) ? mouth(t) : 0, eye: t > 22.3 && t < 24.6 ? 1.6 : 1 }, { kind: 'chonggak', hold: 'charm', holdK: hk });
+  const rc = ss(seg(t, 22.9, 23.6)), turn = seg(t, ...T.turn);
+  if (turn < 1) { drawOn(1 - turn, 40); person(P, 760, 1330, 1.6, { armF: .2 - 1.4 * rc, armB: -1.0 * rc, lean: -.1 * rc, head: -.12 * rc }, { kind: 'agassi', look: -1, ears: ss(seg(t, ...T.ears)), tl: { reveal: seg(t, ...T.foxTails), t, wave: 1.6 }, t }); }
+  if (turn > 0) {
+    const lp = eio(seg(t, ...T.leap)), hop = Math.sin(Math.PI * lp) * 160;
+    drawOn(turn, 30); fox(P, lerp(760, 1560, lp), lerp(1330, 900, lp) - hop, 1.3, { crouch: lp > 0 ? 0 : .8, leap: Math.sin(Math.PI * Math.min(1, lp * 1.3)), glint: 1 - lp, step: Math.sin(t * 9) * lp }, { t, tl: { reveal: 1, base: -2.9, spread: 1.5, wave: 1.6, len: 280 } });
+  }
+  drawOn(1);
+  column(P, 150, 230, 1060, { seed: 9, w: 14, reveal: seg(t, ...T.column) * LVL });
+  g.save(); g.globalAlpha = LVL; seal(P, 790, 140, 150, { press: seg(t, T.stamp, T.stamp + .25), seed: 11 }); g.restore();
+}
+// 5. the village under the moon: from a talisman on a door, the camera pulls back; far on the ridge the fox looks back
+function endScene(t) {
+  const u = eio(seg(t, ...T.pull)); cam(lerp(1.9, 1, u), lerp(250, 540, u), lerp(1190, 960, u));
+  moon(P, 760, 430, 115, { seed: 9 }); stars(P, { seed: 17 });
+  ridges(P, 900, { seed: 12, amp: 130 });
+  const f = seg(t, ...T.farFox); if (f > 0) { drawOn(f, 30); fox(P, 870, 770, .34, { head: -.1 }, { look: -1, t, tl: { reveal: 1, t, len: 230 } }); drawOn(1); }
+  path(P, [[-200, 1300], [400, 1290], [1300, 1270]], { w: 60, seed: 18 });
+  pine(P, 560, 1280, .85, { seed: 19 });
+  house(P, 300, 1262, .85, { talisman: seg(t, ...T.door1), seed: 31 }); house(P, 800, 1170, .55, { talisman: seg(t, ...T.door2), seed: 35, win: 1 });
+  wind(P, t, { n: 3, seed: 22, y0: 600, y1: 1000, a: .6 });
+}
+
+const SCENES = [['fox', foxScene], ['road', roadScene], ['shadow', shadowScene], ['charm', charmScene], ['end', endScene]];
+// the brush takes a scene back (its strokes vanish in drawing order) and draws the next one on, on the same sheet
+const OUT = .45, IN = .8;
+function scene(t) {
+  const f = SCENES.findIndex(([k]) => t >= SEC[k][0] && t < SEC[k][1]), i = f < 0 ? SCENES.length - 1 : f, [k, fn] = SCENES[i], [s0, s1] = SEC[k];
+  LVL = Math.min(i > 0 ? seg(t, s0, s0 + IN) : 1, i < SCENES.length - 1 ? 1 - seg(t, s1 - OUT, s1) : 1);
+  drawScene(LVL); g.save(); fn(t); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); drawScene(1);
+}
+window.DUR = DUR;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); paper(P);
+  scene(t);
+  border(P, { reveal: seg(t, 0, .6) });
+  const sub = SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub && !CLEAN) talismanSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+};
+window.TEXTS = t => t >= T.title[1] && t < T.titleOff[0] ? [{ id: '구미호', text: '구미호', x0: 370, y0: 120, x1: 710, y1: 380 }] : [];
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: 0, type: 'jing' }, { t: T.tails[0], type: 'brush', d: 1.6 }, { t: T.title[0], type: 'brush', d: .8 }, { t: 0, type: 'wind', d: 10.3 },
+  { t: T.whirl[0], type: 'whirl', d: 2.8 }, { t: T.womanOn[0], type: 'shimmer' },
+  ...Object.values(SEC).slice(1).map(([s]) => ({ t: s - OUT, type: 'sweep' })),
+  { t: T.walk[0], type: 'steps', d: T.walk[1] - T.walk[0], gap: .5 }, { t: 10.3, type: 'wind', d: 6.6 },
+  { t: 17.8, type: 'steps', d: 3.6, gap: .62 }, { t: T.shadowTails[0], type: 'swish' }, { t: 20.6, type: 'sting' },
+  { t: T.raise[0], type: 'paper' }, { t: T.column[0], type: 'brush', d: 1.4 }, { t: T.stamp, type: 'stamp' }, { t: T.stamp, type: 'shimmer' },
+  { t: T.leap[0], type: 'leap' }, { t: 29.4, type: 'wind', d: 5.1 }, { t: T.door1[0], type: 'paper' }, { t: T.door2[0], type: 'paper' },
+];
+window.READY = true;
+</script></body></html>

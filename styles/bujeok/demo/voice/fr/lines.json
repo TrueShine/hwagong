@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Il y a longtemps, au fond des montagnes, vivait une renarde à neuf queues.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Rêvant d’être humaine, la renarde se changea en une belle jeune fille.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Une nuit de lune, un jeune homme franchissait le col.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "Jeune maître, laissez-moi venir avec vous.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "n4", "text": "Mais dans son ombre, sous la lune… neuf queues !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "y1", "text": "Le talisman de grand-mère !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Le talisman brilla de rouge, et la renarde s’enfuit dans les montagnes.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Depuis, les villageois accrochent un talisman à chaque porte.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

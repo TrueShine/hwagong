@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "很久以前，深山里住着一只长着九条尾巴的狐狸。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "狐狸想变成人，就化作了一位美丽的姑娘。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "一个月夜，一个小伙子正在翻越山岭。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "公子，我和你一起走吧。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+14Hz"},
+ {"id": "n4", "text": "可是月光下她的影子里……竟有九条尾巴！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "y1", "text": "这是奶奶给我的符！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "符闪出红光，狐狸便逃回了山里。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "从那以后，村里家家门上都贴上了符。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// bujeok style frames: t 0..1 the nine-tailed fox under the moon, 1..2 her shadow on the path, 2..3 the talisman held up and the seal.
+import { createPainter } from '/core/brush.js';
+import { paper, border, column, seal, glow, brushTitle, talismanSubtitle } from '/styles/bujeok/cinnabar.js';
+import { PALETTE as C, moon, stars, ridges, path, wind, tails, fox, shadow, person } from '/styles/bujeok/motifs.js';
+const W = innerWidth, H = innerHeight, K = W / 1080;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.red, titleFont: 'Title', bodyFont: 'Batang' });
+const L = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => talismanSubtitle(P, L[id].text, { who: L[id].who });
+
+function foxMoon() {
+  g.setTransform(1.08 * K, 0, 0, 1.08 * K, -40 * K, -80 * K);
+  moon(P, 790, 520, 140); stars(P, { seed: 7 }); ridges(P, 1150, { seed: 2, amp: 160 }); wind(P, 2, { n: 5, y0: 420, y1: 1250 });
+  tails(P, 437, 1034, 1.3, { t: 2 }); fox(P, 600, 1180, 1.7, {}, { tl: { reveal: 0 } });
+  g.setTransform(K, 0, 0, K, 0, 0); brushTitle(P, '구미호', 540, 250, 210);
+  say('a');
+}
+function shadowPath() {
+  g.setTransform(1.12 * K, 0, 0, 1.12 * K, (540 - 640 * 1.12) * K, (960 - 1080 * 1.12) * K);
+  moon(P, 210, 380, 100, { seed: 6 }); stars(P, { seed: 13, n: 20 }); ridges(P, 930, { seed: 9, amp: 130, x0: -400, x1: 1500 });
+  path(P, [[-200, 1180], [400, 1172], [900, 1168], [1600, 1160]], { w: 80, seed: 14 });
+  shadow(P, 360, 1172, 1.3, { t: 2 }); shadow(P, 640, 1170, 1.3, { k: 1, t: 2 });
+  person(P, 360, 1172, 1.3, { head: .3, eye: 1.7, mouth: .5, armF: -.55 }, { kind: 'chonggak', hold: 'lantern' });
+  person(P, 640, 1170, 1.3, { armF: .2, head: -.04, smile: .5, glint: 1 }, { kind: 'agassi' });
+  say('b');
+}
+function charmSeal() {
+  g.setTransform(K, 0, 0, K, 0, 0);
+  moon(P, 540, 430, 95, { seed: 4 }); ridges(P, 1010, { seed: 6, amp: 150 });
+  const a = -2.5, hx = 330 + 44.8 - 147 * Math.sin(a), hy = 959 + 147 * Math.cos(a);
+  glow(P, hx, hy - 83, 760, .4);
+  person(P, 330, 1330, 1.6, { armF: a, armB: -.2, eye: 1.6, mouth: .7 }, { kind: 'chonggak', hold: 'charm' });
+  person(P, 760, 1330, 1.6, { armF: -1.2, armB: -1, lean: -.1, head: -.12 }, { kind: 'agassi', look: -1, ears: 1, tl: { reveal: 1, t: 2, wave: 1.6 }, t: 2 });
+  column(P, 150, 230, 1060, { seed: 9, w: 14 }); seal(P, 790, 140, 150, { seed: 11 });
+  say('c');
+}
+window.DUR = 3;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); paper(P); g.save(); [foxMoon, shadowPath, charmSeal][Math.min(2, Math.floor(t))](); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); border(P); };
+window.READY = true;
+</script></body></html>
