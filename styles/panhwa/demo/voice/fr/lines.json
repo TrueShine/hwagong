@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "L’avide Nolbu chassa de la maison son gentil petit frère Heungbu.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "Dehors ! Cette maison est toute à moi !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n2", "text": "Un jour de printemps, Heungbu soigna une hirondelle à la patte cassée.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "Oh là là, tu as dû avoir très mal ?", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "À l’automne, la graine de l’hirondelle donna d’énormes calebasses.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "Scions, scions, en va-et-vient !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "De la calebasse jaillirent or et trésors !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o2", "text": "Moi aussi, je vais casser la patte d’une hirondelle !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "Mais de la calebasse de Nolbu bondit un lutin.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "Avide Nolbu, tu vas voir ce qui t’attend !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "Et Heungbu accueillit chaleureusement son frère, qui avait tout perdu.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

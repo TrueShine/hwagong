@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "El codicioso Nolbu echó de casa a su bondadoso hermano Heungbu.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "¡Fuera de aquí! ¡Esta casa es toda mía!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n2", "text": "Un día de primavera, Heungbu curó a una golondrina con la pata rota.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "Ay, pobrecita, ¿te dolió mucho?", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "En otoño, la semilla que trajo la golondrina dio calabazas enormes.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "¡Sierra que sierra, a serrar!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "¡De la calabaza salieron oro y tesoros!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o2", "text": "¡Yo también le romperé la pata a una golondrina!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "Pero de la calabaza de Nolbu saltó un duende.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "¡Codicioso Nolbu, ahora verás!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "Y Heungbu recibió con cariño a su hermano, que lo había perdido todo.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

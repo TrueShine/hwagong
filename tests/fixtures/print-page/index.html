@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head><body>
+<script type="module">
+// print.js checks inside a real page: a failed expectation throws, which makes still.mjs exit 1.
+import { createPainter } from '/core/brush.js';
+import { rough, ink, spot, gouge, printSubtitle, paper, finishPrint, OFF, SPOT } from '/styles/panhwa/print.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Sub', 'url(fonts/sub.woff2)')].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, titleFont: 'Title', bodyFont: 'Sub' });
+const throws = (fn, msg) => { try { fn(); } catch (e) { if (!String(e.message).includes(msg)) throw new Error(`expected "${msg}", got "${e.message}"`); return; } throw new Error(`expected a throw: ${msg}`); };
+const box = [[40, 40], [260, 40], [260, 260], [40, 260]];
+const px = (x, y) => g.getImageData(x, y, 1, 1).data;
+const clean = fn => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 340, 340); fn(); g.restore(); };
+window.DUR = 1;
+window.render = () => {
+  paper(P);
+  // the same seed gives the same rough edge; another seed another
+  const a = JSON.stringify(rough(box, { raw: true, seed: 3 })), b = JSON.stringify(rough(box, { raw: true, seed: 3 })), c = JSON.stringify(rough(box, { raw: true, seed: 4 }));
+  if (a !== b) throw new Error('rough() is not stable for one seed'); if (a === c) throw new Error('rough() ignores its seed');
+  // a hole is carved out of an ink area
+  clean(() => ink(P, box, { raw: true, holes: [[[100, 100], [200, 100], [200, 200], [100, 200]]] })); if (px(150, 150)[3] !== 0) throw new Error('hole not carved');
+  // the spot colour is printed off register by OFF
+  clean(() => spot(P, box, SPOT, { raw: true, amp: 0 }));
+  if (px(262 + OFF[0] - 4, 150)[3] === 0) throw new Error('spot not offset to the right');
+  if (px(40 + OFF[0] - 3, 150)[3] !== 0) throw new Error('spot printed on register');
+  // a gouge leaves no state behind
+  g.save(); gouge(P, [[10, 10], [200, 50], [300, 10]], 8); const st = [g.globalAlpha, g.getLineDash().length, g.filter]; g.restore();
+  if (st[0] !== 1 || st[2] !== 'none') throw new Error(`gouge left state: ${st}`);
+  // subtitles: the same rules as brush.js
+  throws(() => printSubtitle(P, '하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열 열하나 열둘 열셋 열넷 열다섯 열여섯'), 'more than 2 lines');
+  if (H >= W) throws(() => printSubtitle(P, '슬근슬근 톱질하세!', { y: H - 100 }), 'outside safe area');
+  const sb = printSubtitle(P, '나도 제비 다리를 부러뜨려야지!', { who: '놀부' });
+  if (H >= W) { const s = P.safeBox(); if (sb.y1 > s.y1 || sb.x1 > s.x1) throw new Error('default subtitle not in safe box'); }
+  if (!(sb.textX1 <= sb.x1)) throw new Error('subtitle text runs past its box');
+  { const b2 = printSubtitle(P, 'Kind Heungbu mends the broken leg of a little swallow, and greedy Nolbu breaks one on purpose.');
+    if (!(b2.lines >= 2 && b2.lines <= 3)) throw new Error(`a long translation should wrap to 2-3 lines, got ${b2.lines}`); }
+  throws(() => printSubtitle(P, 'Kind Heungbu mends the broken leg of a little swallow, and greedy Nolbu breaks one on purpose, so one gourd pours out gold and the other a goblin with a club. '.repeat(2)), 'more than 3 lines');
+  if (H >= W) throws(() => printSubtitle(P, '가나다라마바사아자차카타파하가나다라마', { who: '아주아주아주아주아주아주아주 긴 이름' }), 'too wide');
+  { const t = g.getTransform(); if (!t.isIdentity) throw new Error('printSubtitle left a transform'); }
+  finishPrint(P);
+};
+window.READY = true;
+</script></body></html>

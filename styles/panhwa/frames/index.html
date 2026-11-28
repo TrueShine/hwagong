@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// panhwa style frames: t 0..1 놀부 throws 흥부 out, 1..2 sawing the gourd, 2..3 the dokkaebi bursts out of 놀부's gourd.
+import { createPainter } from '/core/brush.js';
+import { paper, finishPrint, printSubtitle, printTitle, ink, hatch, INK } from '/styles/panhwa/print.js';
+import { PALETTE as C, sun, hills, ground, giwa, choga, gourd, treasure, splat, petals, person, dokkaebi, burst } from '/styles/panhwa/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Sub', 'url(fonts/sub.woff2)')].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink, titleFont: 'Title', bodyFont: 'Sub' });
+const L = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => printSubtitle(P, L[id].text, { who: L[id].who });
+
+function kickedOut() {
+  paper(P); sun(P, 820, 540, 90);
+  hills(P, 1000, { seed: 3 });
+  ground(P, 1180);
+  giwa(P, 300, 1250, .95);
+  person(P, 330, 1320, 1.3, { armF: -1.6, mouth: .8, head: .1 }, { kind: 'nol' });
+  person(P, 700, 1330, 1.2, { armF: .3, armB: -.4, legF: .3, legB: -.3, head: .25, lean: .1 }, { kind: 'heung' });
+  person(P, 880, 1335, 1.1, { armF: .2, legF: .25, legB: -.25, head: .2 }, { kind: 'wife' });
+  printTitle(P, '흥부와 놀부', W / 2, 260, 128);
+  say('a');
+}
+function sawing() {
+  paper(P); sun(P, 200, 500, 80); petals(P, { n: 5, y0: 300, y1: 700 });
+  hills(P, 960, { seed: 7, amp: 100 });
+  ground(P, 1180);
+  choga(P, 880, 1180, .62, { gourds: [[-80, .8], [90, .9]] });
+  gourd(P, 540, 1340, 175, { split: .3, inside: r => treasure(P, 0, -r * 1.2, .22, { n: 14 }) });
+  person(P, 250, 1340, 1.25, { armF: -1.25, armB: -1.05, legF: .25, legB: -.25, mouth: .7, lean: .12 }, { kind: 'heung' });
+  person(P, 830, 1345, 1.15, { armF: -1.25, armB: -1.05, legF: .25, legB: -.25, lean: .12 }, { kind: 'wife', look: -1 });
+  ink(P, [[300, 1018], [780, 1018], [780, 1032], [300, 1032]], { raw: true, seed: 9 });   // the saw over the gourd
+  printTitle(P, '슬근슬근', W / 2, 330, 110, { carved: false });
+  say('b');
+}
+function goblin() {
+  paper(P);
+  burst(P, 560, 1060, 260, 900, { n: 28 });
+  ground(P, 1240);
+  gourd(P, 560, 1360, 170, { split: 1 });
+  dokkaebi(P, 560, 1270, 1.15, { arm: .7, mouth: 1 });
+  splat(P, 560, 1120, .5);
+  person(P, 190, 1380, 1.2, { armF: -2.4, armB: -2.0, legF: -.6, legB: .5, mouth: 1, lean: -.45, head: -.2 }, { kind: 'nol' });
+  printTitle(P, '펑!', 860, 380, 150, { carved: false });
+  say('c');
+}
+window.DUR = 3;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); [kickedOut, sawing, goblin][Math.min(2, Math.floor(t))](); finishPrint(P); };
+window.READY = true;
+</script></body></html>

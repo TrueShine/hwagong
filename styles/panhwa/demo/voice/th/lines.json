@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "นลบูพี่ชายจอมโลภไล่ฮึงบูน้องชายใจดีออกจากบ้าน", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "ออกไปเดี๋ยวนี้! บ้านหลังนี้เป็นของข้าทั้งหมด!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n2", "text": "วันหนึ่งในฤดูใบไม้ผลิ ฮึงบูรักษานกนางแอ่นที่ขาหัก", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "โถ เจ็บมากเลยใช่ไหม?", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "พอถึงฤดูใบไม้ร่วง เมล็ดที่นกนางแอ่นนำมาให้ก็ออกเป็นน้ำเต้าลูกโต", "voice": "en-US-AvaMultilingualNeural", "rate": "+6%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "เลื่อยไป เลื่อยมา เลื่อยกันเถอะ!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "พอเลื่อยน้ำเต้า ทองและของมีค่าก็ไหลทะลักออกมา!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o2", "text": "ข้าก็จะหักขานกนางแอ่นบ้าง!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "แต่จากน้ำเต้าของนลบู ปีศาจกระโดดออกมา", "voice": "en-US-AvaMultilingualNeural", "rate": "+7%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "นลบูจอมโลภ เจ็บตัวซะบ้าง!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "ฮึงบูต้อนรับพี่ชายที่หมดตัวอย่างอบอุ่น", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

@@ -24,6 +24,11 @@ class Flicker(unittest.TestCase):
         a, b = two_frames(os.path.join(ROOT, 'styles', 'hanji', 'frames'), .5)
         self.assertLess(np.abs(a - b).mean(), .05, 'paper edges or fibres change between frames of a still picture')   # seeded edges give 0; unseeded give ~0.4
 
+    def test_panhwa_print_holds_still(self):
+        # rough edges, specks and the off-register spot colour are seeded: a still print must not shimmer
+        a, b = two_frames(os.path.join(ROOT, 'styles', 'panhwa', 'frames'), .5)
+        self.assertLess(np.abs(a - b).mean(), .05, 'the print changes between frames of a still picture')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,133 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 흥부와 놀부 — panhwa demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { seg, ss, eo, back, lerp, mulberry } from '/core/lib.js';
+import { paper, finishPrint, printSubtitle, printTitle, ink, gouge, step8 } from '/styles/panhwa/print.js';
+import { PALETTE as C, sun, hills, ground, giwa, choga, gourd, treasure, splat, petals, person, swallow, dokkaebi, burst } from '/styles/panhwa/motifs.js';
+import { DUR, SEC, SAY, T } from './timeline.js';
+
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const LANG = new URLSearchParams(location.search).get('lang');   // a dubbed version (?lang=ja): its subtitles, font and voice lengths
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Sub', 'url(fonts/sub.woff2)'), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`)] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await (await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json')).json();
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Sub' });
+
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, DURS[id] + .6), next - .05) }; });
+const speaking = (ids, t) => SAY.some(([id, t0]) => ids.includes(id) && t >= t0 && t <= t0 + DURS[id]);
+const mouth = t => [.9, .1][Math.floor(t * 8) % 2];   // two prints: open, shut
+const shakeAt = (t, t0) => { if (t < t0 || t > t0 + .375) return [0, 0]; const R = mulberry(Math.floor(t * 8) + 3); return [(R() - .5) * 30, (R() - .5) * 30]; };
+const walk = (t, k = 1) => { const a = Math.sin(step8(t) * 9) * k; return { legF: a * .4, legB: -a * .4, armF: -a * .3, armB: a * .3 }; };
+
+function hook(t) {
+  const s = step8(t);
+  paper(P); sun(P, 820, 540, 90); hills(P, 1000, { seed: 3 }); ground(P, 1180);
+  giwa(P, 300, 1250, .95);
+  const shout = speaking(['o1'], t);
+  person(P, 330, 1320, 1.3, { armF: t > T.leave[0] - .3 ? -1.6 : -.2, mouth: shout ? mouth(t) : .1, head: .1 }, { kind: 'nol' });
+  const k = seg(s, ...T.leave), x = lerp(700, 1350, k), moving = k > 0 && k < 1;
+  person(P, x, 1330, 1.2, { ...(moving ? walk(t) : {}), head: .25, lean: .1 }, { kind: 'heung' });
+  person(P, x + 170, 1335, 1.1, { ...(moving ? walk(t + .3) : {}), head: .2 }, { kind: 'wife' });
+  if (t >= T.title) printTitle(P, '흥부와 놀부', W / 2, 260, 128);
+}
+function spring(t) {
+  const s = step8(t);
+  paper(P); sun(P, 820, 520, 80); petals(P, { n: 10, y0: 260, y1: 1200, t: s });
+  hills(P, 1060, { seed: 5, amp: 90 }); ground(P, 1240);
+  const talk = speaking(['h1'], t);
+  person(P, 420, 1450, 1.9, { armF: -1.0, armB: -.9, head: .25, mouth: talk ? mouth(t) : .1, lean: .08 }, { kind: 'heung' });
+  const healed = t > T.bandage[1], fl = Math.sin(s * 18);
+  swallow(P, 650, 1075, .9, { wing: healed ? fl : .2, look: -1, bandage: t > T.bandage[0] });
+  if (healed) swallow(P, lerp(650, 1250, ss(seg(t, T.bandage[1] + 2.2, 17))), lerp(1075, 600, ss(seg(t, T.bandage[1] + 2.2, 17))), .9, { wing: fl, look: 1, seed: 125 });
+}
+function sawScene(t, { greedy }) {
+  const s = step8(t), [a, b] = greedy ? T.saw2 : T.saw, split = greedy ? T.split2 : T.split, [sx, sy] = shakeAt(t, split);
+  g.save(); g.translate(sx, sy);
+  paper(P);
+  if (!greedy) { sun(P, 200, 500, 80); hills(P, 960, { seed: 7, amp: 100 }); }
+  else hills(P, 960, { seed: 9, amp: 120 });
+  ground(P, 1180);
+  if (!greedy) choga(P, 880, 1180, .62, { gourds: [[-80, .8], [90, .9]] });
+  else giwa(P, 860, 1180, .62);
+  const sawing = t > a && t < b, sw = sawing ? Math.sin(s * 7.5) * 40 : 0, opened = t >= split, k = eo(seg(t, split, split + 1.6));
+  if (greedy && opened) burst(P, 540, 1060, 240, 900, { n: 28 });
+  gourd(P, 540, 1340, 175, { split: opened ? (greedy ? 1 : .35 + .4 * k) : 0, inside: r => !greedy && treasure(P, 0, -r * 1.2, k) });
+  if (greedy && opened) {
+    const pop = back(seg(t, split, split + .5), 2), arm = T.swings.some(w => t > w && t < w + .5) ? 1 : .3, talk = speaking(['k1'], t);
+    dokkaebi(P, 540, 1270, 1.15 * Math.max(.05, pop), { arm, mouth: talk ? mouth(t) : 1 });
+    splat(P, 540, 1110, eo(seg(t, split, split + 1.2)));
+    person(P, 190, 1380, 1.2, { armF: -2.4, armB: -2.0, legF: -.6, legB: .5, mouth: 1, lean: -.45, head: -.2 }, { kind: 'nol' });
+    if (t < split + 2.2) printTitle(P, '펑!', 860, 380, 150, { carved: false });
+  } else {
+    const who = greedy ? 'nol' : 'heung', talk = speaking(greedy ? [] : ['h2'], t);
+    person(P, 250 + sw * .5, 1340, 1.25, { armF: -1.25 + sw * .004, armB: -1.05, legF: .25, legB: -.25, mouth: talk ? mouth(t) : .1, lean: .12 }, { kind: who });
+    if (!greedy) person(P, 830 + sw * .5, 1345, 1.15, { armF: -1.25 - sw * .004, armB: -1.05, legF: .25, legB: -.25, lean: .12 }, { kind: 'wife', look: -1 });
+    ink(P, [[300 + sw, 1018], [780 + sw, 1018], [780 + sw, 1032], [300 + sw, 1032]], { raw: true, seed: 9 });
+    if (sawing) printTitle(P, '슬근슬근', W / 2, 330, 110, { carved: false });
+  }
+  g.restore();
+}
+function harvest(t) {
+  if (t >= T.sawStart) return sawScene(t, { greedy: false });
+  paper(P); sun(P, 820, 520, 80); hills(P, 1000, { seed: 7, amp: 100 }); ground(P, 1240);
+  const k = ss(seg(step8(t), ...T.grow));   // the same block printed again and again: the gourds grow
+  choga(P, 560, 1330, 1.15, { gourds: [[-110, .25 + .75 * k], [100, .2 + .8 * k]] });
+}
+function greedy(t) {
+  if (t >= T.saw2[0] - .2) return sawScene(t, { greedy: true });
+  const s = step8(t), talk = speaking(['o2'], t), snapped = t > T.snap;
+  paper(P); hills(P, 1060, { seed: 9, amp: 120 }); ground(P, 1240);
+  giwa(P, 860, 1240, .7);
+  person(P, 420, 1450, 1.9, { armF: snapped ? -1.4 : -1.0, armB: snapped ? -.5 : -.9, head: .2, mouth: talk ? mouth(t) : .5, lean: .08 }, { kind: 'nol' });
+  swallow(P, 650, snapped ? 1040 : 1075, .9, { wing: snapped ? Math.sin(s * 24) : .1, look: -1 });
+  if (snapped && t < T.snap + 1) burst(P, 650, 1080, 60, 160, { n: 10, w: 5, seed: 155 });
+}
+function close(t) {
+  paper(P); sun(P, 820, 520, 90); hills(P, 1000, { seed: 3 }); ground(P, 1180);
+  choga(P, 760, 1200, .7, { gourds: [[-80, .8], [90, .9]] });
+  const k = ss(seg(step8(t), 43.6, 45.4));
+  person(P, lerp(120, 330, k), 1330, 1.25, { ...(k > 0 && k < 1 ? walk(t) : {}), head: .35, lean: .25, mouth: .1 }, { kind: 'nol' });
+  person(P, 620, 1335, 1.2, { armF: -1.1, armB: -.4, head: .1, mouth: .1 }, { kind: 'heung', look: -1 });
+  person(P, 790, 1340, 1.1, { armF: -.3, head: .1 }, { kind: 'wife', look: -1 });
+  if (t >= T.titleEnd) printTitle(P, '흥부와 놀부', W / 2, 300, 128);
+}
+
+const SCENES = [['hook', hook], ['spring', spring], ['harvest', harvest], ['greedy', greedy], ['close', close]];
+const scene = t => { const [, fn] = SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1]; g.save(); fn(t); g.restore(); };
+// the roller: an inked roller crosses the frame; behind it the next block is already printed
+function roll(t, t0) {
+  const x = lerp(-260, W + 260, (t - (t0 - .4)) / .8);
+  scene(Math.max(t, t0));
+  g.save(); g.beginPath(); g.rect(x, 0, W - x + 400, H); g.clip(); scene(Math.min(t, t0 - .01)); g.restore();
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  ink(P, [[x - 110, -60], [x + 110, -60], [x + 110, H + 60], [x - 110, H + 60]], { raw: true, seed: 980, amp: 5 });
+  for (let i = 0; i < 4; i++) gouge(P, [[x - 70 + i * 40, -40], [x - 70 + i * 40, H / 2], [x - 70 + i * 40, H + 40]], 5, { seed: 981 + i });
+  g.restore();
+}
+window.DUR = DUR;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const r = T.rolls.find(w => t >= w - .4 && t < w + .4);
+  if (r !== undefined) roll(t, r); else scene(t);
+  const sub = SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) printSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+  finishPrint(P);
+};
+const WORDS = [['흥부와 놀부', T.title, T.rolls[0] - .4, [180, 160, 900, 360]], ['슬근슬근', T.saw[0], T.saw[1], [300, 250, 780, 410]], ['펑!', T.split2, T.split2 + 2.2, [740, 270, 980, 490]],
+  ['흥부와 놀부', T.titleEnd, DUR, [180, 200, 900, 400]]];
+window.TEXTS = t => WORDS.map((w, i) => [w, i]).filter(([[, a, b]]) => t >= a && t < b).map(([[text, , , [x0, y0, x1, y1]], i]) => ({ id: `${text}@${i}`, text, x0, y0, x1, y1 }));
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: T.title, type: 'press' }, { t: T.titleEnd, type: 'press' },
+  ...T.rolls.map(w => ({ t: w - .4, type: 'roll' })),
+  { t: 5.6, type: 'steps', d: 3.4 }, { t: 9.8, type: 'chirp' }, { t: 13.4, type: 'chirp' }, { t: 14.8, type: 'flutter' },
+  { t: T.saw[0], type: 'saw', d: T.saw[1] - T.saw[0] }, { t: T.split, type: 'crack' }, { t: T.split + .15, type: 'coins' },
+  { t: T.snap, type: 'snap' }, { t: T.snap + .1, type: 'chirp' },
+  { t: T.saw2[0], type: 'saw', d: T.saw2[1] - T.saw2[0] }, { t: T.split2, type: 'boom' }, { t: T.split2 + .1, type: 'splat' },
+  ...T.swings.map(w => ({ t: w + .1, type: 'whack' })),
+];
+window.READY = true;
+</script></body></html>

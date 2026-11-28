@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "Người anh tham lam Nolbu đuổi cậu em hiền lành Heungbu ra khỏi nhà.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "Cút ra ngay! Cả ngôi nhà này là của ta!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n2", "text": "Một ngày xuân, Heungbu chữa lành cái chân gãy cho chú chim én.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "Ôi chao, chắc là đau lắm nhỉ?", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "Sang thu, hạt giống chim én mang đến kết thành những quả bầu thật to.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "Kéo cưa lừa xẻ, cưa nào!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "Cưa quả bầu ra, vàng bạc châu báu tuôn trào!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o2", "text": "Ta cũng sẽ bẻ gãy chân chim én!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "Còn từ quả bầu của Nolbu, một con yêu tinh nhảy ra.", "voice": "vi-VN-HoaiMyNeural", "rate": "+17%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "Nolbu tham lam, cho ngươi biết tay!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "Heungbu đón người anh trắng tay về nhà thật ấm áp.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

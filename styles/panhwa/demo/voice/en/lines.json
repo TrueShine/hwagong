@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "Greedy Nolbu threw his kind little brother Heungbu out of the house.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "Get out! This whole house is mine!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n2", "text": "One spring day, Heungbu mended a swallow’s broken leg.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "Oh dear, that must have hurt so much.", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "In autumn, the seed the swallow brought grew into huge gourds.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "Saw it, saw it, back and forth!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "Out of the gourd poured gold and treasure!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o2", "text": "I’ll break a swallow’s leg too!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "But out of Nolbu’s gourd jumped a goblin.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "Greedy Nolbu, you’ll get what’s coming!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "And Heungbu warmly welcomed his brother, who had lost everything.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

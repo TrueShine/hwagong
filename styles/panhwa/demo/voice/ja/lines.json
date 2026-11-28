@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "欲ばりな兄のノルブは、やさしい弟のフンブを家から追い出しました。", "voice": "ja-JP-NanamiNeural", "rate": "+11%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "とっとと出ていけ！この家はぜんぶおれのものだ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n2", "text": "ある春の日、フンブは足の折れたツバメを手当てしてやりました。", "voice": "ja-JP-NanamiNeural", "rate": "+6%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "おやおや、さぞ痛かったろう？", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "秋になると、ツバメがくれた種から大きなひょうたんが実りました。", "voice": "ja-JP-NanamiNeural", "rate": "+7%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "ギーコギーコ、のこぎりをひこう！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "ひょうたんを割ると、金銀財宝があふれ出しました！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o2", "text": "おれもツバメの足を折ってやろう！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "ノルブのひょうたんからは、トッケビが飛び出してきました。", "voice": "ja-JP-NanamiNeural", "rate": "+25%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "欲ばりノルブめ、思い知れ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "フンブは、すべてを失った兄をあたたかく迎えたそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

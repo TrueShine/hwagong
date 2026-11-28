@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "贪心的哥哥孬夫把善良的弟弟兴夫赶出了家门。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "快滚出去！这房子全是我的！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n2", "text": "一个春日，兴夫为一只断了腿的燕子治好了伤。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "哎呀，一定很疼吧？", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "到了秋天，燕子衔来的种子结出了大葫芦。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "嘎吱嘎吱，来拉锯！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "葫芦一锯开，金银财宝就涌了出来！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o2", "text": "我也去把燕子的腿弄断！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "孬夫的葫芦里却跳出了一个鬼怪。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "贪心的孬夫，尝尝苦头吧！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "兴夫热情地迎接了一无所有的哥哥。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

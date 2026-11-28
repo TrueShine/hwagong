@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "Der gierige Nolbu warf seinen gutherzigen Bruder Heungbu aus dem Haus.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "Raus mit dir! Das ganze Haus gehört mir!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n2", "text": "An einem Frühlingstag pflegte Heungbu eine Schwalbe mit gebrochenem Bein.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "Ach je, das hat bestimmt sehr wehgetan.", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "Im Herbst wuchsen aus dem Samen der Schwalbe riesige Kürbisse.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "Säge hin, säge her!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "Aus dem Kürbis quollen Gold und Schätze!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o2", "text": "Ich breche auch einer Schwalbe das Bein!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "Doch aus Nolbus Kürbis sprang ein Kobold.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "Gieriger Nolbu, jetzt kannst du was erleben!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "Und Heungbu nahm seinen Bruder, der alles verloren hatte, herzlich auf.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]
