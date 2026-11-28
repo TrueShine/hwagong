@@ -1,0 +1,37 @@
+{
+  "slug": "ganpan",
+  "ko": "옛 극장 간판 그림",
+  "en": "Hand-painted Cinema Billboard",
+  "version": "v0.10",
+  "group": "근현대 레트로",
+  "look": "두꺼운 유화 붓 자국으로 그린 과장된 큰 얼굴, 주황 주광과 테두리 역광, 두 겹 외곽선 손글씨 제목, 전구가 도는 나무 틀",
+  "fits": "예고편처럼 만드는 옛이야기·영웅담, 영화·공연·행사 홍보, 복고풍 광고",
+  "demo": {
+    "title": "홍길동전",
+    "seconds": 32,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Gasoek One",
+    "Do Hyeon"
+  ],
+  "palette": {
+    "ink": "#1C0E0A",
+    "cream": "#FFF0C8",
+    "red": "#C8201A",
+    "yellow": "#FFD43A",
+    "orange": "#F08A1C",
+    "wood": "#5A3018",
+    "dusk": "#2A1450",
+    "sunset": "#C83A3A",
+    "night": "#141A3A",
+    "indigo": "#22306A",
+    "jade": "#BFD6C6",
+    "robe": "#B0201A",
+    "skin": "#E6A276",
+    "gold": "#D8A840",
+    "straw": "#C8A060"
+  }
+}

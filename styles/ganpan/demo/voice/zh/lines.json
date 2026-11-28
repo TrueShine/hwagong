@@ -1,0 +1,11 @@
+[
+ {"id": "g1", "text": "我竟连一声“父亲”都不能叫……", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-2Hz"},
+ {"id": "n1", "text": "贵族之子，却是婢女所生。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "f1", "text": "以后不准再叫我“父亲”！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-22Hz"},
+ {"id": "n2", "text": "抢走百姓粮米的贪官。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "v1", "text": "嘿嘿，这些米全是我的！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "g2", "text": "贪官由我洪吉童来惩治！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "n3", "text": "来去如风、救济穷人的英雄！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "p1", "text": "洪吉童万岁！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "《洪吉童传》，火热上映中！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-12Hz"}
+]

@@ -1,0 +1,11 @@
+[
+ {"id": "g1", "text": "I can’t even call my father “Father”…", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-2Hz"},
+ {"id": "n1", "text": "A nobleman’s son… yet a servant’s son.", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "f1", "text": "Never call me “Father” again!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-22Hz"},
+ {"id": "n2", "text": "A greedy official steals the people’s rice.", "voice": "en-US-GuyNeural", "rate": "+25%", "pitch": "-12Hz"},
+ {"id": "v1", "text": "Heh heh, all this rice is mine!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "g2", "text": "I, Hong Gil-dong, will punish greedy officials!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "n3", "text": "Swift as the wind, he helps the poor!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "p1", "text": "Long live Hong Gil-dong!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "The Tale of Hong Gil-dong. Now showing!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-12Hz"}
+]

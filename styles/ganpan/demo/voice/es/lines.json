@@ -1,0 +1,11 @@
+[
+ {"id": "g1", "text": "Ni siquiera puedo llamar «padre» a mi padre…", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-2Hz"},
+ {"id": "n1", "text": "Hijo de un noble… pero hijo de una sirvienta.", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "f1", "text": "¡No vuelvas a llamarme «padre»!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-22Hz"},
+ {"id": "n2", "text": "Un funcionario codicioso roba el arroz.", "voice": "es-ES-AlvaroNeural", "rate": "+13%", "pitch": "-12Hz"},
+ {"id": "v1", "text": "¡Je, je, todo este arroz es mío!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "g2", "text": "¡Yo, Hong Gil-dong, castigaré a los codiciosos!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "n3", "text": "¡Llega como el viento y ayuda a los pobres!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "p1", "text": "¡Viva Hong Gil-dong!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "La historia de Hong Gil-dong. ¡Ya en cines!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-12Hz"}
+]

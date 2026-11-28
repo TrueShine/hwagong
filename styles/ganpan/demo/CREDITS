@@ -1,0 +1,11 @@
+홍길동전 (hwagong ganpan demo) — third-party material
+
+Voice: Microsoft Edge text-to-speech via edge-tts (https://github.com/rany2/edge-tts), voices ko-KR-HyunsuMultilingualNeural, ko-KR-InJoonNeural
+       and ko-KR-SunHiNeural; dubbed versions with the voices listed in core/tts/dub.py. Generated with Microsoft's online service; check
+       Microsoft's terms before commercial use, or rebuild with Azure Speech (AZURE_SPEECH_KEY).
+Fonts: Gasoek One (The Gasoek Project Authors), Do Hyeon (The Do Hyeon Project Authors), and for dubbed subtitles Oswald (The Oswald Project
+       Authors), Dela Gothic One, ZCOOL QingKe HuangYou and Kanit — all SIL Open Font License 1.1, see fonts/OFL.txt
+Music and sound effects: synthesised in code (core/audio), no samples.
+Pictures: drawn in code (styles/ganpan/paint.js, styles/ganpan/motifs.js), no images. Hong Gil-dong, his father, the official and the villagers
+       are original designs; no film, poster, actor or billboard painter's work is copied, and the cinema is unnamed.
+Story: the Korean novel "홍길동전" (traditional, attributed to Heo Gyun, public domain).

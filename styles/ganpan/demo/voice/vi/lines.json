@@ -1,0 +1,11 @@
+[
+ {"id": "g1", "text": "Đến cha mình, ta cũng không được gọi là cha…", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-2Hz"},
+ {"id": "n1", "text": "Con trai quan lớn, nhưng là con của nữ tì.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "f1", "text": "Đừng bao giờ gọi ta là cha nữa!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-22Hz"},
+ {"id": "n2", "text": "Tên quan tham cướp gạo của dân.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "v1", "text": "Hà hà, gạo này là của ta hết!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "g2", "text": "Ta, Hong Gil-dong, sẽ trừng trị lũ quan tham!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "n3", "text": "Đến như gió, giúp đỡ người nghèo!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "p1", "text": "Hong Gil-dong muôn năm!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "Truyện Hong Gil-dong, đang công chiếu!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-12Hz"}
+]

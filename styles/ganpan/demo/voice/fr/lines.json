@@ -1,0 +1,11 @@
+[
+ {"id": "g1", "text": "Je n’ai même pas le droit d’appeler mon père « père »…", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-2Hz"},
+ {"id": "n1", "text": "Fils d’un noble… mais fils d’une servante.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "f1", "text": "Ne m’appelle plus jamais « père » !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-22Hz"},
+ {"id": "n2", "text": "Un fonctionnaire cupide vole le riz.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "v1", "text": "Hé hé, tout ce riz est à moi !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "g2", "text": "Moi, Hong Gil-dong, je punirai les cupides !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "n3", "text": "Il surgit comme le vent et aide les pauvres !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "p1", "text": "Vive Hong Gil-dong !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "L’histoire de Hong Gil-dong. Actuellement en salle !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-12Hz"}
+]

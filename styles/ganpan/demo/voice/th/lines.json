@@ -1,0 +1,11 @@
+[
+ {"id": "g1", "text": "แม้แต่เรียกพ่อว่าพ่อ ข้าก็ทำไม่ได้…", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-2Hz"},
+ {"id": "n1", "text": "ลูกขุนนาง แต่ก็เป็นลูกของสาวใช้", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "f1", "text": "อย่าได้เรียกข้าว่าพ่ออีก!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-22Hz"},
+ {"id": "n2", "text": "ขุนนางโกงปล้นข้าวของชาวบ้าน", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "v1", "text": "ฮึฮึ ข้าวพวกนี้เป็นของข้าทั้งหมด!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "g2", "text": "ข้า ฮงกิลดง จะลงโทษขุนนางโกงเอง!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "n3", "text": "วีรบุรุษดั่งสายลม ผู้ช่วยคนยากจน!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "p1", "text": "ฮงกิลดงจงเจริญ!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n4", "text": "ตำนานฮงกิลดง กำลังฉายแล้ววันนี้!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-12Hz"}
+]

@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 옛 극장 간판 그림 style frames: t 0..1 the big face in the moonlight, 1..2 the hero on the roof at sunset with his copies, 2..3 the billboard on the cinema front.
+import { createPainter } from '/core/brush.js';
+import { light, sky, glow, grain, vignette, letter, badge, boardSubtitle } from '/styles/ganpan/paint.js';
+import { PALETTE as C, face, person, roof, rooftop, hills, sun, moon, facade, BOARD } from '/styles/ganpan/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Sub', 'url(fonts/sub.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.cream, ink: C.ink, titleFont: 'Title', bodyFont: 'Sub' });
+const L = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => boardSubtitle(P, L[id].text, { who: L[id].who });
+const fit = () => g.setTransform(W / 1080, 0, 0, W / 1080, 0, 0);   // the stills are laid out on a 1080-wide frame
+
+function tears() {
+  fit(); light({ dir: [-.75, .45], key: '#FFB070', rim: '#A8D0FF', shade: '#1A0E3A' });
+  sky(P, 0, 0, 1080, 1920, [[0, '#0A0E2A'], [.5, '#1E2A5A'], [1, '#0A0A1A']], { seed: 1 });
+  moon(P, 900, 260, 90);
+  glow(P, 160, 1500, 700, '#FF8A3A', .35);   // a lantern below, warm against the moon
+  face(P, 520, 860, 2.15, { brow: -.9, tear: .55, look: -.3, turn: -.15, smile: -.4 }, { kind: 'gildong', bust: true });
+  grain(P); vignette(P); g.setTransform(1, 0, 0, 1, 0, 0); say('a');
+}
+function roofTop() {
+  fit(); light({ dir: [-.6, .3], key: '#FFB060', rim: '#FFD040', shade: '#3A0A40' });
+  sky(P, 0, 0, 1080, 1920, [[0, '#2A1450'], [.35, '#8A2048'], [.6, '#E0402A'], [.8, '#F8A030'], [1, '#FFD060']], { seed: 2 });
+  sun(P, 540, 980, 300);
+  hills(P, [[-40, 1180], [200, 1080], [420, 1150], [700, 1060], [1120, 1170]], 1500, '#4A1A40', 1);
+  for (const [x, y, s] of [[160, 1250, .42], [920, 1230, .46], [340, 1180, .3], [740, 1170, .3]]) roof(P, x, y + 70 * s, s, { col: '#3A1A38', seed: x });
+  [[160, 1180, .3, -1, -2.6], [920, 1160, .32, 1, -1.6], [340, 1120, .24, -1, -1.4], [740, 1110, .24, 1, -2.6]].forEach(([x, y, s, lk, sh], i) => person(P, x, y, s, { shF: sh, elF: -.2, shB: .5, brow: .8, wind: .3 }, { kind: 'gildong', look: lk, sword: i % 2 === 0 }));
+  rooftop(P, 40, 1040, 1380, 2000, { seed: 1 });
+  [[220, -1, -2.2], [860, 1, -1.5]].forEach(([x, lk, sh], i) =>
+    person(P, x, 1350, .7, { shF: sh, elF: -.3, shB: .4, elB: -.4, hipF: -.18, hipB: .18, brow: .8, wind: .4 + i * .1, lean: .04 * lk }, { kind: 'gildong', look: lk, sword: i === 0 }));
+  person(P, 540, 1356, .95, { shF: -2.9, elF: -.15, shB: .5, elB: -.3, hipF: -.25, hipB: .25, brow: .9, mouth: .5, wind: .5 }, { kind: 'gildong', sword: true });
+  grain(P); vignette(P); g.setTransform(1, 0, 0, 1, 0, 0); say('b');
+}
+function billboard() {
+  fit();
+  facade(P, 0, () => {
+    light({ dir: [-.7, -.3], key: '#FFC070', rim: '#FFE070', shade: '#3A0A40' });
+    const [x0, y0, x1, y1] = BOARD;
+    sky(P, x0, y0, x1, y1, [[0, '#2A1450'], [.5, '#C83A3A'], [1, '#F6B040']], { seed: 3, n: 300 });
+    sun(P, 760, 820, 170);
+    face(P, 560, 640, 1.2, { brow: .5, smile: .8, look: .2, turn: .15, wind: .5 }, { kind: 'gildong', bust: true });
+    letter(P, '홍길동전', 540, 1110, 170, { seed: 9, rot: -.03 });
+    badge(P, '절찬 상영중!', 300, 390, 130, { rot: -.16 });
+  });
+  vignette(P, .3); g.setTransform(1, 0, 0, 1, 0, 0); say('c');
+}
+window.DUR = 3;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); [tears, roofTop, billboard][Math.min(2, Math.floor(t))](); };
+window.READY = true;
+</script></body></html>

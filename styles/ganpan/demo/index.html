@@ -1,0 +1,164 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 홍길동전 — ganpan demo film, cut like a trailer. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { seg, ss, eo, eio, lerp, back, clamp } from '/core/lib.js';
+import { light, sky, glow, grain, vignette, letter, badge, card, paintWipe, boardSubtitle, daub, RED, ORANGE } from '/styles/ganpan/paint.js';
+import { PALETTE as C, face, person, riceSack, puff, moon, sun, hills, house, roof, rooftop, facade, BOARD } from '/styles/ganpan/motifs.js';
+import { DUR, SEC, SAY, T } from './timeline.js';
+
+const W = innerWidth, H = innerHeight, K = W / 1080;   // scenes are laid out on a 1080x1920 frame
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const LANG = new URLSearchParams(location.search).get('lang');   // a dubbed version (?lang=ja): its subtitles, font and voice lengths
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Sub', 'url(fonts/sub.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await (await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json')).json();
+const P = createPainter(g, { W, H, paper: C.cream, ink: C.ink, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Sub' });
+const SUBS = SAY.map(([id, t0], i) => { const next = Math.min(SAY[i + 1]?.[1] ?? DUR, ...T.hush.filter(h => h > t0).map(h => h + .05)); return { id, t0, t1: Math.min(t0 + Math.max(1.8, DURS[id] + .6), next - .05) }; });
+
+const speaking = (id, t) => SAY.some(([i, t0]) => i === id && t >= t0 && t <= t0 + DURS[id]);
+const mouth = t => .25 + .55 * Math.abs(Math.sin(t * 11));
+const wind = t => Math.sin(t * 2.6) * .6;
+// the camera, the one world → screen mapping: zoom z on the layout point (cx, cy)
+let CAM = [1, 540, 960];
+const cam = (z = 1, cx = 540, cy = 960) => { CAM = [z, cx, cy]; g.setTransform(K * z, 0, 0, K * z, W / 2 - cx * K * z, H / 2 - cy * K * z); };
+const onScreen = b => { const [z, cx, cy] = CAM, f = (x, y) => [W / 2 + (x - cx) * K * z, H / 2 + (y - cy) * K * z], a = f(b.x0, b.y0), c = f(b.x1, b.y1); return { x0: a[0], y0: a[1], x1: c[0], y1: c[1] }; };
+let BOXES = {};   // where the lettering was drawn this frame (screen px), for TEXTS
+
+// 1. the big face in the moonlight, a tear running
+function faceShot(t) {
+  cam(lerp(1, 1.08, ss(seg(t, ...SEC.face))), 520, 880);
+  light({ dir: [-.75, .45], key: '#FFB070', rim: '#A8D0FF', shade: '#1A0E3A' });
+  sky(P, -100, -100, 1180, 2020, [[0, '#0A0E2A'], [.5, '#1E2A5A'], [1, '#0A0A1A']], { seed: 1 });
+  moon(P, 900, 260, 90); glow(P, 160, 1500, 700, '#FF8A3A', .35);
+  face(P, 520, 860, 2.15, { brow: -.9, tear: seg(t, .7, 3.3), look: -.3, turn: -.15, smile: -.4, eye: 1 - .25 * ss(seg(t, 2.4, 3)), wind: wind(t) }, { kind: 'gildong', bust: true });
+  grain(P, -100, -100, 1180, 2020);
+}
+// 2. the yard at night: the father turns his back, the son kneels. The camera comes down from the moon
+function yard(t) {
+  cam(1.06, 540, lerp(700, 1010, eio(seg(t, SEC.yard[0], SEC.yard[0] + 2.4))));
+  light({ dir: [.6, -.8], key: '#C8D8FF', rim: '#FFB070', shade: '#100A2A' });
+  sky(P, -100, -200, 1180, 1300, [[0, '#060A20'], [.6, '#18204A'], [1, '#2A2050']], { seed: 21 });
+  moon(P, 800, 260, 110);
+  house(P, 560, 1150, .95, { lit: true });
+  daub(P, [[-100, 1150], [1180, 1150], [1180, 2200], [-100, 2200]], '#3A3048', { raw: true, seed: 22, sz: 22, dir: 0 });
+  person(P, 740, 1210, 1.0, { lean: -.03, head: -.06, shF: .08, shB: -.04, elF: -.1, elB: -.1, brow: .8, eye: .8 }, { kind: 'father', look: 1 });
+  person(P, 300, 1335, .85, { kneel: 1, lean: .18, head: -.3, shF: -.9, elF: -.7, shB: -.6, elB: -.8, brow: -.8, look: .6, tear: .5, wind: wind(t) * .3 }, { kind: 'gildong', look: 1 });
+  grain(P, -100, -200, 1180, 2200);
+}
+// 3. the father's face, lit from below
+function father(t) {
+  cam(lerp(1, 1.12, ss(seg(t, ...SEC.father))), 540, 900);
+  light({ dir: [-.5, .85], key: '#FF7A3A', rim: '#8AB8FF', shade: '#1A0820' });
+  sky(P, -100, -100, 1180, 2020, [[0, '#12040A'], [.6, '#3A0A14'], [1, '#12040A']], { seed: 31 });
+  glow(P, 280, 1500, 800, '#FF5A20', .45);
+  const talk = speaking('f1', t);
+  face(P, 540, 820, 2.0, { brow: 1, mouth: talk ? mouth(t) : .05, turn: .25, look: -.6, smile: -.4 }, { kind: 'father', bust: true });
+  grain(P, -100, -100, 1180, 2020);
+}
+// 4. a beat of black, then the card
+function cardShot(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (t < T.slam) { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); return; }
+  const k = seg(t, T.slam, T.slam + .4), box = card(P, '그가 온다!', t, back(k));
+  if (k >= .6) BOXES.card = box;   // reported once it has landed
+}
+// 5. the greedy official: his big laughing face over a heap of rice, lit green and red from below; the poor kneel at the foot of it
+function greed(t) {
+  const k = ss(seg(t, ...SEC.greed));
+  cam(lerp(1, 1.12, k), 540, lerp(960, 860, k));
+  light({ dir: [-.35, .94], key: '#FF6A3A', rim: '#7CFF9A', shade: '#0A2018' });
+  sky(P, -100, -100, 1180, 2020, [[0, '#0A1410'], [.45, '#2A3A20'], [.75, '#7A2A10'], [1, '#2A0A06']], { seed: 41 });
+  glow(P, 540, 1300, 900, '#FF7A20', .3);
+  const talk = speaking('v1', t), sh = talk ? Math.sin(t * 17) * .04 : Math.sin(t * 1.3) * .02;
+  face(P, 540, 600, 1.6, { brow: .9, mouth: talk ? .45 + .45 * Math.abs(Math.sin(t * 9)) : .15, smile: .9, eye: talk ? .45 : .7, look: -.4, turn: -.1 }, { kind: 'villain', bust: true, rot: sh - .04 });
+  [[150, 1350], [310, 1360], [470, 1365], [630, 1365], [790, 1360], [950, 1350], [230, 1240], [390, 1250], [550, 1255], [710, 1250], [870, 1240], [320, 1135], [480, 1140], [640, 1140], [800, 1135]].forEach(([x, y], i) => riceSack(P, x, y, .95, i));
+  person(P, 80, 1300, .45, { kneel: 1, lean: .45, head: .3, shF: -1.3, elF: -.5, shB: -1.2, elB: -.6, brow: -.8 }, { kind: 'old', look: 1 });
+  person(P, 1000, 1300, .44, { kneel: 1, lean: .45, head: .3, shF: -1.3, elF: -.5, shB: -1.2, elB: -.6, brow: -.8 }, { kind: 'woman', look: -1 });
+  grain(P, -100, -100, 1180, 2020);
+}
+// 6. the hero on the ridge against the setting sun; then his copies, one after another, in puffs of smoke
+const CLONES = [[220, 1350, .7, -1, -2.2], [860, 1350, .7, 1, -1.5], [160, 1180, .3, -1, -2.6], [920, 1160, .32, 1, -1.6], [340, 1120, .24, -1, -1.4], [740, 1110, .24, 1, -2.6]];
+function roofShot(t) {
+  cam(1.05, 540, lerp(1400, 1060, eio(seg(t, SEC.roof[0], SEC.roof[0] + 1.6))));
+  light({ dir: [-.6, .3], key: '#FFB060', rim: '#FFD040', shade: '#3A0A40' });
+  sky(P, -100, -400, 1180, 2100, [[0, '#2A1450'], [.35, '#8A2048'], [.6, '#E0402A'], [.8, '#F8A030'], [1, '#FFD060']], { seed: 2 });
+  sun(P, 540, 980, 300);
+  hills(P, [[-100, 1180], [200, 1080], [420, 1150], [700, 1060], [1180, 1170]], 1500, '#4A1A40', 1);
+  for (const [x, y, s] of [[160, 1250, .42], [920, 1230, .46], [340, 1180, .3], [740, 1170, .3]]) roof(P, x, y + 70 * s, s, { col: '#3A1A38', seed: x });
+  const [c0, gap] = T.clones, draw = near => CLONES.forEach(([x, y, s, lk, shF], i) => {
+    if ((s > .5) !== near) return;
+    const tc = c0 + i * gap, a = seg(t, tc, tc + .12); if (t < tc - .1) return;
+    if (a > 0) { g.save(); g.globalAlpha *= a; person(P, x, y, s * (.85 + .15 * back(seg(t, tc, tc + .3))), { shF, elF: -.3, shB: .4, elB: -.4, hipF: -.18, hipB: .18, brow: .8, wind: wind(t + i), lean: .04 * lk }, { kind: 'gildong', look: lk, sword: i % 2 === 0 }); g.restore(); }
+    puff(P, x, y - 330 * s, 300 * s, seg(t, tc - .08, tc + .6), 600 + i);
+  });
+  draw(false);
+  rooftop(P, 40, 1040, 1380, 2100, { seed: 1 });
+  draw(true);
+  const up = back(seg(t, ...T.raise)), talk = speaking('g2', t);
+  person(P, 540, 1356, .95, { shF: lerp(-.4, -2.9, up), elF: lerp(-.9, -.15, up), shB: .5, elB: -.3, hipF: -.25, hipB: .25, brow: .9, mouth: talk ? mouth(t) : .1, wind: wind(t) }, { kind: 'gildong', sword: true });
+  grain(P, -100, -400, 1180, 2100);
+}
+// 7. rice for the village: the camera runs along the line; at the end they all throw up their arms
+const FOLK = [[170, 'old', 1], [400, 'woman', 1], [1080, 'woman', -1], [1290, 'old', -1], [1500, 'woman', -1]];
+function rice(t) {
+  cam(1, lerp(560, 1060, ss(seg(t, ...SEC.rice))), 960);
+  light({ dir: [-.7, -.5], key: '#FFE8B0', rim: '#FFF4D0', shade: '#6A2A40' });
+  sky(P, -200, -100, 1900, 2100, [[0, '#F0A848'], [.45, '#FFE0A0'], [1, '#E89048']], { seed: 61 });
+  glow(P, 200, 300, 900, '#FFF4D0', .6);
+  hills(P, [[-200, 1000], [300, 900], [800, 980], [1300, 880], [1900, 990]], 1400, '#6A7A3A', 2);
+  house(P, 280, 1120, .55); house(P, 1450, 1100, .5);
+  daub(P, [[-200, 1120], [1900, 1120], [1900, 2200], [-200, 2200]], '#B88A58', { raw: true, seed: 62, sz: 22, dir: 0 });
+  const up = ss(seg(t, ...T.cheer)), sackOut = 1 - up;
+  FOLK.forEach(([x, kind, lk], i) => {
+    if (sackOut > .02 && i !== 2) riceSack(P, x + lk * 70, 1330, .55, 20 + i);
+    person(P, x, 1340, .78, { shF: lerp(.1 - (i === 2 ? 1.3 : 0), -2.8, up), elF: lerp(-.2, -.3, up), shB: lerp(-.1, -2.6, up), elB: lerp(-.2, -.4, up), mouth: up * (.5 + .3 * Math.abs(Math.sin(t * 7 + i))), smile: .6 + .4 * up, brow: -.3, head: -.1 * up, lean: -.05 * up }, { kind, look: lk });
+  });
+  const give = eio(seg(t, 22.6, 23.6)) * (1 - up);
+  person(P, 820, 1340, .9, { shF: lerp(.1, -1.35, give), elF: lerp(-.2, -.25, give), shB: lerp(-.1, -2.4, up), elB: -.3, smile: .9, brow: .3, wind: wind(t), mouth: up * .4 }, { kind: 'gildong', sack: give > .5 });
+  grain(P, -200, -100, 1900, 2200);
+}
+// 8. the camera pulls back from the smiling face: it was a billboard all along, on the front of a cinema at night
+function board(t) {
+  const k = eo(seg(t, ...T.pull));
+  cam(lerp(2.6, 1, k), lerp(560, 540, k), lerp(640, 960, k));
+  facade(P, t, () => {
+    light({ dir: [-.7, -.3], key: '#FFC070', rim: '#FFE070', shade: '#3A0A40' });
+    const [x0, y0, x1, y1] = BOARD;
+    sky(P, x0, y0, x1, y1, [[0, '#2A1450'], [.5, '#C83A3A'], [1, '#F6B040']], { seed: 3, n: 300 });
+    sun(P, 760, 820, 170);
+    face(P, 560, 640, 1.2, { brow: .4, smile: .9, look: .2, turn: .15, wind: wind(t) }, { kind: 'gildong', bust: true });
+    BOXES.title = onScreen(letter(P, '홍길동전', 540, 1110, 170, { seed: 9, rot: -.03 }));
+    badge(P, '절찬 상영중!', 300, 390, 130, { rot: -.16 });
+    BOXES.badge = onScreen({ x0: 100, y0: 255, x1: 500, y1: 525 });
+  });
+}
+
+const SCENES = [['face', faceShot], ['yard', yard], ['father', father], ['card', cardShot], ['greed', greed], ['roof', roofShot], ['rice', rice], ['board', board]];
+const scene = t => { const [, fn] = SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1]; g.save(); fn(t); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); };
+const WIPE_COL = [RED, ORANGE, RED];
+window.DUR = DUR;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); BOXES = {};
+  const w = T.wipes.findIndex(x => t >= x - .45 && t < x + .45);
+  if (w >= 0) { const t0 = T.wipes[w]; paintWipe(P, seg(t, t0 - .45, t0 + .45), () => scene(Math.min(t, t0 - .01)), () => scene(Math.max(t, t0)), { col: WIPE_COL[w], seed: 31 + w }); }
+  else scene(t);
+  vignette(P, .4);
+  const sub = SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) boardSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+};
+window.TEXTS = () =>   // the page has just drawn t (readcheck calls render first)
+   [['card', '그가 온다!'], ['title', '홍길동전'], ['badge', '절찬 상영중!']].filter(([k]) => BOXES[k]).map(([k, text]) => ({ id: k, text, ...BOXES[k] }));
+const [c0, gap, nc] = T.clones;
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: 0, type: 'night', d: SEC.father[0] }, { t: SEC.roof[0], type: 'wind', d: SEC.roof[1] - SEC.roof[0] }, { t: SEC.rice[0], type: 'crowd', d: SEC.rice[1] - SEC.rice[0] },
+  ...T.hush.map(x => ({ t: x, type: 'hush' })), ...T.wipes.map(x => ({ t: x - .45, type: 'whoosh' })), ...T.cuts.map(x => ({ t: x, type: 'hit' })),
+  { t: 8.05, type: 'riser', d: 1.2 }, { t: T.slam, type: 'boom' }, { t: SEC.greed[0] + .3, type: 'sacks' }, { t: T.raise[0] + .3, type: 'sword' },
+  ...Array.from({ length: nc }, (_, i) => ({ t: c0 + i * gap, type: 'pop' })),
+  { t: T.cheer[0], type: 'cheer', d: 1.8 }, { t: 26.05, type: 'riser', d: .9 },
+  { t: T.pull[0], type: 'hit' }, { t: T.pull[0] + .35, type: 'hit' }, { t: SAY[8][1], type: 'boom' },
+];
+window.READY = true;
+</script></body></html>
