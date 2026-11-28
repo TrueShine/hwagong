@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "新しいお嫁さん、どうして顔がこんなに黄色いの？", "voice": "ja-JP-NanamiNeural", "rate": "+23%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "嫁や、どこか悪いのかい？", "voice": "ja-JP-KeitaNeural", "rate": "+8%", "pitch": "-12Hz"},
+ {"id": "d1", "text": "おならをがまんしていて…", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "f2", "text": "はは、がまんせずにしなさい！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "d2", "text": "じゃあ、みんなしっかりつかまって！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "家族みんな、空までふっとんだそうな！", "voice": "ja-JP-NanamiNeural", "rate": "+20%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "びっくりしたお舅さんは、お嫁さんを実家に帰しました。", "voice": "ja-JP-NanamiNeural", "rate": "+23%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "やれやれ、梨が高すぎる！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d3", "text": "わたしのおならで落としてあげる！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "m2", "text": "ありがたい！絹をひと反どうぞ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "お舅さんは「宝のおならだ」と、お嫁さんを連れて帰ったそうな。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

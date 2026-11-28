@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "Pourquoi la nouvelle belle-fille est-elle si jaune ?", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "Ma fille, tu es malade ?", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "d1", "text": "Je retiens mes pets…", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "f2", "text": "Ha ha ! Ne te retiens pas !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "d2", "text": "Alors, tenez-vous bien !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "Toute la famille s'envola dans le ciel !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Effrayé, le beau-père la renvoya chez ses parents.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "Aïe, les poires sont trop hautes !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d3", "text": "Je les fais tomber d'un pet !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "m2", "text": "Merci ! Voici de la soie !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "« Un pet en or ! » dit le beau-père, qui la ramena chez lui.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

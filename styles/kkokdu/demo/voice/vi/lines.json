@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "Sao mặt nàng dâu mới vàng vọt thế nhỉ?", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "Con ơi, con ốm à?", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "d1", "text": "Con nhịn rắm mãi ạ…", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "f2", "text": "Ha ha, đừng nhịn, cứ đánh đi!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "d2", "text": "Vậy mọi người bám chặt nhé!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "Cả nhà bay vèo lên trời!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Bố chồng hoảng hồn, trả nàng dâu về nhà mẹ đẻ.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "Ôi, lê cao quá!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d3", "text": "Để con dùng rắm hái cho!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "m2", "text": "Cảm ơn! Xin tặng cô xấp lụa!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Bố chồng khen “rắm quý”, rồi đón nàng dâu về nhà.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

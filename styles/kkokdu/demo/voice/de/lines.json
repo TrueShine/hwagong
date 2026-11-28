@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "Warum ist die neue Schwiegertochter so gelb im Gesicht?", "voice": "de-DE-TanjaNeural", "rate": "+12%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "Kind, bist du krank?", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "d1", "text": "Ich halte meine Pupse zurück…", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "f2", "text": "Haha, lass ihn ruhig raus!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "d2", "text": "Dann haltet euch gut fest!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "Die ganze Familie flog in die Luft!", "voice": "de-DE-TanjaNeural", "rate": "+5%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Der Schwiegervater schickte sie erschrocken heim.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "Ach, die Birnen hängen zu hoch!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d3", "text": "Ich hol sie mit einem Pups runter!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "m2", "text": "Danke! Nimm diese Seide!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "„Ein Schatz von einem Pups!“, sagte der Schwiegervater und holte sie heim.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

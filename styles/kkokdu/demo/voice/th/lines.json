@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "ทำไมหน้าสะใภ้คนใหม่ถึงเหลืองนัก?", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "ลูกเอ๊ย ไม่สบายรึ?", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "d1", "text": "หนูกลั้นตดไว้ค่ะ…", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "f2", "text": "ฮ่า ๆ อย่ากลั้น ปล่อยเลย!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "d2", "text": "งั้นทุกคนจับไว้แน่น ๆ นะคะ!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "ทั้งบ้านปลิวขึ้นฟ้าไปเลย!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "พ่อสามีตกใจ จึงส่งสะใภ้กลับบ้านเดิม", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "โอ๊ย ลูกแพร์สูงเกินไป!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d3", "text": "หนูจะใช้ตดสอยให้ค่ะ!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "m2", "text": "ขอบคุณ! รับผ้าไหมไปเลย!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "พ่อสามีบอกว่าเป็นตดล้ำค่า แล้วพาสะใภ้กลับบ้าน", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

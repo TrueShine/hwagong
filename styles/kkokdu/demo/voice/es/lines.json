@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "¿Por qué la nueva nuera tiene la cara tan amarilla?", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "Hija, ¿estás enferma?", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "d1", "text": "Es que aguanto los pedos…", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "f2", "text": "¡Ja, ja! ¡Suéltalo!", "voice": "es-ES-AlvaroNeural", "rate": "+13%", "pitch": "-12Hz"},
+ {"id": "d2", "text": "¡Entonces, agarraos fuerte!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "¡Toda la familia salió volando!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "El suegro, asustado, la devolvió a casa de sus padres.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "¡Ay, las peras están muy altas!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d3", "text": "¡Yo las tiro con un pedo!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "m2", "text": "¡Gracias! ¡Tome esta seda!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "«¡Un pedo de tesoro!», dijo el suegro, y se la llevó a casa.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

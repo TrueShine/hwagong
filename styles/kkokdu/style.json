@@ -1,0 +1,43 @@
+{
+  "slug": "kkokdu",
+  "ko": "꼭두각시놀음",
+  "en": "Kkokdu String Puppets",
+  "version": "v0.10",
+  "group": "놀이·무대",
+  "look": "붉은 휘장의 작은 인형 무대, 나뭇결과 옻칠 광택이 나는 나무 인형이 놋쇠 핀 관절로 돌고 조종 줄에 매달려 흔들림, 그린 무명 배경막",
+  "fits": "익살스러운 옛이야기, 아이들 대상 동화, 축제·공연 홍보, 가벼운 설명 쇼츠",
+  "demo": {
+    "title": "방귀쟁이 며느리",
+    "seconds": 34,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Jua",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "night": "#1A1210",
+    "red": "#A8222C",
+    "deep": "#6E1018",
+    "gold": "#D9AE4E",
+    "dark": "#3A2214",
+    "cream": "#F4EAD2",
+    "board": "#E2C08A",
+    "skin": "#F3DCC0",
+    "sick": "#D9C85A",
+    "cheek": "#E0505A",
+    "yellow": "#F2C94C",
+    "crimson": "#C8303A",
+    "blue": "#4A7DB8",
+    "jade": "#5FA58A",
+    "purple": "#8E5A9A",
+    "navy": "#2E3F6E",
+    "ramie": "#E8E2D2",
+    "ochre": "#B07A3A",
+    "pear": "#E8C35A",
+    "leaf": "#5C8A3E",
+    "sky": "#A9CBDC"
+  }
+}

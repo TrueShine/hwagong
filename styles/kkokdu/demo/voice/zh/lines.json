@@ -1,0 +1,13 @@
+[
+ {"id": "n1", "text": "新媳妇的脸怎么这么黄呢？", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "f1", "text": "孩子，哪儿不舒服吗？", "voice": "zh-CN-YunxiNeural", "rate": "+8%", "pitch": "-12Hz"},
+ {"id": "d1", "text": "我一直憋着屁……", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "f2", "text": "哈哈，别憋着，放吧！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-12Hz"},
+ {"id": "d2", "text": "那大家抓紧了！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+8Hz"},
+ {"id": "n2", "text": "全家人都被吹上了天！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "公公吓坏了，把媳妇送回了娘家。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "m1", "text": "哎呀，梨太高了！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d3", "text": "我用屁帮你们打下来！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "m2", "text": "多谢！送你一匹绸缎！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "公公说这是宝贝屁，又把媳妇接回了家。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]
