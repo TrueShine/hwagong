@@ -28,6 +28,8 @@
 | `node core/render/events.mjs <P> [--out 파일]` | `{dur, ev}`를 `<P>/events.json`으로 |
 | `node core/render/readcheck.mjs <P>` | 화면 글자가 읽을 시간만큼 머무는지 검사 (한글 4.5자/초 + 1.5초) |
 | `.venv/bin/python core/render/sheet.py out.jpg 이미지… [--cols 4] [--w 480]` | 밀착 인화지 |
+| `.venv/bin/python core/styles_index.py [--check]` | 갈래 등록부(`styles/*/style.json`)로 README 맨 위 대표 그림 표와 `styles/README.md` 목록을 다시 만듦. `--check`는 고치지 않고 어긋나면 1 |
+| `.venv/bin/python core/newstyle.py <폴더> --ko … --en … --group … --version v0.10` | 새 갈래 폴더(바로 렌더되는 시안, 열 절 `STYLE.md`, `?lang=` 데모, 언어 반복 `build.sh`, `--lang` `mix.py`). 채울 곳은 `TODO(newstyle)` |
 | `.venv/bin/python core/render/srt.py cues.json out.srt [--min 1.8] [--lang en --lines lines.json]` | `[{t0, t1, text}]` → 자막 파일. 겹치면 다음 자막 시작에서 자르고, 화면에 1.8초보다 짧게 남는 자막이 있으면 쓰지 않고 1로 끝남. `--lang <코드>`(en, ja, zh, th, vi, es, fr, de …)면 같은 시각에 `lines.json` 줄의 그 필드를 쓰고, 빠진 줄이 있으면 1로 끝남 |
 | `.venv/bin/python core/render/batch.py <P>…` | 여러 편의 `build.sh`를 차례로 실행. 실패해도 다음 편으로 넘어감, 출력은 `<P>/out/build.log`, 하나라도 실패하면 1로 끝나고 실패한 편만 다시 돌리는 명령을 출력 |
 | `.venv/bin/python core/render/fontcheck.py <P>` | `lines.json`의 자막 글자가 `fonts/batang.woff2`에, `titles.txt`의 글자가 모든 `fonts/*.woff2`에, 줄마다 `<코드>` 번역이 `fonts/sub-<코드>.woff2`에 있는지 검사. 0 통과 / 1 빠진 글자 있음 |
@@ -45,6 +47,7 @@
 | 파일 | 내용 |
 |---|---|
 | `core/lib.js` | 시드 난수 `mulberry`, `hash`, `vnoise`, `clamp`, `lerp`, `seg`, 이징(`ss`, `eio`, `eo`, `ei`, `back`, `spring`), `monotone`/`track` 보간, `env` |
+| `core/sample-scene.js` | 새 갈래 시안용 공용 장면(달밤·초가·곶감·호랑이) `drawSample(P, st)`: 갈래가 조각마다 자기 채우기 함수를 주면 그 재료로 그려짐 |
 | `core/series.js` | `loadSeries(url)`, `seriesWindows(cfg, DUR)`, `drawOpen(P, t, cfg)`, `drawClose(P, tl, cfg)`: 채널의 여는 띠와 맺는 카드 |
 | `core/brush.js` | `createPainter`(한지, 붓 획, 먹 윤곽, 색면, 담채 `wash`, 낙관, 제목, 안전한 자막), `shade`, `spline`, `strokePoly`, `ell`, `wrapLines`, `wrapWidth`(번역 자막을 너비로, 단어 사이에서 줄바꿈), `SAFE` |
 

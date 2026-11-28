@@ -2,12 +2,38 @@
   "slug": "minhwa",
   "ko": "민화",
   "en": "Minhwa Folk Painting",
+  "version": "v0.1",
+  "group": "옛 그림",
+  "look": "한지 위에 먹선, 오방색을 평평하게 칠함, 원근 없음, 익살스러운 호랑이와 까치",
+  "fits": "옛이야기 쇼츠, 밝은 홍보, 아이들 대상 설명",
+  "demo": {
+    "title": "해님 달님",
+    "seconds": 66,
+    "video": "https://github.com/TrueShine/hwagong/releases/download/v0.1.0/minhwa-haenim-dalnim.mp4"
+  },
   "size": "1080x1920",
   "fps": 24,
-  "fonts": ["Nanum Brush Script", "Gowun Batang:700"],
+  "fonts": [
+    "Nanum Brush Script",
+    "Gowun Batang:700"
+  ],
   "palette": {
-    "paper": "#EADBBB", "ink": "#211B15", "red": "#C13A2C", "dred": "#8E2A20", "blue": "#2E5C8A", "indigo": "#25385C", "yellow": "#E2A63A",
-    "ochre": "#D08F2C", "white": "#F6F0E2", "green": "#3F7E5E", "dgreen": "#2C5A40", "pink": "#E0838A", "lpink": "#F2C4BF", "brown": "#7A4A2A",
-    "skin": "#EBCBA2", "beige": "#E3C995", "grey": "#6E6A66"
+    "paper": "#EADBBB",
+    "ink": "#211B15",
+    "red": "#C13A2C",
+    "dred": "#8E2A20",
+    "blue": "#2E5C8A",
+    "indigo": "#25385C",
+    "yellow": "#E2A63A",
+    "ochre": "#D08F2C",
+    "white": "#F6F0E2",
+    "green": "#3F7E5E",
+    "dgreen": "#2C5A40",
+    "pink": "#E0838A",
+    "lpink": "#F2C4BF",
+    "brown": "#7A4A2A",
+    "skin": "#EBCBA2",
+    "beige": "#E3C995",
+    "grey": "#6E6A66"
   }
 }

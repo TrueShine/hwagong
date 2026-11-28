@@ -2,11 +2,33 @@
   "slug": "jingyeong",
   "ko": "진경산수",
   "en": "Jingyeong True-view Landscape",
+  "version": "v0.3",
+  "group": "옛 그림",
+  "look": "먹 농담의 한국 산하. 바위산은 수직 붓질, 흙산은 점 찍기, 운무와 폭포",
+  "fits": "지역·여행 소개, 전설, 잔잔한 내레이션",
+  "demo": {
+    "title": "선녀와 나무꾼",
+    "seconds": 62,
+    "video": "https://github.com/TrueShine/hwagong/releases/download/v0.3.0/jingyeong-seonnyeo.mp4"
+  },
   "size": "1080x1920",
   "fps": 24,
-  "fonts": ["Nanum Brush Script", "Gowun Batang:700"],
+  "fonts": [
+    "Nanum Brush Script",
+    "Gowun Batang:700"
+  ],
   "palette": {
-    "paper": "#EEE6D3", "ink": "#1C1915", "rock": "#D6D1C2", "hill": "#6F8A68", "hill2": "#7E9A78", "water": "#A9BFC4", "pine": "#2C3A2A",
-    "thatch": "#B79C6C", "pink": "#E9B8C0", "sky": "#A8C8E0", "white": "#F2EEE4", "skin": "#E9C39A"
+    "paper": "#EEE6D3",
+    "ink": "#1C1915",
+    "rock": "#D6D1C2",
+    "hill": "#6F8A68",
+    "hill2": "#7E9A78",
+    "water": "#A9BFC4",
+    "pine": "#2C3A2A",
+    "thatch": "#B79C6C",
+    "pink": "#E9B8C0",
+    "sky": "#A8C8E0",
+    "white": "#F2EEE4",
+    "skin": "#E9C39A"
   }
 }

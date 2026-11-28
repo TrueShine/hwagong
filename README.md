@@ -2,14 +2,15 @@
 
 **한국화 스타일의 짧은 영상을 코드로 만드는 Claude Code 스킬.** 주제를 말하면 에이전트가 기획하고, 붓으로 그리고, 국악으로 작곡하고, 한국어로 내레이션해서 유튜브 쇼츠 한 편을 만듭니다. AI 이미지·영상 생성 없이, 모든 장면을 코드로 그립니다.
 
+<!-- gallery:start -->
 <table>
 <tr><th>민화</th><th>풍속화</th><th>진경산수</th><th>90년대 TV 만화</th><th>한지 오리기</th></tr>
 <tr>
-<td><img src="styles/minhwa/poster.jpg" width="260" alt="민화 데모 「해님 달님」"></td>
-<td><img src="styles/pungsokhwa/poster.jpg" width="260" alt="풍속화 데모 「혹부리 영감」"></td>
-<td><img src="styles/jingyeong/poster.jpg" width="260" alt="진경산수 데모 「선녀와 나무꾼」"></td>
-<td><img src="styles/tvtoon/poster.jpg" width="260" alt="90년대 TV 만화 데모 「도깨비 방망이」"></td>
-<td><img src="styles/hanji/poster.jpg" width="260" alt="한지 오리기 데모 「호랑이와 곶감」"></td>
+<td><img src="styles/minhwa/poster.jpg" width="200" alt="민화 데모 「해님 달님」"></td>
+<td><img src="styles/pungsokhwa/poster.jpg" width="200" alt="풍속화 데모 「혹부리 영감」"></td>
+<td><img src="styles/jingyeong/poster.jpg" width="200" alt="진경산수 데모 「선녀와 나무꾼」"></td>
+<td><img src="styles/tvtoon/poster.jpg" width="200" alt="90년대 TV 만화 데모 「도깨비 방망이」"></td>
+<td><img src="styles/hanji/poster.jpg" width="200" alt="한지 오리기 데모 「호랑이와 곶감」"></td>
 </tr>
 <tr>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.1.0/minhwa-haenim-dalnim.mp4">「해님 달님」</a> 66초</td>
@@ -19,6 +20,7 @@
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.6.0/hanji-gotgam.mp4">「호랑이와 곶감」</a> 50초</td>
 </tr>
 </table>
+<!-- gallery:end -->
 
 ## 설치
 

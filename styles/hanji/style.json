@@ -2,6 +2,15 @@
   "slug": "hanji",
   "ko": "한지 오리기",
   "en": "Hanji Paper Cut",
+  "version": "v0.6",
+  "group": "종이·인쇄·글씨",
+  "look": "색 한지를 오려 겹겹이 세운 그림자극 무대, 뒤에서 오는 빛, 할핀 관절의 종이 인형",
+  "fits": "밤 이야기, 잠자리 동화, 따뜻한 계절 인사",
+  "demo": {
+    "title": "호랑이와 곶감",
+    "seconds": 50,
+    "video": "https://github.com/TrueShine/hwagong/releases/download/v0.6.0/hanji-gotgam.mp4"
+  },
   "size": "1080x1920",
   "fps": 24,
   "fonts": [

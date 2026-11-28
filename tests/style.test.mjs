@@ -5,7 +5,10 @@ import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-for (const slug of ['minhwa', 'pungsokhwa', 'jingyeong', 'tvtoon', 'hanji']) {
+// every style folder with a style.json is checked; a new style needs no entry here
+const SLUGS = fs.readdirSync(path.join(ROOT, 'styles')).filter(s => fs.existsSync(path.join(ROOT, 'styles', s, 'style.json'))).sort();
+test('styles are found', () => assert.ok(SLUGS.length >= 5, SLUGS.join()));
+for (const slug of SLUGS) {
   const S = path.join(ROOT, 'styles', slug);
 
   test(`${slug}: style.json and motifs PALETTE agree`, async () => {

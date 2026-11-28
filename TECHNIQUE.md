@@ -200,3 +200,13 @@ node core/render/still.mjs "$HERE" 4.8 --size 1080x1920 --out "$HERE/out"      #
 2. 넘어짐, 건네기, 부딪힘 같은 핵심 동작은 0.2초 간격으로 확대해 본다.
 3. 완성 파일에서 `ffmpeg -af ebur128`(음량), `blackdetect`(빈 프레임), 음성이 있으면 Whisper를 한 번 더 돌린다.
 4. 소리와 함께 제 속도로 한 번 본다.
+
+## 11. 새 갈래 더하기 (저장소 개발)
+
+갈래 목록과 순서는 [`docs/ROADMAP-styles.md`](docs/ROADMAP-styles.md)에 있다.
+
+1. `python core/newstyle.py <폴더> --ko 분청사기 --en "Buncheong Ware" --group 도자기·공예 --version v0.10`: 갈래 폴더를 만든다. 바로 렌더되는 시안 페이지, 열 절짜리 `STYLE.md`, `?lang=`을 읽는 데모 페이지, 언어 반복이 든 `build.sh`, `--lang`을 받는 `mix.py`가 들어 있다. 채워야 할 곳은 모두 `TODO(newstyle)`로 표시되고, 표시가 하나라도 남으면 테스트가 실패한다.
+2. **재료부터:** `motifs.js`의 `sample(P)`가 공용 장면(`core/sample-scene.js`: 달밤, 곶감 걸린 초가, 웅크린 호랑이)을 이 갈래의 재료로 그리게 한다. 모든 후보 시안이 같은 장면이라 갈래끼리 나란히 비교된다. 도구가 필요하면 `styles/<폴더>/<재료>.js`에 둔다(`tvtoon/cel.js`, `hanji/paper.js`처럼).
+3. `STYLE.md` 열 절, 시안 3장(`frames/`, 그다음 `sheet.py`로 `frames/sheet.jpg`), 데모(번역 자막 8개 언어, 더빙은 `core/render/dub.sh`), `poster.jpg`, 썸네일.
+4. `style.json`의 `look`·`fits`·`demo`를 채우고 `python core/styles_index.py`: README 맨 위 대표 그림 표와 `styles/README.md` 목록을 등록부에서 다시 만든다. 테스트는 갈래를 `styles/*/style.json`에서 스스로 찾으므로 테스트 목록은 고치지 않는다.
+5. 릴리스 뒤 `demo.video`에 영상 링크를 넣고 `styles_index.py`를 다시 돌린다. 로드맵의 상태 칸도 고친다.

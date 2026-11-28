@@ -11,6 +11,7 @@
 | 렌더, 음성, 국악 소리, 믹스, 폰트, `build.sh` | [`TECHNIQUE.md`](TECHNIQUE.md) |
 | 명령과 옵션 | [`core/README.md`](core/README.md) |
 | 갈래 목록 | [`styles/README.md`](styles/README.md) |
+| 화공에 새 갈래를 더한다(저장소 개발) | [`docs/ROADMAP-styles.md`](docs/ROADMAP-styles.md)의 순서, [`TECHNIQUE.md`](TECHNIQUE.md) §11 |
 
 사용자가 만든 영상은 사용자의 것이다. 화면·자막·크레딧 어디에도 화공 표시나 서명을 넣지 않는다.
 

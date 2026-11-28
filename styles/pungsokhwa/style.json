@@ -2,11 +2,32 @@
   "slug": "pungsokhwa",
   "ko": "풍속화",
   "en": "Pungsokhwa Genre Painting",
+  "version": "v0.2",
+  "group": "옛 그림",
+  "look": "먹선으로 그린 사람들과 옅은 담채, 넓은 여백. 서민은 굵고 마른 선, 여인·양반은 고운 선",
+  "fits": "일상, 장터, 사람 이야기, 해학적인 옛이야기, 직업 소개",
+  "demo": {
+    "title": "혹부리 영감",
+    "seconds": 54,
+    "video": "https://github.com/TrueShine/hwagong/releases/download/v0.2.0/pungsokhwa-hokburi.mp4"
+  },
   "size": "1080x1920",
   "fps": 24,
-  "fonts": ["Nanum Brush Script", "Gowun Batang:700"],
+  "fonts": [
+    "Nanum Brush Script",
+    "Gowun Batang:700"
+  ],
   "palette": {
-    "paper": "#EFE6D2", "ink": "#1E1A16", "indigo": "#4E78A8", "yellow": "#E8C35A", "red": "#B8322A", "leaf": "#7FA06A", "tan": "#C9A36A",
-    "slate": "#C3CDD2", "skin": "#E9C39A", "hair": "#2B2622", "white": "#F2EEE4"
+    "paper": "#EFE6D2",
+    "ink": "#1E1A16",
+    "indigo": "#4E78A8",
+    "yellow": "#E8C35A",
+    "red": "#B8322A",
+    "leaf": "#7FA06A",
+    "tan": "#C9A36A",
+    "slate": "#C3CDD2",
+    "skin": "#E9C39A",
+    "hair": "#2B2622",
+    "white": "#F2EEE4"
   }
 }
