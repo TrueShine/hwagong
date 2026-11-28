@@ -19,14 +19,29 @@
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.4.1/tvtoon-dokkaebi.mp4">「도깨비 방망이」</a> 48초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.6.0/hanji-gotgam.mp4">「호랑이와 곶감」</a> 50초</td>
 </tr>
-<tr><th>목판화</th><th>나전칠기</th></tr>
+<tr><th>목판화</th><th>나전칠기</th><th>부적</th><th>분청사기</th><th>옛 극장 간판 그림</th></tr>
 <tr>
 <td><img src="styles/panhwa/poster.jpg" width="200" alt="목판화 데모 「흥부와 놀부」"></td>
 <td><img src="styles/najeon/poster.jpg" width="200" alt="나전칠기 데모 「견우와 직녀」"></td>
+<td><img src="styles/bujeok/poster.jpg" width="200" alt="부적 데모 「구미호」"></td>
+<td><img src="styles/buncheong/poster.jpg" width="200" alt="분청사기 데모 「팥죽할멈과 호랑이」"></td>
+<td><img src="styles/ganpan/poster.jpg" width="200" alt="옛 극장 간판 그림 데모 「홍길동전」"></td>
 </tr>
 <tr>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.mp4">「흥부와 놀부」</a> 50초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.8.0/najeon-gyeonu.mp4">「견우와 직녀」</a> 56초</td>
+<td>「구미호」 준비 중</td>
+<td>「팥죽할멈과 호랑이」 준비 중</td>
+<td>「홍길동전」 준비 중</td>
+</tr>
+<tr><th>금니 사경</th><th>꼭두각시놀음</th></tr>
+<tr>
+<td><img src="styles/geumni/poster.jpg" width="200" alt="금니 사경 데모 「바리공주」"></td>
+<td><img src="styles/kkokdu/poster.jpg" width="200" alt="꼭두각시놀음 데모 「방귀쟁이 며느리」"></td>
+</tr>
+<tr>
+<td>「바리공주」 준비 중</td>
+<td>「방귀쟁이 며느리」 준비 중</td>
 </tr>
 </table>
 <!-- gallery:end -->
@@ -102,6 +117,26 @@ Claude Code에서:
 **나전칠기**: 은하수 가의 견우와 직녀 · 구름 위의 옥황상제 · 오작교의 만남
 
 ![나전칠기 시안](styles/najeon/frames/sheet.jpg)
+
+**금니 사경** (v0.10): 바리공주 이야기를 금선으로
+
+![금니 사경 시안](styles/geumni/frames/sheet.jpg)
+
+**분청사기** (v0.10): 팥죽할멈과 호랑이를 긁은 선과 분칠로
+
+![분청사기 시안](styles/buncheong/frames/sheet.jpg)
+
+**옛 극장 간판 그림** (v0.10): 홍길동전 예고편
+
+![옛 극장 간판 시안](styles/ganpan/frames/sheet.jpg)
+
+**부적** (v0.10): 구미호를 붉은 주사선으로
+
+![부적 시안](styles/bujeok/frames/sheet.jpg)
+
+**꼭두각시놀음** (v0.10): 방귀쟁이 며느리 인형극
+
+![꼭두각시놀음 시안](styles/kkokdu/frames/sheet.jpg)
 
 </details>
 
