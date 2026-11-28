@@ -1,0 +1,180 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 물결 1 시안 (일회용 스파이크) — 공용 장면 「호랑이와 곶감」(core/sample-scene.js)을 다섯 갈래로.
+// t 0..1 금니 사경, 1..2 분청사기, 2..3 옛 극장 간판, 3..4 부적, 4..5 꼭두각시놀음. 1080x1920 세로.
+import { createPainter, spline, strokePoly, ell, shade } from '/core/brush.js';
+import { mulberry } from '/core/lib.js';
+import { drawSample, shape, G, RIDGE, HRIDGE, MOON, ROOF_STRAW } from '/core/sample-scene.js';
+const W = 1080, H = 1920;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(/styles/hanji/frames/fonts/title.woff2)'), new FontFace('Batang', 'url(/styles/hanji/frames/fonts/batang.woff2)', { weight: '700' }), new FontFace('Brush', 'url(/docs/spike-minhwa/fonts/brush.woff2)')].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, titleFont: 'Title', bodyFont: 'Batang' });
+
+const path = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
+const jit = (S, a, seed) => { const R = mulberry(seed); return S.map(([x, y]) => [x + (R() - .5) * a, y + (R() - .5) * a]); };
+const openS = (pts, n = 10) => spline(pts, false, n);
+const down = (pts, d) => pts.map(([x, y]) => [x, y + d]);
+function fillP(S, col, a = 1) { g.globalAlpha = a; g.fillStyle = col; g.fill(path(S)); g.globalAlpha = 1; }
+function line(S, col, w, closed = true, a = 1) { g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(path(S, closed)); g.globalAlpha = 1; }
+function brush(pts, w, col, seed = 1, o = {}) { g.fillStyle = col; g.fill(path(strokePoly(openS(pts), w, { seed, ...o }))); }
+function grain(R, n, cols, sz = 2) { for (let i = 0; i < n; i++) { g.fillStyle = cols[i % cols.length]; g.fillRect(R() * W, R() * H, sz, sz); } }
+function label(text, col, y = 360) { g.save(); g.font = '40px Batang'; g.textAlign = 'center'; g.fillStyle = col; g.fillText(text, W / 2, y); g.restore(); }
+function title(fill, { edge, font = 'Brush', size = 132, y = 250, shadow } = {}) {
+  g.save(); g.font = `${size}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (shadow) { g.shadowColor = shadow; g.shadowBlur = 22; g.shadowOffsetY = 6; }
+  if (edge) { g.lineWidth = size * .14; g.strokeStyle = edge; g.strokeText('호랑이와 곶감', W / 2, y); }
+  g.fillStyle = fill; g.fillText('호랑이와 곶감', W / 2, y); g.restore();
+}
+function sub({ box, edge, fg, who, font = 'Batang' }) {
+  const y = 1490; g.save(); g.font = `46px ${font}`; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const a = '호랑이  ', b = '"곶감이 그렇게 무섭다고?"', wa = g.measureText(a).width, wb = g.measureText(b).width, x0 = 475 - (wa + wb) / 2;
+  if (box) { g.fillStyle = box; g.beginPath(); g.roundRect(x0 - 34, y - 44, wa + wb + 68, 88, 8); g.fill(); if (edge) { g.lineWidth = 5; g.strokeStyle = edge; g.stroke(); } }
+  g.fillStyle = who; g.fillText(a, x0, y); g.fillStyle = fg; g.fillText(b, x0 + wa, y); g.restore();
+}
+
+// ── A. 금니 사경: 쪽빛 종이에 금선만. 경전을 베끼던 괘선, 테두리 넝쿨 ──
+function geumni() {
+  const R = mulberry(3), gold = '#E2C16A';
+  const bg = g.createRadialGradient(540, 800, 100, 540, 960, 1300); bg.addColorStop(0, '#26306A'); bg.addColorStop(1, '#121838'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1800; i++) { const x = R() * W, y = R() * H, a = R() * 6.28, l = 8 + R() * 30; line([[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l]], 'rgba(160,170,230,.06)', 1, false); }
+  for (let x = 90; x < W - 60; x += 60) line([[x, 80], [x, 1840]], gold, 1, false, .13);   // 괘선
+  const gl = (S, w = 3, closed = true, a = 1) => { const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#F4DD8E'); gr.addColorStop(.5, '#C9A04A'); gr.addColorStop(1, '#F0D47E'); g.globalAlpha = a; g.strokeStyle = gr; g.lineWidth = w; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(path(S, closed)); g.globalAlpha = 1; };
+  drawSample(P, {
+    sky: () => {},
+    moon: S => { gl(S, 4); for (let r = 125; r > 20; r -= 14) gl(ell(MOON.x, MOON.y, r, r, 60), 1.4, true, .55); },
+    mountain: (S, ridge) => { for (let k = 0; k < 5; k++) gl(openS(down(ridge, k * 26)), k ? 1.6 : 3.2, false, 1 - k * .15); },
+    hill: (S, ridge) => { for (let k = 0; k < 3; k++) gl(openS(down(ridge, k * 22)), k ? 1.4 : 2.6, false); },
+    ground: () => { for (let k = 0; k < 4; k++) gl(openS([[-60, 1374 + k * 18], [500, 1366 + k * 18], [1140, 1370 + k * 18]]), 1.2, false, .6); },
+    house: (part, S) => { gl(S, part === 'roof' ? 3 : 2.4); if (part === 'roof') ROOF_STRAW.forEach(p => gl(openS(p), 1.2, false, .8)); if (part === 'win') { gl([[880, 1245], [880, 1325]], 1.6, false); gl([[815, 1285], [945, 1285]], 1.6, false); } },
+    gotgam: (x, y) => { gl(ell(x, y, 14, 16, 14), 2); fillP(ell(x, y, 6, 7, 10), gold, .5); },
+    tiger: (S, role) => gl(S, role === 'belly' ? 1.6 : 3),
+    tail: S => gl(S, 2.6),
+    stripe: (p, w) => brush(p, w * .55, gold, 7),
+    dot: ([x, y], r, role) => fillP(ell(x, y, r * .7, r * .55, 12), gold),
+  });
+  for (let i = 0; i < 26; i++) { const x = R() * W, y = R() * 1300; fillP(ell(x, y, 2.4, 2.4, 6), '#FFF1B8', .9); }   // 금가루
+  line([[44, 44], [W - 44, 44], [W - 44, H - 44], [44, H - 44]], gold, 3); line([[60, 60], [W - 60, 60], [W - 60, H - 60], [60, H - 60]], gold, 1.2, true, .7);
+  title('#EBCB72', { shadow: 'rgba(0,0,0,.4)' }); label('A · 금니 사경 — 쪽빛 종이에 금선만', '#D9BE72');
+  sub({ fg: '#F1DFA6', who: '#E2C16A' });
+}
+
+// ── B. 분청사기: 회색 흙에 귀얄 분칠, 긁어 낸 선(조화), 철화 점 ──
+function buncheong() {
+  const R = mulberry(9), clay = '#666A68', slip = '#E9E4D6', dark = '#3D403E', iron = '#5B3A26';
+  g.fillStyle = clay; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 2500; i++) { g.fillStyle = R() < .5 ? 'rgba(30,30,28,.12)' : 'rgba(150,150,140,.10)'; g.fillRect(R() * W, R() * H, 2, 2); }
+  for (let i = 0; i < 22; i++) {   // 귀얄 붓으로 바른 분, 바닥이 비침
+    const y = 60 + i * 62 + R() * 20, x0 = -40 + R() * 80, x1 = W - R() * 120;
+    g.globalAlpha = .55 + R() * .3; brush([[x0, y], [(x0 + x1) / 2, y + (R() - .5) * 16], [x1, y + (R() - .5) * 10]], 46 + R() * 26, slip, i + 3, { t0: .02, t1: .12, jit: .5, min: .6 }); g.globalAlpha = 1;
+    for (let k = 0; k < 6; k++) { const yy = y + (R() - .5) * 40; line([[x0 + R() * 200, yy], [x1 - R() * 200, yy + (R() - .5) * 6]], clay, 1.2 + R() * 1.4, false, .5); }   // 붓털 자국
+  }
+  const scratch = (S, closed = true, w = 4) => line(jit(S, 2.2, S.length), dark, w, closed, .9);
+  drawSample(P, {
+    sky: () => {},
+    moon: S => { fillP(S, slip, .95); scratch(S); for (let r = 100; r > 20; r -= 22) scratch(ell(MOON.x, MOON.y, r, r, 40), true, 2); },
+    mountain: (S, ridge) => { scratch(openS(ridge), false, 5); scratch(openS(down(ridge, 30)), false, 2.4); },
+    hill: (S, ridge) => scratch(openS(ridge), false, 4),
+    ground: () => { for (let i = 0; i < 12; i++) { const x = 40 + i * 90; scratch([[x, 1400], [x + 20, 1380], [x + 40, 1400]], false, 3); } },
+    house: (part, S) => { if (part !== 'win') fillP(S, part === 'door' ? clay : slip, part === 'door' ? 1 : .9); scratch(S, true, 4); if (part === 'roof') ROOF_STRAW.forEach(p => scratch(openS(p), false, 2)); },
+    gotgam: (x, y) => { fillP(ell(x, y, 15, 17, 12), iron); },
+    tiger: (S, role) => { fillP(S, slip, role === 'legBack' ? .7 : .95); scratch(S, true, 4.5); },
+    tail: S => { fillP(S, slip, .95); scratch(S, true, 4); },
+    stripe: (p, w) => brush(p, w * .9, iron, 11, { jit: .6 }),
+    dot: ([x, y], r) => fillP(ell(x, y, r, r * .7, 10), iron),
+  });
+  const gl = g.createLinearGradient(0, 0, W, H); gl.addColorStop(0, 'rgba(255,255,255,0)'); gl.addColorStop(.4, 'rgba(210,230,215,.10)'); gl.addColorStop(.55, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(0, 0, W, H);   // 유약 광택
+  for (let i = 0; i < 30; i++) { let x = R() * W, y = R() * H; const Pt = [[x, y]]; for (let k = 0; k < 6; k++) { x += (R() - .5) * 120; y += (R() - .5) * 120; Pt.push([x, y]); } line(Pt, 'rgba(40,40,36,.25)', 1, false); }   // 빙렬
+  title(slip, { edge: dark }); label('B · 분청사기 — 귀얄 분칠과 긁은 선, 철화 점', slip);
+  sub({ box: 'rgba(233,228,214,.9)', edge: dark, fg: dark, who: iron });
+}
+
+// ── C. 옛 극장 간판: 두꺼운 유화 붓질, 과장된 색과 빛, 전구 테두리, 손글씨 제목 ──
+function ganpan() {
+  const R = mulberry(17);
+  const sky = g.createLinearGradient(0, 0, 0, 1400); sky.addColorStop(0, '#2A1450'); sky.addColorStop(.55, '#B33A3A'); sky.addColorStop(1, '#F2A23A'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  const dabs = (S, col, n, sz, seed) => { const r = mulberry(seed); g.save(); g.clip(path(S)); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of S) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    for (let i = 0; i < n; i++) { const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0), a = r() * 3.14; g.fillStyle = shade(col, (r() - .5) * .5); g.globalAlpha = .7; g.beginPath(); g.ellipse(x, y, sz * (1 + r()), sz * .45, a, 0, 6.28); g.fill(); } g.globalAlpha = 1; g.restore(); };
+  const paint = (S, col, sz = 14, seed = 1) => { fillP(S, col); dabs(S, col, Math.min(900, Math.abs(S.length) * 18), sz, seed); };
+  dabs([[0, 0], [W, 0], [W, 1400], [0, 1400]], '#B33A3A', 1500, 22, 5);
+  drawSample(P, {
+    sky: () => {},
+    moon: S => { g.save(); g.shadowColor = '#FFE27A'; g.shadowBlur = 120; fillP(S, '#FFE27A'); g.restore(); dabs(S, '#FFE27A', 300, 12, 8); },
+    mountain: S => paint(S, '#4A2766', 18, 3), hill: S => paint(S, '#2F1D48', 16, 4), ground: S => paint(S, '#E8C9A6', 18, 6),
+    house: (part, S) => { paint(S, { wall: '#F2DEB8', door: '#5A2A1A', win: '#FFD24A', roof: '#C7862E' }[part], 10, part.length); line(S, '#2A120A', 5); },
+    gotgam: (x, y) => { fillP(ell(x, y, 16, 18, 12), '#FF6A1A'); fillP(ell(x - 5, y - 6, 5, 5, 8), '#FFD2A0', .8); },
+    tiger: (S, role) => { paint(S, { body: '#FF8A1E', legBack: '#C85A14', belly: '#FFF1D8' }[role], 9, role.length + 9); line(S, '#2A120A', 6); g.save(); g.clip(path(S)); line(S.map(([x, y]) => [x - 8, y - 8]), '#FFE6A0', 5, true, .6); g.restore(); },
+    tail: S => { paint(S, '#FF8A1E', 8, 21); line(S, '#2A120A', 6); },
+    stripe: (p, w) => brush(p, w * 1.2, '#1A0A06', 13),
+    dot: ([x, y], r, role) => { if (role === 'eye') { fillP(ell(x, y, r * 1.3, r, 12), '#FFFFFF'); fillP(ell(x + 2, y, r * .55, r * .8, 10), '#1A0A06'); fillP(ell(x - 2, y - 3, 3, 3, 6), '#FFFFFF'); } else fillP(ell(x, y, r, r * .7, 10), '#1A0A06'); },
+  });
+  g.fillStyle = '#3A1E10'; g.fillRect(0, 0, W, 40); g.fillRect(0, H - 40, W, 40); g.fillRect(0, 0, 40, H); g.fillRect(W - 40, 0, 40, H);   // 나무 틀
+  for (let x = 60; x < W; x += 70) { g.save(); g.shadowColor = '#FFE9A0'; g.shadowBlur = 18; fillP(ell(x, 20, 9, 9, 10), '#FFF4C8'); g.restore(); }   // 전구
+  title('#FFE14A', { edge: '#B0140E', font: 'Title', size: 140, y: 230, shadow: 'rgba(0,0,0,.5)' });
+  g.save(); g.font = '52px Title'; g.textAlign = 'center'; g.fillStyle = '#FFFFFF'; g.lineWidth = 8; g.strokeStyle = '#B0140E'; g.strokeText('절찬 상영중!', 260, 360); g.fillText('절찬 상영중!', 260, 360); g.restore();
+  label('C · 옛 극장 간판 — 두꺼운 붓질, 과장된 빛', '#FFE6C0', 430);
+  sub({ box: '#FFE14A', edge: '#B0140E', fg: '#2A120A', who: '#B0140E', font: 'Title' });
+}
+
+// ── D. 부적: 노란 괴황지에 붉은 경면주사, 굵은 붓선, 테두리와 인장 ──
+function bujeok() {
+  const R = mulberry(23), red = '#C0221A', paper = '#E8C048';
+  g.fillStyle = paper; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 60; i++) { const x = R() * W, y = R() * H, r = 60 + R() * 200, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(170,120,20,${.08 + R() * .1})`); gr.addColorStop(1, 'rgba(170,120,20,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 1500; i++) { const x = R() * W, y = R() * H, a = R() * 6.28, l = 6 + R() * 26; line([[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l]], 'rgba(120,80,10,.12)', 1, false); }
+  const rb = (S, w = 7, closed = true) => line(jit(S, 3, S.length + 1), red, w, closed, .92);
+  line([[60, 60], [W - 60, 60], [W - 60, H - 60], [60, H - 60]], red, 10, true, .9); line([[84, 84], [W - 84, 84], [W - 84, H - 84], [84, H - 84]], red, 3, true, .9);
+  // 부적의 획: 위에서 아래로 내려 긋는 한 줄(글자가 아닌 무늬), 왼쪽 위
+  brush([[210, 420], [250, 412], [300, 424]], 12, red, 40); brush([[255, 430], [255, 900]], 15, red, 41, { jit: .5 });
+  for (let i = 0; i < 5; i++) { const y = 500 + i * 80; brush([[200, y], [255, y - 14], [312, y]], 9, red, 42 + i); brush([[218, y + 34], [292, y + 30]], 6, red, 50 + i); }
+  brush([[200, 940], [255, 900], [310, 960], [255, 1010], [210, 960]], 8, red, 60);
+  drawSample(P, {
+    sky: () => {},
+    moon: S => { rb(S, 8); rb(ell(MOON.x, MOON.y, 80, 80, 30), 4); },
+    mountain: (S, ridge) => rb(openS(ridge), 8, false), hill: (S, ridge) => rb(openS(ridge), 6, false),
+    ground: () => brush([[100, 1380], [540, 1372], [980, 1384]], 9, red, 60),
+    house: (part, S) => rb(S, part === 'roof' ? 8 : 5),
+    gotgam: (x, y) => fillP(ell(x, y, 13, 15, 12), red, .9),
+    tiger: (S, role) => rb(S, role === 'belly' ? 4 : 7), tail: S => rb(S, 6),
+    stripe: (p, w) => brush(p, w * 1.1, red, 70, { jit: .5 }),
+    dot: ([x, y], r) => fillP(ell(x, y, r, r * .75, 10), red),
+  });
+  P.seal(860, 1700, 110, '호곶');
+  title(red, { y: 250, size: 128 }); label('D · 부적 — 노란 종이에 붉은 주사', '#8A1A12', 340);
+  sub({ fg: '#5A120C', who: red });
+}
+
+// ── E. 꼭두각시놀음: 막이 걷힌 작은 무대, 줄 달린 나무 인형, 그린 천 배경, 조명 ──
+function kkokdu() {
+  const R = mulberry(31);
+  g.fillStyle = '#1A1210'; g.fillRect(0, 0, W, H);
+  const cloth = g.createLinearGradient(0, 300, 0, 1400); cloth.addColorStop(0, '#2E3C66'); cloth.addColorStop(1, '#4A5A86'); g.fillStyle = cloth; g.fillRect(80, 300, W - 160, 1120);
+  for (let x = 80; x < W - 80; x += 46) line([[x, 300], [x + 6, 1420]], 'rgba(0,0,0,.12)', 18, false);   // 천 주름
+  const wood = (S, col, seed) => { fillP(S, col); g.save(); g.clip(path(S)); const r = mulberry(seed); for (let i = 0; i < 40; i++) { const y = r() * H; line([[0, y], [W, y + (r() - .5) * 30]], shade(col, -.18), 1.4, false, .5); } line(S.map(([x, y]) => [x + 6, y + 6]), 'rgba(255,255,255,.35)', 5, true); g.restore(); line(S, '#2A1A10', 3); };
+  g.save(); g.beginPath(); g.rect(80, 300, W - 160, 1120); g.clip();
+  drawSample(P, {
+    sky: () => {},
+    moon: S => fillP(S, '#F2E2A8', .9), mountain: S => fillP(S, '#24305A', .9), hill: S => fillP(S, '#1C2648', .9), ground: () => {},
+    house: (part, S) => { fillP(S, { wall: '#D9C8A2', door: '#6A3A22', win: '#E8B84A', roof: '#B08A48' }[part], .95); line(S, '#3A2A18', 2.5); },
+    gotgam: (x, y) => fillP(ell(x, y, 14, 16, 12), '#D9692E'),
+    tiger: (S, role) => wood(S, { body: '#D98A3A', legBack: '#B06A2A', belly: '#F0DDB8' }[role], role.length * 7),
+    tail: S => wood(S, '#D98A3A', 9),
+    stripe: (p, w) => brush(p, w * .9, '#2A1A10', 15),
+    dot: ([x, y], r, role) => { fillP(ell(x, y, r, r * .8, 12), role === 'eye' ? '#F8F0E0' : '#2A1A10'); if (role === 'eye') fillP(ell(x + 2, y, r * .45, r * .6, 10), '#2A1A10'); },
+  });
+  for (const [x, y] of [[262, 1250], [402, 1260], [500, 1290], [140, 1300], [180, 1440], [470, 1440]]) { fillP(ell(x, y, 7, 7, 10), '#C9A04A'); line([[x, y], [x + (x - 300) * .1, 300]], 'rgba(240,235,220,.7)', 1.6, false); }   // 할핀과 조종 줄
+  g.restore();
+  const wings = (x0, dir) => { for (let k = 0; k < 6; k++) { const x = x0 + dir * k * 18; fillP([[x, 0], [x + dir * 120, 0], [x + dir * 60, 1500], [x, 1500]], k % 2 ? '#8E1A22' : '#A8222C', .95); } };
+  wings(0, 1); wings(W, -1);
+  for (let x = 0; x < W; x += 90) fillP(spline([[x, 0], [x + 90, 0], [x + 90, 160], [x + 45, 220], [x, 160]], true, 6), x / 90 % 2 ? '#8E1A22' : '#A8222C');   // 위 휘장
+  line([[0, 230], [W, 230]], '#C9A04A', 8, false);
+  g.fillStyle = '#5A3A22'; g.fillRect(0, 1420, W, H - 1420); for (let y = 1440; y < H; y += 60) line([[0, y], [W, y]], '#3A2414', 3, false);   // 무대 마루
+  const spot = g.createRadialGradient(400, 1250, 30, 400, 1250, 600); spot.addColorStop(0, 'rgba(255,235,180,.28)'); spot.addColorStop(1, 'rgba(255,235,180,0)'); g.fillStyle = spot; g.fillRect(0, 0, W, H);
+  title('#F2D27A', { edge: '#4A0A10', font: 'Title', size: 116, y: 110 }); label('E · 꼭두각시놀음 — 줄 달린 나무 인형의 무대', '#F2D27A', 290);
+  sub({ box: '#F2E6CC', edge: '#8E1A22', fg: '#2A1A10', who: '#8E1A22' });
+}
+
+window.DUR = 5;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); [geumni, buncheong, ganpan, bujeok, kkokdu][Math.min(4, Math.floor(t))](); };
+window.READY = true;
+</script></body></html>
