@@ -261,5 +261,8 @@ export function ironWord(P, text, x, y, size, { s = 1, rot = 0, backing = true, 
   g.globalAlpha = .4; g.fillStyle = RUST; g.fillText(text, -size * .03, -size * .04); g.globalAlpha = 1;
   g.fillStyle = IRON; g.fillText(text, size * .02, size * .02);
   g.restore();
-  return { x0: x - w * s / 2, y0: y - size * .6 * s, x1: x + w * s / 2, y1: y + size * .6 * s };
+  // the box of what is painted: the slip band (20px brush overrun each side, the stroke wanders ±.09 of its height) turned by rot, or the bare glyphs
+  const hw = (backing ? w / 2 + size * .4 + 20 : w / 2) * s, hh = (backing ? size * .85 : size * .6) * s, c = Math.abs(Math.cos(rot)), n = Math.abs(Math.sin(rot));
+  const ex = hw * c + hh * n, ey = hw * n + hh * c;
+  return { x0: x - ex, y0: y - ey, x1: x + ex, y1: y + ey };
 }

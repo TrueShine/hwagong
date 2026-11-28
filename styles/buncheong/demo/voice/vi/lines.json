@@ -3,7 +3,7 @@
  {"id": "n1", "text": "Bà lão vừa khóc vừa nấu cháo đậu đỏ,", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "h1", "text": "Bà ơi, cho cháu một bát cháo, cháu sẽ giúp bà!", "voice": "vi-VN-HoaiMyNeural", "rate": "+21%", "pitch": "+24Hz"},
  {"id": "n2", "text": "Rồi cái dùi, phân chó, cối đá, chiếu rơm và cái gùi!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "t2", "text": "Bà lão, bà ở đâu?", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "t2", "text": "Gừm! Bà lão, bà ở đâu?", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-18Hz"},
  {"id": "n3", "text": "Trứng nổ bụp! Trượt phân chó!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n3b", "text": "Dùi đâm phập!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n4", "text": "Cối đá rơi uỵch! Chiếu rơm cuộn tròn!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},

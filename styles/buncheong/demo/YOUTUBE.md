@@ -39,7 +39,7 @@ Con hổ đến định ăn thịt bà lão, nhưng trong bếp, quả trứng, 
 ## Español
 La abuela de las gachas y el tigre — un cuento coreano grabado en barro
 
-Un tigre viene a comerse a la abuela, pero en su cocina le esperan un huevo, un punzón, una caca de perro, un molino, una estera y un porteador, pagados con un tazón de gachas cada uno. Un corto al estilo de la cerámica buncheong coreana: engobe blanco sobre barro gris, rayado a mano.
+Un tigre viene a comerse a la abuela, pero en su cocina le esperan un huevo, un punzón, una caca de perro, un molino, una estera y un armazón de carga, pagados con un tazón de gachas cada uno. Un corto al estilo de la cerámica buncheong coreana: engobe blanco sobre barro gris, rayado a mano.
 
 ## Français
 Mamie la bouillie et le tigre — un conte coréen gravé dans l'argile

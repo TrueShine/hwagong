@@ -2,11 +2,11 @@
  {"id": "t1", "text": "¡Abuela, esta noche vengo a comerte!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-18Hz"},
  {"id": "n1", "text": "La abuela, llorando, hacía gachas de judías rojas,", "voice": "es-ES-ElviraNeural", "rate": "+17%", "pitch": "+0Hz"},
  {"id": "h1", "text": "¡Abuela, dame un tazón de gachas y te ayudo!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+24Hz"},
- {"id": "n2", "text": "¡Y un punzón, una caca de perro, un molino, una estera y un porteador!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "t2", "text": "¡Abuela! ¿Dónde estás?", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-18Hz"},
+ {"id": "n2", "text": "¡Y un punzón, una caca de perro, un molino, una estera y un armazón de carga!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t2", "text": "¡Grrr! Abuela, ¿dónde estás?", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-18Hz"},
  {"id": "n3", "text": "¡Pum, el huevo! ¡Resbalón en la caca!", "voice": "es-ES-ElviraNeural", "rate": "+10%", "pitch": "+0Hz"},
  {"id": "n3b", "text": "¡Pincha el punzón!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n4", "text": "¡Bum, el molino! ¡La estera lo enrolla!", "voice": "es-ES-ElviraNeural", "rate": "+11%", "pitch": "+0Hz"},
- {"id": "n5", "text": "¡Aúpa, el porteador, y al río de cabeza!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "¡Aúpa, el armazón de carga, y al río de cabeza!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "g1", "text": "¡Ahora, a comer gachas hasta hartarnos!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "-10Hz"}
 ]

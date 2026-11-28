@@ -129,8 +129,9 @@ const GROUND = { kitchen: { seed: 5 }, night: { seed: 11, coverage: .5 }, trap: 
 const sceneAt = t => SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1];
 const draw = t => { const [, fn] = sceneAt(t); g.save(); fn(t); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); };
 
-// big iron words on the hits; each stays 2.3 seconds so it can be read, and they pile up along the chain
-const WORDS = [['펑!', HIT.pop, 250, 700, -.12], ['미끌!', HIT.slip, 760, 640, .1], ['콕!', HIT.jab, 860, 880, -.08], ['쿵!', HIT.thud, 440, 480, .06], ['돌돌!', HIT.roll, 680, 740, -.1], ['영차!', HIT.heave, 560, 420, .08], ['풍덩!', HIT.splash, 560, 560, -.06]];
+// big iron words on the hits; each stays 2.3 seconds so it can be read, so the next one arrives while it is still there: neighbours
+// sit high/low so their painted boxes never touch, all left of x 950 (the Shorts buttons) and above the subtitle band
+const WORDS = [['펑!', HIT.pop, 250, 900, -.12], ['미끌!', HIT.slip, 600, 520, .1], ['콕!', HIT.jab, 690, 960, -.08], ['쿵!', HIT.thud, 440, 480, .06], ['돌돌!', HIT.roll, 600, 900, -.1], ['영차!', HIT.heave, 560, 400, .08], ['풍덩!', HIT.splash, 560, 840, -.06]];
 const SHOW = 2.3;
 function words(t) {
   const out = [];
