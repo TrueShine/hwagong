@@ -4,6 +4,7 @@
  {"id": "n2", "text": "Các hoàng tử nước Phù Dư ghen tị với Chu Mông.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "p1", "text": "Bắt lấy Chu Mông!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-10Hz"},
  {"id": "n3", "text": "Chu Mông lên ngựa chạy về phương nam.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3b", "text": "Những mũi tên bắn ngược lại khiến quân lính chùn bước.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "j2", "text": "Dòng sông chắn ngang lối đi!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+4Hz"},
  {"id": "j3", "text": "Ta là con của trời! Hãy bắc cầu cho ta!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+4Hz"},
  {"id": "n4", "text": "Thế là cá và ba ba nổi lên, kết thành cây cầu.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},

@@ -32,7 +32,7 @@ window.render = () => {
   if (H >= W) throws(() => muralSubtitle(P, '주몽을 잡아라!', { y: H - 100 }), 'outside safe area');
   const sb = muralSubtitle(P, '나는 하늘의 아들이다! 다리를 놓아라!', { who: '주몽' });
   if (H >= W) { const s = P.safeBox(); if (sb.y1 > s.y1 || sb.x1 > s.x1) throw new Error('default subtitle not in safe box'); }
-  if (!(sb.textX1 <= sb.x1)) throw new Error('subtitle text runs past its panel');
+  if (!(sb.textX1 <= sb.x1 - 13 * Math.min(W, H) / 1080)) throw new Error('subtitle text runs past the inner line of its panel');
   throws(() => muralSubtitle(P, 'Once he was across, the bridge broke up, and the soldiers could not follow him over the wide river to the south. '.repeat(3)), 'more than 3 lines');
   if (H >= W) throws(() => muralSubtitle(P, '가나다라마바사아자차카타파하가나다라마', { who: '아주아주아주아주아주아주아주 긴 이름' }), 'too wide');
   // every translated line of the demo fits as a subtitle, measured with that language's own font

@@ -4,9 +4,10 @@
  {"id": "n2", "text": "Die Prinzen von Buyeo wurden neidisch auf ihn.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "p1", "text": "Ergreift Jumong!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-10Hz"},
  {"id": "n3", "text": "Jumong floh auf seinem Pferd nach Süden.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3b", "text": "Seine Pfeile, rückwärts geschossen, ließen die Soldaten zögern.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "j2", "text": "Ein Fluss versperrt den Weg!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+4Hz"},
  {"id": "j3", "text": "Ich bin der Sohn des Himmels! Baut mir eine Brücke!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+4Hz"},
  {"id": "n4", "text": "Da stiegen Fische und Schildkröten auf und bildeten eine Brücke.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "n5", "text": "Kaum war er drüben, zerfiel die Brücke, und die Soldaten kamen nicht nach.", "voice": "de-DE-TanjaNeural", "rate": "+20%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Kaum war er drüben, zerfiel die Brücke, und die Soldaten kamen nicht nach.", "voice": "de-DE-TanjaNeural", "rate": "+12%", "pitch": "+0Hz"},
  {"id": "n6", "text": "Jumong gründete in Jolbon ein Königreich: Goguryeo.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"}
 ]

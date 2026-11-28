@@ -39,26 +39,26 @@ function envy(t) {
   person(P, 760, 1370, 1.25, { kind: 'prince', arm: .2 });
 }
 function chase(t) {
-  const s = step12(t), u = s - SEC.chase[0], k = Math.min(W, H) / 1080;
+  const s = step12(t), u = s - SEC.chase[0];
   wall(P); sun(P, 820, 420, 90);
   g.save(); g.translate(-u * 60, 0); hills(P, 900, { seed: 5, h: 120, x1: W + 1200 }); g.restore();
   g.save(); g.translate(-u * 140, 0); hills(P, 1240, { seed: 8, x1: W + 2200 }); g.restore();
   const back = s > T.backShots[0] - .6, shooting = T.backShots.some(x => s > x - .5 && s < x);
   horse(P, 760, 1180, .9, { gait: gait(t), rider: { kind: 'jumong', back, draw: shooting ? .9 : .2 } });
   T.backShots.forEach((x, i) => flying(s, x, 640, 1000, 300, 1150 + i * 20));
-  horse(P, 260, 1320, .7, { gait: gait(t + .08), col: C.ochre, rider: { kind: 'soldier', mouth: speaking(['p1'], t) ? mouth(t) : 0 } });
-  horse(P, 70, 1260, .6, { gait: gait(t + .16), col: C.horse, rider: { kind: 'soldier' } });
-  void k;
+  const falter = T.backShots.filter(x => s > x + .35).length * 45;   // each arrow makes the pursuers fall back a little
+  horse(P, 260 - falter, 1320, .7, { gait: gait(t + .08), col: C.ochre, rider: { kind: 'prince', mouth: speaking(['p1'], t) ? mouth(t) : 0 } });
+  horse(P, 70 - falter, 1260, .6, { gait: gait(t + .16), col: C.horse, rider: { kind: 'soldier' } });
 }
 function riverScene(t) {
   const s = step12(t), rise = eo(seg(s, ...T.rise)), scat = seg(s, ...T.scatter), cross = eio(seg(s, ...T.cross));
   wall(P); hills(P, 800, { seed: 11, h: 110 });
-  g.save(); g.translate(720, 0); g.rotate(Math.PI / 2); river(P, -180, 180, { t, x0: 560, x1: 1330 }); g.restore();   // the river runs down the wall
+  g.save(); g.translate(600, 0); g.rotate(Math.PI / 2); river(P, -125, 125, { t: s, x0: 790, x1: 1330 }); g.restore();   // banks at x 475 and 725   // the river runs down the wall
   const row = 1120, k = rise * (1 - scat);
-  if (k > .02) for (let i = 0; i < 6; i++) (i % 2 ? turtle : fish)(P, 570 + i * 60, row + (1 - k) * 40, .62 * k, { look: i % 2 ? 1 : -1, paddle: Math.sin(t * 6 + i), wiggle: Math.sin(t * 8 + i) });
+  if (k > .02) for (let i = 0; i < 6; i++) (i % 2 ? turtle : fish)(P, 485 + i * 46, row + (1 - k) * 40, .52 * k, { look: i % 2 ? 1 : -1, paddle: Math.sin(s * 6 + i), wiggle: Math.sin(s * 8 + i) });
   const talk = speaking(['j2', 'j3'], t);
-  const hx = lerp(380, 1060, cross), hy = row - 8;
-  horse(P, hx, hy, .75, { gait: cross > 0 && cross < 1 ? gait(t) : 0, rider: { kind: 'jumong', mouth: talk ? mouth(t) : 0, draw: .2 } });
+  const hx = lerp(330, 820, cross), hy = row - 8;   // over the bridge and onto the far bank, short of the Shorts buttons
+  horse(P, hx, hy, .62, { gait: cross > 0 && cross < 1 ? gait(t) : 0, rider: { kind: 'jumong', mouth: talk ? mouth(t) : 0, draw: .2 } });
   const sk = ss(seg(s, ...T.soldiers));
   if (sk > 0) { horse(P, lerp(-200, 330, sk), 1180, .62, { gait: sk < 1 ? gait(t) : 0, col: C.ochre, rider: { kind: 'soldier' } }); horse(P, lerp(-400, 170, sk), 1140, .55, { gait: sk < 1 ? gait(t + .1) : 0, rider: { kind: 'soldier' } }); }
 }
@@ -79,9 +79,10 @@ window.render = t => {
   g.setTransform(1, 0, 0, 1, 0, 0);
   const [key, fn] = SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1];
   g.save(); fn(t); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0);
-  decay(P, { seed: 7 });
+  decay(P, { seed: 7 + SCENES.findIndex(([k2]) => k2 === key) * 11 });   // each wall has its own flakes and cracks
   const [lx, ly] = lamp[key], drift = Math.sin(t * .3) * 30, k = Math.min(W, H) / 1080;
-  torch(P, (lx + drift) * W / 1080, ly * H / 1920, (120 + 880 * ss(light(t))) * k, { dark: .62 });
+  const lit = ss(light(t));
+  torch(P, (lx + drift) * W / 1080, ly * H / 1920, (120 + 880 * lit) * k, { dark: .62 + .33 * (1 - lit) });   // at a cut the tomb goes nearly dark
   const sub = SUBS.find(x => t >= x.t0 && t < x.t1);
   if (sub) muralSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
 };

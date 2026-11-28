@@ -44,7 +44,7 @@ El arquero que nunca fallaba, perseguido por príncipes envidiosos, llega a un r
 ## Français
 Jumong — le mythe fondateur de Goguryeo en peinture murale
 
-L’archer qui ne manquait jamais sa cible, poursuivi par des princes jaloux, arrive devant un fleuve infranchissable — jusqu’à ce que poissons et tortues forment un pont. Un court métrage dans le style des tombes de Goguryeo, vieilles de 1 500 ans.
+L’archer qui ne manquait jamais sa cible, poursuivi par des princes jaloux, arrive devant une rivière infranchissable — jusqu’à ce que poissons et tortues forment un pont. Un court métrage dans le style des tombes de Goguryeo, vieilles de 1 500 ans.
 
 ## Deutsch
 Jumong — der Gründungsmythos von Goguryeo als Grabmalerei

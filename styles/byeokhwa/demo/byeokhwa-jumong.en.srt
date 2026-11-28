@@ -15,25 +15,29 @@ The princes of Buyeo grew jealous of him.
 Seize Jumong!
 
 5
-00:00:17,600 --> 00:00:21,108
-Jumong rode south on his horse.
+00:00:17,600 --> 00:00:20,950
+Jumong fled south on horseback.
 
 6
+00:00:21,000 --> 00:00:24,302
+His arrows, shot over his shoulder, made the soldiers falter.
+
+7
 00:00:28,400 --> 00:00:30,469
 A river blocks the way!
 
-7
+8
 00:00:30,600 --> 00:00:34,750
 I am the son of Heaven! Make me a bridge!
 
-8
+9
 00:00:34,800 --> 00:00:38,550
 Then fish and turtles rose up and made a bridge.
 
-9
-00:00:38,600 --> 00:00:43,150
+10
+00:00:38,600 --> 00:00:43,401
 Once he was across, the bridge broke up, and the soldiers could not follow.
 
-10
-00:00:43,200 --> 00:00:48,410
+11
+00:00:43,500 --> 00:00:48,710
 Jumong founded a kingdom at Jolbon: Goguryeo.

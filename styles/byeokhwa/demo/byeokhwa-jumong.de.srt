@@ -15,25 +15,29 @@ Die Prinzen von Buyeo wurden neidisch auf ihn.
 Ergreift Jumong!
 
 5
-00:00:17,600 --> 00:00:21,108
+00:00:17,600 --> 00:00:20,950
 Jumong floh auf seinem Pferd nach Süden.
 
 6
+00:00:21,000 --> 00:00:24,302
+Seine Pfeile, rückwärts geschossen, ließen die Soldaten zögern.
+
+7
 00:00:28,400 --> 00:00:30,469
 Ein Fluss versperrt den Weg!
 
-7
+8
 00:00:30,600 --> 00:00:34,750
 Ich bin der Sohn des Himmels! Baut mir eine Brücke!
 
-8
+9
 00:00:34,800 --> 00:00:38,550
 Da stiegen Fische und Schildkröten auf und bildeten eine Brücke.
 
-9
-00:00:38,600 --> 00:00:43,150
+10
+00:00:38,600 --> 00:00:43,401
 Kaum war er drüben, zerfiel die Brücke, und die Soldaten kamen nicht nach.
 
-10
-00:00:43,200 --> 00:00:48,410
+11
+00:00:43,500 --> 00:00:48,710
 Jumong gründete in Jolbon ein Königreich: Goguryeo.

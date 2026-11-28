@@ -24,8 +24,8 @@ function archer() {
 function chase() {
   wall(P); sun(P, 820, 420, 90);
   hills(P, 900, { seed: 5, h: 120 }); hills(P, 1240, { seed: 8 });
-  horse(P, 300, 1180, .9, { gait: 0, rider: { kind: 'jumong', back: true, draw: .8 } });
-  horse(P, 820, 1300, .7, { gait: 1, col: C.ochre, look: -1, rider: { kind: 'soldier' } });
+  horse(P, 620, 1180, .9, { gait: 0, rider: { kind: 'jumong', back: true, draw: .8 } });
+  horse(P, 90, 1320, .7, { gait: 1, col: C.ochre, rider: { kind: 'prince', mouth: .8 } });
   decay(P, { seed: 9 }); torch(P, 520, 1000, 950, { dark: .55 });
   say('b');
 }

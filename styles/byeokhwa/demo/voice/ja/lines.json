@@ -4,9 +4,10 @@
  {"id": "n2", "text": "扶余の王子たちは、そんな朱蒙をねたみました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "p1", "text": "朱蒙を捕まえろ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-10Hz"},
  {"id": "n3", "text": "朱蒙は馬に乗って南へ逃げました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3b", "text": "振り返って放った矢に、兵たちはひるみました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "j2", "text": "川が行く手をふさいでいる！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+4Hz"},
  {"id": "j3", "text": "わたしは天の子だ！橋をかけよ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+4Hz"},
  {"id": "n4", "text": "すると魚とスッポンが浮かび上がって、橋になりました。", "voice": "ja-JP-NanamiNeural", "rate": "+13%", "pitch": "+0Hz"},
- {"id": "n5", "text": "朱蒙が渡りきると橋はばらばらになり、兵たちは渡れませんでした。", "voice": "ja-JP-NanamiNeural", "rate": "+12%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "朱蒙が渡りきると橋はばらばらになり、兵たちは渡れませんでした。", "voice": "ja-JP-NanamiNeural", "rate": "+5%", "pitch": "+0Hz"},
  {"id": "n6", "text": "朱蒙は卒本に国を建てました。それが高句麗です。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
 ]

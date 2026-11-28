@@ -1,7 +1,7 @@
-Fonts in this folder are subsets (only the characters the film uses) of the two families below,
-downloaded through the Google Fonts API. Both are licensed under the SIL Open Font License 1.1.
+Fonts in this folder are subsets (only the characters the film uses) of the families below,
+downloaded through the Google Fonts API. All are licensed under the SIL Open Font License 1.1.
 
-=== Nanum Brush Script ===
+=== Nanum Brush Script (fonts/title.woff2) ===
 Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com),
 with Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver 
 NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver

@@ -4,6 +4,7 @@
  {"id": "n2", "text": "Les princes de Buyeo en devinrent jaloux.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "p1", "text": "Attrapez Jumong !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-10Hz"},
  {"id": "n3", "text": "Jumong s’enfuit vers le sud à cheval.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3b", "text": "Ses flèches, tirées en se retournant, firent hésiter les soldats.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "j2", "text": "Une rivière nous barre la route !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+4Hz"},
  {"id": "j3", "text": "Je suis le fils du Ciel ! Faites-moi un pont !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+4Hz"},
  {"id": "n4", "text": "Alors poissons et tortues remontèrent et formèrent un pont.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},

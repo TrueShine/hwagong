@@ -4,6 +4,7 @@
  {"id": "n2", "text": "夫余的王子们都嫉妒朱蒙。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "p1", "text": "抓住朱蒙！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-10Hz"},
  {"id": "n3", "text": "朱蒙骑上马向南逃去。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3b", "text": "他回身射出的箭让追兵迟疑了。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "j2", "text": "大河挡住了去路！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+4Hz"},
  {"id": "j3", "text": "我是天之子！给我搭桥！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+4Hz"},
  {"id": "n4", "text": "于是鱼和鳖浮上水面，搭成了一座桥。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},

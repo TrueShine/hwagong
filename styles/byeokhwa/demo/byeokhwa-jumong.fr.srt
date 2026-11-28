@@ -15,25 +15,29 @@ Les princes de Buyeo en devinrent jaloux.
 Attrapez Jumong !
 
 5
-00:00:17,600 --> 00:00:21,108
+00:00:17,600 --> 00:00:20,950
 Jumong s’enfuit vers le sud à cheval.
 
 6
+00:00:21,000 --> 00:00:24,302
+Ses flèches, tirées en se retournant, firent hésiter les soldats.
+
+7
 00:00:28,400 --> 00:00:30,469
 Une rivière nous barre la route !
 
-7
+8
 00:00:30,600 --> 00:00:34,750
 Je suis le fils du Ciel ! Faites-moi un pont !
 
-8
+9
 00:00:34,800 --> 00:00:38,550
 Alors poissons et tortues remontèrent et formèrent un pont.
 
-9
-00:00:38,600 --> 00:00:43,150
+10
+00:00:38,600 --> 00:00:43,401
 Dès qu’il eut traversé, le pont se défit, et les soldats ne purent le suivre.
 
-10
-00:00:43,200 --> 00:00:48,410
+11
+00:00:43,500 --> 00:00:48,710
 Jumong fonda un royaume à Jolbon : Goguryeo.

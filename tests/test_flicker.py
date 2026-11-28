@@ -45,6 +45,10 @@ class Flicker(unittest.TestCase):
         a, b = (one_frame(os.path.join(ROOT, 'styles', 'byeokhwa', 'demo'), 22.0) for _ in range(2))
         self.assertLess(np.abs(a - b).mean(), .05, 'the same moment draws differently')
 
+    def test_byeokhwa_cut_goes_dark(self):
+        # between two walls the torch nearly goes out, so the scene change is hidden (it used to show the next wall at 38% brightness)
+        self.assertLess(one_frame(os.path.join(ROOT, 'styles', 'byeokhwa', 'demo'), 28.0).mean(), 40, 'the cut between walls is not dark')
+
 
 if __name__ == '__main__':
     unittest.main()
