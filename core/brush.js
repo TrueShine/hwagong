@@ -69,7 +69,10 @@ const bbox = P => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] 
 export function wrapWidth(g, text, maxW) {
   const lines = []; let cur = '', open = '';
   for (const { segment: s } of new Intl.Segmenter(undefined, { granularity: 'word' }).segment(text)) {
-    if (/^[\p{Ps}\p{Pi}¡¿]+$/u.test(s) || (open && !s.trim())) { open += s; continue; }   // « Le: the space after « goes along
+    // an opening mark goes with the next word (« Le: the space after « goes along); a quote right after a letter (no space, no comma) is closing
+    // even when it looks like an opening one (German „Vater“ closes with “)
+    const opening = /^[\p{Ps}\p{Pi}¡¿]+$/u.test(s) && !(/^[\p{Pi}]+$/u.test(s) && /[\p{L}\p{N}]$/u.test(cur) && !open);
+    if (opening || (open && !s.trim())) { open += s; continue; }
     const word = /[\p{L}\p{N}]/u.test(s), piece = open + s; open = '';
     if (word && cur.trim() && g.measureText((cur + piece).trimEnd()).width > maxW) { lines.push(cur.trimEnd()); cur = piece; }
     else cur += piece;

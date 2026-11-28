@@ -24,6 +24,11 @@ test('opening marks go with the word after them, never at a line end', () => {
   }
 });
 
+test('a closing mark written like an opening one (German „…“) stays with its word', () => {
+  const L = wrapWidth(g, 'Ich darf meinen Vater nicht „Vater“ nennen, sagt er.', 345);
+  assert.ok(L.every(l => !/^[“”"]/.test(l)), L.join('|')); assert.ok(L.some(l => l.includes('„Vater“')), L.join('|'));
+});
+
 test('Thai breaks between words, never inside one', () => {
   const t = 'คนตัดฟืนใจดีเก็บลูกเฮเซลนัตบนภูเขา', L = wrapWidth(g, t, 120);
   assert.ok(L.length > 1); assert.equal(L.join(''), t);
