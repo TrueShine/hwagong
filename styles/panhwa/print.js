@@ -50,7 +50,7 @@ export function hatch(P, pts, { angle = 0, gap = 22, w = 5, raw = false, seed = 
     while (u < d) {
       const L = gap * 3 * (len[0] + R() * (len[1] - len[0])), u1 = Math.min(d, u + L), ox = o + (R() - .5) * gap * .3;
       const P0 = [cx + c * u - s * ox, cy + s * u + c * ox], P1 = [cx + c * u1 - s * ox, cy + s * u1 + c * ox];
-      gouge(P, [P0, [(P0[0] + P1[0]) / 2 + (R() - .5) * 3, (P0[1] + P1[1]) / 2 + (R() - .5) * 3], P1], w * (.6 + R() * .6), { seed: (o * 7 + u) | 0, col });
+      gouge(P, [P0, [(P0[0] + P1[0]) / 2 + (R() - .5) * 3, (P0[1] + P1[1]) / 2 + (R() - .5) * 3], P1], w * (.6 + R() * .6), { seed: seed * 1000 + ((o * 7 + u) | 0), col });
       u = u1 + gap * (.4 + R() * 1.2);
     }
   }
@@ -69,8 +69,13 @@ export function halo(P, x, y, r0, r1, { gap = 30, w = 6, seed = 3, col = PAPER, 
   }
 }
 // the spot colour: printed from its own block, off register by OFF (scaled with the drawing)
+// (in screen pixels, scaled with the frame size: the same direction and distance inside a mirrored or scaled figure)
 export function spot(P, pts, col = SPOT, { raw = false, n = 8, seed = 1, amp = 2.5 } = {}) {
-  const { g } = P; g.save(); g.translate(OFF[0], OFF[1]); ink(P, pts, { raw, n, seed: seed + 400, amp, col }); g.restore();
+  const { g } = P; g.save(); offRegister(P); ink(P, pts, { raw, n, seed: seed + 400, amp, col }); g.restore();
+}
+function offRegister(P) {
+  const { g, W, H } = P, k = Math.min(W, H) / 1080, m = g.getTransform();
+  g.setTransform(new DOMMatrix([1, 0, 0, 1, OFF[0] * k, OFF[1] * k]).multiply(m));
 }
 
 // the sheet: paper with fibres and a faint plate mark
@@ -111,7 +116,8 @@ export function printSubtitle(P, text, { who, y } = {}) {
   const fs = Math.max(30 * k, Math.min(50 * k, 50 * avail / widest)), lh = fs * 1.35, h = Math.round(Math.max(104 * k, lines.length * lh + 40 * k));
   if (widest * fs / 50 > avail + 1) fail(`subtitle: too wide even at the smallest size; shorten the line or the speaker name: ${text}`);
   const top = y ?? (sb.y1 - h - 40 * k);
-  if (P.vertical && (top + h > sb.y1 || top < 0)) fail(`subtitle: outside safe area (y ${Math.round(top)}..${Math.round(top + h)}, safe to ${sb.y1})`);
+  const rim = 10 * k;   // the ink border is drawn this far outside the box
+  if (P.vertical && (top + h + rim > sb.y1 || top - rim < 0)) fail(`subtitle: outside safe area (y ${Math.round(top - rim)}..${Math.round(top + h + rim)}, safe to ${sb.y1})`);
   const box = [[x0, top], [x1, top], [x1, top + h], [x0, top + h]];
   ink(P, box.map(([a, b], i) => [a + [-1, 1, 1, -1][i] * 7 * k, b + [-1, -1, 1, 1][i] * 7 * k]), { raw: true, seed: 950, amp: 2.5 * k });
   clear(P, box, { raw: true, seed: 951, amp: 1.5 * k });
@@ -132,7 +138,7 @@ export function printTitle(P, text, x, y, size, { carved = true, echo = true } =
   g.save(); g.font = `${size}px ${P.titleFont}`; g.textAlign = 'center'; g.textBaseline = 'middle';
   const w = g.measureText(text).width;
   if (carved) ink(P, [[x - w / 2 - size * .35, y - size * .75], [x + w / 2 + size * .35, y - size * .75], [x + w / 2 + size * .35, y + size * .75], [x - w / 2 - size * .35, y + size * .75]], { raw: true, seed: 960, amp: 4 });
-  if (echo) { g.fillStyle = SPOT; g.fillText(text, x + OFF[0] * 1.5, y + OFF[1] * 1.5); }
+  if (echo) { g.save(); offRegister(P); g.fillStyle = SPOT; g.fillText(text, x, y); g.restore(); }
   g.fillStyle = carved ? PAPER : INK; g.fillText(text, x, y);
   g.restore();
   return { x0: x - w / 2 - size * .35, y0: y - size * .75, x1: x + w / 2 + size * .35, y1: y + size * .75 };

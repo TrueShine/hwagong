@@ -24,6 +24,12 @@ window.render = () => {
   clean(() => spot(P, box, SPOT, { raw: true, amp: 0 }));
   if (px(262 + OFF[0] - 4, 150)[3] === 0) throw new Error('spot not offset to the right');
   if (px(40 + OFF[0] - 3, 150)[3] !== 0) throw new Error('spot printed on register');
+  // ...and stays OFF (scaled with the frame) to the right and down in screen pixels, even inside a flipped or scaled figure
+  { const k = Math.min(W, H) / 1080, ox = OFF[0] * k;
+    clean(() => { g.setTransform(-1, 0, 0, 1, 320, 0); spot(P, box, SPOT, { raw: true, amp: 0 }); });   // the box lands on x 60..280
+    if (px(Math.round(280 + ox - 2), 150)[3] === 0 || px(Math.round(60 + ox - 2), 150)[3] !== 0) throw new Error('spot offset flips with a mirrored figure');
+    clean(() => { g.setTransform(2, 0, 0, 2, 0, 0); spot(P, [[20, 20], [130, 20], [130, 130], [20, 130]], SPOT, { raw: true, amp: 0 }); });   // the box lands on x 40..260
+    if (px(Math.round(260 + ox + 3), 150)[3] !== 0) throw new Error('spot offset grows with a scaled figure'); }
   // a gouge leaves no state behind
   g.save(); gouge(P, [[10, 10], [200, 50], [300, 10]], 8); const st = [g.globalAlpha, g.getLineDash().length, g.filter]; g.restore();
   if (st[0] !== 1 || st[2] !== 'none') throw new Error(`gouge left state: ${st}`);

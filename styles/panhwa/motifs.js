@@ -14,7 +14,7 @@ const pathOf = S => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q
 // a paper shape with a rough ink outline (the wood left standing around it)
 export function outlined(P, pts, { w = 7, raw = false, seed = 1, fill = PAPER } = {}) {
   const { g } = P, p = pathOf(rough(pts, { raw, seed, amp: 2 }));
-  g.fillStyle = fill; g.fill(p); g.lineWidth = w; g.lineJoin = 'round'; g.strokeStyle = INK; g.stroke(p); return p;
+  g.save(); g.fillStyle = fill; g.fill(p); g.lineWidth = w; g.lineJoin = 'round'; g.strokeStyle = INK; g.stroke(p); g.restore(); return p;
 }
 
 // ── sets ──
