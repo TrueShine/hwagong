@@ -3,7 +3,8 @@ Reads every styles/*/style.json and rewrites two generated blocks: the poster ga
 <!-- gallery:start --> and <!-- gallery:end -->) and the style list in styles/README.md (between <!-- styles:start --> and
 <!-- styles:end -->). --check writes nothing and exits 1 if a block is out of date (a test runs it); run without it after adding a style.
 Each style.json needs slug, ko, en, version (v0.6), group (one of GROUPS), look (what the pictures look like), fits (what films it suits)
-and demo {title, seconds, video} (video null until the release is out). Exit 0 ok, 1 a bad style.json or (with --check) stale docs."""
+and demo {title, seconds, video} (video null until the release is out). A style being built says "status": "wip": it stays out of the
+docs and needs none of these yet (newstyle.py starts every style that way; remove the field when it ships). Exit 0 ok, 1 a bad style.json or (with --check) stale docs."""
 import argparse, glob, json, os, re, sys
 
 GROUPS = ['옛 그림', '도자기·공예', '종이·인쇄·글씨', '돌·벽·건축', '근현대 레트로', '놀이·무대', '재료가 주인공']
@@ -14,11 +15,14 @@ PER_ROW = 5
 def load(root):
     styles, bad = [], []
     for p in sorted(glob.glob(os.path.join(root, 'styles', '*', 'style.json'))):
-        s = json.load(open(p, encoding='utf-8')); where = os.path.relpath(p, root)
+        where = os.path.relpath(p, root)
+        try: s = json.load(open(p, encoding='utf-8'))
+        except ValueError as e: bad.append(f'{where}: not valid JSON ({e})'); continue
+        if s.get('status') == 'wip': continue
         miss = [k for k in NEED if not s.get(k)] + [f'demo.{k}' for k in ('title', 'seconds') if not (s.get('demo') or {}).get(k)]
         if miss: bad.append(f'{where}: missing {", ".join(miss)}')
         elif s['group'] not in GROUPS: bad.append(f'{where}: group "{s["group"]}" is not one of {", ".join(GROUPS)}')
-        elif not re.fullmatch(r'v\d+\.\d+', s['version']): bad.append(f'{where}: version "{s["version"]}" should look like v0.6')
+        elif not re.fullmatch(r'v\d+\.\d+', str(s['version'])): bad.append(f'{where}: version "{s["version"]}" should look like v0.6')
         else: styles.append(s)
     if bad: sys.exit('\n'.join(f'styles_index.py: {b}' for b in bad))
     return sorted(styles, key=lambda s: tuple(int(n) for n in s['version'][1:].split('.')))
@@ -44,7 +48,9 @@ def table(styles):
 def put(text, name, block, path):
     a, b = f'<!-- {name}:start -->', f'<!-- {name}:end -->'
     if a not in text or b not in text: sys.exit(f'styles_index.py: {path} has no {a} … {b} block')
-    return text[:text.index(a) + len(a)] + '\n' + block + '\n' + text[text.index(b):]
+    i = text.index(a) + len(a); j = text.find(b, i)
+    if j < 0: sys.exit(f'styles_index.py: {path}: {b} must come after {a}')
+    return text[:i] + '\n' + block + '\n' + text[j:]
 
 
 def main():

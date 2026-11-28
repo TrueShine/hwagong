@@ -3,7 +3,10 @@ import glob, json, os, re, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ['en', 'ja', 'zh', 'th', 'vi', 'es', 'fr', 'de']
-DEMOS = sorted(s for s in os.listdir(os.path.join(ROOT, 'styles')) if os.path.exists(os.path.join(ROOT, 'styles', s, 'demo', 'lines.json')))   # every style's demo, found on its own
+def released(s):
+    p = os.path.join(ROOT, 'styles', s, 'style.json')
+    return os.path.exists(p) and json.load(open(p, encoding='utf-8')).get('status') != 'wip'
+DEMOS = sorted(s for s in os.listdir(os.path.join(ROOT, 'styles')) if released(s) and os.path.exists(os.path.join(ROOT, 'styles', s, 'demo', 'lines.json')))   # every style's demo except one still being built ("status": "wip")
 times = lambda p: re.findall(r'^\d\d:\d\d:\d\d,\d{3} --> \d\d:\d\d:\d\d,\d{3}$', open(p, encoding='utf-8').read(), re.M)
 
 

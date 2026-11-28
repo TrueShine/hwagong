@@ -4,17 +4,21 @@ import glob, json, os, py_compile, re, shutil, subprocess, sys, tempfile, unitte
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOL = os.path.join(ROOT, 'core', 'newstyle.py')
 SLUG = 'zz-newstyle-test'
+TEXT = ('.md', '.js', '.json', '.html', '.py', '.sh', '.txt', '')   # '' = no extension (CREDITS)
+marked = lambda d: [p for p in glob.glob(os.path.join(d, '**', '*'), recursive=True)
+                    if os.path.isfile(p) and os.path.splitext(p)[1] in TEXT and 'TODO(newstyle)' in open(p, encoding='utf-8', errors='ignore').read()]
 
 
 class NewStyle(unittest.TestCase):
-    def setUp(self): self.d = os.path.join(ROOT, 'styles', SLUG); shutil.rmtree(self.d, ignore_errors=True)
-    def tearDown(self): shutil.rmtree(self.d, ignore_errors=True)
+    def setUp(self):
+        self.d = os.path.join(ROOT, 'styles', SLUG); shutil.rmtree(self.d, ignore_errors=True)
+        self.addCleanup(shutil.rmtree, self.d, ignore_errors=True)   # also .gitignore'd, and status wip keeps it out of the docs if it leaks
 
     def test_scaffold_renders_and_marks_what_is_left(self):
         r = subprocess.run([sys.executable, TOOL, SLUG, '--ko', '시험갈래', '--en', 'Test Style', '--group', '도자기·공예', '--version', 'v0.99'], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         j = json.load(open(os.path.join(self.d, 'style.json'), encoding='utf-8'))
-        self.assertEqual((j['slug'], j['ko'], j['group'], j['version']), (SLUG, '시험갈래', '도자기·공예', 'v0.99'))
+        self.assertEqual((j['slug'], j['ko'], j['group'], j['version'], j['status']), (SLUG, '시험갈래', '도자기·공예', 'v0.99', 'wip'))
         md = open(os.path.join(self.d, 'STYLE.md'), encoding='utf-8').read()
         for i in range(1, 11): self.assertRegex(md, rf'(?m)^## {i}\. ')
         out = tempfile.mkdtemp()
@@ -25,19 +29,23 @@ class NewStyle(unittest.TestCase):
         b = open(os.path.join(self.d, 'demo', 'build.sh'), encoding='utf-8').read()
         self.assertIn('for L in en ja zh th vi es fr de', b); self.assertIn(f'{SLUG}-demo', b)
         self.assertIn("get('lang')", open(os.path.join(self.d, 'demo', 'index.html'), encoding='utf-8').read())
-        left = [p for p in glob.glob(os.path.join(self.d, '**', '*'), recursive=True) if os.path.isfile(p) and 'TODO(newstyle)' in open(p, encoding='utf-8', errors='ignore').read()]
-        self.assertGreaterEqual(len(left), 4)   # STYLE.md, motifs.js, the demo's lines, treatment…
+        left = {os.path.relpath(p, self.d) for p in marked(self.d)}
+        self.assertLessEqual({'STYLE.md', 'motifs.js', 'demo/lines.json', 'demo/CREDITS', 'demo/build.sh'}, left)
+        self.assertIn('poster.jpg', b); self.assertIn('readcheck.mjs', b)
 
     def test_an_existing_folder_is_left_alone(self):
         r = subprocess.run([sys.executable, TOOL, 'minhwa', '--ko', 'x', '--en', 'x', '--group', '옛 그림', '--version', 'v0.1'], capture_output=True, text=True)
         self.assertEqual(r.returncode, 1); self.assertIn('exists', r.stderr)
 
-    def test_no_released_style_still_has_scaffold_marks(self):
+    def test_bad_folder_or_version_is_refused(self):
+        for slug, ver in (('../x', 'v0.9'), ('Bad Name', 'v0.9'), (SLUG, '0.10')):
+            r = subprocess.run([sys.executable, TOOL, slug, '--ko', 'x', '--en', 'x', '--group', '옛 그림', '--version', ver], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, (slug, ver)); self.assertFalse(os.path.exists(self.d))
+
+    def test_no_released_style_still_has_scaffold_marks(self):   # a style in progress says "status": "wip" in its style.json
         for p in glob.glob(os.path.join(ROOT, 'styles', '*', 'style.json')):
-            d = os.path.dirname(p)
-            if os.path.basename(d) == SLUG: continue
-            for f in glob.glob(os.path.join(d, '**', '*.*'), recursive=True):
-                if f.endswith(('.md', '.js', '.json', '.html', '.py', '.sh', '.txt')): self.assertNotIn('TODO(newstyle)', open(f, encoding='utf-8').read(), f)
+            if json.load(open(p, encoding='utf-8')).get('status') == 'wip': continue
+            self.assertEqual(marked(os.path.dirname(p)), [], p)
 
 
 if __name__ == '__main__': unittest.main()

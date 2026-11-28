@@ -11,9 +11,9 @@ def copy_repo():
     for f in ['README.md']: shutil.copy(os.path.join(ROOT, f), d)
     os.makedirs(os.path.join(d, 'styles'))
     shutil.copy(os.path.join(ROOT, 'styles', 'README.md'), os.path.join(d, 'styles'))
-    for s in os.listdir(os.path.join(ROOT, 'styles')):
-        p = os.path.join(ROOT, 'styles', s, 'style.json')
-        if os.path.exists(p): os.makedirs(os.path.join(d, 'styles', s)); shutil.copy(p, os.path.join(d, 'styles', s))
+    for s in ['minhwa', 'pungsokhwa', 'jingyeong', 'tvtoon', 'hanji']:   # released styles only: a style being built elsewhere can't break these tests
+        os.makedirs(os.path.join(d, 'styles', s)); shutil.copy(os.path.join(ROOT, 'styles', s, 'style.json'), os.path.join(d, 'styles', s))
+    assert run(d).returncode == 0   # the docs as these five alone make them (the repo's may already list styles shipped since)
     return d
 
 
@@ -33,6 +33,11 @@ class StylesIndex(unittest.TestCase):
         self.assertIn('[`zz`](zz/STYLE.md)', lst)
         self.assertLess(lst.index('`hanji`'), lst.index('`zz`'))   # v0.6 before v0.10: versions sort as numbers
         self.assertEqual(run(d, '--check').returncode, 0)
+
+    def test_a_style_in_progress_stays_out_of_the_docs(self):
+        d = copy_repo(); os.makedirs(os.path.join(d, 'styles', 'wip'))
+        json.dump({'slug': 'wip', 'ko': '만드는중', 'status': 'wip'}, open(os.path.join(d, 'styles', 'wip', 'style.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+        r = run(d, '--check'); self.assertEqual(r.returncode, 0, r.stderr)   # no registry fields needed yet, nothing added to the docs
 
     def test_a_missing_field_or_unknown_group_is_an_error(self):
         d = copy_repo(); p = os.path.join(d, 'styles', 'minhwa', 'style.json'); j = json.load(open(p, encoding='utf-8'))

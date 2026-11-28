@@ -5,10 +5,10 @@ Makes styles/<folder>/ with everything a style needs, already wired the way the 
   frames/ (three stills of the sample scene, fonts, lines.json, titles.txt — renders as it is)
   demo/ (index.html reading ?lang=, timeline.js, lines.json with all eight language fields, build.sh with the language loop,
          mix.py taking --lang, TREATMENT.md, YOUTUBE.md, CREDITS, titles.txt, fonts)
-Everything still to be written is marked TODO(newstyle); a test fails while any mark is left in a style. When the style has its poster,
-run python core/styles_index.py to put it into README.md and styles/README.md. Groups: see core/styles_index.py GROUPS.
+Everything still to be written is marked TODO(newstyle). The style starts with "status": "wip" in style.json, which keeps it out of the docs
+and the demo-language tests; when it ships, delete that field (a test then fails while any mark is left) and run python core/styles_index.py. Groups: see core/styles_index.py GROUPS.
 Exit 0 made, 1 the folder exists or a bad argument."""
-import argparse, json, os, shutil, sys
+import argparse, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'core')); from styles_index import GROUPS  # noqa: E402
@@ -24,7 +24,7 @@ def files(slug, ko, en, group, version):
     name = f'{slug}-demo'
     fonts_face = "await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })"
     return {
-        'style.json': json.dumps({'slug': slug, 'ko': ko, 'en': en, 'version': version, 'group': group, 'look': f'{T}: 어떤 그림인가 한 줄',
+        'style.json': json.dumps({'slug': slug, 'status': 'wip', 'ko': ko, 'en': en, 'version': version, 'group': group, 'look': f'{T}: 어떤 그림인가 한 줄',
                                   'fits': f'{T}: 어울리는 영상', 'demo': {'title': f'{T}: 데모 제목', 'seconds': 30, 'video': None},
                                   'size': '1080x1920', 'fps': 24, 'fonts': ['Jua', 'Gowun Batang'], 'palette': PALETTE}, ensure_ascii=False, indent=2) + '\n',
         'motifs.js': f"""// {ko} motifs. {T}: give the sample scene this style's material (see core/sample-scene.js for the pieces), then add the sets
@@ -120,7 +120,11 @@ node core/render/video.mjs "$HERE" --fps 24 --workers 4 --size 1080x1920 --out "
 .venv/bin/python "$HERE/mix.py"
 .venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/{name}.srt"
 for L in en ja zh th vi es fr de; do .venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/{name}.$L.srt" --lang $L --lines "$HERE/lines.json"; done
+node core/render/readcheck.mjs "$HERE"
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/out/{name}.mp4" 24 0
+# {T}: the poster frame (the most striking moment) and a thumbnail frame without a subtitle
+node core/render/still.mjs "$HERE" 1.0 --size 1080x1920 --out "$HERE/out" && mv "$HERE/out/t_1.0.jpg" "$HERE/poster.jpg" && cp "$HERE/poster.jpg" "$HERE/../poster.jpg"
+node core/render/still.mjs "$HERE" 2.0 --size 1080x1920 --out "$HERE/out" && .venv/bin/python core/render/thumb.py "$HERE/out/t_2.0.jpg" "$HERE" --title "{T}" --font "$HERE/fonts/title.woff2" --sub-font "$HERE/fonts/batang.woff2"
 """,
         'demo/mix.py': f'''"""{ko} demo — score, sound effects, voice and mix → out/mix.wav, cues.json. {T}: the score and the sound effects (STYLE.md §7).
 python mix.py [--lang ja]: a dubbed mix from voice/ja/ → out/mix.ja.wav (cues.json stays Korean)."""
@@ -177,6 +181,8 @@ def main():
     ap.add_argument('slug'); ap.add_argument('--ko', required=True); ap.add_argument('--en', required=True)
     ap.add_argument('--group', required=True); ap.add_argument('--version', required=True)
     a = ap.parse_args()
+    if not re.fullmatch(r'[a-z][a-z0-9-]*', a.slug): sys.exit(f'newstyle.py: folder "{a.slug}": lower-case letters, digits and - only (e.g. buncheong)')
+    if not re.fullmatch(r'v\d+\.\d+', a.version): sys.exit(f'newstyle.py: version "{a.version}" should look like v0.10')
     d = os.path.join(ROOT, 'styles', a.slug)
     if os.path.exists(d): sys.exit(f'newstyle.py: {d} exists; pick another folder name')
     if a.group not in GROUPS: sys.exit(f'newstyle.py: group "{a.group}" is not one of {", ".join(GROUPS)}')
