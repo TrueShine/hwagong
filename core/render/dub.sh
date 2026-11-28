@@ -16,9 +16,10 @@ for L in "$@"; do
   [ -f "$F/fonts/sub-$L.woff2" ] || { SKIP="$SKIP $L(no fonts/sub-$L.woff2: core/render/fontget.py)"; continue; }
   .venv/bin/python core/tts/dub.py "$F" --lang "$L" || { SKIP="$SKIP $L(lines don't fit or no voice: see dub.py above)"; continue; }
   .venv/bin/python core/tts/asr_check.py "$F/voice/$L/lines.json" "$F/voice/$L" --lang "$L" || BAD="$BAD $L(asr_check)"
-  node core/render/video.mjs "$F" --fps "$FPS" --workers "$WORKERS" --size "$SIZE" --q "lang=$L" --out "$F/out/video.$L.mp4"
-  .venv/bin/python "$F/mix.py" --lang "$L"
-  sh core/render/mux.sh "$F/out/video.$L.mp4" "$F/out/mix.$L.wav" "$F/out/$N.$L.mp4" "$FPS" 0
+  node core/render/video.mjs "$F" --fps "$FPS" --workers "$WORKERS" --size "$SIZE" --q "lang=$L" --out "$F/out/video.$L.mp4" \
+    && .venv/bin/python "$F/mix.py" --lang "$L" \
+    && sh core/render/mux.sh "$F/out/video.$L.mp4" "$F/out/mix.$L.wav" "$F/out/$N.$L.mp4" "$FPS" 0 \
+    || SKIP="$SKIP $L(render, mix or mux failed: see above; a subtitle too long to fit is the usual cause)"
 done
 [ -z "$SKIP" ] || echo "dub.sh: not made:$SKIP" >&2
 [ -z "$BAD" ] || echo "dub.sh: made, listen to them:$BAD" >&2
