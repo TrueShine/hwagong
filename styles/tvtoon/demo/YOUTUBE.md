@@ -15,3 +15,38 @@ Gold, Come Out! The Goblin's Club — a Korean folktale cartoon
 
 A kind woodcutter's hazelnut scares off a band of goblins. His greedy brother is not so lucky.
 A one-minute short in the style of a 90s TV cartoon.
+
+## 日本語
+金よ出ろ！トッケビの打ち出の小槌 — 韓国の昔話アニメ
+
+やさしい木こりのハシバミの実が、トッケビたちを追い払う。欲ばりな兄は…。90年代のテレビアニメ風1分ショート。
+
+## 中文（简体）
+金子出来吧！鬼怪的魔棒 — 韩国民间故事动画
+
+善良樵夫的一颗榛子吓跑了鬼怪，贪心的哥哥可就没那么走运了。九十年代电视动画风格的一分钟短片。
+
+## ไทย
+ทองจงออกมา! กระบองของปีศาจ — การ์ตูนนิทานพื้นบ้านเกาหลี
+
+ลูกเฮเซลนัตของคนตัดฟืนใจดีไล่ปีศาจไปได้ แต่พี่ชายขี้โลภไม่โชคดีอย่างนั้น คลิปสั้น 1 นาทีในสไตล์การ์ตูนทีวียุค 90
+
+## Tiếng Việt
+Vàng ra đây! Cây gậy thần của yêu tinh — hoạt hình truyện cổ Hàn Quốc
+
+Hạt phỉ của chàng tiều phu tốt bụng dọa lũ yêu tinh bỏ chạy. Người anh tham lam thì không may mắn như vậy. Video 1 phút theo phong cách hoạt hình truyền hình thập niên 90.
+
+## Español
+¡Oro, sal! El garrote de los duendes — un cuento coreano animado
+
+La avellana de un leñador bondadoso espanta a unos duendes. Su hermano codicioso no tiene tanta suerte. Un corto de un minuto al estilo de los dibujos animados de los 90.
+
+## Français
+Or, viens à moi ! Le gourdin des lutins — un conte coréen animé
+
+La noisette d’un gentil bûcheron fait fuir des lutins. Son frère avide n’a pas cette chance. Un court métrage d’une minute dans le style des dessins animés télé des années 90.
+
+## Deutsch
+Gold, komm heraus! Die Keule der Kobolde — ein koreanisches Märchen als Zeichentrick
+
+Die Haselnuss eines guten Holzfällers verjagt die Kobolde. Sein gieriger Bruder hat weniger Glück. Ein einminütiger Kurzfilm im Stil der TV-Zeichentrickserien der 90er.

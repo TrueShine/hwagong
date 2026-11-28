@@ -15,3 +15,38 @@ The Old Man with the Lump — a Korean folktale in genre-painting style
 
 An old man sells his singing lump to goblins. His greedy neighbor tries the same trick.
 A one-minute short in the style of Joseon genre painting.
+
+## 日本語
+こぶとりじいさん — 韓国の昔話を風俗画で
+
+歌うこぶをトッケビに売ったおじいさん。まねをした欲ばりじいさんは…。朝鮮の風俗画で描いた1分ショート。
+
+## 中文（简体）
+肉瘤老爷爷 — 用风俗画讲的韩国民间故事
+
+老爷爷把会唱歌的肉瘤卖给了鬼怪，贪心的邻居也去模仿……一分钟的朝鲜风俗画短片。
+
+## ไทย
+ตาเฒ่าก้อนเนื้อ — นิทานพื้นบ้านเกาหลีในภาพวาดวิถีชีวิต
+
+ตาเฒ่าขายก้อนเนื้อที่ร้องเพลงได้ให้พวกปีศาจ ส่วนเพื่อนบ้านขี้โลภก็ทำตามบ้าง… คลิปสั้น 1 นาทีในสไตล์ภาพวาดวิถีชีวิตยุคโชซอน
+
+## Tiếng Việt
+Ông lão có bướu — truyện cổ Hàn Quốc qua tranh phong tục
+
+Ông lão bán cái bướu biết hát cho yêu tinh, còn ông hàng xóm tham lam thì bắt chước… Video 1 phút theo phong cách tranh phong tục thời Joseon.
+
+## Español
+El anciano del bulto — un cuento coreano en pintura costumbrista
+
+Un anciano vende su bulto cantor a unos duendes. Su vecino codicioso intenta lo mismo… Un corto de un minuto al estilo de la pintura costumbrista de Joseon.
+
+## Français
+Le vieil homme à la bosse — un conte coréen en peinture de genre
+
+Un vieil homme vend sa bosse chantante à des lutins. Son voisin avide tente la même ruse… Un court métrage d’une minute dans le style de la peinture de genre de Joseon.
+
+## Deutsch
+Der Alte mit der Beule — ein koreanisches Märchen in Genremalerei
+
+Ein alter Mann verkauft seine singende Beule an Kobolde. Sein gieriger Nachbar versucht dasselbe … Ein einminütiger Kurzfilm im Stil der Joseon-Genremalerei.

@@ -12,7 +12,7 @@ node core/render/events.mjs "$HERE" --size 1080x1920
 node core/render/video.mjs "$HERE" --fps 24 --workers 4 --size 1080x1920 --out "$HERE/out/video.mp4"
 .venv/bin/python "$HERE/mix.py"
 .venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/tvtoon-dokkaebi.srt"
-.venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/tvtoon-dokkaebi.en.srt" --lang en --lines "$HERE/lines.json"
+for L in en ja zh th vi es fr de; do .venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/tvtoon-dokkaebi.$L.srt" --lang $L --lines "$HERE/lines.json"; done
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/out/tvtoon-dokkaebi.mp4" 24 0
 node core/render/still.mjs "$HERE" 22.8 --size 1080x1920 --out "$HERE/out" && mv "$HERE/out/t_22.8.jpg" "$HERE/poster.jpg" && cp "$HERE/poster.jpg" "$HERE/../poster.jpg"
 node core/render/still.mjs "$HERE" 26.6 --size 1080x1920 --out "$HERE/out" && .venv/bin/python core/render/thumb.py "$HERE/out/t_26.6.jpg" "$HERE" --focus 0.55 --title "도깨비 방망이" --sub "금 나와라, 뚝딱!" --font "$HERE/fonts/title.woff2" --sub-font "$HERE/fonts/sub.woff2"

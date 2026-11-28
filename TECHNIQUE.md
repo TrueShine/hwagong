@@ -8,7 +8,7 @@ timeline.js  ── 모든 시각의 출처
    ├─ 음성   lines.json ── tts_ko.py ── asr_check.py 로 검증 ──► voice/*.wav, words.json
    ├─ 음악   score.py: 국악기 합성 (pluck.py, gugak.py) ──► 악기별 트랙
    ├─ 효과음 window.EV 의 사건 시각마다 sfx.py / gugak.py
-   └─ 자막   cues.json ── srt.py ──► <이름>.srt, <이름>.en.srt  (+ 화면에 직접 그린 자막)
+   └─ 자막   cues.json ── srt.py ──► <이름>.srt, <이름>.<언어>.srt  (+ 화면에 직접 그린 자막)
 mix.py (음악 낮추기, 압축, 균형) ──► out/mix.wav ── mux.sh (−14 LUFS 두 번 측정) ──► <이름>.mp4
 ```
 
@@ -143,7 +143,11 @@ G.haegeum('D5', 2.5, slide=[(1.5, 0), (2.2, 2)])              # 해금
 - `sfx.compress`, `sfx.limit`, `sfx.add`로 `out/mix.wav`를 만든다.
 - `sh core/render/mux.sh out/video.mp4 out/mix.wav <이름>.mp4 24 0`: 영상과 소리를 합치고, −14 LUFS로 두 번 측정해 맞추고, 측정값을 출력한다. 한지 질감이 이미 있으므로 필름 그레인은 0으로 둔다.
 - 자막 파일은 `srt.py cues.json <이름>.srt`(cues = `[{t0, t1, text}]`)로 만든다. 화면 자막은 `P.subtitle`로 페이지에 직접 그린다.
-- **영어 자막**(사용자가 해외 시청자를 원할 때): `lines.json`의 줄마다 `"en"`에 자연스러운 영어를 쓴다. 직역하지 말고, 이야기 제목·인물 이름은 뜻이 통하는 영어로(해님 달님 → The Sun and the Moon), 의성어는 소리 나는 대로(뚝딱 → Ttuk-ttak) 쓴다. 그다음 `srt.py cues.json <이름>.en.srt --lang en --lines lines.json`이 한국어 자막과 같은 시각으로 만든다. `en`이 빠진 줄이 있으면 그 줄들을 알리고 1로 끝난다. 화면에는 굽지 않고, 유튜브에 언어별 자막 파일로 올린다.
+- **번역 자막**(사용자가 해외 시청자를 원할 때): `lines.json`의 줄마다 언어 코드 필드에 그 언어로 자연스럽게 쓴다. 코드는 `en` 영어, `ja` 일본어, `zh` 중국어(간체), `th` 태국어, `vi` 베트남어, `es` 스페인어, `fr` 프랑스어, `de` 독일어. 다른 언어도 ISO 639-1 코드면 같은 방법으로 된다.
+  - 직역하지 않는다. 이야기 제목·인물 이름은 그 언어에서 뜻이 통하게(해님 달님 → The Sun and the Moon / お日さまとお月さま), 의성어는 소리 나는 대로(뚝딱 → Ttuk-ttak / トゥクタク), 교훈은 그 언어에 맞는 속담이 있으면 그것으로(욕심부리면 혼난다 → ¡La avaricia rompe el saco!).
+  - 한 영상 안에서 같은 것은 같은 말로 부른다(혹을 bosse로 옮겼으면 끝까지 bosse).
+  - 그다음 언어마다 `srt.py cues.json <이름>.<코드>.srt --lang <코드> --lines lines.json`이 한국어 자막과 같은 시각으로 만든다. 그 언어가 빠진 줄이 있으면 모두 알리고 1로 끝난다. `build.sh`에서는 `for L in en ja zh; do … --lang $L …; done` 한 줄로.
+  - 화면에는 굽지 않고, 유튜브 스튜디오의 자막 메뉴에서 언어를 골라 파일을 올린다(`zh`는 "중국어(간체)"). `YOUTUBE.md`에 언어마다 제목과 설명을 적어 두면 같은 화면에서 제목·설명 번역도 넣을 수 있다.
 
 ## 8. 폰트
 
@@ -173,7 +177,7 @@ node core/render/events.mjs "$HERE" --size 1080x1920
 node core/render/video.mjs "$HERE" --fps 24 --workers 4 --size 1080x1920 --out "$HERE/out/video.mp4"
 .venv/bin/python "$HERE/mix.py"
 .venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/<이름>.srt"
-.venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/<이름>.en.srt" --lang en --lines "$HERE/lines.json"   # 영어 자막을 만들 때만
+for L in en ja zh; do .venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/<이름>.$L.srt" --lang $L --lines "$HERE/lines.json"; done   # 번역 자막을 만들 언어만
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/<이름>.mp4" 24 0
 node core/render/still.mjs "$HERE" 4.8 --size 1080x1920 --out "$HERE/out"      # 자막이 없는 프레임
 .venv/bin/python core/render/thumb.py "$HERE/out/t_4.8.jpg" "$HERE" --title "제목" --sub "한 줄" --seal "낙관" \

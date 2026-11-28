@@ -15,3 +15,38 @@ The Sun and the Moon — a Korean folktale in folk-painting animation
 
 A tiger takes a mother's rice cakes, one at every hill, then comes knocking at her children's door.
 A one-minute minhwa (Korean folk painting) short.
+
+## 日本語
+お日さまとお月さま — 韓国の昔話を民画アニメで
+
+峠ごとに餅を奪う虎が、子どもたちの家の戸をたたく。韓国の民画で描いた1分ショート。
+
+## 中文（简体）
+太阳和月亮 — 用韩国民画讲的民间故事
+
+老虎每过一座山就抢走一块年糕，最后来敲孩子们的门。一分钟的韩国民画短片。
+
+## ไทย
+พระอาทิตย์กับพระจันทร์ — นิทานพื้นบ้านเกาหลีในภาพวาดมินฮวา
+
+เสือแย่งขนมต๊อกทุกเนินเขา แล้วมาเคาะประตูบ้านเด็กๆ คลิปสั้น 1 นาทีในสไตล์ภาพวาดพื้นบ้านเกาหลี
+
+## Tiếng Việt
+Mặt Trời và Mặt Trăng — truyện cổ Hàn Quốc qua tranh dân gian minhwa
+
+Con hổ cướp bánh ở mỗi con đèo, rồi đến gõ cửa nhà hai đứa trẻ. Video ngắn 1 phút theo phong cách tranh dân gian Hàn Quốc.
+
+## Español
+El Sol y la Luna — un cuento coreano en pintura popular minhwa
+
+Un tigre roba un pastel de arroz en cada colina y luego llama a la puerta de los niños. Un corto de un minuto al estilo de la pintura popular coreana.
+
+## Français
+Le Soleil et la Lune — un conte coréen en peinture populaire minhwa
+
+Un tigre vole un gâteau de riz à chaque colline, puis frappe à la porte des enfants. Un court métrage d’une minute dans le style de la peinture populaire coréenne.
+
+## Deutsch
+Sonne und Mond — ein koreanisches Märchen im Stil der Minhwa-Volksmalerei
+
+Ein Tiger stiehlt auf jedem Hügel einen Reiskuchen und klopft dann an die Tür der Kinder. Ein einminütiger Kurzfilm im Stil koreanischer Volksmalerei.
