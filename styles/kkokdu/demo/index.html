@@ -9,6 +9,7 @@ import { DUR, SEC, SAY, T } from './timeline.js';
 const W = innerWidth, H = innerHeight;
 const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
 const g = cv.getContext('2d');
+const CLEAN = new URLSearchParams(location.search).has('clean');   // ?clean=1: no stage words, no subtitles (the thumbnail frame)
 const LANG = new URLSearchParams(location.search).get('lang');   // a dubbed version (?lang=ja): its subtitles, font and voice lengths
 await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
 const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
@@ -109,7 +110,7 @@ function fart(t) {
   spotlight(P, lerp(560, 760, seg(t, 16.6, 18.5)), F, { r: 760 });
   proscenium(P, { t, wind, shut: eio(seg(t, T.shut1[0], T.shut1[1])) });
   const k = t - T.boom, a = 1 - seg(t, 14.95, 15.25);
-  if (k > -.05 && a > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalAlpha = a; stageTitle(P, '뿌웅!', 660, 560, 200, { fill: '#FBF3D6', edge: '#B0222C', rot: -.12 + Math.sin(k * 9) * .04 * (1 - seg(k, 0, 1)), pop: back(seg(k, -.05, .3)) }); g.restore(); }
+  if (k > -.05 && a > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalAlpha = a; shown('뿌웅!', a, 660, 560, 200, { fill: '#FBF3D6', edge: '#B0222C', rot: -.12 + Math.sin(k * 9) * .04 * (1 - seg(k, 0, 1)), pop: back(seg(k, -.05, .3)) }); g.restore(); }
 }
 // ── scene 3: the road; the merchants under the pear tree, the second fart, the pears and the silk ──
 const R3 = {
@@ -143,7 +144,7 @@ function road(t) {
   spotlight(P, lerp(420, 600, seg(t, 22.4, 24.4)), F, { r: 760 });
   proscenium(P, { t, wind, shut: Math.max(1 - eio(seg(t, T.shut1[1], T.shut1[2])), eio(seg(t, T.shut2[0], T.shut2[1]))) });
   const k = t - T.boom2, a = 1 - seg(t, 26.65, 26.9);
-  if (k > -.05 && a > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalAlpha = a; stageTitle(P, '뿡!', 690, 500, 190, { fill: '#FBF3D6', edge: '#B0222C', rot: .1, pop: back(seg(k, -.05, .3)) }); g.restore(); }
+  if (k > -.05 && a > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalAlpha = a; shown('뿡!', a, 690, 500, 190, { fill: '#FBF3D6', edge: '#B0222C', rot: .1, pop: back(seg(k, -.05, .3)) }); g.restore(); }
 }
 // ── scene 4: home again; the whole family dancing, one last little toot, the curtain closes ──
 const HOME = { father: [190, 0, .82], son: [360, 2, .82], bride: [560, 3.1, .98], mother: [790, 1.3, .8] };
@@ -164,18 +165,21 @@ function home(t) {
 }
 
 const SCENES = [['house', house], ['fart', fart], ['road', road], ['home', home]];
+// every stage word drawn this frame, with its real box; the id keeps the opening and closing title apart
+const SHOWN = []; let NOW = 0;
+const shown = (text, a, ...rest) => { if (CLEAN) return; const b = stageTitle(P, text, ...rest); if (a >= .5) SHOWN.push({ id: `${text}@${NOW < 17 ? 'a' : 'b'}`, text, ...b }); };
 window.DUR = DUR;
 window.render = t => {
+  SHOWN.length = 0; NOW = t;
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = C.night; g.fillRect(0, 0, W, H);
   const [, fn] = SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1];
   g.save(); fn(t); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0);
   const ta = Math.max(1 - seg(t, T.title[1] - .3, T.title[1]), seg(t, T.titleEnd[0], T.titleEnd[0] + .4));
-  if (ta > 0) { g.save(); g.globalAlpha = ta; stageTitle(P, '방귀쟁이 며느리', W / 2, 84, 108); g.restore(); }
+  if (ta > 0) { g.save(); g.globalAlpha = ta; shown('방귀쟁이 며느리', ta, W / 2, 84, 108); g.restore(); }
   const sub = SUBS.find(s => t >= s.t0 && t < s.t1);
-  if (sub) boardSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+  if (sub && !CLEAN) boardSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
 };
-const WORDS = [['방귀쟁이 며느리', T.title[0] + .4, T.title[1] - .3, [130, 20, 950, 150]], ['뿌웅!', T.boom + .3, 14.95, [430, 420, 900, 700]], ['뿡!', T.boom2 + .3, 26.65, [520, 380, 860, 640]], ['방귀쟁이 며느리', T.titleEnd[0] + .4, DUR, [130, 20, 950, 150]]];
-window.TEXTS = t => WORDS.map((w, i) => [w, i]).filter(([[, a, b]]) => t >= a && t < b).map(([[text, , , [x0, y0, x1, y1]], i]) => ({ id: `${text}@${i}`, text, x0, y0, x1, y1 }));
+window.TEXTS = () => SHOWN;   // filled by render(t) from the boxes stageTitle really drew
 const LAND = PEARS.map(([, py], i) => T.pears + i * .06 + Math.sqrt(2 * (-py - 24 + (i % 3) * 10) / 2800));
 window.EV = [
   ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),

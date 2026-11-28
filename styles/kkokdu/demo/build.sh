@@ -17,4 +17,4 @@ for L in en ja zh th vi es fr de; do .venv/bin/python core/render/srt.py "$HERE/
 node core/render/readcheck.mjs "$HERE" --size 1080x1920
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/out/kkokdu-bangwi.mp4" 24 0
 node core/render/still.mjs "$HERE" 13.6 --size 1080x1920 --out "$HERE/out" && mv "$HERE/out/t_13.6.jpg" "$HERE/poster.jpg" && cp "$HERE/poster.jpg" "$HERE/../poster.jpg"
-node core/render/still.mjs "$HERE" 13.3 --size 1080x1920 --out "$HERE/out" && .venv/bin/python core/render/thumb.py "$HERE/out/t_13.3.jpg" "$HERE" --focus 0.5 --title "방귀쟁이 며느리" --sub "온 식구가 하늘로 붕!" --font "$HERE/fonts/title.woff2" --sub-font "$HERE/fonts/batang.woff2"
+node core/render/still.mjs "$HERE" 12.85 --q clean=1 --prefix c_ --size 1080x1920 --out "$HERE/out" && .venv/bin/python core/render/thumb.py "$HERE/out/c_12.85.jpg" "$HERE" --focus 0.38 --title "방귀쟁이 며느리" --sub "온 식구가 하늘로 붕!" --font "$HERE/fonts/title.woff2" --sub-font "$HERE/fonts/batang.woff2"

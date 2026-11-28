@@ -254,5 +254,8 @@ export function stageTitle(P, text, x, y, size, { fill = '#F6D77E', edge = DEEP,
   g.lineWidth = size * .16; g.strokeStyle = edge; g.strokeText(text, 0, 0);
   g.fillStyle = fill; g.fillText(text, 0, 0);
   const w = g.measureText(text).width; g.restore();
-  return { x0: x - w / 2 * pop, y0: y - size * .6 * pop, x1: x + w / 2 * pop, y1: y + size * .6 * pop };
+  // screen box of what was drawn: stroke and drop shadow included, turned by rot
+  const hw = (w / 2 + size * .13) * pop, hh = size * .7 * pop, c = Math.abs(Math.cos(rot)), s = Math.abs(Math.sin(rot));
+  const bw = hw * c + hh * s, bh = hw * s + hh * c;
+  return { x0: x - bw, y0: y - bh, x1: x + bw, y1: y + bh };
 }
