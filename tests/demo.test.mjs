@@ -22,8 +22,10 @@ for (const s of styles) {
     if (!fs.existsSync(path.join(dir, 'voice', lang, 'dur.json'))) continue;   // a demo without that dub yet
     test(`${s}: the ${lang} dub renders`, () => { assert.equal(fs.readdirSync(still(dir, `lang=${lang}`, 't_', '10', '20')).length, 2); });
   }
-  test(`${s}: the same moment draws the same picture`, () => {
-    const a = still(dir, '', 'a_', '12.5'), b = still(dir, '', 'b_', '12.5');
-    assert.ok(fs.readFileSync(path.join(a, 'a_12.5.jpg')).equals(fs.readFileSync(path.join(b, 'b_12.5.jpg'))), 'two renders of t = 12.5 differ');
+  test(`${s}: a moment draws the same picture whatever was drawn before it`, () => {
+    // a fresh page at 12.5 s, and a page that drew 20 s first: drawing state left over from an earlier frame (a module variable,
+    // a cache keyed wrongly) shows up as a difference here
+    const a = still(dir, '', 'a_', '12.5'), b = still(dir, '', 'b_', '20', '12.5');
+    assert.ok(fs.readFileSync(path.join(a, 'a_12.5.jpg')).equals(fs.readFileSync(path.join(b, 'b_12.5.jpg'))), 't = 12.5 differs after drawing t = 20 first');
   });
 }

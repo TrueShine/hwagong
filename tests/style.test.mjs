@@ -27,7 +27,8 @@ for (const slug of SLUGS) {
   test(`${slug}: frames read their subtitles from lines.json`, () => {
     const lines = path.join(S, 'frames', 'lines.json'); if (!fs.existsSync(lines)) return;
     const html = fs.readFileSync(path.join(S, 'frames', 'index.html'), 'utf8');
-    for (const l of JSON.parse(fs.readFileSync(lines, 'utf8'))) assert.ok(!html.includes(`subtitle('${l.text}'`), `hard-coded subtitle: ${l.text}`);
+    const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');   // any style's subtitle call (P.subtitle, cobaltSubtitle(P, …)) given the line's text literally
+    for (const l of JSON.parse(fs.readFileSync(lines, 'utf8'))) assert.ok(!new RegExp(`[sS]ubtitle\\(\\s*(?:P\\s*,\\s*)?['"\`]${esc(l.text)}`).test(html), `hard-coded subtitle (read it from lines.json): ${l.text}`);
   });
 
   test(`${slug}: style frames render`, () => {
