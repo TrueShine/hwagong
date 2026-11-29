@@ -1,12 +1,11 @@
 // print.js — woodcut drawing for hwagong: black ink blocks with white lines carved by a knife, one spot colour printed from a second
 // block a little off register, and paper that took the ink unevenly. Every wobble, speck and offset is seeded: a still scene prints
 // the same on every frame.
-import { spline, strokePoly, subtitleLayout, subtitleText } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText, pathOf } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 
 export const INK = '#15110E', PAPER = '#EEE5CF', SPOT = '#D9542A';
 export const OFF = [6, 4];   // the spot-colour block is printed this far off register, the same for the whole film
-const pathOf = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
 
 // points every `step` px along a closed polygon (straight edges need points to wobble)
 export function resample(pts, step = 12) {

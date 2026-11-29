@@ -1,6 +1,6 @@
 // panhwa motifs: a woodcut world printed in ink, paper and one spot colour (print.js). All characters are original designs.
 // Figures are cut as separate blocks pinned at the joints: parts only rotate there. Feet at (x, y), up is negative.
-import { ell } from '../../core/brush.js';
+import { ell, at, part, pathOf } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 import { INK, PAPER, SPOT, ink, clear, gouge, line, hatch, halo, spot, rough } from './print.js';
 
@@ -8,9 +8,6 @@ export const PALETTE = {
   ink: INK, paper: PAPER, spot: SPOT, sky: PAPER, night: INK, ground: INK, gold: SPOT, petal: SPOT, patch: SPOT,
   gourd: PAPER, skin: PAPER, mud: INK,
 };
-const at = (P, x, y, s, look, f) => { const { g } = P; g.save(); g.translate(x, y); g.scale(s * look, s); f(); g.restore(); };
-const part = (P, px, py, ang, f) => { const { g } = P; g.save(); g.translate(px, py); g.rotate(ang); f(); g.restore(); };
-const pathOf = S => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); return p; };
 // a paper shape with a rough ink outline (the wood left standing around it)
 export function outlined(P, pts, { w = 7, raw = false, seed = 1, fill = PAPER } = {}) {
   const { g } = P, p = pathOf(rough(pts, { raw, seed, amp: 2 }));

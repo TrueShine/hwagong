@@ -2,11 +2,10 @@
 // between and inside them, shapes filled with slip and scratched out of it (조화) so the grey clay shows as the line, iron-brown brushwork
 // (철화) for stripes, dots and big words, and a thin glaze over it all: a soft green sheen and a fine crackle (빙렬).
 // Every grain, bristle, jitter and crack is seeded: the same t draws the same frame.
-import { spline, strokePoly, subtitleLayout, subtitleText } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText, pathOf } from '../../core/brush.js';
 import { mulberry, clamp } from '../../core/lib.js';
 
 export const CLAY = '#6B6E6A', DEEP = '#3D403E', SLIP = '#E7E2D3', CREAM = '#D5CDB8', IRON = '#5B3A26', RUST = '#8C5A36', GLAZE = '#B7C6AE';
-const pathOf = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; };
 const CACHE = new Map(), once = (key, make) => CACHE.has(key) ? CACHE.get(key) : (CACHE.set(key, make()), CACHE.get(key));
 

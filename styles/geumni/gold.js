@@ -1,11 +1,10 @@
 // gold.js — geumni (gold-ink sutra copy, 금니 사경) drawing for hwagong: indigo-dyed paper with fibres, faint gold ruling lines (괘선),
 // pictures drawn only in fine gold lines (금니) that can draw on stroke by stroke, a little gold wash, gold dust and a double gold border.
 // Everything is seeded: the paper, the gold leaf's mottle, the dust. The gold's sheen moves only with t, so the same t draws the same frame.
-import { spline, strokePoly, subtitleLayout, subtitleText } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText, pathOf, screenPattern } from '../../core/brush.js';
 import { mulberry, clamp } from '../../core/lib.js';
 
 export const INDIGO = '#1A2150', DEEP = '#0E1330', GOLD = '#D9B65E', BRIGHT = '#F4DD8E', DARK = '#9C7A34', PALE = '#F1DFA6';
-const pathOf = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
 
 // ── the two seeded textures, made once per frame size: the dyed paper, and the gold leaf (larger by PAD so a sheen shift never shows an edge)
 const TEX = new Map(), PAD = 120;
@@ -33,12 +32,6 @@ function textures(W, H) {
   for (let i = 0; i < 1400 * a; i++) { q.save(); q.translate(R() * w, R() * h); q.rotate(R() * 3.14); q.globalAlpha = .3 + R() * .3; q.fillStyle = leaf[i % 6]; const s = 5 + R() * 24; q.fillRect(-s / 2, -s / 3, s, s * (.4 + R() * .5)); q.restore(); }   // leaf flakes
   for (let i = 0; i < 6000 * a; i++) { q.globalAlpha = .35; q.fillStyle = R() < .5 ? '#FFF6D0' : '#8A6A2A'; q.fillRect(R() * w, R() * h, 1.5, 1.5); }   // grain
   const out = { paper, gold }; TEX.set(key, out); return out;
-}
-// a texture as a pattern fixed to the screen whatever the current transform (a camera, a joint)
-function screenPattern(g, img, dx, dy) {
-  const pt = g.createPattern(img, 'no-repeat'), m = g.getTransform();
-  pt.setTransform(m.inverse().multiply(new DOMMatrix([1, 0, 0, 1, dx, dy])));
-  return pt;
 }
 // the gold's sheen: the leaf's mottle slides a little as the light moves. Only t moves it (call once per frame); frames use 0.
 let SHEEN = 0;

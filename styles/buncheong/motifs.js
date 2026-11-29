@@ -1,7 +1,7 @@
 // 분청사기 motifs: grey clay brushed with slip, shapes filled with slip and scratched out (조화), iron-brown brushwork (철화), under a glaze
 // (slip.js). All characters are original designs. Figures are flat slip cut-outs that turn at their joints; feet at (x, y), up is negative,
 // look 1 faces right, -1 left. Marks go through slip.js, so a figure inside carving() is scratched in stroke by stroke.
-import { ell, spline, strokePoly } from '../../core/brush.js';
+import { ell, spline, strokePoly, at, part } from '../../core/brush.js';
 import { mulberry, clamp } from '../../core/lib.js';
 import { drawSample, MOON, ROOF_STRAW } from '../../core/sample-scene.js';
 import { CLAY, DEEP, SLIP, CREAM, IRON, RUST, GLAZE, ground, glaze, slipFill, scratch, piece, iron, dot, ironFill, clayPattern } from './slip.js';
@@ -10,8 +10,6 @@ export const PALETTE = {
   clay: CLAY, deep: DEEP, slip: SLIP, cream: CREAM, iron: IRON, rust: RUST, glaze: GLAZE, ash: '#9A9C95', char: '#2E302E', bean: '#6E2F22',
 };
 const C = PALETTE;
-const at = (P, x, y, s, look, f) => { const { g } = P; g.save(); g.translate(x, y); g.scale(s * look, s); f(); g.restore(); };
-const part = (P, px, py, ang, f) => { const { g } = P; g.save(); g.translate(px, py); g.rotate(ang); f(); g.restore(); };
 
 // ── faces ──
 // one eye at (x, y): plain/mean (iron dot), shock (a big slip round with a small pupil), happy (∩), cry (squeezed >), dizzy (a spiral), pain (×)

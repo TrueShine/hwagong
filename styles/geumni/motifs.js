@@ -1,7 +1,7 @@
 // geumni motifs: pictures in fine gold line on indigo paper (gold.js). All characters are original designs.
 // A figure is a set of pieces: each piece hides what is behind it (blank) and is outlined in gold; parts turn at their joints.
 // Feet at (x, y), up is negative. Wrap a call in drawOn(k, …) to draw it on stroke by stroke.
-import { ell, spline } from '../../core/brush.js';
+import { ell, spline, at, part } from '../../core/brush.js';
 import { mulberry, lerp, clamp } from '../../core/lib.js';
 import { drawSample, ROOF_STRAW } from '../../core/sample-scene.js';
 import { INDIGO, DEEP, GOLD, BRIGHT, DARK, PALE, gline, gfill, dot, blank, motif, paper } from './gold.js';
@@ -9,8 +9,6 @@ import { INDIGO, DEEP, GOLD, BRIGHT, DARK, PALE, gline, gfill, dot, blank, motif
 export const PALETTE = {
   indigo: INDIGO, deep: DEEP, paper: '#28336E', gold: GOLD, bright: BRIGHT, dark: DARK, pale: PALE, rule: '#C9A04A', dust: '#FFF1B8', glow: '#E2C16A',
 };
-const at = (P, x, y, s, look, f) => { const { g } = P; g.save(); g.translate(x, y); g.scale(s * look, s); f(); g.restore(); };
-const part = (P, px, py, ang, f) => { const { g } = P; g.save(); g.translate(px, py); g.rotate(ang); f(); g.restore(); };
 const piece = (P, pts, w = 3, o = {}) => { blank(P, pts, o); gline(P, pts, w, { closed: true, ...o }); };   // hides what is behind, gold edge
 const circle = (cx, cy, rx, ry = rx, n = 20) => ell(cx, cy, rx, ry, n);
 

@@ -1,9 +1,9 @@
 // kkokdu motifs: the sets and puppets of a string-puppet stage (puppet.js). All puppets and painted scenery are original designs.
 // A puppet is carved parts on brass pins (joint), hung on strings (rig, hook); its feet are at (x, y), up is negative, about 600px tall at s = 1.
-import { ell, spline, strokePoly } from '../../core/brush.js';
+import { ell, spline, strokePoly, mix } from '../../core/brush.js';
 import { mulberry, clamp, seg, eo } from '../../core/lib.js';
 import { drawSample } from '../../core/sample-scene.js';
-import { wood, paint, stroke, pin, joint, hook, rig, blend, backdrop, floor, proscenium, STAGE, NIGHT, RED, DEEP, GOLD, DARK, CREAM, BOARD } from './puppet.js';
+import { wood, paint, stroke, pin, joint, hook, rig, backdrop, floor, proscenium, STAGE, NIGHT, RED, DEEP, GOLD, DARK, CREAM, BOARD } from './puppet.js';
 
 export const PALETTE = {
   night: NIGHT, red: RED, deep: DEEP, gold: GOLD, dark: DARK, cream: CREAM, board: BOARD,
@@ -29,7 +29,7 @@ const SEED = { bride: 10, mother: 40, father: 70, son: 100, merchant: 130, peddl
 export function puppet(P, kind, x, y, s = 1, pose = {}, { look = 1, bar = [x, 60], tilt = 0 } = {}) {
   const p = { ...POSE, ...pose }, K = KIND[kind], { g } = P;
   let sd = SEED[kind]; const n = () => ++sd;   // a fixed seed for every part, in drawing order
-  const skin = blend(C.skin, C.sick, p.sick);
+  const skin = mix(C.skin, C.sick, p.sick);
   rig(P, bar, () => {
     g.save(); g.translate(x, y); g.scale(s * look, s);
     g.translate(0, -560); g.rotate(p.spin); g.translate(0, 560);
@@ -60,7 +60,7 @@ export function puppet(P, kind, x, y, s = 1, pose = {}, { look = 1, bar = [x, 60
       for (const [fx, l] of [[-24, p.legB], [22, p.legF]]) { const up = Math.max(0, -l[0]) * 30; wood(P, [[fx - 18, -6 - up], [fx + 26, -8 - up], [fx + 32, 4 - up], [fx - 20, 4 - up]], '#F4EEE0', { seed: n(), grain: .3 }); }
       joint(P, 0, -342, p.skirt, () => {
         wood(P, [[-44, -6], [0, -10], [44, -6], [70, 120], [96, 318], [60, 336], [0, 340], [-60, 336], [-96, 318], [-70, 120]], K.low, { seed: n(), grain: .5 });
-        for (let i = -3; i <= 3; i++) stroke(P, [[i * 10, 14], [i * 26, 330]], blend(K.low, '#000000', .25), 2, false);
+        for (let i = -3; i <= 3; i++) stroke(P, [[i * 10, 14], [i * 26, 330]], mix(K.low, '#000000', .25), 2, false);
         paint(P, [[-46, -10], [46, -10], [48, 12], [-48, 12]], '#F4EEE0', { smooth: false, line: 1.5 });
       }, 0);
     } else { leg(-22, p.legB, -.55); leg(22, p.legF, .55); }
@@ -91,7 +91,7 @@ function head(P, K, kind, p, skin, n) {
   const brow = K.beard ? '#F4EEE0' : '#1E140E', bw = K.beard ? 6 : 3.5;
   stroke(P, [[fx - 26, -80], [fx - 16, -86], [fx - 4, -82]], brow, bw); stroke(P, [[fx + 12, -82], [fx + 24, -86], [fx + 34, -80]], brow, bw);
   for (const ex of [fx - 15, fx + 23]) { paint(P, ell(ex, -68, 5.5, 6.5, 10), '#1A1008'); paint(P, ell(ex + 2, -70, 1.6, 1.6, 6), '#FFFFFF'); }
-  stroke(P, [[fx + 5, -62], [fx + 9, -46], [fx + 3, -43]], blend(skin, '#000000', .3), 2.5);
+  stroke(P, [[fx + 5, -62], [fx + 9, -46], [fx + 3, -43]], mix(skin, '#000000', .3), 2.5);
   if (K.cheeks === 'yeonji') { for (const cx of [fx - 30, fx + 38]) paint(P, ell(cx, -42, 10, 10, 14), C.cheek); paint(P, ell(fx + 4, -96, 6, 6, 10), C.cheek); }
   else { g.save(); g.globalAlpha *= .35; for (const cx of [fx - 28, fx + 36]) paint(P, ell(cx, -40, 12, 8, 12), C.cheek); g.restore(); }
   if (K.mustache) stroke(P, [[fx - 14, -32], [fx + 4, -36], [fx + 22, -32]], '#1E140E', 4);
@@ -157,7 +157,7 @@ export function puff(P, x, y, k, { dir = Math.PI, size = 1, seed = 81 } = {}) {
   for (let i = 0; i < 16; i++) {
     const a = dir + (R() - .5) * 1.3, d = (40 + R() * 420) * size * grow, r = (36 + R() * 58) * size * (.35 + .65 * grow) * (1 + k * .25) * (.15 + .85 * fade), up = R();
     const cx = x + Math.cos(a) * d, cy = y + Math.sin(a) * d * .7 - k * 30 * up;
-    paint(P, ell(cx, cy, r, r * .86, 16), blend('#F4ECC4', '#DCD58E', up * .6), { line: 2.2 });
+    paint(P, ell(cx, cy, r, r * .86, 16), mix('#F4ECC4', '#DCD58E', up * .6), { line: 2.2 });
     paint(P, ell(cx - r * .28, cy - r * .3, r * .32, r * .22, 10), 'rgba(255,255,245,.7)');
   }
   g.restore();

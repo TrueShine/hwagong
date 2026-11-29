@@ -1,6 +1,6 @@
 // tvtoon motifs: 90s TV-cartoon characters and sets drawn with cel.js. All characters are original designs.
 // Characters take pose objects (joints) and blend with mix(); feet at (x, y), y up is negative.
-import { ell, shade } from '../../core/brush.js';
+import { ell, shade, at } from '../../core/brush.js';
 import { cel, ink, dot, eye, bg } from './cel.js';
 
 export const PALETTE = {
@@ -16,7 +16,6 @@ export const mix = (a, b, t) => Object.fromEntries([...new Set([...Object.keys(a
   return [k, t < .5 ? x : y];
 }));
 const P0 = (base, p) => ({ ...base, ...(typeof p === 'string' ? {} : p) });
-const at = (P, x, y, s, look, f) => { const { g } = P; g.save(); g.translate(x, y); g.scale(s * look, s); f(g); g.restore(); };
 const limb = (P, pts, w, col) => { const L = []; const n = pts.length; for (let i = 0; i < n; i++) L.push(pts[i]); const [ax, ay] = pts[0], [bx, by] = pts[n - 1], dx = by - ay, dy = -(bx - ax), d = Math.hypot(dx, dy) || 1, ox = dx / d * w / 2, oy = dy / d * w / 2;
   return cel(P, [[ax + ox, ay + oy], [pts[1][0] + ox, pts[1][1] + oy], [bx + ox, by + oy], [bx - ox, by - oy], [pts[1][0] - ox, pts[1][1] - oy], [ax - ox, ay - oy]], col, { line: 4 }); };
 

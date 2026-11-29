@@ -1,6 +1,6 @@
 // najeon motifs: a lacquer box lid inlaid with shell, gold wire and cut shell strips (shell.js). All characters are original designs.
 // Figures are inlaid pieces: each part is one cut piece that turns at its joint. Feet at (x, y), up is negative.
-import { ell, strokePoly, spline } from '../../core/brush.js';
+import { ell, strokePoly, spline, at, part } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 import { drawSample } from '../../core/sample-scene.js';
 import { LACQUER, GOLD, inlay, strip, wire, engrave, lacquer } from './shell.js';
@@ -10,8 +10,6 @@ export const PALETTE = {
   amber: '#E8B878', dusk: '#2B1A12',
 };
 const C = PALETTE;
-const at = (P, x, y, s, look, f) => { const { g } = P; g.save(); g.translate(x, y); g.scale(s * look, s); f(); g.restore(); };
-const part = (P, px, py, ang, f) => { const { g } = P; g.save(); g.translate(px, py); g.rotate(ang); f(); g.restore(); };
 
 // ── the sky ──
 // stars: small shell dots; their colour shifts slowly with t (the light moving over the lid), the same for the same t

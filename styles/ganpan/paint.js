@@ -2,16 +2,12 @@
 // light from one side (warm rim light on the edge that faces it, a cool violet shadow on the far edge), exaggerated colour, big lettering
 // with two outlines and a drop shadow, a starburst badge, a wooden frame with light bulbs that chase slowly round it.
 // Every dab, streak and bulb is seeded or a smooth function of t: the same t draws the same picture, and a still picture holds still.
-import { spline, strokePoly, subtitleLayout, subtitleText } from '../../core/brush.js';
+export { mix, rgba } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText, pathOf, mix, rgba } from '../../core/brush.js';
 import { mulberry, clamp } from '../../core/lib.js';
 
 export const INK = '#1C0E0A', CREAM = '#FFF0C8', RED = '#C8201A', YELLOW = '#FFD43A', ORANGE = '#F08A1C', WOOD = '#5A3018', BULB = '#FFF4C6';
-const pathOf = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
 const bbox = S => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] of S) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; };
-const rgb = c => { const h = c.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
-// mix two '#rrggbb' colours (t 0..1)
-export const mix = (a, b, t) => { const A = rgb(a), B = rgb(b), k = clamp(t); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
-export const rgba = (c, a) => { const [r, g, b] = rgb(c); return `rgba(${r},${g},${b},${a})`; };
 
 // the light of the scene, the billboard way: a warm key light from one side (dir points from the picture toward it, screen space) that
 // lifts the dabs on that side toward `key`; a cool `shade` on the far side; and a back light that draws a bright `rim` along the edge that

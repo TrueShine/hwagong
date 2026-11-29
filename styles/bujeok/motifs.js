@@ -1,6 +1,6 @@
 // bujeok motifs: a world drawn only in vermilion brush lines on yellow talisman paper (cinnabar.js). All characters are original designs.
 // Figures are line drawings whose parts turn at the joints. Feet at (x, y), up is negative; look -1 faces left.
-import { ell } from '../../core/brush.js';
+import { ell, at, part } from '../../core/brush.js';
 import { mulberry, clamp } from '../../core/lib.js';
 import { drawSample, MOON } from '../../core/sample-scene.js';
 import { PAPER, PALE, RED, DEEP, SEAL, paper, stroke, ring, dab, wash, fill, glow, border, column, seal } from './cinnabar.js';
@@ -10,8 +10,6 @@ export const PALETTE = {
   moon: '#F7E7A8',
 };
 const C = PALETTE;
-const at = (P, x, y, s, look, f) => { const { g } = P; g.save(); g.translate(x, y); g.scale(s * look, s); f(); g.restore(); };
-const part = (P, px, py, ang, f) => { const { g } = P; g.save(); g.translate(px, py); g.rotate(ang); f(); g.restore(); };
 const L = (P, pts, w, o) => stroke(P, pts, w, o);
 
 // ── the night ──

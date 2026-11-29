@@ -1,10 +1,9 @@
 // cel.js — 90s TV cartoon drawing for hwagong: flat cel fills with one shadow tone and an even ink line,
 // watercolour backgrounds, TV-style subtitles, and an old-TV screen pass. Uses brush.js for the washes and the safe area.
-import { spline, subtitleLines, shade } from '../../core/brush.js';
+import { spline, subtitleLines, shade, pathOf } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 
 export const LINE = '#1A1410';
-const pathOf = P => { const p = new Path2D(); P.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); return p; };
 
 // a cel: flat fill, a shadow crescent on the side away from the light (light from the upper left), an even outline.
 // opts: raw (points already final), n (spline samples), shadow (colour, default: fill darkened), sh ([dx, dy] shadow offset),

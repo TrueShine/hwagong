@@ -1,14 +1,12 @@
 // byeokhwa motifs: a Goguryeo tomb wall painted in earth pigments (plaster.js). All figures are original designs in the manner of the
 // murals (riders in a flying gallop, dotted robes, feathered caps, banded hills, a three-legged crow in the sun). Feet at (x, y), up is negative.
-import { ell, spline, strokePoly } from '../../core/brush.js';
+import { ell, spline, strokePoly, at, part } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 import { drawSample } from '../../core/sample-scene.js';
 import { PIG, pigment, brush, paint, bands } from './plaster.js';
 
 export const PALETTE = { ...PIG, skin: '#E8C9A0', horse: '#EAE0CC', water: '#6E8F8A', gold: '#C9993A' };
 const C = PALETTE;
-const at = (P, x, y, s, look, f) => { const { g } = P; g.save(); g.translate(x, y); g.scale(s * look, s); f(); g.restore(); };
-const part = (P, px, py, ang, f) => { const { g } = P; g.save(); g.translate(px, py); g.rotate(ang); f(); g.restore(); };
 const mixPt = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 // the dotted cloth of Goguryeo robes: small dots inside a shape
 function dots(P, pts, col, { gap = 18, r = 3.2, seed = 1 } = {}) {

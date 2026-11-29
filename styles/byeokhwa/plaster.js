@@ -1,11 +1,10 @@
 // plaster.js — Goguryeo tomb-mural drawing for hwagong: a lime-plaster wall, earth pigments laid on flat and a little uneven, lines
 // drawn with a brush in black or red ochre, banded mountains, and a wall that has lost paint and cracked over 1,500 years. The tomb is
 // dark: a torch shows part of the wall. Every blotch, flake and crack is seeded and fixed to the wall: the same t draws the same.
-import { spline, strokePoly, subtitleLayout, subtitleText } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText, pathOf } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 
 export const PIG = { plaster: '#D8C5A2', red: '#8E3422', ochre: '#B5872F', black: '#2A1E16', green: '#5E7F6C', white: '#ECE1C6', blue: '#4E6A7A' };
-const pathOf = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
 
 // the wall: plaster with mottling and grain, made once per frame size
 const WALL = new Map();

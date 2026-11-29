@@ -4,7 +4,7 @@
 //   drawSample(P, st) with st = { sky(), moon(pts), mountain(S, ridge), hill(S, ridge), ground(S), house(part, S), gotgam(x, y),
 //                                 tiger(S, role), tail(S), stripe(pts, w), dot([x, y], r, role) }
 //   roles: body, legBack, belly. part: wall, door, win, roof. Missing functions fall back to plain fills, so a style can start from one.
-import { spline, strokePoly, ell } from './brush.js';
+import { spline, strokePoly, ell, pathOf } from './brush.js';
 
 const TX = P => P.map(([x, y]) => [x - 50, y]);
 const resample = (pts, step = 12) => pts.flatMap((a, i) => {
@@ -40,7 +40,6 @@ export const HEADSTR = [[[490, 1238], [496, 1258]], [[508, 1236], [506, 1256]], 
 export const EYE = [522, 1276], NOSE = [562, 1300];
 export const tailShape = () => strokePoly(spline(TX([[152, 1312], [92, 1282], [62, 1212], [82, 1150], [124, 1128]]), false, 10), 34, { t0: .05, t1: .5, seed: 3, min: .3, jit: .15 });
 
-const pathOf = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
 
 export function drawSample(P, st = {}) {
   const { g, W, H } = P, fill = (S, c) => { g.fillStyle = c; g.fill(pathOf(S)); };

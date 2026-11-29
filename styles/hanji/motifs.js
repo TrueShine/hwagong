@@ -1,6 +1,6 @@
 // hanji motifs: a shadow-puppet stage cut from coloured hanji (paper.js). All characters are original designs.
 // Characters are paper puppets: each part is a rigid sheet pinned at its joint and only rotates there. Feet at (x, y), up is negative.
-import { ell } from '../../core/brush.js';
+import { ell, at, part } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 import { layer, glow, cut, punch, DARK } from './paper.js';
 
@@ -11,8 +11,6 @@ export const PALETTE = {
   pine: '#1B2A3E', shadow: '#6B3A1A', pin: '#C9A24E', dawn: '#E8A27A',
 };
 const C = PALETTE;
-const at = (P, x, y, s, look, f) => { const { g } = P; g.save(); g.translate(x, y); g.scale(s * look, s); f(); g.restore(); };
-const part = (P, px, py, ang, f) => { const { g } = P; g.save(); g.translate(px, py); g.rotate(ang); f(); g.restore(); };
 // the brass split pin (할핀) that holds a puppet joint
 export function pin(P, x, y, r = 4.5) { const { g } = P; g.fillStyle = C.pin; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.arc(x + 1, y + 1, r * .45, 0, 6.283); g.fill(); }
 

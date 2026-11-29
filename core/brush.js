@@ -60,7 +60,24 @@ export function wrapLines(text, maxChars = 18) {
   return lines;
 }
 
-const pathOf = P => { const p = new Path2D(); P.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); return p; };
+// ── small drawing helpers every style kit uses ──
+// a polyline (or polygon when closed) as a Path2D
+export const pathOf = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
+// how much the current transform scales: shadows, filters and line widths in screen pixels ignore the transform
+export const scaleOf = g => { const m = g.getTransform(); return Math.hypot(m.a, m.b); };
+// a figure at (x, y), scale s, facing look (1 right, -1 left): f draws it in its own units, feet at 0, 0
+export const at = (P, x, y, s, look, f) => { const { g } = P; g.save(); g.translate(x, y); g.scale(s * look, s); f(g); g.restore(); };
+// a jointed part: f draws it rotated by ang about its pivot (px, py)
+export const part = (P, px, py, ang, f) => { const { g } = P; g.save(); g.translate(px, py); g.rotate(ang); f(); g.restore(); };
+// an image as a pattern fixed to the screen whatever the current transform (a camera, a joint): its top-left at (dx, dy) in screen pixels
+export function screenPattern(g, img, dx = 0, dy = 0) {
+  const pt = g.createPattern(img, 'no-repeat'), m = g.getTransform();
+  pt.setTransform(m.inverse().multiply(new DOMMatrix([1, 0, 0, 1, dx, dy])));
+  return pt;
+}
+// mix two '#rrggbb' colours (t 0..1), and a colour with an alpha
+export const mix = (a, b, t) => { const A = rgb(a), B = rgb(b), k = Math.max(0, Math.min(1, t)); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+export const rgba = (c, a) => { const [r, g, b] = rgb(c); return `rgba(${r},${g},${b},${a})`; };
 const bbox = P => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] of P) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; };
 
 // Translated subtitles: break text into lines no wider than maxW at the context's current font, at word boundaries

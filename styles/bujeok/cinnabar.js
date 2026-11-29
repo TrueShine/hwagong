@@ -2,12 +2,10 @@
 // (경면주사) brush lines that soak a little into the paper, draw on stroke by stroke and break up at a dry end. A double red border,
 // columns of decorative strokes (ornament only: never real talisman writing or any script), and a carved seal with an abstract mark.
 // Every fibre, stain, wobble and dry streak is seeded: the same t draws the same picture.
-import { spline, strokePoly, subtitleLayout, subtitleText } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText, pathOf, scaleOf } from '../../core/brush.js';
 import { mulberry, hash, clamp } from '../../core/lib.js';
 
 export const PAPER = '#E8C048', PALE = '#F4DF8C', RED = '#C0221A', DEEP = '#5A120C', SEAL = '#B01C16';
-const pathOf = (S, closed = false) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
-const scaleOf = g => { const m = g.getTransform(); return Math.hypot(m.a, m.b); };
 // points every `step` px along an open polyline (straight lines need points for the brush to wobble along)
 function densify(pts, step = 14) {
   const out = [];

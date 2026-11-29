@@ -1,12 +1,10 @@
 // paper.js — cut-hanji drawing for hwagong: sheets of coloured hanji cut with a knife, stacked in layers and lit from behind
 // like a shadow-puppet stage. Every edge wobble and fibre is seeded, so a still scene draws the same on every frame.
-import { spline, shade, subtitleLayout, subtitleText } from '../../core/brush.js';
+import { spline, shade, subtitleLayout, subtitleText, pathOf, scaleOf } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 
 export const DARK = '#141A33';   // the stage behind the paper, seen through every cut and hole
 export const CREAM = '#F4E3C1';   // = PALETTE.cream
-const pathOf = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
-const scaleOf = g => { const m = g.getTransform(); return Math.hypot(m.a, m.b); };   // shadows and filters ignore the transform
 
 // points every `step` px along a closed polygon (straight edges need points to wobble)
 export function resample(pts, step = 12) {

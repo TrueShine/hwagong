@@ -3,7 +3,7 @@
 // hidden behind the valance. A painted cloth backdrop hangs from a batten over a plank floor, red side curtains close as the transition, a
 // scalloped valance tops the stage, a warm spotlight picks out the player. Every grain line, knot and fold is seeded and everything that moves
 // is a function of t, so the same t always draws the same frame.
-import { spline, shade, subtitleLayout, subtitleText } from '../../core/brush.js';
+import { spline, shade, subtitleLayout, subtitleText, pathOf, scaleOf, mix } from '../../core/brush.js';
 import { mulberry, clamp } from '../../core/lib.js';
 
 export const NIGHT = '#1A1210', RED = '#A8222C', DEEP = '#6E1018', GOLD = '#D9AE4E', DARK = '#3A2214', CREAM = '#F4EAD2', BOARD = '#E2C08A';
@@ -11,14 +11,7 @@ export const STRING = 'rgba(240,232,212,.78)';
 // the stage in a 1080x1920 frame: the backdrop's batten (top) and the line where it meets the floor, the front lip, where puppets stand
 export const STAGE = { x0: 70, x1: 1010, top: 210, floor: 1250, lip: 1640, feet: 1330 };
 
-const pathOf = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
-const scaleOf = g => { const m = g.getTransform(); return Math.hypot(m.a, m.b); };
 const bbox = S => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] of S) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; };
-// mix two '#rrggbb' colours
-export function blend(a, b, k) {
-  const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), A = p(a), B = p(b), u = clamp(k);
-  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * u).toString(16).padStart(2, '0')).join('');
-}
 
 // ── wood ──
 // a carved, painted part: the colour, grain that belongs to the part (it is drawn in the part's own coordinates, so it turns with it and never
@@ -181,7 +174,7 @@ function drape(P, side, shut, t, wind) {
   const outer = side < 0 ? 0 : W, S = [[outer, 0], ...pts, [outer, H]], p = pathOf(S);
   g.save(); g.clip(p);
   const lg = g.createLinearGradient(x0, 0, x0 + w, 0), folds = 9;
-  for (let i = 0; i <= folds * 4; i++) { const u = i / (folds * 4), c = Math.cos(u * folds * 2 * Math.PI); lg.addColorStop(u, c > 0 ? blend(RED, '#D84A50', c * .35) : blend(RED, '#3E060A', -c * .7)); }
+  for (let i = 0; i <= folds * 4; i++) { const u = i / (folds * 4), c = Math.cos(u * folds * 2 * Math.PI); lg.addColorStop(u, c > 0 ? mix(RED, '#D84A50', c * .35) : mix(RED, '#3E060A', -c * .7)); }
   g.fillStyle = lg; g.fillRect(x0 - 40, 0, w + 80, H);
   g.restore();
   g.strokeStyle = 'rgba(30,4,6,.8)'; g.lineWidth = 2; g.stroke(pathOf(pts, false));

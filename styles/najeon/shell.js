@@ -1,12 +1,10 @@
 // shell.js — najeon (mother-of-pearl in lacquer) drawing for hwagong: a deep black-brown lacquer ground, pieces of iridescent shell
 // cut and laid into it with hairline cracks between the bits, shell cut into short strips (끊음질), thin gold wire, a red lacquer frame.
 // The shell's colours shift a little as the light moves (sheen), but every piece, crack and flake is seeded: the same t draws the same.
-import { spline, subtitleLayout, subtitleText } from '../../core/brush.js';
+import { spline, subtitleLayout, subtitleText, pathOf, scaleOf, screenPattern } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 
 export const LACQUER = '#0B0705', RED = '#5A1A10', GOLD = '#C9A04A', PALE = '#E9D9B0';
-const pathOf = (S, closed = true) => { const p = new Path2D(); S.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (closed) p.closePath(); return p; };
-const scaleOf = g => { const m = g.getTransform(); return Math.hypot(m.a, m.b); };
 
 // the shell: two seeded textures made once per frame size, a little larger than the frame (PAD on every side) so a shifted shell never shows
 // an edge: pearly colours, and the cracks between hand-cut pieces. Both are fixed to the screen, not to the figure drawn with them.
@@ -23,16 +21,10 @@ function textures(W, H) {
   for (let i = 0; i < 1100 * a; i++) { const x = R() * w, y = R() * h, ang = R() * 6.283, l = 10 + R() * 34; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(ang) * l, y + Math.sin(ang) * l); c.stroke(); }
   const out = { col, crk }; TEX.set(key, out); return out;
 }
-// a texture as a pattern fixed to the screen, whatever the current transform (a figure's joint, a camera): (dx, dy) in screen pixels
-function screenPattern(g, img, dx, dy) {
-  const p = g.createPattern(img, 'no-repeat'), m = g.getTransform();
-  p.setTransform(m.inverse().multiply(new DOMMatrix([1, 0, 0, 1, dx - PAD, dy - PAD])));
-  return p;
-}
 // the shell's colours as a fill: shift (screen px, keep it within ±PAD) slides them a little, as when the light or the viewer moves
-export function shell(P, shift = 0) { const { g, W, H } = P; return screenPattern(g, textures(W, H).col, shift, shift * .6); }
+export function shell(P, shift = 0) { const { g, W, H } = P; return screenPattern(g, textures(W, H).col, shift - PAD, shift * .6 - PAD); }
 // the cracks between the pieces: they belong to the inlay, so they never move with the light
-function cracks(P) { const { g, W, H } = P; return screenPattern(g, textures(W, H).crk, 0, 0); }
+function cracks(P) { const { g, W, H } = P; return screenPattern(g, textures(W, H).crk, -PAD, -PAD); }
 
 // the ground: black-brown lacquer with a soft depth (lacquer is the material here, so this gradient belongs to it)
 export function lacquer(P) {

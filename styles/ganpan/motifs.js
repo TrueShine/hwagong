@@ -1,7 +1,7 @@
 // 옛 극장 간판 그림 motifs: big painted faces, posed figures and the sets of the old cinema billboard, all in thick paint (paint.js).
 // All characters are original designs (no actor, film or poster is copied). Faces: origin between the eyes, about 300 wide and 420 high.
 // Figures: feet at (x, y), up is negative, about 720 high; each part turns at its joint, so a pose is a set of angles.
-import { ell } from '../../core/brush.js';
+import { ell, at, part } from '../../core/brush.js';
 import { mulberry, clamp } from '../../core/lib.js';
 import { drawSample } from '../../core/sample-scene.js';
 import { INK, CREAM, RED, YELLOW, ORANGE, WOOD, daub, smear, glow, sky, light, mix, marquee, grain, toward } from './paint.js';
@@ -12,8 +12,6 @@ export const PALETTE = {
 };
 const C = PALETTE;
 const SKIN = { gildong: C.skin, father: '#D69470', villain: '#E39A7E', old: '#C98A62', woman: '#F0B892' };
-const at = (P, x, y, s, look, f) => { const { g } = P; g.save(); g.translate(x, y); g.scale(s * look, s); f(); g.restore(); };
-const part = (P, px, py, ang, f) => { const { g } = P; g.save(); g.translate(px, py); g.rotate(ang); f(); g.restore(); };
 const sc = (pts, kx, ky = kx, dx = 0, dy = 0) => pts.map(([x, y]) => [x * kx + dx, y * ky + dy]);
 
 // ── faces ──
