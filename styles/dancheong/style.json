@@ -1,0 +1,34 @@
+{
+  "slug": "dancheong",
+  "ko": "단청",
+  "en": "Dancheong",
+  "version": "v0.11",
+  "group": "돌·벽·건축",
+  "look": "군청·뇌록·장단의 색 띠를 가장자리가 짙게 겹쳐 칠하고 흰 분선과 먹선으로 두른 궁궐 단청, 위아래 머리초 꽃 띠",
+  "fits": "궁궐·용궁이 나오는 옛이야기, 우스운 옛이야기, 명절·전통 행사 안내, 문화유산 홍보",
+  "demo": {
+    "title": "별주부전",
+    "seconds": 35,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Black Han Sans",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "gachil": "#5E8F78",
+    "ink": "#1A1A1A",
+    "white": "#F4EFE2",
+    "red": "#B5362A",
+    "ultra": "#24418A",
+    "sky": "#4F7CC4",
+    "green": "#2F7A5C",
+    "leaf": "#1F4A38",
+    "yellow": "#D79A2B",
+    "brick": "#7A3426",
+    "pink": "#D08470",
+    "purple": "#6B3360"
+  }
+}

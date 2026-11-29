@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Einst wurde der Drachenkönig krank, und nur eine Hasenleber konnte ihn heilen.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "z1", "text": "Herr Hase, kommt in den Drachenpalast, dort werdet Ihr ein Edelmann!", "voice": "de-DE-ChristophNeural", "rate": "+17%", "pitch": "+4Hz"},
+ {"id": "n2", "text": "Der Hase sprang sofort auf den Rücken der Schildkröte.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "Willkommen! Und jetzt her mit der Leber!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "t1", "text": "Oje! Meine Leber trocknet auf einem Felsen!", "voice": "de-DE-TanjaNeural", "rate": "+19%", "pitch": "+24Hz"},
+ {"id": "k2", "text": "Was? Hol sie, schnell!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n3", "text": "Kaum an Land, sprang der Hase hinunter.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t2", "text": "Welcher Hase geht ohne Leber aus?", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+24Hz"}
+]

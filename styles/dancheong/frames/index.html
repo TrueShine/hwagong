@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// dancheong style frames: t 0..1 the sick Dragon King under the painted eaves, 1..2 the rabbit's tale painted in a round picture, 2..3 the terrapin at the shore.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { ground, finish, frame, danTitle, danSubtitle } from '/styles/dancheong/banded.js';
+import { PALETTE as C, palace, shore, king, rabbit, terrapin, medallion, fish } from '/styles/dancheong/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.white, ink: C.ink, titleFont: 'Title', bodyFont: 'Batang' });
+const L = fit(P), D = () => g.setTransform(L.k, 0, 0, L.k, ...L.at(0, 0));
+const Lines = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => danSubtitle(P, Lines[id].text, { who: Lines[id].who });
+
+function sick() {
+  D(); palace(P, 2);
+  fish(P, 300, 960, .8, { hue: 'red', t: 1 }); fish(P, 820, 1080, .7, { look: -1, t: 2 });
+  king(P, 540, 1340, 1.12, { armF: -.3, armB: -.1, eye: .2, brow: -1, head: .12, lean: .04, mouth: .3 }, { t: 1 });
+  danTitle(P, '별주부전', 540, 560, 200, { hue: 'red' });
+}
+function tale() {
+  D(); palace(P, 5, { pillars: [-60, 1140] });
+  king(P, 770, 1360, 1.22, { armF: -1.1, armB: -.2, mouth: .5, eye: 1, brow: -.5, head: -.1 }, { look: -1, t: 3 });
+  terrapin(P, 300, 1340, .8, { neck: .2, eye: 1 }, {});
+  rabbit(P, 280, 1236, .78, { armF: -2.3, armB: .5, mouth: .7, ear: .1, head: -.1 });
+  medallion(P, 420, 700, 220, 1, { t: 2 });
+}
+function shoreline() {
+  D(); shore(P, 3);
+  rabbit(P, 300, 980, .72, { armF: -.8, armB: .4, big: .6, head: .06 });
+  terrapin(P, 760, 1250, .95, { neck: 1, head: -.2, mouth: .6, paddle: .4 }, { look: -1 });
+}
+window.DUR = 3;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); ground(P);
+  const k = Math.min(2, Math.floor(t));
+  g.save(); [sick, tale, shoreline][k](); g.restore();
+  frame(P, L); finish(P);
+  say(['a', 'b', 'c'][k]);
+};
+window.READY = true;
+</script></body></html>

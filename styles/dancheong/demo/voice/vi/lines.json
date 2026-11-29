@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Ngày xưa, Long Vương lâm bệnh, chỉ gan thỏ mới chữa được.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "z1", "text": "Bác Thỏ ơi, xuống Long Cung sẽ được làm quan đấy!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n2", "text": "Thỏ liền nhảy tót lên lưng ba ba.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "Đến rồi à! Mau nộp gan đây!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "t1", "text": "Chết thật! Gan tôi đang phơi trên tảng đá!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+24Hz"},
+ {"id": "k2", "text": "Cái gì? Mau đi lấy về đây!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n3", "text": "Vừa tới bờ, thỏ nhảy phắt xuống.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t2", "text": "Làm gì có thỏ nào bỏ gan ở nhà!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+24Hz"}
+]

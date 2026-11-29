@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Il était une fois un Roi Dragon malade, que seul un foie de lapin pouvait guérir.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "z1", "text": "Monsieur Lapin, venez au palais du Dragon, on vous fera noble !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n2", "text": "Le lapin sauta aussitôt sur le dos de la tortue.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "Bienvenue ! Et maintenant, ton foie !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "t1", "text": "Oh là là ! Mon foie sèche sur un rocher !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+24Hz"},
+ {"id": "k2", "text": "Quoi ? Va vite le chercher !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n3", "text": "À peine à terre, le lapin sauta d'un bond.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t2", "text": "Quel lapin sort sans son foie ?", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+24Hz"}
+]

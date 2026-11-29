@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Long ago, the Dragon King fell ill, and only a rabbit's liver could cure him.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "z1", "text": "Mr. Rabbit, come to the Dragon Palace and they'll make you a lord!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n2", "text": "The rabbit hopped straight onto the terrapin's back.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "Welcome! Now hand over your liver!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "t1", "text": "Oh dear! I left my liver drying on a rock!", "voice": "en-US-AriaNeural", "rate": "+11%", "pitch": "+24Hz"},
+ {"id": "k2", "text": "What? Go and fetch it, quick!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n3", "text": "As soon as they reached land, the rabbit hopped off.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t2", "text": "What rabbit goes out without its liver?", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+24Hz"}
+]

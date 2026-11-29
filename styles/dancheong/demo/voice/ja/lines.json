@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "むかしむかし、竜王が病気になり、薬はウサギの肝だけでした。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "z1", "text": "ウサギ先生、竜宮に来れば偉くしてもらえますよ！", "voice": "ja-JP-KeitaNeural", "rate": "+5%", "pitch": "+4Hz"},
+ {"id": "n2", "text": "ウサギはさっそくスッポンの背中に飛び乗りました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "よく来た！さあ、肝をよこせ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "t1", "text": "あらら、肝は岩の上に干してきちゃいました！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+24Hz"},
+ {"id": "k2", "text": "なんだと？すぐ取ってまいれ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n3", "text": "陸に着くなり、ウサギはぴょんと飛び降りました。", "voice": "ja-JP-NanamiNeural", "rate": "+8%", "pitch": "+0Hz"},
+ {"id": "t2", "text": "肝を置いて出かけるウサギなんていないよ！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+24Hz"}
+]

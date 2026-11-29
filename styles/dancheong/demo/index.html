@@ -1,0 +1,145 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 별주부전 — dancheong demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { seg, ss, eo, ei, eio, lerp, back } from '/core/lib.js';
+import { ground, finish, frame, recoat, paintOn, danTitle, danSubtitle } from '/styles/dancheong/banded.js';
+import { PALETTE as C, palace, shore, seabed, king, rabbit, terrapin, fish, medallion } from '/styles/dancheong/motifs.js';
+import { waves } from '/styles/dancheong/banded.js';
+import { DUR, SEC, SAY, WIPE, PAINT, T } from './timeline.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const Q = new URLSearchParams(location.search), LANG = Q.get('lang'), CLEAN = Q.has('clean');   // ?lang=ja: a dubbed version (its subtitles, font, voice lengths); ?clean=1: no subtitles, titles or words (thumbnail frames)
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json').then(r => r.ok ? r.json() : {});   // no voices before the first build.sh: 2 s a line
+const P = createPainter(g, { W, H, paper: C.white, ink: C.ink, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' });
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, (DURS[id] ?? 2) + .6), next - .05) }; });
+const L = fit(P);   // places the 1080x1920 design coordinates below on the real canvas (core/layout.js): the same page renders at 540x960
+const speaking = (id, t) => SAY.some(([i, t0]) => i === id && t >= t0 && t <= t0 + (DURS[id] ?? 2));
+const flap = t => .25 + .65 * Math.abs(Math.sin(t * 11));
+const [OX, OY] = L.at(0, 0), cam = (z, cx, cy) => g.setTransform(z * L.k, 0, 0, z * L.k, W / 2 - cx * z * L.k, H / 2 - cy * z * L.k);
+
+// 1. the Dragon Palace: the eaves and the beam are laid, and the sick Dragon King sways between the red pillars
+function palaceScene(t) {
+  cam(lerp(1, 1.07, ss(seg(t, 0, 6.4))), 540, lerp(960, 1000, ss(seg(t, 0, 6.4))));
+  palace(P, t);
+  fish(P, 80 + t * 42, 900, .75, { hue: 'red', t }); fish(P, 980 - t * 30, 1100, .65, { look: -1, t: t + 1 });
+  const sway = Math.sin(t * 1.3);
+  king(P, 540, 1340, 1.12, { armF: -.3 + .06 * sway, armB: -.1, eye: .2, brow: -1, head: .1 + .05 * sway, lean: .04 * sway, mouth: .35 * Math.max(0, Math.sin(t * 1.7 - 1)) }, { t });
+}
+// 2. the shore: the rabbit on its rock, the terrapin rising out of the waves; the rabbit hops onto its back and they dive
+const BACK = (x, s) => [x, 1250 - 150 * s];
+function shoreSet(t, front) { shore(P, t); front(); waves(P, 520, 1300, 1300, 62, { rows: 5, t, speed: 26 }); }
+function shoreScene(t) {
+  cam(1, lerp(500, 600, ss(seg(t, ...SEC.shore))), 960);
+  const up = back(seg(t, ...T.pop), 1.2), dv = ss(seg(t, ...T.dive)), talk = speaking('z1', t);
+  const tx = lerp(760, 1000, dv), ty = lerp(1420, 1250, up) + dv * 230, look = lerp(-1, 1, ss(seg(t, 12.0, 12.4)));
+  const hp = seg(t, ...T.hop), [bx, by] = BACK(tx, .95);
+  shoreSet(t, () => {
+    terrapin(P, tx, ty, .95, { neck: ss(seg(t, 7.6, 8.4)) * (1 - dv), head: talk ? -.15 + .08 * Math.sin(t * 6) : -.1, mouth: talk ? flap(t) * .7 : 0, paddle: Math.sin(t * 4) * .4, eye: (t % 3.1) < .15 ? 0 : 1 }, { look });
+    if (hp <= 0) rabbit(P, 300, 990, .72, { armF: -.6, armB: .3, head: talk ? .08 : 0, ear: .1 * Math.max(0, Math.sin(t * 2)), big: talk ? .5 : 0 });
+    else {
+      const u = eio(hp), x = lerp(300, bx, u), y = lerp(990, by + (ty - 1250), u) - Math.sin(Math.PI * u) * 240;
+      rabbit(P, x, y, lerp(.72, .62, u), { armF: -1.6 * Math.sin(Math.PI * u), armB: 1.0 * Math.sin(Math.PI * u), squash: hp < 1 ? -.35 * Math.sin(Math.PI * u) : 0, ear: .6 * Math.sin(Math.PI * u), big: .3 }, { look: t > 12.2 ? look : 1 });
+    }
+  });
+}
+// 3. under the sea: the camera tilts down from the waves and follows the terrapin and its rider past seaweed and fish
+function seaScene(t) {
+  const u = seg(t, ...T.swim), x = lerp(260, 1900, u), y = 1050 + Math.sin(t * 2) * 20;
+  cam(1, Math.max(540, x + 60), lerp(560, 960, eio(seg(t, ...T.tilt))));
+  seabed(P, t);
+  for (let i = 0; i < 6; i++) fish(P, 2300 - ((t * 120 + i * 380) % 2600), 760 + (i % 3) * 120, .55, { hue: i % 2 ? 'red' : 'yellow', look: -1, t: t + i });
+  terrapin(P, x, y, .9, { neck: .5, head: .1, paddle: Math.sin(t * 6), eye: 1 }, {});
+  rabbit(P, x - 4, y - 140, .6, { ear: .7, big: .7, armF: -1.2, armB: 1.2, mouth: .3, lean: -.12 });
+}
+// 4. the hall: the Dragon King asks for the liver; the rabbit tells of the liver drying on a rock (a round picture painted in); the King
+// sends them back
+function hallScene(t) {
+  const push = eio(seg(t, 16.4, 18.4)), toTale = eio(seg(t, 20.4, 21.6)), back_ = eio(seg(t, 24.0, 25.2));
+  const shake = t > T.shock && t < T.shock + .35 ? Math.sin(t * 90) * 6 * (1 - (t - T.shock) / .35) : 0;
+  cam(lerp(1, 1.1, push) - .06 * toTale + .0 * back_, lerp(540, 640, push) - 180 * toTale * (1 - back_) - 100 * back_, lerp(960, 1010, push) - 60 * toTale * (1 - back_) + shake);
+  palace(P, t, { pillars: [-60, 1140] });
+  const k1 = speaking('k1', t), k2 = speaking('k2', t), tale = speaking('t1', t), pt = ss(seg(t, T.point, T.point + .4));
+  king(P, 770, 1360, 1.22, { armF: k1 ? -1.1 - .2 * Math.sin(t * 4) : lerp(-.4, -1.7, pt), armB: -.2, mouth: (k1 || k2) ? flap(t) : 0, eye: tale ? .8 + .4 * Math.sin(t * 2) : 1.2, brow: lerp(.4, 1, pt) - (tale ? .9 : 0), head: tale ? -.12 * Math.sin(t * 1.5) : -.06 }, { look: -1, t });
+  const lv = seg(t, ...T.leave), tx = lerp(300, -320, eio(lv)), tl = lerp(1, -1, ss(seg(t, 25.4, 25.8)));
+  const shock = ss(seg(t, T.shock, T.shock + .2)) * (1 - ss(seg(t, 20.4, 20.9))), hopUp = Math.sin(Math.PI * seg(t, T.shock, T.shock + .45)) * 50;
+  const smug = ss(seg(t, 26.0, 26.4));
+  terrapin(P, tx, 1340, .8, { neck: .25 + .5 * shock, eye: shock > .5 ? 1 : (t % 2.7) < .15 ? 0 : 1, paddle: lv > 0 ? Math.sin(t * 7) : 0, mouth: .5 * shock }, { look: tl });
+  rabbit(P, tx - 10 * tl, 1238 - hopUp, .78, {
+    big: shock, ear: lerp(.05, 0, shock), squash: -.3 * Math.sin(Math.PI * seg(t, T.shock, T.shock + .45)),
+    armF: tale ? -2.4 + .25 * Math.sin(t * 5) : -.4 - 1.6 * shock, armB: tale ? .5 : .3 + .8 * shock, mouth: tale ? flap(t) * .8 : .6 * shock,
+    head: tale ? -.1 + .06 * Math.sin(t * 3) : 0, eye: smug > 0 ? 1 - smug : 1,
+  }, { look: tl });
+  medallion(P, 420, 700, 220, seg(t, ...T.tale), { t, out: seg(t, ...T.taleOff) });
+}
+// 5. the shore again: the terrapin glides in, the rabbit leaps to its rock (깡충!), mocks them, and the terrapin sinks away
+function backScene(t) {
+  const u = ss(seg(t, ...SEC.back));
+  cam(lerp(1.12, 1, u), lerp(620, 540, u), lerp(1000, 960, u));
+  const ar = eo(seg(t, ...T.arrive)), sk = ei(seg(t, ...T.sink)), tx = lerp(1160, 760, ar), ty = 1250 + sk * 260;
+  const droop = ss(seg(t, 30.0, 31.0)), lp = seg(t, ...T.leap), [bx, by] = BACK(tx, .95), mock = seg(t, ...T.mock) > 0 && t < T.mock[1];
+  shoreSet(t, () => {
+    terrapin(P, tx, ty, .95, { neck: lp > 0 ? .3 : 0, head: -.1, droop, mouth: lp > .5 ? .5 * (1 - droop) + .2 : 0, eye: droop > .5 ? .2 : 1, paddle: ar < 1 ? Math.sin(t * 6) * .5 : 0 }, { look: -1 });
+    if (lp <= 0) rabbit(P, bx, by, .62, { ear: .4 * (1 - ar), big: .2 }, { look: -1 });
+    else {
+      const e = eio(lp), x = lerp(bx, 300, e), y = lerp(by, 990, e) - Math.sin(Math.PI * e) * 300, land = lp >= 1 ? Math.max(0, 1 - (t - T.leap[1]) / .4) : 0;
+      const look = lerp(-1, 1, ss(seg(t, 29.85, 30.1)));
+      rabbit(P, x, y, lerp(.62, .72, e), {
+        squash: lp < 1 ? -.4 * Math.sin(Math.PI * e) : .35 * land * Math.cos((t - T.leap[1]) * 20),
+        armF: mock ? -2.85 + .12 * Math.sin(t * 14) : -1.8 * Math.sin(Math.PI * e), armB: mock ? -1.5 + .5 * Math.sin(t * 9) : 1.1 * Math.sin(Math.PI * e),   // a paw at the nose, the other waving
+        ear: lp < 1 ? .5 * Math.sin(Math.PI * e) : mock ? .15 + .1 * Math.sin(t * 9) : 0, mouth: speaking('t2', t) ? flap(t) : mock ? .4 : 0, eye: mock && !speaking('t2', t) ? .1 : 1,
+        head: mock ? -.12 + .08 * Math.sin(t * 6) : 0, lean: mock ? -.1 + .05 * Math.sin(t * 6) : 0,
+      }, { look });
+    }
+  });
+}
+
+// on-screen words [id, text, t0, t1, x, y, size, hue], x/y the centre in design coordinates; drawn as part of the picture (the next coat covers them)
+const WORDS = [['title', '별주부전', T.title[0], T.titleOff, 540, 560, 200, 'red'], ['kkang', '깡충!', T.word[0], T.word[1], 800, 520, 160, 'yellow']];
+const live = t => CLEAN ? [] : WORDS.filter(w => t >= w[2] && t < w[3]);
+const boxOf = ([, text, , , x, y, size]) => {   // where danTitle draws it, in screen pixels
+  g.save(); g.font = `${L.len(size)}px Title`; const w = g.measureText(text).width; g.restore();
+  const [cx, cy] = L.at(x, y), s = L.len(size);
+  return { x0: cx - w / 2 - s * .1, y0: cy - s * .65, x1: cx + w / 2 + s * .1, y1: cy + s * .65 };
+};
+function words(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  for (const [id, text, t0, , x, y, size, hue] of live(t)) {
+    const r = id === 'title' ? seg(t, ...T.title) : seg(t, t0, t0 + .35), pop = id === 'kkang' ? back(seg(t, t0, t0 + .35), 2.2) : 1;
+    g.save(); const [cx, cy] = L.at(x, y); g.translate(cx, cy); g.scale(pop, pop);
+    danTitle(P, text, 0, 0, L.len(size), { hue, reveal: r }); g.restore();
+  }
+}
+
+const SCENES = [['palace', palaceScene], ['shore', shoreScene], ['sea', seaScene], ['hall', hallScene], ['back', backScene]];
+window.DUR = DUR;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); ground(P);
+  const f = SCENES.findIndex(([k]) => t >= SEC[k][0] && t < SEC[k][1]), i = f < 0 ? SCENES.length - 1 : f, [k, fn] = SCENES[i], [s0, s1] = SEC[k];
+  const lvl = i === 0 ? seg(t, ...T.open) : seg(t, s0, s0 + PAINT);
+  g.save(); paintOn(P, lvl, () => fn(t)); g.restore();
+  words(t);
+  if (i < SCENES.length - 1) recoat(P, seg(t, s1 - WIPE, s1));
+  frame(P, L, { reveal: seg(t, ...T.frame) });
+  finish(P);
+  const sub = !CLEAN && SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) danSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+};
+// for core/render/readcheck.mjs (not the subtitles): the title until the new coat has passed over it, the 깡충 while it stays
+window.TEXTS = t => live(t).filter(w => w[0] !== 'title' || t >= T.title[1]).map(w => ({ id: w[0], text: w[1], ...boxOf(w) }));
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: 0, type: 'paint', d: 1.6 }, { t: T.title[0], type: 'title' },
+  ...Object.values(SEC).slice(1).map(([s]) => ({ t: s - WIPE, type: 'recoat' })), ...Object.values(SEC).slice(1).map(([s]) => ({ t: s, type: 'paint', d: PAINT })),
+  { t: .4, type: 'bubbles', d: 5.6 }, { t: T.pop[0], type: 'splash' }, { t: T.hop[0], type: 'hop' }, { t: T.hop[1], type: 'land' }, { t: T.dive[0], type: 'splash' },
+  { t: 13.2, type: 'swim', d: 2.8 }, { t: 13.4, type: 'bubbles', d: 2.6 }, { t: 16.6, type: 'boom' }, { t: T.shock, type: 'shock' },
+  { t: T.tale[0], type: 'tale' }, { t: T.point, type: 'boom' }, { t: T.leave[0], type: 'swim', d: 1.4 },
+  { t: T.arrive[0], type: 'swim', d: 1.1 }, { t: T.leap[0], type: 'hop' }, { t: T.leap[1], type: 'land' }, { t: T.word[0], type: 'word' },
+  { t: T.sink[0], type: 'bubbles', d: 1.6 }, { t: T.sink[0] + .2, type: 'splash' },
+];
+window.READY = true;
+</script></body></html>

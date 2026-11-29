@@ -1,0 +1,12 @@
+별주부전 (hwagong dancheong demo) — third-party material
+
+Voice: Microsoft Edge text-to-speech via edge-tts (https://github.com/rany2/edge-tts), voices ko-KR-SunHiNeural, ko-KR-InJoonNeural and
+       ko-KR-HyunsuMultilingualNeural; dubbed versions with the voices listed in core/tts/dub.py. Generated with Microsoft's online service;
+       check Microsoft's terms before commercial use, or rebuild with Azure Speech (AZURE_SPEECH_KEY).
+Fonts: Black Han Sans (The Black Han Sans Project Authors), Gowun Batang (The Gowun Batang Project Authors), and for dubbed subtitles
+       Noto Serif, Noto Serif SC, Noto Serif Thai (The Noto Project Authors / Adobe) and Zen Old Mincho — all SIL Open Font License 1.1,
+       see fonts/OFL.txt
+Music and sound effects: synthesised in code (core/audio), no samples.
+Pictures: drawn in code (styles/dancheong/banded.js, styles/dancheong/motifs.js), no images. The rabbit, the terrapin, the Dragon King and
+       the fish are original designs; the ornament follows the general grammar of Korean palace dancheong, not any one building.
+Story: the Korean folktale "별주부전" / "토끼전" (traditional, public domain).

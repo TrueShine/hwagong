@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "很久以前，龙王病了，只有兔子的肝能治好他。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "z1", "text": "兔先生，去龙宫就能当大官哦！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n2", "text": "兔子一下子就跳上了鳖的背。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "来得好！快把你的肝交出来！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "t1", "text": "哎呀，我的肝晾在岩石上了！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+24Hz"},
+ {"id": "k2", "text": "什么？快去拿回来！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n3", "text": "一靠岸，兔子就蹦地跳了下去。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t2", "text": "哪有兔子出门不带肝的！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+24Hz"}
+]

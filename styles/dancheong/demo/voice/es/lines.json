@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Hace mucho, el Rey Dragón enfermó, y solo el hígado de un conejo podía curarlo.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "z1", "text": "¡Señor Conejo, venga al Palacio del Dragón y le harán noble!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n2", "text": "El conejo saltó enseguida al lomo de la tortuga.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "k1", "text": "¡Bienvenido! ¡Ahora dame tu hígado!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "t1", "text": "¡Ay! ¡Dejé mi hígado secándose en una roca!", "voice": "es-ES-ElviraNeural", "rate": "+12%", "pitch": "+24Hz"},
+ {"id": "k2", "text": "¿Qué? ¡Ve a buscarlo, rápido!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-16Hz"},
+ {"id": "n3", "text": "Al llegar a tierra, el conejo saltó de un brinco.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "t2", "text": "¡Qué conejo sale sin su hígado!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+24Hz"}
+]
