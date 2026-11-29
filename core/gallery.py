@@ -1,10 +1,13 @@
 """The demo gallery (GitHub Pages): python core/gallery.py [--out site] [--check-links] [--root <repo>]
 Reads every released style's style.json (the registry core/styles_index.py also reads) and writes <out>/index.html and <out>/posters/<slug>.jpg:
 one card per style with its demo playing in the page (no download), a language switch for the eight dubbed versions, and links to the style's rules.
-Videos stream from the GitHub Release files named in demo.video; a dub is the same name with .<lang>.mp4 (core/render/dub.sh). A style still in
-progress ("status": "wip") or without a released video is left out. --check-links asks GitHub for every film first and exits 1 if one is missing.
-The page is built and published by .github/workflows/pages.yml on every push to main. Exit 0 ok, 1 a missing film (with --check-links)."""
-import argparse, glob, html, json, os, shutil, sys, urllib.request
+The films are the GitHub Release files named in demo.video; a dub is the same name with .<lang>.mp4 (core/render/dub.sh). GitHub serves those as
+application/octet-stream, which iPhone Safari will not play in a <video>, so the page plays a smaller web copy (720p) from the Pages site itself, where
+it is served as video/mp4; the release file stays as the link to open when a browser still will not play. --films fetches every release file, makes
+the web copies under <out>/films/ (ffmpeg; a copy already there is kept, a copy no film needs is removed) and exits 1 if a film is missing.
+A style still in progress ("status": "wip") or without a released video is left out. --check-links only asks GitHub that every film is there.
+The page is built and published by .github/workflows/pages.yml on every push to main. Exit 0 ok, 1 a missing film (with --films or --check-links)."""
+import argparse, glob, html, json, os, shutil, subprocess, sys, tempfile, urllib.parse, urllib.request
 
 LANGS = [('ko', '한국어'), ('en', 'English'), ('ja', '日本語'), ('zh', '中文'), ('th', 'ไทย'), ('vi', 'Tiếng Việt'), ('es', 'Español'), ('fr', 'Français'), ('de', 'Deutsch')]
 REPO = 'https://github.com/TrueShine/hwagong'
@@ -23,11 +26,15 @@ def styles(root):
 def film(video, lang): return video if lang == 'ko' else video[:-4] + f'.{lang}.mp4'
 
 
+# where a film's web copy lives on the site: films/<release tag>/<file name>, so a re-release under a new tag never reuses an old copy
+def web(url): return 'films/' + '/'.join(p for p in urllib.parse.urlparse(url).path.split('/')[-2:] if p)
+
+
 def card(s):
     d = s['demo']
-    srcs = ' '.join(f'data-{k}="{E(film(d["video"], k))}"' for k, _ in LANGS)
+    srcs = ' '.join(f'data-{k}="{E(web(film(d["video"], k)))}"' for k, _ in LANGS)
     return f'''<article class="card">
-  <div class="screen"><video controls playsinline preload="none" poster="posters/{E(s["slug"])}.jpg" src="{E(d["video"])}" {srcs}></video>
+  <div class="screen"><video controls playsinline preload="none" poster="posters/{E(s["slug"])}.jpg" src="{E(web(d["video"]))}" data-full="{E(d["video"])}" {srcs}></video>
     <a class="fallback" href="{E(d["video"])}" hidden>이 브라우저에서 재생이 안 되면 영상 파일 열기</a></div>
   <div class="meta">
     <h2>{E(s["ko"])} <span class="en">{E(s["en"])}</span></h2>
@@ -98,8 +105,9 @@ function pick(lang) {{
 buttons.forEach(b => b.addEventListener('click', () => pick(b.dataset.lang)));
 // only one film plays at a time
 videos.forEach(v => v.addEventListener('play', () => videos.forEach(o => {{ if (o !== v) o.pause(); }})));
-// if a browser will not play a file, offer it to open directly
-videos.forEach(v => v.addEventListener('error', () => {{ const a = v.parentElement.querySelector('.fallback'); a.href = v.currentSrc || v.getAttribute('src'); a.hidden = false; }}));
+// if a browser will not play the web copy, offer the full release file (in the language being shown) to open directly
+videos.forEach(v => v.addEventListener('error', () => {{ const a = v.parentElement.querySelector('.fallback'), k = Object.keys(v.dataset).find(k => k !== 'full' && v.dataset[k] === v.getAttribute('src')) || 'ko';
+  a.href = k === 'ko' ? v.dataset.full : v.dataset.full.replace(/\\.mp4$/, '.' + k + '.mp4'); a.hidden = false; }}));
 let saved = 'ko'; try {{ saved = localStorage.getItem('hwagong-lang') || 'ko'; }} catch (e) {{}}
 pick(buttons.some(b => b.dataset.lang === saved) ? saved : 'ko');
 </script>
@@ -120,6 +128,32 @@ def build(root, out):
     return S
 
 
+# the web copy: 720p (the long side 1280), H.264 High 3.1 in limited-range yuv420p, AAC 96k, moov first. About 2 MB for 30 s.
+SHRINK = ['-vf', "scale='if(gt(iw,ih),1280,-2)':'if(gt(iw,ih),-2,1280)':flags=lanczos:out_range=tv", '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-c:v', 'libx264', '-profile:v', 'high', '-level', '3.1',
+          '-preset', 'veryfast', '-crf', '30', '-maxrate', '2500k', '-bufsize', '5000k', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart']
+
+
+def films(S, out):
+    """Make the web copy of every film under out/films (keeping copies already there, removing ones no film needs). Returns the films it could not get."""
+    want, bad = {}, []
+    for s in S:
+        for k, _ in LANGS: u = film(s['demo']['video'], k); want[os.path.join(out, web(u))] = u
+    for f in glob.glob(os.path.join(out, 'films', '**', '*'), recursive=True):
+        if os.path.isfile(f) and f not in want: os.remove(f)
+    for dst, u in want.items():
+        if os.path.exists(dst): continue
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        with tempfile.TemporaryDirectory() as t:
+            src, part = os.path.join(t, 'src.mp4'), os.path.join(t, 'web.mp4')
+            try:
+                urllib.request.urlretrieve(u, src)
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, *SHRINK, part], check=True)
+            except Exception as e:
+                bad.append(f'{u} ({e})'); continue
+            shutil.move(part, dst)   # only a finished copy lands in films/, so a broken run never leaves half a film to keep
+    return bad
+
+
 def missing(S):
     bad = []
     for s in S:
@@ -133,7 +167,7 @@ def missing(S):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--out', default='site'); ap.add_argument('--check-links', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('--out', default='site'); ap.add_argument('--check-links', action='store_true'); ap.add_argument('--films', action='store_true')
     ap.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     a = ap.parse_args(); out = os.path.join(a.root, a.out) if not os.path.isabs(a.out) else a.out
     S = build(a.root, out)
@@ -143,6 +177,11 @@ def main():
         for u in bad: print(f'gallery.py: missing film: {u}', file=sys.stderr)
         if bad: sys.exit(1)
         print(f'gallery.py: all {len(S) * len(LANGS)} films are there')
+    if a.films:
+        bad = films(S, out)
+        for u in bad: print(f'gallery.py: missing film: {u}', file=sys.stderr)
+        if bad: sys.exit(1)
+        print(f'gallery.py: {len(S) * len(LANGS)} web copies in {os.path.relpath(out)}/films')
 
 
 if __name__ == '__main__': main()

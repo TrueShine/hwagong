@@ -1,5 +1,5 @@
 # The demo gallery: builds site/ from every style's style.json (core/gallery.py) and publishes it on GitHub Pages.
-# Videos are not copied: the page plays them straight from the GitHub Release files.
+# The page plays a 720p web copy of each film from the site itself (GitHub Release files come as octet-stream, which iPhone Safari will not play).
 name: gallery
 on:
   push:
@@ -21,7 +21,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python core/gallery.py --out site --check-links
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      # the 720p web copies of every film, kept between runs: only a film new since the last run is fetched and shrunk
+      - uses: actions/cache@v4
+        with:
+          path: site/films
+          key: films-${{ hashFiles('styles/*/style.json') }}
+          restore-keys: films-
+      - run: python core/gallery.py --out site --films
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
