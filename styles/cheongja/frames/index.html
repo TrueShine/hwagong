@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 고려청자 상감 style frames: t 0..1 the snake climbs to the nest and the scholar raises his stick (front of the vase, day), 1..2 a magpie strikes
+// the temple bell at night (back of the vase, close), 2..3 two white magpies rise among clouds and cranes above the nest.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { ground, vessel, inlayTitle, inlaySubtitle } from '/styles/cheongja/inlay.js';
+import { PALETTE as C, orb, stars, cloud, crane, ridge, earth, willow, magpie, snake, scholar, temple, pavilion, bell, rings } from '/styles/cheongja/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)', { weight: '700' }), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.pale, ink: C.black, titleFont: 'Title', bodyFont: 'Batang' });
+const L = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const F = fit(P), say = id => inlaySubtitle(P, L[id].text, { who: L[id].who });
+const cam = (z, cx, cy) => g.setTransform(z * F.k, 0, 0, z * F.k, W / 2 - cx * z * F.k, H / 2 - cy * z * F.k);
+// the snake's way: in from the right along the ground, then up the trunk in loose turns to the nest
+const CLIMB = (() => { const S = []; for (let x = 1080; x > 760; x -= 10) S.push([x, 1238 - (1080 - x) * .01]); for (let y = 1230; y > 838; y -= 6) { const u = (1230 - y) / 392; S.push([716 + 42 * Math.sin(u * 9.4), y]); } return S; })();
+const RIDGE = [[60, 1000], [200, 935], [360, 980], [540, 930], [720, 985], [1030, 935]];
+
+function day() {
+  ground(P); cam(1.04, 580, 990);
+  vessel(P, { t: 3, picture: Q => {
+    orb(Q, 250, 720, 62); cloud(Q, 480, 660, .8); cloud(Q, 900, 670, .7, { flip: -1 }); crane(Q, 230, 860, .8, { wing: .4, rot: -.1 });
+    earth(Q, 1240); willow(Q, 720, 1240, .92, { cry: 1, t: 3 });
+    snake(Q, CLIMB, { u0: .4, u1: .93, t: 0 });
+    scholar(Q, 380, 1240, 1.05, { armF: -2.3, armB: .32, head: -.12, mouth: .6, lean: .03 });
+  } });
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  inlayTitle(P, '은혜 갚은 까치', ...F.at(540, 170), F.len(118));
+  say('a');
+}
+function night() {
+  ground(P, { light: .5 }); cam(1.3, 770, 960);
+  vessel(P, { t: 8, picture: Q => {
+    orb(Q, 180, 700, 44, { crescent: .7 }); stars(Q, { seed: 4, n: 16, y1: 860 });
+    ridge(Q, RIDGE); temple(Q, 250, 1300, .85); pavilion(Q, 790, 1300, .95);
+    const [bx, by] = bell(Q, 790, 851, .95, { swing: .05 });
+    rings(Q, bx, by, .7);
+    earth(Q, 1302, { n: 6, seed: 8 });
+    magpie(Q, 905, 990, .95, { fly: 1, wing: -.7, look: -1, rot: .3 });
+    magpie(Q, 1010, 820, .95, { fly: 1, wing: .8, look: -1 });
+  } });
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = 'rgba(4,12,16,.24)'; g.fillRect(0, 0, W, H);
+  inlayTitle(P, '뎅', ...F.at(250, 560), F.len(170));
+  say('b');
+}
+function rise() {
+  ground(P); cam(1.06, 540, 920);
+  vessel(P, { t: 30, picture: Q => {
+    orb(Q, 250, 690, 60); cloud(Q, 360, 660, .9); cloud(Q, 800, 670, 1, { flip: -1 }); cloud(Q, 580, 800, .7);
+    crane(Q, 820, 760, .8, { wing: -.4, look: -1, rot: .08 });
+    magpie(Q, 440, 680, .9, { fly: 1, wing: .6, white: true, look: -1, rot: .05 }); magpie(Q, 600, 630, .88, { fly: 1, wing: -.3, white: true, look: -1 });
+    earth(Q, 1240); willow(Q, 720, 1240, .92, { t: 30 });
+  } });
+  say('c');
+}
+window.DUR = 3;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); [day, night, rise][Math.min(2, Math.floor(t))](); };
+window.READY = true;
+</script></body></html>

@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "นานมาแล้ว งูตัวหนึ่งเลื้อยขึ้นไปหารังนกกางเขน", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "บัณฑิตที่ผ่านมาใช้ไม้เท้าไล่งูไป", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "คืนนั้นที่วัดบนภูเขา งูมารัดตัวบัณฑิตไว้แน่น", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "ถ้าระฆังดังสามครั้งก่อนรุ่งสาง ข้าจะปล่อยเจ้าไป", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n4", "text": "พอรุ่งเช้า นกกางเขนคู่หนึ่งนอนหลับอย่างสงบอยู่ใต้ระฆัง", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "พวกมันใช้แรงทั้งหมดตีระฆังเพื่อตอบแทนบุญคุณ", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

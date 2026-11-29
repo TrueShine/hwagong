@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "Ngày xưa, một con rắn trườn lên tổ chim khách.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Một thư sinh đi ngang qua đã dùng gậy đuổi rắn đi.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Đêm ấy, trong ngôi chùa trên núi, con rắn quấn chặt lấy thư sinh.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Nếu chuông kêu ba tiếng trước bình minh, ta sẽ thả ngươi.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n4", "text": "Sáng ra, đôi chim khách nằm yên giấc dưới chân chuông.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Chúng đã dốc hết sức gõ chuông để đền ơn thư sinh.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

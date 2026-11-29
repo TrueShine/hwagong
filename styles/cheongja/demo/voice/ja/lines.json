@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "むかし、ヘビがカササギの巣へするすると登っていきました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "通りかかった学者が、杖でヘビを追い払いました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "その夜、山寺で、ヘビが学者にぐるぐると巻きつきました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "夜明け前に鐘が三度鳴れば、放してやろう。", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n4", "text": "朝になると、鐘の下でカササギの夫婦が静かに眠っていました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "力のかぎり鐘を打って、恩を返したのです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

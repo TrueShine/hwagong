@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "很久以前，一条蛇悄悄爬向喜鹊的窝。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "路过的书生用手杖把蛇赶走了。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "那天夜里，在山中的寺庙，蛇把书生紧紧缠住。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "天亮前钟声响三下，我就放了你。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n4", "text": "到了早上，一对喜鹊静静地睡在钟下。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "它们用尽全力撞响了钟，报答了恩情。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

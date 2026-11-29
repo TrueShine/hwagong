@@ -1,0 +1,33 @@
+{
+  "slug": "cheongja",
+  "ko": "고려청자 상감",
+  "en": "Goryeo Inlaid Celadon",
+  "version": "v0.11",
+  "group": "도자기·공예",
+  "look": "어두운 진열장 앞 매병 한 점, 비색 유약 아래 흰·검은 상감선으로 새긴 그림, 여의두문·연판문 띠, 잔 빙렬과 천천히 흐르는 광",
+  "fits": "은혜·약속·기다림의 잔잔한 옛이야기, 박물관·문화유산 소개, 차분하고 품위 있는 홍보",
+  "demo": {
+    "title": "은혜 갚은 까치",
+    "seconds": 34.5,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Hahmlet",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "ground": "#111415",
+    "spot": "#2A3231",
+    "glaze": "#7FA793",
+    "jade": "#B2D3C0",
+    "deep": "#3B6151",
+    "white": "#EDEBDD",
+    "black": "#1C2420",
+    "groove": "#4A6E5E",
+    "clay": "#98856A",
+    "crack": "#294235",
+    "pale": "#E9E8DC"
+  }
+}

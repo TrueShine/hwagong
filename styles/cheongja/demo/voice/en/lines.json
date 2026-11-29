@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "Long ago, a snake slithered up toward a magpie nest.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "A passing scholar drove it away with his walking stick.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "That night, at a mountain temple, the snake coiled tight around the scholar.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "If the bell rings three times before dawn, I’ll let you go.", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n4", "text": "In the morning, the two magpies lay peacefully asleep beneath the bell.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "They had rung it with all their strength to repay his kindness.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

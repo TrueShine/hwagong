@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "Hace mucho, una serpiente trepó hacia un nido de urracas.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Un letrado que pasaba la ahuyentó con su bastón.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Esa noche, en un templo de la montaña, la serpiente se enroscó en el letrado.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Si la campana suena tres veces antes del alba, te soltaré.", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n4", "text": "Al amanecer, las dos urracas dormían en paz bajo la campana.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "La habían tocado con todas sus fuerzas para devolverle el favor.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
+]
