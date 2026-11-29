@@ -28,6 +28,7 @@
 | `node core/render/events.mjs <P> [--out 파일]` | `{dur, ev}`를 `<P>/events.json`으로 |
 | `node core/render/readcheck.mjs <P>` | 화면 글자가 읽을 시간만큼 머무는지 검사 (한글 4.5자/초 + 1.5초) |
 | `.venv/bin/python core/render/sheet.py out.jpg 이미지… [--cols 4] [--w 480]` | 밀착 인화지 |
+| `python core/gallery.py [--out site] [--check-links]` | 같은 등록부로 데모 갤러리(GitHub Pages)를 만듦. 영상은 릴리스 파일을 페이지 안에서 바로 재생하고, 언어를 고르면 더빙판으로 바뀜. main에 올리면 `.github/workflows/pages.yml`이 다시 만들어 게시 |
 | `.venv/bin/python core/styles_index.py [--check]` | 갈래 등록부(`styles/*/style.json`)로 README 맨 위 대표 그림 표와 `styles/README.md` 목록을 다시 만듦. `--check`는 고치지 않고 어긋나면 1 |
 | `.venv/bin/python core/newstyle.py <폴더> --ko … --en … --group … --version v0.10` | 새 갈래 폴더(바로 렌더되는 시안, 열 절 `STYLE.md`, `?lang=` 데모, 언어 반복 `build.sh`, `--lang` `mix.py`). 채울 곳은 `TODO(newstyle)` |
 | `.venv/bin/python core/render/srt.py cues.json out.srt [--min 1.8] [--lang en --lines lines.json]` | `[{t0, t1, text}]` → 자막 파일. 겹치면 다음 자막 시작에서 자르고, 화면에 1.8초보다 짧게 남는 자막이 있으면 쓰지 않고 1로 끝남. `--lang <코드>`(en, ja, zh, th, vi, es, fr, de …)면 같은 시각에 `lines.json` 줄의 그 필드를 쓰고, 빠진 줄이 있으면 1로 끝남 |
