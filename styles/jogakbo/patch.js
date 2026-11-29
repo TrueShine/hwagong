@@ -125,7 +125,7 @@ export function night(P, k) {
 // n: about how many pieces f draws. The order is the drawing order, so it is the same every frame. Outside sew a piece is simply there.
 const rv = P => kit(P, 'sew', () => ({ on: 1, n: 0, idx: 0 }));
 export function sew(P, k, f, { n = 12 } = {}) {
-  const R = rv(P), keep = { ...R }; Object.assign(R, { on: clamp(k), n, idx: 0 });
+  const R = rv(P), keep = { ...R }; Object.assign(R, { on: keep.on * clamp(k), n, idx: 0 });   // nested: within the outer stage's amount
   try { f(); } finally { Object.assign(R, keep); }
 }
 const local = P => {

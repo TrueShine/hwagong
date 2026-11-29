@@ -1,11 +1,11 @@
 [
  {"id": "n1", "text": "Hace mucho tiempo vivían dos hermanos que se querían.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n2", "text": "Tras la cosecha, se repartieron las gavillas de arroz a partes iguales.", "voice": "es-ES-ElviraNeural", "rate": "+14%", "pitch": "+0Hz"},
- {"id": "h1", "text": "Recién casado, mi hermano necesita más.", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-6Hz"},
- {"id": "a1", "text": "Mi hermano tiene mucha familia. Debe tener más.", "voice": "es-ES-AlvaroNeural", "rate": "+24%", "pitch": "+4Hz"},
+ {"id": "h1", "text": "Mi hermano menor se casó. Necesita más.", "voice": "es-ES-AlvaroNeural", "rate": "+24%", "pitch": "-6Hz"},
+ {"id": "a1", "text": "El mayor tiene mucha familia. Debe tener más.", "voice": "es-ES-AlvaroNeural", "rate": "+21%", "pitch": "+4Hz"},
  {"id": "n3", "text": "Esa noche, cada uno llevó en secreto gavillas al otro.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n4", "text": "¡Pero por la mañana, las gavillas seguían igual!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n5", "text": "La noche siguiente, bajo la luna llena, se encontraron.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "h2", "text": "¿Hermano, eres tú?", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "h2", "text": "¿Hermanito, eres tú?", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-6Hz"},
  {"id": "n6", "text": "Los hermanos dejaron las gavillas y se abrazaron fuerte.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
 ]

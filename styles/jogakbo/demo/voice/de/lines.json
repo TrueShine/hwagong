@@ -1,11 +1,11 @@
 [
  {"id": "n1", "text": "Es waren einmal zwei Brüder, die sich sehr lieb hatten.", "voice": "de-DE-TanjaNeural", "rate": "+7%", "pitch": "+0Hz"},
  {"id": "n2", "text": "Nach der Ernte teilten sie die Reisgarben gerecht auf.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "h1", "text": "Frisch verheiratet braucht er mehr.", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-6Hz"},
- {"id": "a1", "text": "Seine Familie ist groß. Er soll mehr haben.", "voice": "de-DE-ChristophNeural", "rate": "+12%", "pitch": "+4Hz"},
+ {"id": "h1", "text": "Der Jüngere hat geheiratet. Er braucht mehr.", "voice": "de-DE-ChristophNeural", "rate": "+23%", "pitch": "-6Hz"},
+ {"id": "a1", "text": "Der Ältere hat viele Kinder. Er braucht mehr.", "voice": "de-DE-ChristophNeural", "rate": "+13%", "pitch": "+4Hz"},
  {"id": "n3", "text": "In der Nacht trug jeder heimlich Reisgarben zum anderen.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n4", "text": "Doch am Morgen waren die Reisgarben genau gleich!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n5", "text": "In der nächsten Nacht trafen sie sich unter dem Vollmond.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "h2", "text": "Bruder, bist du das?", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "h2", "text": "Kleiner Bruder, bist du das?", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-6Hz"},
  {"id": "n6", "text": "Die Brüder legten die Reisgarben ab und umarmten sich fest.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"}
 ]
