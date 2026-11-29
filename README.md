@@ -36,16 +36,31 @@
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.10.0/bujeok-gumiho.mp4">「구미호」</a> 35초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.10.0/buncheong-patjuk.mp4">「팥죽할멈과 호랑이」</a> 35초</td>
 </tr>
-<tr><th>옛 극장 간판 그림</th><th>금니 사경</th><th>꼭두각시놀음</th></tr>
+<tr><th>옛 극장 간판 그림</th><th>금니 사경</th><th>꼭두각시놀음</th><th>청화백자</th><th>고려청자 상감</th></tr>
 <tr>
 <td><img src="styles/ganpan/poster.jpg" width="200" alt="옛 극장 간판 그림 데모 「홍길동전」"></td>
 <td><img src="styles/geumni/poster.jpg" width="200" alt="금니 사경 데모 「바리공주」"></td>
 <td><img src="styles/kkokdu/poster.jpg" width="200" alt="꼭두각시놀음 데모 「방귀쟁이 며느리」"></td>
+<td><img src="styles/cheonghwa/poster.jpg" width="200" alt="청화백자 데모 「달나라 옥토끼」"></td>
+<td><img src="styles/cheongja/poster.jpg" width="200" alt="고려청자 상감 데모 「은혜 갚은 까치」"></td>
 </tr>
 <tr>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.10.0/ganpan-hongildong.mp4">「홍길동전」</a> 32초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.10.0/geumni-bari.mp4">「바리공주」</a> 34초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.10.0/kkokdu-bangwi.mp4">「방귀쟁이 며느리」</a> 34초</td>
+<td>「달나라 옥토끼」 준비 중</td>
+<td>「은혜 갚은 까치」 준비 중</td>
+</tr>
+<tr><th>단청</th><th>자수</th><th>조각보</th></tr>
+<tr>
+<td><img src="styles/dancheong/poster.jpg" width="200" alt="단청 데모 「별주부전」"></td>
+<td><img src="styles/jasu/poster.jpg" width="200" alt="자수 데모 「우렁각시」"></td>
+<td><img src="styles/jogakbo/poster.jpg" width="200" alt="조각보 데모 「의좋은 형제」"></td>
+</tr>
+<tr>
+<td>「별주부전」 준비 중</td>
+<td>「우렁각시」 준비 중</td>
+<td>「의좋은 형제」 준비 중</td>
 </tr>
 </table>
 <!-- gallery:end -->
@@ -146,6 +161,26 @@ Claude Code에서:
 
 ![꼭두각시놀음 시안](styles/kkokdu/frames/sheet.jpg)
 
+**청화백자** (v0.11): 달나라 옥토끼를 코발트 한 색으로
+
+![청화백자 시안](styles/cheonghwa/frames/sheet.jpg)
+
+**조각보** (v0.11): 의좋은 형제를 이어 붙인 모시 조각으로
+
+![조각보 시안](styles/jogakbo/frames/sheet.jpg)
+
+**자수** (v0.11): 우렁각시를 비단 위 실결로
+
+![자수 시안](styles/jasu/frames/sheet.jpg)
+
+**단청** (v0.11): 별주부전을 색 띠와 분선으로
+
+![단청 시안](styles/dancheong/frames/sheet.jpg)
+
+**고려청자 상감** (v0.11): 은혜 갚은 까치를 비색 유약과 상감 선으로
+
+![고려청자 상감 시안](styles/cheongja/frames/sheet.jpg)
+
 </details>
 
 ## 앞으로 나올 갈래
@@ -154,7 +189,6 @@ Claude Code에서:
 
 | 버전 | 갈래 |
 |---|---|
-| v0.11 | 청화백자 · 조각보 · 자수 · 단청 · 고려청자 상감 |
 | v0.12 | 문인화·사군자 · 초충도 · 일월오봉도 · 책가도 · 의궤 반차도 |
 | v0.13 | 옹기 · 화각공예 · 발묵 · 숯 드로잉 · 보자기 |
 | v0.14 | 석굴 부조 · 비천상 부조 · 기와 막새 · 문살 그림자 · 제주 현무암 |
@@ -203,8 +237,8 @@ Claude Code에서:
 
 | 언제 | 할 일 |
 |---|---|
-| 지금 | 물결 2 전에 공용 코드 정리(자막 판·배치 도우미·검사 도구를 core로) |
-| 다음 | v0.11 물결 2: 청화백자 · 조각보 · 자수 · 단청 · 고려청자 상감 |
+| 지금 | v0.11 물결 2 검토와 공개, v0.12 물결 3 |
+| 다음 | v0.12 물결 3: 문인화·사군자 · 초충도 · 일월오봉도 · 책가도 · 의궤 반차도 |
 | 그다음 | v0.12부터 v0.17까지 다섯 갈래씩 (위 표의 순서) |
 | 계속 | 더빙 목소리 다듬기(태국어 여자 목소리, 일본어 한자 읽기), 데모 길이와 썸네일 정리 |
 
