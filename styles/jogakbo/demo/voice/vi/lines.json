@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "Ngày xưa, có hai anh em rất thương nhau.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Gặt xong, hai anh em chia đều những bó lúa.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "Em mới ra ở riêng, chắc cần nhiều hơn.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "a1", "text": "Anh đông con, phải biếu anh thêm.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "Đêm ấy, hai anh em lén mang lúa sang cho nhau.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Nhưng sáng ra, lúa vẫn y như cũ!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Đêm sau, dưới trăng tròn, hai người chạm mặt nhau.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "Có phải em đấy không?", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n6", "text": "Hai anh em đặt bó lúa xuống, ôm chầm lấy nhau.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

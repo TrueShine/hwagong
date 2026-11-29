@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "Il était une fois deux frères très unis.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Après la moisson, ils partagèrent les gerbes de riz à parts égales.", "voice": "fr-FR-DeniseNeural", "rate": "+4%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "Mon frère vient de s’installer. Il lui en faut plus.", "voice": "fr-FR-HenriNeural", "rate": "+23%", "pitch": "-6Hz"},
+ {"id": "a1", "text": "Mon aîné a une grande famille. Il lui en faut plus.", "voice": "fr-FR-HenriNeural", "rate": "+16%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "Cette nuit-là, chacun porta en secret des gerbes à l’autre.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Mais au matin, les gerbes n’avaient pas bougé !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "La nuit suivante, sous la pleine lune, ils se croisèrent.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "Mon frère, c’est toi ?", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n6", "text": "Les frères posèrent leurs gerbes et s’étreignirent.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

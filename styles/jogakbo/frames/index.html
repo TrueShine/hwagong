@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// jogakbo style frames: t 0..1 the two brothers and their equal stacks by day, 1..2 the elder carrying a sheaf across the seam under an
+// indigo sky, 2..3 the brothers embracing under the full moon while the needle sews the middle seam shut.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { cloth, dye, night, middleSeam, wrap, patchSubtitle, patchTitle, stitches } from '/styles/jogakbo/patch.js';
+import { PALETTE as C, brother, stack, house, stubble, houseGlow, moon, stars } from '/styles/jogakbo/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.ramie, ink: C.knot, titleFont: 'Title', bodyFont: 'Batang' });
+const L = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const F = fit(P), design = () => g.setTransform(F.k, 0, 0, F.k, ...F.at(0, 0));
+const say = id => patchSubtitle(P, L[id].text, { who: L[id].who });
+
+function day() {
+  design(); cloth(P); stubble(P); middleSeam(P, 0);
+  house(P, 190, 1000, .9); house(P, 890, 1000, .9, { look: -1 });
+  stack(P, 330, 1190, 6); stack(P, 750, 1190, 6);
+  brother(P, 170, 1300, 1, { armF: -.3, head: .05 }, { kind: 'elder' });
+  brother(P, 880, 1300, 1, { armF: -.3, head: .05 }, { kind: 'younger', look: -1 });
+  patchTitle(P, '의좋은 형제', 540, 330, 150);
+  say('a');
+}
+function carry() {
+  design(); cloth(P); dye(P, 1); stubble(P); middleSeam(P, 0);
+  house(P, 190, 1000, .9); house(P, 890, 1000, .9, { look: -1 });
+  stack(P, 330, 1190, 5); stack(P, 750, 1190, 6);
+  brother(P, 560, 1300, 1, { carry: 1, armF: -.75, armB: -.6, legF: -.35, legB: .35, head: -.12, brow: .6 }, { kind: 'elder' });
+  night(P, 1); design(); stars(P, 1); moon(P, 300, 320, 90, { phase: 'crescent' }); houseGlow(P, 890, 1000, .9, 1, { look: -1 });
+  say('b');
+}
+function meet() {
+  g.setTransform(F.k * 1.25, 0, 0, F.k * 1.25, ...F.at(540 - 540 * 1.25, 960 - 1000 * 1.25));
+  cloth(P); dye(P, 1); stubble(P); middleSeam(P, .55);
+  stack(P, 250, 1190, 6); stack(P, 830, 1190, 6);
+  const hug = { armF: -1.5, armB: -1.15, head: .12, lean: .02 };
+  brother(P, 470, 1300, 1, hug, { kind: 'elder', layer: 'back' });
+  brother(P, 612, 1300, 1, { ...hug, eye: .2 }, { kind: 'younger', look: -1, layer: 'back' });
+  brother(P, 470, 1300, 1, hug, { kind: 'elder', layer: 'front' });
+  brother(P, 612, 1300, 1, { ...hug, eye: .2 }, { kind: 'younger', look: -1, layer: 'front' });
+  night(P, .8); g.setTransform(F.k * 1.25, 0, 0, F.k * 1.25, ...F.at(540 - 540 * 1.25, 960 - 1000 * 1.25)); stars(P, 1); moon(P, 540, 470, 150);
+  say('c');
+}
+window.DUR = 3;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); [day, carry, meet][Math.min(2, Math.floor(t))](); };
+window.READY = true;
+</script></body></html>

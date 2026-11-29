@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "从前，有一对相亲相爱的兄弟。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "秋收后，他们把稻捆平分了。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "弟弟刚成家，一定需要更多。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "a1", "text": "哥哥家里人多，该多给他一些。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "那天夜里，兄弟俩偷偷地搬稻捆。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "可是到了早上，稻捆一点没变！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "第二天夜里，在圆月下，两人撞了个正着。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "咦，是弟弟吗？", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n6", "text": "兄弟俩放下稻捆，紧紧抱在了一起。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

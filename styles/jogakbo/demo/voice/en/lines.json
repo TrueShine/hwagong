@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "Long ago, there lived two brothers who loved each other.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "After the harvest, they split the rice sheaves equally.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "My brother just set up house. He needs more.", "voice": "en-US-GuyNeural", "rate": "+25%", "pitch": "-6Hz"},
+ {"id": "a1", "text": "My brother has a big family. He should have more.", "voice": "en-US-GuyNeural", "rate": "+19%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "That night, each brother secretly carried rice sheaves to the other.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "But in the morning, the rice sheaves were just the same!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "The next night, under the full moon, they ran into each other.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "Brother, is that you?", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n6", "text": "The brothers put down their rice sheaves and hugged each other tight.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

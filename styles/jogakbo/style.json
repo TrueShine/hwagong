@@ -1,0 +1,34 @@
+{
+  "slug": "jogakbo",
+  "ko": "조각보",
+  "en": "Jogakbo Patchwork",
+  "version": "v0.11",
+  "group": "도자기·공예",
+  "look": "이어 붙인 모시 조각보 바탕에 천을 오려 붙인 사람·집·달, 홈질과 감침질 바늘땀, 쪽물 들인 밤하늘, 바늘이 꿰매며 생기는 그림",
+  "fits": "정겨운 옛이야기, 가족·우애·나눔 이야기, 명절 인사, 공예·생활 문화 홍보",
+  "demo": {
+    "title": "의좋은 형제",
+    "seconds": 34.5,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Jua",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "ramie": "#E9DFC8",
+    "indigo": "#2F3E73",
+    "seam": "#5A4A36",
+    "thread": "#F6EEDC",
+    "knot": "#3B2E2A",
+    "red": "#B5402F",
+    "straw": "#D9B25A",
+    "mugwort": "#7A8F5A",
+    "safflower": "#C8604A",
+    "skin": "#EBC9A2",
+    "moon": "#F3E7C4",
+    "table": "#2A211B"
+  }
+}

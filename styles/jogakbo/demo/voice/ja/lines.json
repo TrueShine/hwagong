@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "むかしむかし、仲のよい兄弟がいました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "稲刈りのあと、稲束をちょうど半分に分けました。", "voice": "ja-JP-NanamiNeural", "rate": "+6%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "弟は所帯を持ったばかり。もっと要るな。", "voice": "ja-JP-KeitaNeural", "rate": "+21%", "pitch": "-6Hz"},
+ {"id": "a1", "text": "兄さんは家族が多い。もっとあげなくちゃ。", "voice": "ja-JP-KeitaNeural", "rate": "+8%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "その夜、兄弟はこっそり稲束を運びました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "ところが朝になると、稲束はそのままでした！", "voice": "ja-JP-NanamiNeural", "rate": "+14%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "次の夜、まんまるの月の下で、ふたりはばったり出会いました。", "voice": "ja-JP-NanamiNeural", "rate": "+19%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "おや、弟じゃないか？", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n6", "text": "兄弟は稲束を置いて、ぎゅっと抱き合ったそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

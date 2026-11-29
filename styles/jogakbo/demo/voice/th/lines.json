@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "กาลครั้งหนึ่ง มีสองพี่น้องที่รักกันมาก", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "หลังเกี่ยวข้าว ทั้งสองแบ่งฟ่อนข้าวเท่า ๆ กัน", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "น้องเพิ่งตั้งบ้านใหม่ คงต้องการมากกว่า", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "a1", "text": "พี่มีคนในบ้านเยอะ ควรได้มากกว่า", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n3", "text": "คืนนั้น สองพี่น้องแอบขนฟ่อนข้าวไปให้กัน", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "แต่พอเช้า ฟ่อนข้าวกลับเท่าเดิม!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "คืนต่อมา ใต้แสงจันทร์เต็มดวง ทั้งสองก็มาเจอกัน", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h2", "text": "อ้าว น้องนี่นา?", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n6", "text": "สองพี่น้องวางฟ่อนข้าวลง แล้วกอดกันแน่น", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]
