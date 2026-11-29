@@ -37,7 +37,9 @@ test('DIRECTOR.md carries the shorts, delivery and map rules', () => {
 });
 
 test('every folder with fonts carries the OFL licence', () => {
-  const dirs = [...new Set(walk(ROOT).filter(f => f.endsWith('.woff2')).map(f => path.dirname(f)))];
+  // tracked fonts only: a build may leave scratch fonts in a git-ignored out/ folder
+  const tracked = execFileSync('git', ['ls-files', '*.woff2'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean).map(f => path.join(ROOT, f));
+  const dirs = [...new Set(tracked.map(f => path.dirname(f)))];
   assert.ok(dirs.length > 0);
   for (const d of dirs) assert.ok(fs.existsSync(path.join(d, 'OFL.txt')), path.relative(ROOT, d));
   assert.match(fs.readFileSync(path.join(ROOT, 'NOTICE'), 'utf8'), /SIL Open Font License/);
