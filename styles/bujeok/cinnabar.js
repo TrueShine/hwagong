@@ -2,7 +2,7 @@
 // (경면주사) brush lines that soak a little into the paper, draw on stroke by stroke and break up at a dry end. A double red border,
 // columns of decorative strokes (ornament only: never real talisman writing or any script), and a carved seal with an abstract mark.
 // Every fibre, stain, wobble and dry streak is seeded: the same t draws the same picture.
-import { spline, strokePoly, wrapLines, wrapWidth } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText } from '../../core/brush.js';
 import { mulberry, hash, clamp } from '../../core/lib.js';
 
 export const PAPER = '#E8C048', PALE = '#F4DF8C', RED = '#C0221A', DEEP = '#5A120C', SEAL = '#B01C16';
@@ -193,17 +193,8 @@ export function brushTitle(P, text, x, y, size, { reveal = 1 } = {}) {
 // brush.js P.subtitle: Korean breaks by characters (two lines at most), a translation (no hangul) by width at about 46px (three lines at
 // most); throws on too many lines, on text too wide even at the smallest size, and (vertical) when the strip would reach into the Shorts UI.
 export function talismanSubtitle(P, text, { who, y } = {}) {
-  const { g, W } = P, k = Math.min(W, P.H) / 1080, sb = P.safeBox(), x0 = Math.round(W * .06), x1 = P.vertical ? sb.x1 - 12 * k : W - x0, avail = x1 - x0 - 72 * k;
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `700 50px ${P.bodyFont}`;
-  const whoW = who ? g.measureText(who).width + 22 : 0, foreign = !/[가-힣]/.test(text);
-  const lines = foreign ? wrapWidth(g, text, avail * 50 / (46 * k) - whoW) : wrapLines(text), most = foreign ? 3 : 2;
-  const fail = m => { g.restore(); throw new Error(m); };
-  if (lines.length > most) fail(`subtitle: more than ${most} lines: ${text}`);
-  const widest = Math.max(...lines.map(l => g.measureText(l).width)) + whoW;
-  const fs = Math.max(30 * k, Math.min(50 * k, 50 * avail / widest)), lh = fs * 1.35, h = Math.round(Math.max(108 * k, lines.length * lh + 44 * k));
-  if (widest * fs / 50 > avail + 1) fail(`subtitle: too wide even at the smallest size; shorten the line or the speaker name: ${text}`);
-  const top = y ?? (sb.y1 - h - 40 * k);
-  if (P.vertical && (top + h > sb.y1 || top < 0)) fail(`subtitle: outside safe area (y ${Math.round(top)}..${Math.round(top + h)}, safe to ${sb.y1})`);
+  const L = subtitleLayout(P, text, { who, y, inset: 72, minH: 108, padV: 44 }), { g } = P, { x0, x1, top, h, k } = L;   // the shared layout (core/brush.js); only the panel is this style's own
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
   g.fillStyle = 'rgba(100,60,0,.18)'; g.fillRect(x0 + 5 * k, top + 7 * k, x1 - x0, h);   // the strip lifts a little off the sheet
   g.fillStyle = PALE; g.fillRect(x0, top, x1 - x0, h);
   const keep = [ON, ORDER, IDX]; ON = 1;
@@ -211,14 +202,6 @@ export function talismanSubtitle(P, text, { who, y } = {}) {
     .forEach((s, i) => line(P, densify(s, 16), w, { seed: sd + i, jit: .15, t0: .02, t1: .03, min: .6, bleed: .6 }));
   box(8 * k, 6 * k, 960); box(17 * k, 2.2 * k, 970);
   [ON, ORDER, IDX] = keep;
-  g.font = `700 ${fs}px ${P.bodyFont}`; g.textAlign = 'left'; g.textBaseline = 'middle';
-  const total = widest * fs / 50, tx0 = (x0 + x1) / 2 - total / 2;
-  lines.forEach((l, i) => {
-    const ly = top + h / 2 + (i - (lines.length - 1) / 2) * lh + 2 * k; let tx = tx0;
-    if (who && i === 0) { g.fillStyle = RED; g.fillText(who, tx, ly); }
-    if (who) tx += whoW * fs / 50;
-    g.fillStyle = DEEP; g.fillText(l, tx, ly);
-  });
   g.restore();
-  return { x0, y0: top, x1, y1: top + h, lines: lines.length, textX1: tx0 + total };
+  return subtitleText(P, L, { who, col: DEEP, whoCol: RED });
 }

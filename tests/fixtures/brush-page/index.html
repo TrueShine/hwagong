@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}canvas{display:block}</style></head><body>
 <script type="module">
 // brush.js checks inside a real page: a failed expectation throws, which makes still.mjs exit 1.
-import { createPainter } from '/core/brush.js';
+import { createPainter, subtitleLayout, subtitleText } from '/core/brush.js';
 const W = innerWidth, H = innerHeight;
 const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
 const g = cv.getContext('2d');
@@ -16,6 +16,20 @@ window.render = () => {
   P.seal(W - 200, 120, 90, '민화');
   P.title('옛날 옛적에', W / 2, 300, 150);
   throws(() => P.subtitle('하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열 열하나 열둘 열셋 열넷 열다섯 열여섯'), 'more than 2 lines');
+  // the shared panel layout the styles use: the same limits, a rim counted for the safe area, text inside the panel, no state left behind
+  throws(() => subtitleLayout(P, '하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열 열하나 열둘 열셋 열넷 열다섯 열여섯'), 'more than 2 lines');
+  throws(() => subtitleLayout(P, 'A long translated line that keeps going and going over the river and across the hills and far away. '.repeat(3)), 'more than 3 lines');
+  { const L = subtitleLayout(P, 'One translated line that wraps onto a second line at this width, surely.');
+    if (H > W && L.lines.length !== 2) throw new Error(`a long translation should wrap by width onto two lines, got ${L.lines.length}`); }
+  { const f = g.font; g.font = '13px serif'; const want = g.font;
+    throws(() => subtitleLayout(P, '하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열 열하나 열둘 열셋 열넷 열다섯 열여섯'), 'more than 2 lines');
+    if (g.font !== want) throw new Error('subtitleLayout left its font behind when it threw'); g.font = f; }
+  if (H >= W) { const s = P.safeBox(), L = subtitleLayout(P, '떡 하나 주면 안 잡아먹지~', { who: '호랑이' });
+    if (L.top + L.h > s.y1 || L.x1 > s.x1) throw new Error('shared subtitle layout outside the safe box');
+    throws(() => subtitleLayout(P, '떡 하나 주면 안 잡아먹지~', { y: s.y1 - L.h - 5 * L.k, rim: 10 }), 'outside safe area');   // its rim would reach the UI
+    g.save(); g.globalAlpha = .4; g.translate(30, 40); const box = subtitleText(P, L, { who: '호랑이', col: '#000', whoCol: '#C13A2C' }); const t = g.getTransform(), a = g.globalAlpha; g.restore();
+    if (!(box.textX1 <= box.x1)) throw new Error('shared subtitle text runs past its panel');
+    if (t.e !== 30 || a !== .4) throw new Error('subtitleText changed the caller state'); }
   if (H >= W) throws(() => P.subtitle('떡 하나 주면 안 잡아먹지~', { y: H - 100 }), 'outside safe area');
   const box = P.subtitle('떡 하나 주면 안 잡아먹지~', { who: '호랑이', seal: '민화' });
   if (box.x0 < 0 || box.y0 < 0 || box.x1 > W || box.y1 > H) throw new Error('subtitle box outside the frame: ' + JSON.stringify(box));

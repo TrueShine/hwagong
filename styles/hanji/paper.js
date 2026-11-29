@@ -1,6 +1,6 @@
 // paper.js — cut-hanji drawing for hwagong: sheets of coloured hanji cut with a knife, stacked in layers and lit from behind
 // like a shadow-puppet stage. Every edge wobble and fibre is seeded, so a still scene draws the same on every frame.
-import { spline, wrapLines, wrapWidth, shade } from '../../core/brush.js';
+import { spline, shade, subtitleLayout, subtitleText } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 
 export const DARK = '#141A33';   // the stage behind the paper, seen through every cut and hole
@@ -79,30 +79,11 @@ export function punch(P, x, y, r, col = '#FBE9C0') {
 // most), a translation (no hangul) by width at about 46px (three lines at most); throws on too many lines, on text too wide even at the
 // smallest size, and (vertical) when the strip would reach into the Shorts UI. Returns the strip's box, its line count and where the text ends.
 export function paperSubtitle(P, text, { who, y } = {}) {
-  const { g, W, H } = P;
-  const k = Math.min(W, H) / 1080, sb = P.safeBox(), x0 = Math.round(W * .06), x1 = P.vertical ? sb.x1 - 12 * k : W - x0, avail = x1 - x0 - 64 * k;
+  const L = subtitleLayout(P, text, { who, y }), { g } = P, { x0, x1, top, h, k } = L;   // the shared layout (core/brush.js); only the panel is this style's own
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-  g.font = `700 50px ${P.bodyFont}`;
-  const whoW = who ? g.measureText(who).width + 22 : 0, foreign = !/[가-힣]/.test(text);
-  const lines = foreign ? wrapWidth(g, text, avail * 50 / (46 * k) - whoW) : wrapLines(text), most = foreign ? 3 : 2;
-  const fail = m => { g.restore(); throw new Error(m); };
-  if (lines.length > most) fail(`subtitle: more than ${most} lines: ${text}`);
-  const widest = Math.max(...lines.map(l => g.measureText(l).width)) + whoW;
-  const fs = Math.max(30 * k, Math.min(50 * k, 50 * avail / widest)), lh = fs * 1.35, h = Math.round(Math.max(104 * k, lines.length * lh + 40 * k));
-  if (widest * fs / 50 > avail + 1) fail(`subtitle: too wide even at the smallest size; shorten the line or the speaker name: ${text}`);
-  const top = y ?? (sb.y1 - h - 40 * k);
-  if (P.vertical && (top + h > sb.y1 || top < 0)) fail(`subtitle: outside safe area (y ${Math.round(top)}..${Math.round(top + h)}, safe to ${sb.y1})`);
   layer(P, [[x0, top], [x1, top + 2 * k], [x1 - 3 * k, top + h], [x0 + 2 * k, top + h - 2 * k]], CREAM, { raw: true, depth: 1.2, seed: 950, amp: 1.6 * k, scale: k });
-  g.font = `700 ${fs}px ${P.bodyFont}`; g.textAlign = 'left'; g.textBaseline = 'middle';
-  const total = widest * fs / 50, tx0 = (x0 + x1) / 2 - total / 2;
-  lines.forEach((l, i) => {
-    const ly = top + h / 2 + (i - (lines.length - 1) / 2) * lh + 2 * k; let tx = tx0;
-    if (who && i === 0) { g.fillStyle = '#B5481E'; g.fillText(who, tx, ly); }
-    if (who) tx += whoW * fs / 50;
-    g.fillStyle = '#1D2244'; g.fillText(l, tx, ly);
-  });
   g.restore();
-  return { x0, y0: top, x1, y1: top + h, lines: lines.length, textX1: tx0 + total };
+  return subtitleText(P, L, { who, col: '#1D2244', whoCol: '#B5481E' });
 }
 
 // a title cut out of paper: cream letters with the stage's shadow, optionally lit from behind

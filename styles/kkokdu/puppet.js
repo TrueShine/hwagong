@@ -3,7 +3,7 @@
 // hidden behind the valance. A painted cloth backdrop hangs from a batten over a plank floor, red side curtains close as the transition, a
 // scalloped valance tops the stage, a warm spotlight picks out the player. Every grain line, knot and fold is seeded and everything that moves
 // is a function of t, so the same t always draws the same frame.
-import { spline, shade, wrapLines, wrapWidth } from '../../core/brush.js';
+import { spline, shade, subtitleLayout, subtitleText } from '../../core/brush.js';
 import { mulberry, clamp } from '../../core/lib.js';
 
 export const NIGHT = '#1A1210', RED = '#A8222C', DEEP = '#6E1018', GOLD = '#D9AE4E', DARK = '#3A2214', CREAM = '#F4EAD2', BOARD = '#E2C08A';
@@ -215,35 +215,16 @@ export function proscenium(P, { t = 0, wind = 0, shut = 0 } = {}) {
 // Same rules as brush.js P.subtitle: Korean by characters (two lines), a translation (no hangul) by width at about 46px (three lines); throws
 // on too many lines, on text too wide even at the smallest size, and (vertical) when the board would reach into the Shorts UI.
 export function boardSubtitle(P, text, { who, y } = {}) {
-  const { g, W } = P;
-  const k = Math.min(W, P.H) / 1080, sb = P.safeBox(), x0 = Math.round(W * .06), x1 = P.vertical ? sb.x1 - 12 * k : W - x0, avail = x1 - x0 - 72 * k;
+  const L = subtitleLayout(P, text, { who, y, inset: 72, minH: 106, padV: 42 }), { g } = P, { x0, x1, top, h, k } = L;   // the shared layout (core/brush.js); only the panel is this style's own
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-  g.font = `700 50px ${P.bodyFont}`;
-  const whoW = who ? g.measureText(who).width + 22 : 0, foreign = !/[가-힣]/.test(text);
-  const lines = foreign ? wrapWidth(g, text, avail * 50 / (46 * k) - whoW) : wrapLines(text), most = foreign ? 3 : 2;
-  const fail = m => { g.restore(); throw new Error(m); };
-  if (lines.length > most) fail(`subtitle: more than ${most} lines: ${text}`);
-  const widest = Math.max(...lines.map(l => g.measureText(l).width)) + whoW;
-  const fs = Math.max(30 * k, Math.min(50 * k, 50 * avail / widest)), lh = fs * 1.35, h = Math.round(Math.max(106 * k, lines.length * lh + 42 * k));
-  if (widest * fs / 50 > avail + 1) fail(`subtitle: too wide even at the smallest size; shorten the line or the speaker name: ${text}`);
-  const top = y ?? (sb.y1 - h - 40 * k);
-  if (P.vertical && (top + h > sb.y1 || top < 0)) fail(`subtitle: outside safe area (y ${Math.round(top)}..${Math.round(top + h)}, safe to ${sb.y1})`);
   g.fillStyle = 'rgba(10,5,2,.45)'; g.beginPath(); g.roundRect(x0 + 6 * k, top + 8 * k, x1 - x0, h, 8 * k); g.fill();
   const S = [[x0, top], [x1, top], [x1, top + h], [x0, top + h]];
   wood(P, S, BOARD, { smooth: false, seed: 1201, edge: 0, grain: .5, shine: .5 });
   g.lineWidth = 7 * k; g.strokeStyle = RED; g.strokeRect(x0 + 3.5 * k, top + 3.5 * k, x1 - x0 - 7 * k, h - 7 * k);
   g.lineWidth = 1.5 * k; g.strokeStyle = GOLD; g.strokeRect(x0 + 10 * k, top + 10 * k, x1 - x0 - 20 * k, h - 20 * k);
   pin(P, x0 + 22 * k, top + h / 2, 6 * k); pin(P, x1 - 22 * k, top + h / 2, 6 * k);
-  g.font = `700 ${fs}px ${P.bodyFont}`; g.textAlign = 'left'; g.textBaseline = 'middle';
-  const total = widest * fs / 50, tx0 = (x0 + x1) / 2 - total / 2;
-  lines.forEach((l, i) => {
-    const ly = top + h / 2 + (i - (lines.length - 1) / 2) * lh + 2 * k; let tx = tx0;
-    if (who && i === 0) { g.fillStyle = DEEP; g.fillText(who, tx, ly); }
-    if (who) tx += whoW * fs / 50;
-    g.fillStyle = '#2A1A10'; g.fillText(l, tx, ly);
-  });
   g.restore();
-  return { x0, y0: top, x1, y1: top + h, lines: lines.length, textX1: tx0 + total };
+  return subtitleText(P, L, { who, col: '#2A1A10', whoCol: DEEP });
 }
 // a painted title: gold letters with a deep red edge and a drop shadow; rot and pop (scale) for sound words that burst onto the stage
 export function stageTitle(P, text, x, y, size, { fill = '#F6D77E', edge = DEEP, rot = 0, pop = 1 } = {}) {

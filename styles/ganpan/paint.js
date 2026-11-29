@@ -2,7 +2,7 @@
 // light from one side (warm rim light on the edge that faces it, a cool violet shadow on the far edge), exaggerated colour, big lettering
 // with two outlines and a drop shadow, a starburst badge, a wooden frame with light bulbs that chase slowly round it.
 // Every dab, streak and bulb is seeded or a smooth function of t: the same t draws the same picture, and a still picture holds still.
-import { spline, strokePoly, wrapLines, wrapWidth } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText } from '../../core/brush.js';
 import { mulberry, clamp } from '../../core/lib.js';
 
 export const INK = '#1C0E0A', CREAM = '#FFF0C8', RED = '#C8201A', YELLOW = '#FFD43A', ORANGE = '#F08A1C', WOOD = '#5A3018', BULB = '#FFF4C6';
@@ -218,32 +218,13 @@ export function paintWipe(P, k, drawOld, drawNew, { col = '#C8201A', seed = 31 }
 // brush.js P.subtitle: Korean breaks by characters (two lines at most), a translation (no hangul) by width at about 46px (three lines at most);
 // throws on too many lines, on text too wide even at the smallest size, and (vertical) when the board would reach into the Shorts UI.
 export function boardSubtitle(P, text, { who, y } = {}) {
-  const { g, W, H } = P;
-  const k = Math.min(W, H) / 1080, sb = P.safeBox(), x0 = Math.round(W * .06), x1 = P.vertical ? sb.x1 - 12 * k : W - x0, avail = x1 - x0 - 72 * k;
+  const L = subtitleLayout(P, text, { who, y, inset: 72, max: 52, lineH: 1.3, minH: 108, padV: 44 }), { g } = P, { x0, x1, top, h, k } = L;   // the shared layout (core/brush.js); only the panel is this style's own
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-  g.font = `700 50px ${P.bodyFont}`;
-  const whoW = who ? g.measureText(who).width + 22 : 0, foreign = !/[가-힣]/.test(text);
-  const lines = foreign ? wrapWidth(g, text, avail * 50 / (46 * k) - whoW) : wrapLines(text), most = foreign ? 3 : 2;
-  const fail = m => { g.restore(); throw new Error(m); };
-  if (lines.length > most) fail(`subtitle: more than ${most} lines: ${text}`);
-  const widest = Math.max(...lines.map(l => g.measureText(l).width)) + whoW;
-  const fs = Math.max(30 * k, Math.min(52 * k, 50 * avail / widest)), lh = fs * 1.3, h = Math.round(Math.max(108 * k, lines.length * lh + 44 * k));
-  if (widest * fs / 50 > avail + 1) fail(`subtitle: too wide even at the smallest size; shorten the line or the speaker name: ${text}`);
-  const top = y ?? (sb.y1 - h - 40 * k);
-  if (P.vertical && (top + h > sb.y1 || top < 0)) fail(`subtitle: outside safe area (y ${Math.round(top)}..${Math.round(top + h)}, safe to ${sb.y1})`);
   g.fillStyle = 'rgba(28,14,10,.55)'; g.beginPath(); g.roundRect(x0 + 6 * k, top + 9 * k, x1 - x0, h, 8 * k); g.fill();   // its shadow on the wall
   g.fillStyle = INK; g.beginPath(); g.roundRect(x0, top, x1 - x0, h, 8 * k); g.fill();
   g.fillStyle = RED; g.beginPath(); g.roundRect(x0 + 5 * k, top + 5 * k, x1 - x0 - 10 * k, h - 10 * k, 6 * k); g.fill();
   const gr = g.createLinearGradient(0, top, 0, top + h); gr.addColorStop(0, '#FFF7DC'); gr.addColorStop(1, '#F2DDA6');
   g.fillStyle = gr; g.beginPath(); g.roundRect(x0 + 13 * k, top + 13 * k, x1 - x0 - 26 * k, h - 26 * k, 4 * k); g.fill();
-  g.font = `700 ${fs}px ${P.bodyFont}`; g.textAlign = 'left'; g.textBaseline = 'middle';
-  const total = widest * fs / 50, tx0 = (x0 + x1) / 2 - total / 2;
-  lines.forEach((l, i) => {
-    const ly = top + h / 2 + (i - (lines.length - 1) / 2) * lh + 2 * k; let tx = tx0;
-    if (who && i === 0) { g.fillStyle = RED; g.fillText(who, tx, ly); }
-    if (who) tx += whoW * fs / 50;
-    g.fillStyle = INK; g.fillText(l, tx, ly);
-  });
   g.restore();
-  return { x0, y0: top, x1, y1: top + h, lines: lines.length, textX1: tx0 + total };
+  return subtitleText(P, L, { who, col: INK, whoCol: RED });
 }

@@ -1,7 +1,7 @@
 // print.js — woodcut drawing for hwagong: black ink blocks with white lines carved by a knife, one spot colour printed from a second
 // block a little off register, and paper that took the ink unevenly. Every wobble, speck and offset is seeded: a still scene prints
 // the same on every frame.
-import { spline, strokePoly, wrapLines, wrapWidth } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 
 export const INK = '#15110E', PAPER = '#EEE5CF', SPOT = '#D9542A';
@@ -104,33 +104,13 @@ export function finishPrint(P, { seed = 5 } = {}) {
 // lines, on text too wide even at the smallest size, and (vertical) when the box would reach into the Shorts UI.
 // Returns the box, its line count and where the text ends.
 export function printSubtitle(P, text, { who, y } = {}) {
-  const { g, W, H } = P;
-  const k = Math.min(W, H) / 1080, sb = P.safeBox(), x0 = Math.round(W * .06), x1 = P.vertical ? sb.x1 - 12 * k : W - x0, avail = x1 - x0 - 64 * k;
+  const L = subtitleLayout(P, text, { who, y, rim: 10, weight: '' }), { g } = P, { x0, x1, top, h, k } = L;   // the shared layout (core/brush.js); only the panel is this style's own
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-  g.font = `50px ${P.bodyFont}`;
-  const whoW = who ? g.measureText(who).width + 22 : 0, foreign = !/[가-힣]/.test(text);
-  const lines = foreign ? wrapWidth(g, text, avail * 50 / (46 * k) - whoW) : wrapLines(text), most = foreign ? 3 : 2;
-  const fail = m => { g.restore(); throw new Error(m); };
-  if (lines.length > most) fail(`subtitle: more than ${most} lines: ${text}`);
-  const widest = Math.max(...lines.map(l => g.measureText(l).width)) + whoW;
-  const fs = Math.max(30 * k, Math.min(50 * k, 50 * avail / widest)), lh = fs * 1.35, h = Math.round(Math.max(104 * k, lines.length * lh + 40 * k));
-  if (widest * fs / 50 > avail + 1) fail(`subtitle: too wide even at the smallest size; shorten the line or the speaker name: ${text}`);
-  const top = y ?? (sb.y1 - h - 40 * k);
-  const rim = 10 * k;   // the ink border is drawn this far outside the box
-  if (P.vertical && (top + h + rim > sb.y1 || top - rim < 0)) fail(`subtitle: outside safe area (y ${Math.round(top - rim)}..${Math.round(top + h + rim)}, safe to ${sb.y1})`);
   const box = [[x0, top], [x1, top], [x1, top + h], [x0, top + h]];
   ink(P, box.map(([a, b], i) => [a + [-1, 1, 1, -1][i] * 7 * k, b + [-1, -1, 1, 1][i] * 7 * k]), { raw: true, seed: 950, amp: 2.5 * k });
   clear(P, box, { raw: true, seed: 951, amp: 1.5 * k });
-  g.font = `${fs}px ${P.bodyFont}`; g.textAlign = 'left'; g.textBaseline = 'middle';
-  const total = widest * fs / 50, tx0 = (x0 + x1) / 2 - total / 2;
-  lines.forEach((l, i) => {
-    const ly = top + h / 2 + (i - (lines.length - 1) / 2) * lh + 2 * k; let tx = tx0;
-    if (who && i === 0) { g.fillStyle = SPOT; g.fillText(who, tx, ly); }
-    if (who) tx += whoW * fs / 50;
-    g.fillStyle = INK; g.fillText(l, tx, ly);
-  });
   g.restore();
-  return { x0, y0: top, x1, y1: top + h, lines: lines.length, textX1: tx0 + total };
+  return subtitleText(P, L, { who, col: INK, whoCol: SPOT });
 }
 // a title: carved letters (paper on an ink block) or printed letters (ink on paper), with a spot-colour echo off register
 export function printTitle(P, text, x, y, size, { carved = true, echo = true } = {}) {

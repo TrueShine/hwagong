@@ -2,7 +2,7 @@
 // between and inside them, shapes filled with slip and scratched out of it (조화) so the grey clay shows as the line, iron-brown brushwork
 // (철화) for stripes, dots and big words, and a thin glaze over it all: a soft green sheen and a fine crackle (빙렬).
 // Every grain, bristle, jitter and crack is seeded: the same t draws the same frame.
-import { spline, strokePoly, wrapLines, wrapWidth } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText } from '../../core/brush.js';
 import { mulberry, clamp } from '../../core/lib.js';
 
 export const CLAY = '#6B6E6A', DEEP = '#3D403E', SLIP = '#E7E2D3', CREAM = '#D5CDB8', IRON = '#5B3A26', RUST = '#8C5A36', GLAZE = '#B7C6AE';
@@ -210,31 +210,12 @@ function band(P, x0, y0, w, h, seed) {
 // characters (two lines at most), a translation (no hangul) by width at about 46px (three lines at most); throws on too many lines, on text too
 // wide even at the smallest size, and (vertical) when the band would reach into the Shorts UI. Returns the band and its line count.
 export function slipSubtitle(P, text, { who, y } = {}) {
-  const { g, W, H } = P;
-  const k = Math.min(W, H) / 1080, sb = P.safeBox(), x0 = Math.round(W * .06), x1 = P.vertical ? sb.x1 - 12 * k : W - x0, avail = x1 - x0 - 64 * k;
+  const L = subtitleLayout(P, text, { who, y }), { g } = P, { x0, x1, top, h, k, lines } = L;   // the shared layout (core/brush.js); only the panel is this style's own
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-  g.font = `700 50px ${P.bodyFont}`;
-  const whoW = who ? g.measureText(who).width + 22 : 0, foreign = !/[가-힣]/.test(text);
-  const lines = foreign ? wrapWidth(g, text, avail * 50 / (46 * k) - whoW) : wrapLines(text), most = foreign ? 3 : 2;
-  const fail = m => { g.restore(); throw new Error(m); };
-  if (lines.length > most) fail(`subtitle: more than ${most} lines: ${text}`);
-  const widest = Math.max(...lines.map(l => g.measureText(l).width)) + whoW;
-  const fs = Math.max(30 * k, Math.min(50 * k, 50 * avail / widest)), lh = fs * 1.35, h = Math.round(Math.max(104 * k, lines.length * lh + 40 * k));
-  if (widest * fs / 50 > avail + 1) fail(`subtitle: too wide even at the smallest size; shorten the line or the speaker name: ${text}`);
-  const top = y ?? (sb.y1 - h - 40 * k);
-  if (P.vertical && (top + h > sb.y1 || top < 0)) fail(`subtitle: outside safe area (y ${Math.round(top)}..${Math.round(top + h)}, safe to ${sb.y1})`);
   g.fillStyle = 'rgba(61,64,62,.55)'; g.beginPath(); g.roundRect(x0, top, x1 - x0, h, 14 * k); g.fill();   // a darker clay bed so the band reads on any ground
   g.globalAlpha = .97; band(P, x0, top, x1 - x0, h, 4000 + lines.length * 17 + Math.round(h)); g.globalAlpha = 1;
-  g.font = `700 ${fs}px ${P.bodyFont}`; g.textAlign = 'left'; g.textBaseline = 'middle';
-  const total = widest * fs / 50, tx0 = (x0 + x1) / 2 - total / 2;
-  lines.forEach((l, i) => {
-    const ly = top + h / 2 + (i - (lines.length - 1) / 2) * lh + 2 * k; let tx = tx0;
-    if (who && i === 0) { g.fillStyle = IRON; g.fillText(who, tx, ly); }
-    if (who) tx += whoW * fs / 50;
-    g.fillStyle = '#2E302E'; g.fillText(l, tx, ly);
-  });
   g.restore();
-  return { x0, y0: top, x1, y1: top + h, lines: lines.length, textX1: tx0 + total };
+  return subtitleText(P, L, { who, col: '#2E302E', whoCol: IRON });
 }
 // letters scratched out of the slip: a slip band behind, the letters in dark clay with a lighter clay floor; k (0..1) scratches them in from
 // the left. Draws where the transform puts it. Returns the box of the letters.

@@ -1,6 +1,6 @@
 // cel.js — 90s TV cartoon drawing for hwagong: flat cel fills with one shadow tone and an even ink line,
 // watercolour backgrounds, TV-style subtitles, and an old-TV screen pass. Uses brush.js for the washes and the safe area.
-import { spline, wrapLines, wrapWidth, shade } from '../../core/brush.js';
+import { spline, subtitleLines, shade } from '../../core/brush.js';
 import { mulberry } from '../../core/lib.js';
 
 export const LINE = '#1A1410';
@@ -53,9 +53,8 @@ export function tvSubtitle(P, text, { who, y } = {}) {
   const { g, W, H } = P, F = P.bodyFont || 'TvSub';
   const sb = P.safeBox(), k = Math.min(W, H) / 1080, x0 = Math.round(W * .06), x1 = P.vertical ? sb.x1 - 12 * k : W - x0;
   g.font = `54px ${F}`;
-  const whoW = who ? g.measureText(who + ' ').width : 0, foreign = !/[가-힣]/.test(text);
-  const lines = foreign ? wrapWidth(g, text, (x1 - x0) * 54 / (50 * k) - whoW) : wrapLines(text);
-  if (lines.length > (foreign ? 3 : 2)) throw new Error(`subtitle: more than ${foreign ? 3 : 2} lines: ${text}`);
+  const whoW = who ? g.measureText(who + ' ').width : 0;
+  const lines = subtitleLines(g, text, { avail: x1 - x0, whoW, k, measure: 54, wrapAt: 50 });   // the one rule (core/brush.js), at this style's 54 px
   const widest = Math.max(...lines.map(l => g.measureText(l).width)) + whoW;
   const fs = Math.max(30 * k, Math.min(56 * k, 54 * (x1 - x0) / widest)), lh = fs * 1.3, h = lines.length * lh + 24 * k;
   if (x0 + widest * fs / 54 > x1) throw new Error(`subtitle: too wide even at the smallest size: ${text}`);

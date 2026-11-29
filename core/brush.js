@@ -82,6 +82,50 @@ export function wrapWidth(g, text, maxW) {
   return lines.map(l => l.trimStart());
 }
 
+// The lines of one subtitle, the same rule in every style: Korean breaks by characters (wrapLines, two lines at most), a translation (no
+// hangul) by width (wrapWidth, three lines at most). g.font must already be the subtitle font at `measure` px; avail is the room for the text,
+// whoW the speaker name's width at that size; a translation wraps as if set at `wrapAt` px. Throws when there are too many lines.
+export function subtitleLines(g, text, { avail, whoW = 0, k = 1, measure = 50, wrapAt = 46 }) {
+  const foreign = !/[가-힣]/.test(text);
+  const lines = foreign ? wrapWidth(g, text, avail * measure / (wrapAt * k) - whoW) : wrapLines(text), most = foreign ? 3 : 2;
+  if (lines.length > most) throw new Error(`subtitle: more than ${most} lines: ${text}`);
+  return lines;
+}
+// The layout every style's subtitle panel shares (only the panel's look is the style's own): the panel runs from 6% of the width to the
+// Shorts safe edge (or 6% from the right on a wide frame); the text is centred, up to `max` px (sizes are for a 1080 frame), lines `lineH`
+// apart; the panel is at least `minH` tall with `padV` around the text, `inset` of room left and right; rim: how far the style draws outside
+// the panel (it counts for the safe area). Throws on more than 2 (Korean) / 3 (translated) lines, on text too wide even at 30 px, and (vertical
+// frames) when the panel would reach into the Shorts UI. Returns the layout for subtitleText and the panel drawing.
+export function subtitleLayout(P, text, { who, y, inset = 64, max = 50, lineH = 1.35, minH = 104, padV = 40, weight = 700, rim = 0 } = {}) {
+  const { g, W, H } = P, k = Math.min(W, H) / 1080, sb = P.safeBox(), x0 = Math.round(W * .06), x1 = P.vertical ? sb.x1 - 12 * k : W - x0, avail = x1 - x0 - inset * k;
+  const font = px => `${weight ? weight + ' ' : ''}${px}px ${P.bodyFont}`;
+  g.save(); g.font = font(50);
+  try {
+    const whoW = who ? g.measureText(who).width + 22 : 0, lines = subtitleLines(g, text, { avail, whoW, k });
+    const widest = Math.max(...lines.map(l => g.measureText(l).width)) + whoW;
+    const fs = Math.max(30 * k, Math.min(max * k, 50 * avail / widest)), lh = fs * lineH, h = Math.round(Math.max(minH * k, lines.length * lh + padV * k));
+    if (widest * fs / 50 > avail + 1) throw new Error(`subtitle: too wide even at the smallest size; shorten the line or the speaker name: ${text}`);
+    const top = y ?? (sb.y1 - h - 40 * k), r = rim * k;
+    if (P.vertical && (top + h + r > sb.y1 || top - r < 0)) throw new Error(`subtitle: outside safe area (y ${Math.round(top - r)}..${Math.round(top + h + r)}, safe to ${sb.y1})`);
+    return { x0, x1, top, h, k, fs, lh, lines, whoW, widest, font };
+  } finally { g.restore(); }
+}
+// The text of a laid-out subtitle, centred in its panel, the speaker's name first in whoCol. Draws at the identity transform and leaves no
+// state behind. Returns the panel's box, the line count and where the text ends.
+export function subtitleText(P, L, { who, col, whoCol } = {}) {
+  const { g } = P; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.font = L.font(L.fs); g.textAlign = 'left'; g.textBaseline = 'middle';
+  const total = L.widest * L.fs / 50, tx0 = (L.x0 + L.x1) / 2 - total / 2;
+  L.lines.forEach((l, i) => {
+    const ly = L.top + L.h / 2 + (i - (L.lines.length - 1) / 2) * L.lh + 2 * L.k; let tx = tx0;
+    if (who && i === 0) { g.fillStyle = whoCol; g.fillText(who, tx, ly); }
+    if (who) tx += L.whoW * L.fs / 50;
+    g.fillStyle = col; g.fillText(l, tx, ly);
+  });
+  g.restore();
+  return { x0: L.x0, y0: L.top, x1: L.x1, y1: L.top + L.h, lines: L.lines.length, textX1: tx0 + total };
+}
+
 export function createPainter(g, { W, H, seed = 42, paper = '#EADBBB', ink = '#211B15', titleFont = 'Brush', bodyFont = 'Batang' }) {
   const vertical = H >= W;   // Shorts shows its UI on square videos too
 
@@ -211,9 +255,7 @@ export function createPainter(g, { W, H, seed = 42, paper = '#EADBBB', ink = '#2
       const sealSz = 64 * k, textX = x0 + 28 * k + (seal ? sealSz + 22 * k : 0), avail = x1 - 24 * k - textX;
       g.font = `700 50px ${bodyFont}`;   // measure at 50px, then scale
       const whoW50 = who ? g.measureText(who).width + 20 : 0;
-      // Korean by characters (wrapLines); a translation (no hangul) by width, at about 46px, up to three lines
-      const foreign = !/[가-힣]/.test(text), lines = foreign ? wrapWidth(g, text, avail * 50 / (46 * k) - whoW50) : wrapLines(text);
-      if (lines.length > (foreign ? 3 : 2)) throw new Error(`subtitle: more than ${foreign ? 3 : 2} lines: ${text}`);
+      const lines = subtitleLines(g, text, { avail, whoW: whoW50, k });   // the one rule: Korean by characters, a translation by width
       const widest50 = Math.max(...lines.map(l => g.measureText(l).width)) + whoW50;
       const fs = Math.max(30 * k, Math.min(50 * k, 50 * avail / widest50)), lh = fs * 1.35, h = Math.round(Math.max(110 * k, lines.length * lh + 44 * k));
       const textX1 = textX + widest50 * fs / 50;
