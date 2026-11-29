@@ -9,7 +9,7 @@
   "demo": {
     "title": "주몽",
     "seconds": 52,
-    "video": null
+    "video": "https://github.com/TrueShine/hwagong/releases/download/v0.9.0/byeokhwa-jumong.mp4"
   },
   "size": "1080x1920",
   "fps": 24,
