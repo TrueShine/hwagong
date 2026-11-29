@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// cheonghwa style frames: t 0..1 the moon with the jade rabbit bleeding in under the title, 1..2 the rabbit pounding rice cakes under the
+// cassia tree, 2..3 a child asleep under a round moon window.
+import { createPainter, ell } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { glaze, finish, bands, wash, blank, cobaltTitle, cobaltSubtitle } from '/styles/cheonghwa/cobalt.js';
+import { PALETTE as C, moon, stars, cloud, cassia, moonGround, rabbit, plate, roundWindow, room, child } from '/styles/cheonghwa/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.glaze, ink: C.cobalt, titleFont: 'Title', bodyFont: 'Batang' });
+const L = fit(P), cam = (z, cx, cy) => g.setTransform(z * L.k, 0, 0, z * L.k, W / 2 - cx * z * L.k, H / 2 - cy * z * L.k);
+const LN = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => cobaltSubtitle(P, LN[id].text, { who: LN[id].who });
+
+function moonFrame() {
+  cam(1.05, 540, 930);
+  stars(P, { seed: 3, n: 22, y0: 360, y1: 1300 });
+  moon(P, 540, 860, 330);
+  g.save(); g.beginPath(); g.arc(540, 860, 307, 0, 6.283); g.clip(); moonGround(P, 1070, { x0: 200, x1: 880 }); cassia(P, 400, 1060, .62, { seed: 7 }); rabbit(P, 560, 1060, .52, { lift: .8 }); g.restore();
+  cloud(P, 210, 1250, .9, { seed: 4 }); cloud(P, 880, 1180, .7, { seed: 8, look: -1 });
+  g.setTransform(L.k, 0, 0, L.k, ...L.at(0, 0)); cobaltTitle(P, '달나라 옥토끼', 540, 330, 150);
+}
+function poundFrame() {
+  cam(1.12, 560, 960);
+  stars(P, { seed: 9, n: 16, y0: 260, y1: 700 });
+  cloud(P, 880, 430, .9, { seed: 2, look: -1 });
+  cassia(P, 270, 1230, 1.25, { seed: 7 }); moonGround(P, 1240);
+  rabbit(P, 520, 1240, 1.15, { lift: 1, mouth: .6, ear: .3 });
+}
+function sleepFrame() {
+  cam(1, 540, 960);
+  room(P, { floor: 1100 });
+  roundWindow(P, 540, 600, 300, () => { wash0(); blank(P, ell(540, 600, 210, 210, 48)); moon(P, 540, 600, 210); cassia(P, 450, 730, .4, { seed: 7 }); rabbit(P, 560, 728, .34, { hold: null, eye: 0, head: .18, ear: .5 }); stars(P, { seed: 5, n: 10, x0: 280, x1: 820, y0: 330, y1: 860 }); });
+  child(P, 640, 1240, 1.15, { smile: 1 }); plate(P, 240, 1250, 1, { k: 1 });
+  cloud(P, 300, 800, .55, { seed: 3 });
+}
+function wash0() { wash(P, [[200, 260], [880, 260], [880, 940], [200, 940]], .5, { raw: true, blur: 4, rim: 0 }); }
+window.DUR = 3;
+window.render = t => { const k = Math.min(2, Math.floor(t)); P.begin(); glaze(P); g.save(); [moonFrame, poundFrame, sleepFrame][k](); g.restore(); bands(P, k * 70); finish(P, { t: k }); say('abc'[k]); };
+window.READY = true;
+</script></body></html>

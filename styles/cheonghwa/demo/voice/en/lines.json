@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "Do you know who lives in the full moon?", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Under the cassia tree, the Jade Rabbit pounds rice cakes.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "r1", "text": "Sleepy rice cakes, all done!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+16Hz"},
+ {"id": "n3", "text": "The Jade Rabbit sends them on a cloud to a child who can’t sleep.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "One bite, and you drift off to dreamland.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Sleep well tonight.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "-2Hz"}
+]

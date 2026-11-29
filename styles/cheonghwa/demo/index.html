@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 달나라 옥토끼 — cheonghwa demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { seg, ss, eio, eo, ei, lerp } from '/core/lib.js';
+import { glaze, finish, bands, bleed, turn, wash, blank, line, cobaltTitle, cobaltSubtitle } from '/styles/cheonghwa/cobalt.js';
+import { PALETTE as C, moon, stars, cloud, cassia, rabbit, cake, house, hills, roundWindow, room, child } from '/styles/cheonghwa/motifs.js';
+import { ell } from '/core/brush.js';
+import { DUR, SEC, SAY, HITS, T } from './timeline.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const Q = new URLSearchParams(location.search), LANG = Q.get('lang'), CLEAN = Q.has('clean');   // ?lang=ja: a dubbed version (its subtitles, font, voice lengths); ?clean=1: no subtitles, titles or words (thumbnail frames)
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json').then(r => r.ok ? r.json() : {});   // no voices before the first build.sh: 2 s a line
+const P = createPainter(g, { W, H, paper: C.glaze, ink: C.cobalt, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' });
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, (DURS[id] ?? 2) + .6), next - .05) }; });
+const speaking = (id, t) => SAY.some(([i, t0]) => i === id && t >= t0 && t <= t0 + (DURS[id] ?? 2));
+const L = fit(P);   // 1080x1920 design coordinates on the real canvas (core/layout.js)
+// the camera: design point (cx, cy) at the centre of the frame, zoom z. Scenes draw through P.g: turn() hands them an offscreen one
+const cam = (z, cx, cy) => P.g.setTransform(z * L.k, 0, 0, z * L.k, W / 2 - cx * z * L.k, H / 2 - cy * z * L.k);
+const design = () => P.g.setTransform(L.k, 0, 0, L.k, ...L.at(0, 0));
+
+// the pestle: two slow strokes while the story is told, raised and held in the silence, then the four hits on the beat
+const STROKES = [8.4, 9.8, ...HITS];
+function lift(t) {
+  if (t < 7.4 || t > HITS[3] + .1) return 0;
+  const i = STROKES.findIndex(h => h >= t), h = STROKES[i] ?? 99, p = i > 0 ? STROKES[i - 1] : 7.4;
+  if (i === 2) return t < h - .18 ? eo(seg(t, p + .3, 11.5)) : 1 - ei(seg(t, h - .18, h));   // up before the silence, held, then down
+  return t < h - .18 ? eo(seg(t, p + .12, h - .3)) : 1 - ei(seg(t, h - .18, h));
+}
+// the moon garden, centred on the moon (0, 0), r 330: the cassia tree and the rabbit standing on the moon's ground
+function garden(t, { pound = 0, sleepy = 0, night = 0 } = {}) {
+  if (night) { blank(P, ell(0, 0, 330, 330, 48)); }
+  moon(P, 0, 0, 330);
+  const { g } = P; g.save(); g.beginPath(); g.arc(0, 0, 330 * .93, 0, 6.283); g.clip();
+  wash(P, [[-330, 210], [-160, 190], [0, 186], [160, 192], [330, 214], [330, 330], [-330, 330]], .24, { blur: 6, rim: 0 });
+  line(P, [[-330, 210], [-160, 190], [0, 186], [160, 192], [330, 214]], 3.6, { seed: 12 });
+  line(P, [ell(-60, 250, 26, 9, 14), ell(150, 270, 18, 6, 12), ell(-200, 268, 14, 5, 12)], 1.8, { closed: true, pool: 0 });
+  cassia(P, -140, 200, .62, { seed: 7, sway: Math.sin(t * .9) });
+  rabbit(P, 20, 196, .52, sleepy ? { hold: null, eye: 0, head: .18, ear: .5 } : { lift: pound });
+  g.restore();
+}
+
+// 1. the moon bleeds into the white glaze, the garden inside it, the title over it
+function open(t) {
+  cam(lerp(1, 1.08, ss(seg(t, 0, 6.9))), 540, 930);
+  bleed(P, seg(t, ...T.moonIn), () => { stars(P, { seed: 3, n: 22, y0: 360, y1: 1300, t }); cloud(P, 210, 1250, .9, { seed: 4 }); cloud(P, 880, 1180, .7, { seed: 8, look: -1 }); }, { n: 34 });
+  bleed(P, seg(t, ...T.moonIn), () => { const { g } = P; g.save(); g.translate(540, 860); garden(t, { pound: (1 - Math.cos(t * 4.2)) / 2 * .8 }); g.restore(); }, { n: 50 });
+  if (!CLEAN) { design(); cobaltTitle(P, '달나라 옥토끼', 540, 330, 150, { reveal: seg(t, ...T.title) * (1 - seg(t, ...T.titleOff)) }); }
+}
+// 2. on the moon: the rabbit pounds under the cassia tree; a cloud comes for the cakes and the camera follows it all the way down to the village
+const MOON = { x: 540, y: 1900, r: 700 };
+const cloudAt = t => { const f = eio(seg(t, ...T.fall)), inn = eo(seg(t, ...T.cloudIn)); return [lerp(lerp(1300, 830, inn), 700, f) + Math.sin(t * 1.3) * 18 * f * (1 - f) * 4, lerp(1110, 2990, f) + Math.sin(t * 2.1) * 6]; };
+function moonSet(t) {
+  const push = ss(seg(t, ...T.push)), back = ss(seg(t, 17.4, 18.6)), down = eio(seg(t, ...T.tilt));
+  cam(lerp(1, 1.12, push) * lerp(1, 1 / 1.12, back), lerp(lerp(540, 600, push), 540, back), lerp(lerp(960, 1000, push), 960, back) + (2860 - 960) * down);
+  stars(P, { seed: 9, n: 18, y0: 160, y1: 900, t }); stars(P, { seed: 19, n: 30, y0: 1500, y1: 2900, t });
+  cloud(P, 900, 420, .9, { seed: 2, look: -1 });
+  moon(P, MOON.x, MOON.y, MOON.r);
+  line(P, [ell(300, 1500, 70, 30, 20), ell(760, 1720, 110, 44, 24), ell(420, 2150, 90, 36, 22), ell(880, 2240, 50, 22, 18)], 2.4, { closed: true, pool: 0, seed: 14 });
+  wash(P, [ell(300, 1500, 70, 30, 20), ell(760, 1720, 110, 44, 24), ell(420, 2150, 90, 36, 22)], .2, { blur: 4, rim: 0 });
+  cloud(P, 140, 2700, 1.1, { seed: 6 }); cloud(P, 960, 2560, .8, { seed: 12, look: -1 });
+  hills(P, 3000); house(P, 290, 3090, .9, { seed: 3 }); house(P, 640, 3120, 1.05, { lit: 1, seed: 5 }); house(P, 950, 3070, .8, { seed: 7 });
+  cassia(P, 270, 1252, 1.25, { seed: 7, sway: Math.sin(t * .9) });
+  const lf = lift(t), hit = HITS.some(h => t >= h && t < h + .12), talk = speaking('r1', t);
+  rabbit(P, 520, 1202, 1.15, { lift: lf, lean: hit ? .04 : 0, mouth: talk ? .3 + .5 * Math.abs(Math.sin(t * 11)) : 0, ear: .15 + .2 * Math.sin(t * 2), head: t > 16.0 && t < 17.8 ? .12 : 0, eye: t > 9.2 && t < 9.32 ? 0 : 1 });
+  if (t > T.cloudIn[0]) {
+    const [cx, cy] = cloudAt(t);
+    cloud(P, cx, cy, 1.05, { seed: 21, a: .35 });
+    [[-34, -40], [24, -44], [-4, -62]].forEach(([dx, dy], i) => bleed(P, seg(t, T.cakes[0] + i * .33, T.cakes[0] + i * .33 + .5), () => cake(P, cx + dx, cy + dy, 20)));
+  }
+  if (!CLEAN) { design(); cobaltTitle(P, '쿵덕쿵덕!', 790, 640, 110, { reveal: seg(t, T.word[0], T.word[0] + .35) * (1 - seg(t, T.word[1] - .3, T.word[1])) }); }
+}
+// 3. the room: from the sleeping child's face the camera pulls back; a cake bleeds in by the pillow; then in to the moon in the round window
+function sleep(t) {
+  const pull = eio(seg(t, ...T.pull)), end = ss(seg(t, ...T.end));
+  cam(lerp(1.55, 1, pull) * lerp(1, 1.85, end), lerp(lerp(470, 540, pull), 540, end), lerp(lerp(1110, 960, pull), 600, end));
+  room(P, { floor: 1100 });
+  roundWindow(P, 540, 600, 300, () => {
+    wash(P, [[200, 260], [880, 260], [880, 940], [200, 940]], .5, { raw: true, blur: 4, rim: 0 });
+    stars(P, { seed: 5, n: 10, x0: 280, x1: 820, y0: 330, y1: 880, t });
+    const { g } = P; g.save(); g.translate(540, 600); g.scale(.62, .62); garden(t, { sleepy: 1, night: 1 }); g.restore();
+  });
+  child(P, 640, 1240, 1.15, { breath: (1 + Math.sin(t * 1.7)) / 2, smile: ss(seg(t, ...T.smile)) });
+  bleed(P, seg(t, ...T.cake), () => { blank(P, ell(250, 1252, 62, 14, 24)); line(P, ell(250, 1252, 62, 14, 24), 3, { closed: true, seed: 90 }); cake(P, 250, 1238, 24); });
+}
+
+const SCENES = { open, moon: moonSet, sleep };
+const TURNS = [[T.turn1, open, moonSet], [T.turn2, moonSet, sleep]];
+window.DUR = DUR;
+window.render = t => {
+  P.begin(); glaze(P);
+  const tr = TURNS.find(([[a, b]]) => t >= a && t < b);
+  if (tr) turn(P, eio(seg(t, ...tr[0])), () => tr[1](t), () => tr[2](t));
+  else { const k = Object.keys(SEC).find(k => t >= SEC[k][0] && t < SEC[k][1]) ?? 'sleep'; g.save(); SCENES[k](t); g.restore(); }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const rot = 1080 * (eio(seg(t, ...T.turn1)) + eio(seg(t, ...T.turn2))) + t * 7;   // the bands turn with the jar, and drift slowly
+  bands(P, rot, { a: Math.min(1, seg(t, 0, .8) + .15) });
+  finish(P, { t });
+  const sub = !CLEAN && SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) cobaltSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+};
+// on-screen words for core/render/readcheck.mjs (not the subtitles): where cobaltTitle draws them, while they are fully there
+const WORDS = [['title', '달나라 옥토끼', T.title[1] - .2, T.titleOff[0] + .2, 540, 330, 150], ['kung', '쿵덕쿵덕!', T.word[0] + .3, T.word[1] - .2, 790, 640, 110]];
+window.TEXTS = t => CLEAN ? [] : WORDS.filter(w => t >= w[2] && t < w[3]).map(([id, text, , , x, y, size]) => {
+  g.font = `${size}px Title`; const w = g.measureText(text).width;
+  return { id, text, ...L.box(x - w / 2, y - size * .62, x + w / 2, y + size * .62) };
+});
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: T.moonIn[0], type: 'bleed', d: 2 }, { t: T.title[0], type: 'bleed', d: 1 }, ...[0, 1, 2].map(i => ({ t: T.cakes[0] + i * .33, type: 'bleed', d: .5 })), { t: T.cake[0], type: 'bleed', d: 1 },
+  ...[2.4, 3.9, 5.2, 20.2, 29.6, 31.0].map(t => ({ t, type: 'chime' })),
+  { t: T.turn1[0], type: 'turn', d: 1 }, { t: T.turn1[1], type: 'clink' }, { t: T.turn2[0], type: 'turn', d: 1 }, { t: T.turn2[1], type: 'clink' },
+  ...STROKES.map((t, i) => ({ t, type: 'pound', soft: i < 2 })),
+  { t: T.cloudIn[0], type: 'float', d: 1.2 }, { t: T.fall[0], type: 'float', d: T.fall[1] - T.fall[0] }, { t: T.fall[0], type: 'wind', d: 6 },
+];
+window.READY = true;
+</script></body></html>

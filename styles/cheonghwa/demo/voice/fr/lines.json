@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "Sais-tu qui vit dans la pleine lune ?", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Sous le cannelier, le Lapin de jade pile des gâteaux de riz.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "r1", "text": "Gâteaux du sommeil, c’est prêt !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+16Hz"},
+ {"id": "n3", "text": "Le Lapin de jade les envoie sur un nuage à un enfant qui ne dort pas.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Une bouchée, et l’on glisse au pays des rêves.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Bonne nuit, dors bien.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "-2Hz"}
+]

@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "¿Sabes quién vive en la luna llena?", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Bajo el canelo, el Conejo de Jade machaca pasteles de arroz.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "r1", "text": "¡Pasteles del sueño, listos!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+16Hz"},
+ {"id": "n3", "text": "El Conejo de Jade los manda en una nube a un niño desvelado.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Un bocado, y te vas al país de los sueños.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Dulces sueños esta noche.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "-2Hz"}
+]

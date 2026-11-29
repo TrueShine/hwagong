@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "満月の中に、だれが住んでいるか知ってる？", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "桂の木の下で、玉うさぎがおもちをついているんだって。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "r1", "text": "ねむねむおもち、できあがり！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+16Hz"},
+ {"id": "n3", "text": "おもちを雲にのせて、眠れない子のところへ。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "ひと口たべると、すうっと夢の国へ。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "今夜もおやすみなさい。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "-2Hz"}
+]

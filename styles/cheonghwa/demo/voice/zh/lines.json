@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "你知道满月里住着谁吗？", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "桂树下，玉兔正在捣年糕呢。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "r1", "text": "瞌睡年糕，做好啦！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+16Hz"},
+ {"id": "n3", "text": "玉兔把年糕放在云上，送给睡不着的孩子。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "咬上一口，就悄悄进入梦乡。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "今晚也好好睡吧。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "-2Hz"}
+]

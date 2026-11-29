@@ -1,0 +1,32 @@
+{
+  "slug": "cheonghwa",
+  "ko": "청화백자",
+  "en": "Cheonghwa Blue-and-white Porcelain",
+  "version": "v0.11",
+  "group": "도자기·공예",
+  "look": "흰 유약 위에 코발트 한 색으로 그린 가는 선과 번진 담채, 어깨의 당초 띠와 굽의 연판 띠, 유약 광택",
+  "fits": "잠자리 동화와 달·밤 이야기, 차분한 계절 인사, 전통 공예·문화 소개",
+  "demo": {
+    "title": "달나라 옥토끼",
+    "seconds": 32,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Diphylleia",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "glaze": "#F6F8F5",
+    "ivory": "#FBFCFA",
+    "mist": "#E3E9E8",
+    "cobalt": "#1E3C8A",
+    "deep": "#14275E",
+    "wash": "#5A7BC2",
+    "mid": "#3E63B0",
+    "pale": "#C7D4EA",
+    "shadow": "#5A6E7D",
+    "sheen": "#FFFFFF"
+  }
+}

@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "Bạn có biết ai sống trong trăng rằm không?", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Dưới gốc cây quế, Thỏ Ngọc đang giã bánh.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "r1", "text": "Bánh buồn ngủ xong rồi!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+16Hz"},
+ {"id": "n3", "text": "Thỏ Ngọc gửi bánh theo mây, tới bé chưa ngủ.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Ăn một miếng là thiu thiu vào mộng.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Đêm nay ngủ ngon nhé.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "-2Hz"}
+]

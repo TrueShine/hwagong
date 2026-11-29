@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "Weißt du, wer im Vollmond wohnt?", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Unter dem Zimtbaum stampft der Jadehase Reiskuchen.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "r1", "text": "Schlummerkuchen, fertig!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+16Hz"},
+ {"id": "n3", "text": "Der Jadehase schickt sie auf einer Wolke zu einem Kind, das nicht schläft.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Ein Bissen, und du schwebst ins Traumland.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Schlaf gut heute Nacht.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "-2Hz"}
+]

@@ -1,0 +1,8 @@
+[
+ {"id": "n1", "text": "รู้ไหมว่าใครอาศัยอยู่ในพระจันทร์เต็มดวง", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "ใต้ต้นอบเชย กระต่ายหยกกำลังตำขนมข้าว", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "r1", "text": "ขนมง่วงนอน เสร็จแล้ว!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+16Hz"},
+ {"id": "n3", "text": "กระต่ายหยกส่งขนมไปกับเมฆ ถึงเด็กที่นอนไม่หลับ", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "กินคำเดียว ก็หลับฝันไปแสนสบาย", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "คืนนี้ก็หลับฝันดีนะ", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "-2Hz"}
+]
