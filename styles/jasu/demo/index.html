@@ -101,17 +101,19 @@ function satto(t) {
   const mx = lerp(-250, 330, eo(seg(t, ...T.enter))), point = ss(seg(t, 22.1, 22.5)) * (1 - ss(seg(t, 24.4, 24.8)));
   person(P, mx, 1180, 1.55, { armF: lerp(-.5 + .25 * Math.sin(t * 5), -1.65, point), hold: 'fan', armB: -.2, brow: -1, mouth: talk('s1', t), head: shout ? .05 * Math.sin(t * 7) : -.06, lean: -.06 }, { kind: 'satto' });
 }
-// 5. the race: the camera runs along the river; she blows into the shell, the wind is sewn across to his sail and his boat shoots ahead
+// 5. the race: the camera runs along the river; she blows into the shell, the wind is sewn across to his sail and his boat shoots ahead.
+// The farmer keeps the upper lane a little ahead (the magistrate gains on him, below and behind, never covering him), then surges clear;
+// the camera runs only 80 so she stays on the bank at the left and his sail ends inside x < 950 (out of the Shorts UI's right 12%)
 function race(t) {
   silk(P, t, { seed: 7 });
-  const cx = lerp(540, 780, eio(seg(t, ...SEC.race))); cam(1, cx, 960);
+  const cx = lerp(540, 620, eio(seg(t, ...SEC.race))); cam(1, cx, 960);
   g.save(); g.translate((cx - 540) * .8, 0); moon(P, 760, 380, 80); stars(P, { n: 26, seed: 41, y1: 700, t }); g.restore();
   g.save(); g.translate((cx - 540) * .45, 0); hills(P, 880, { seed: 11, amp: 130, depth: 300 }); g.restore();
   hills(P, 980, { seed: 12, cols: ['#3F6B55', '#4B7A61', '#365E4A'], ang: .4, amp: 50, depth: 200, x1: 1800 });
   river(P, 1000, 2000, { t, x1: 1800, flow: 110 });
-  const ma = -2.3, ms = .9, [shx, shy] = handAt(170, 1000, ms, 1, 0, ma), wk = seg(t, ...T.wind);
-  person(P, 170, 1000, ms, { armF: ma, hold: 'shell', head: -.05, mouth: wk > 0 && wk < 1 ? .5 : 0 }, { kind: 'gaksi' });
-  const fbxAt = u => 500 + 40 * (u - SEC.race[0]) + 520 * eio(seg(u, T.surge, T.surge + 2.2)), fbx = fbxAt(t), sbx = 380 + 95 * (t - SEC.race[0]), bulge = eio(seg(t, ...T.fill));
+  const ma = -2.3, ms = .9, wx = 200, [shx, shy] = handAt(wx, 1000, ms, 1, 0, ma), wk = seg(t, ...T.wind);
+  person(P, wx, 1000, ms, { armF: ma, hold: 'shell', head: -.05, mouth: wk > 0 && wk < 1 ? .5 : 0 }, { kind: 'gaksi' });
+  const fbxAt = u => 540 + 20 * (u - SEC.race[0]) + 240 * eio(seg(u, T.surge, T.surge + 2.2)), fbx = fbxAt(t), sbx = 250 + 55 * (t - SEC.race[0]), bulge = eio(seg(t, ...T.fill));
   const row = Math.sin(t * 6), lag = ss(seg(t, T.surge + .3, T.surge + 1)), fy = 1150, sy = 1340;
   boat(P, fbx, fy, .95, { sail: 1, bulge, only: 'back' });
   person(P, fbx - 50, fy - 20, .8, { armF: .3 + .45 * row, hold: 'oar', head: .05, brow: .5 * bulge, mouth: .3 * bulge }, { kind: 'chonggak' });

@@ -37,7 +37,7 @@ La novia caracol, bordada en seda #Shorts
 
 ## Français
 La fiancée escargot, brodée sur soie #Shorts
-« Avec qui partagerai-je ma récolte ? » soupire un jeune paysan, et un escargot lui répond. Un conte coréen brodé point par point sur une soie sombre, avec un magistrat jaloux et une course de barques.
+« Avec qui partagerai-je ma récolte ? » soupire un jeune paysan, et un escargot lui répond. Un conte coréen brodé point par point sur une soie sombre, avec un magistrat cupide et une course de barques.
 
 ## Deutsch
 Die Schneckenbraut, in Seide gestickt #Shorts

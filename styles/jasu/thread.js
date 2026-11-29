@@ -88,8 +88,9 @@ function couchLine(P, S, closed, w, col, dk, r) {
 // satin stitch: the shape filled with parallel lines of floss at angle ang (radians; 0 runs left-right). cols: one colour or a list the
 // lines cycle through. reveal (0..1): how much is sewn, line by line, the needle going across and back; dir -1 sews from the other side.
 // gap: thread width. long: spans wider than this are split long-and-short. edge/ew: the couched outline (couched: false for none).
+// under: a colour laid under the floss (skin), so the silk does not show between the rows and a small face does not read as stripes.
 // Returns the shape's Path2D (null when nothing is sewn yet).
-export function satin(P, pts, cols, ang = 0, { raw = false, n = 8, gap = 3.4, reveal = 1, dir = 1, edge = GOLD, edk = GOLD_DK, ew = 3.5, couched = true, long = 150, seed } = {}) {
+export function satin(P, pts, cols, ang = 0, { raw = false, n = 8, gap = 3.4, reveal = 1, dir = 1, edge = GOLD, edk = GOLD_DK, ew = 3.5, couched = true, long = 150, seed, under } = {}) {
   const S = raw ? pts : spline(pts, true, n), sd = seed ?? seedOf(S), r = local(P, reveal, sd); if (r <= 0) return null;
   const { g } = P, p = pathOf(S), [x0, y0, x1, y1] = bbox(S), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, d = Math.hypot(x1 - x0, y1 - y0) / 2 + 2;
   const C = Array.isArray(cols) ? cols : [cols, mix(cols, '#000000', .14), mix(cols, '#FFFFFF', .1)];
@@ -106,6 +107,7 @@ export function satin(P, pts, cols, ang = 0, { raw = false, n = 8, gap = 3.4, re
   }
   const a0 = g.globalAlpha, s = shine(P, ang), rows = Math.min(lines, cnt) * gap;
   g.save(); g.clip(p); g.translate(cx, cy); g.rotate(ang); g.lineCap = 'butt'; g.setLineDash([]);
+  if (under) { g.fillStyle = under; g.fillRect(-d, dir > 0 ? -d : d - rows, 2 * d, rows); }
   g.lineWidth = gap * .84; C.forEach((c, i) => { g.strokeStyle = c; g.stroke(paths[i]); });
   g.lineWidth = gap * .22; g.strokeStyle = mix(C[0], '#FFFFFF', .5); g.globalAlpha = a0 * (.22 + .2 * Math.max(0, s)); g.stroke(hi);
   g.globalAlpha = a0; g.fillStyle = s > 0 ? `rgba(255,246,225,${.13 * s})` : `rgba(6,8,22,${-.17 * s})`;   // the light on the floss

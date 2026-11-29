@@ -12,6 +12,8 @@ export const PALETTE = {
 };
 const C = PALETTE;
 const BROWN_EDGE = { edge: '#7A5238', edk: '#3E2618', ew: 2.4 };   // faces and hands: a fine brown edge instead of gold
+const SKIN = { ...BROWN_EDGE, under: '#F0D7B5', gap: 2.4 };   // skin: close tones, finer rows over a skin underlay, so a face at 540 px is a face, not a striped mask
+const SKIN_COLS = ['#F1D9B8', '#EDD3AF', '#F4DEC0'];
 const HAIR = { edge: '#3A3F50', edk: '#101218', ew: 2.4 };
 const lerpN = (a, b, k) => a + (b - a) * k;
 
@@ -165,7 +167,7 @@ export function person(P, x, y, s = 1, pose = {}, { kind = 'chonggak', look = 1,
     const arm = (px, a, hold, r) => part(P, px, -248, a, () => {
       satin(P, [[-16, -6], [16, -6], [20, 92], [-17, 92]], D.jacket, 1.57, { raw: true, reveal: r });
       cuffs(r);
-      satin(P, ell(2, 102, 12, 12, 12), C.skin, 0, { raw: true, reveal: r, ...BROWN_EDGE });
+      satin(P, ell(2, 102, 12, 12, 12), SKIN_COLS, 0, { raw: true, reveal: r, ...SKIN });
       if (hold && r >= 1) held(P, hold);
     });
     arm(-24, p.armB, p.holdB, rv(.7));
@@ -193,7 +195,7 @@ export function person(P, x, y, s = 1, pose = {}, { kind = 'chonggak', look = 1,
     part(P, 0, -266, p.head, () => {
       const r = rv(1); P.g.scale(1.3, 1.3);   // a big head reads at phone size
       if (kind === 'chonggak') { stem(P, [[-26, -36], [-34, 10], [-30, 60]], 10, '#20232C', { reveal: r }); satin(P, [[-40, 54], [-20, 54], [-24, 84], [-38, 84]], C.red, 1.57, { raw: true, reveal: r, ew: 2 }); }
-      satin(P, ell(4, -34, 28, 32, 16), [C.skin, '#E8CCA8', '#F6E2C6'], 0, { raw: true, reveal: r, ...BROWN_EDGE });
+      satin(P, ell(4, -34, 28, 32, 16), SKIN_COLS, 0, { raw: true, reveal: r, ...SKIN });
       if (kind === 'chonggak') satin(P, [[-30, -36], [-28, -60], [-2, -70], [26, -62], [32, -48], [10, -58], [-12, -50]], ['#20232C', '#2A2E3A'], -.3, { reveal: r, ...HAIR });
       if (kind === 'gaksi') {
         satin(P, ell(-30, -34, 16, 14, 14), ['#20232C', '#2A2E3A'], -.6, { raw: true, reveal: r, ...HAIR });
