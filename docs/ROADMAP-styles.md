@@ -136,7 +136,7 @@
 ### 물결 2 전에 (물결 1 검토에서 나온 공용 코드 정리)
 - [x] 자막 판: 줄바꿈·크기·안전 영역은 core의 `P.subtitle`이 맡고 갈래는 판 그림만 주게 한다(지금 갈래마다 같은 코드가 여섯 벌). → core/brush.js의 `subtitleLayout`·`subtitleText`(줄바꿈은 `subtitleLines`). 아홉 갈래가 판 그림만 주고, 바꾸기 전후 그림은 화소까지 같다.
 - [ ] 1080×1920 기준 배치 도우미(`fit(P)`)와 그 배율을 따르는 `TEXTS`. 지금 금니 사경·분청사기·꼭두각시놀음 데모는 1080×1920에서만 맞는다(쇼츠 영상 자체는 문제없음).
-- [ ] `pathOf`·`at`·`part`·`screenPattern`·색 섞기를 core 하나로, 획 드러내기(`drawOn`)를 하나의 약속으로, 모듈 전역 상태 없애기.
+- [x] `pathOf`·`at`·`part`·`screenPattern`·색 섞기를 core 하나로, 획 드러내기(`drawOn`)를 하나의 약속으로, 모듈 전역 상태 없애기. → core/brush.js가 `pathOf`·`scaleOf`·`at`·`part`·`screenPattern`·`mix`·`rgba`를 주고, `drawOn`은 어느 갈래든 `drawOn(P, k, f)`(그리는 동안만 효력), 갈래의 그리기 상태(드러내기 수준·빛·금빛 일렁임)는 `kit(P, …)`로 화공에 붙는다. 남은 모듈 수준 값은 크기별 무늬 캐시뿐(같은 크기면 같은 그림). 바꾸기 전후 그림은 화소까지 같다.
 - [ ] 새 갈래 뼈대에 `?clean=1`(썸네일용, 자막·제목 숨김)과 갈래별 테스트를 넣는다.
 - [ ] readcheck가 `TEXTS`의 안전 영역과 겹침도 검사한다.
 

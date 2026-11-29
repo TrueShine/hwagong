@@ -14,7 +14,7 @@ const say = id => boardSubtitle(P, L[id].text, { who: L[id].who });
 const fit = () => g.setTransform(W / 1080, 0, 0, W / 1080, 0, 0);   // the stills are laid out on a 1080-wide frame
 
 function tears() {
-  fit(); light({ dir: [-.75, .45], key: '#FFB070', rim: '#A8D0FF', shade: '#1A0E3A' });
+  fit(); light(P, { dir: [-.75, .45], key: '#FFB070', rim: '#A8D0FF', shade: '#1A0E3A' });
   sky(P, 0, 0, 1080, 1920, [[0, '#0A0E2A'], [.5, '#1E2A5A'], [1, '#0A0A1A']], { seed: 1 });
   moon(P, 900, 260, 90);
   glow(P, 160, 1500, 700, '#FF8A3A', .35);   // a lantern below, warm against the moon
@@ -22,7 +22,7 @@ function tears() {
   grain(P); vignette(P); g.setTransform(1, 0, 0, 1, 0, 0); say('a');
 }
 function roofTop() {
-  fit(); light({ dir: [-.6, .3], key: '#FFB060', rim: '#FFD040', shade: '#3A0A40' });
+  fit(); light(P, { dir: [-.6, .3], key: '#FFB060', rim: '#FFD040', shade: '#3A0A40' });
   sky(P, 0, 0, 1080, 1920, [[0, '#2A1450'], [.35, '#8A2048'], [.6, '#E0402A'], [.8, '#F8A030'], [1, '#FFD060']], { seed: 2 });
   sun(P, 540, 980, 300);
   hills(P, [[-40, 1180], [200, 1080], [420, 1150], [700, 1060], [1120, 1170]], 1500, '#4A1A40', 1);
@@ -37,7 +37,7 @@ function roofTop() {
 function billboard() {
   fit();
   facade(P, 0, () => {
-    light({ dir: [-.7, -.3], key: '#FFC070', rim: '#FFE070', shade: '#3A0A40' });
+    light(P, { dir: [-.7, -.3], key: '#FFC070', rim: '#FFE070', shade: '#3A0A40' });
     const [x0, y0, x1, y1] = BOARD;
     sky(P, x0, y0, x1, y1, [[0, '#2A1450'], [.5, '#C83A3A'], [1, '#F6B040']], { seed: 3, n: 300 });
     sun(P, 760, 820, 170);

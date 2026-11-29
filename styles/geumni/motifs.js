@@ -1,6 +1,6 @@
 // geumni motifs: pictures in fine gold line on indigo paper (gold.js). All characters are original designs.
 // A figure is a set of pieces: each piece hides what is behind it (blank) and is outlined in gold; parts turn at their joints.
-// Feet at (x, y), up is negative. Wrap a call in drawOn(k, …) to draw it on stroke by stroke.
+// Feet at (x, y), up is negative. Wrap a call in drawOn(P, k, …) to draw it on stroke by stroke.
 import { ell, spline, at, part } from '../../core/brush.js';
 import { mulberry, lerp, clamp } from '../../core/lib.js';
 import { drawSample, ROOF_STRAW } from '../../core/sample-scene.js';

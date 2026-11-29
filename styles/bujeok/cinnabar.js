@@ -2,7 +2,7 @@
 // (경면주사) brush lines that soak a little into the paper, draw on stroke by stroke and break up at a dry end. A double red border,
 // columns of decorative strokes (ornament only: never real talisman writing or any script), and a carved seal with an abstract mark.
 // Every fibre, stain, wobble and dry streak is seeded: the same t draws the same picture.
-import { spline, strokePoly, subtitleLayout, subtitleText, pathOf, scaleOf } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText, pathOf, scaleOf, kit } from '../../core/brush.js';
 import { mulberry, hash, clamp } from '../../core/lib.js';
 
 export const PAPER = '#E8C048', PALE = '#F4DF8C', RED = '#C0221A', DEEP = '#5A120C', SEAL = '#B01C16';
@@ -49,15 +49,16 @@ function sheet(W, H) {
   SHEETS.set(key, c); return c;
 }
 // the yellow talisman paper over the whole frame; also starts the frame's stroke count for drawOn
-export function paper(P) { const { g, W, H } = P; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(sheet(W, H), 0, 0); g.restore(); IDX = 0; }
+export function paper(P) { const { g, W, H } = P; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(sheet(W, H), 0, 0); g.restore(); rv(P).idx = 0; }
 
 // ── drawing on and off: a scene's strokes appear one after another (k 0 → 1) or are taken back (k 1 → 0) ──
 // The order is the drawing order within the frame, so it is the same on every frame. n: about how many strokes the scene has (0: a seeded order).
-// drawScene(k) sets the whole scene's level (a transition); drawOn(k) inside a scene draws one figure on or off on top of that level.
-let ON = 1, ORDER = 0, IDX = 0, BASE = 1;
-export function drawScene(k = 1) { BASE = k; ON = k; ORDER = 0; IDX = 0; }
-export function drawOn(k = 1, n = 0) { ON = BASE * k; ORDER = n; IDX = 0; }
-const local = r => { const i = IDX++; if (ON >= 1) return r; const h = ORDER ? Math.min(1, i / ORDER) : hash(i + 1); return Math.min(r, clamp((ON - .6 * h) / .4)); };
+// drawScene(P, k, f) draws the scene f at level k (a transition); drawOn(P, k, f, { n }) inside a scene draws the figure f on or off on top of that
+// level. After either, the strokes that follow start a fresh count at the level around them. The level lives on the painter (kit), not here.
+const rv = P => kit(P, 'reveal', () => ({ on: 1, order: 0, idx: 0, base: 1 }));
+export function drawScene(P, k, f) { const R = rv(P); Object.assign(R, { base: k, on: k, order: 0, idx: 0 }); try { f(); } finally { Object.assign(R, { base: 1, on: 1, order: 0, idx: 0 }); } }
+export function drawOn(P, k, f, { n = 0 } = {}) { const R = rv(P); Object.assign(R, { on: R.base * k, order: n, idx: 0 }); try { f(); } finally { Object.assign(R, { on: R.base, order: 0, idx: 0 }); } }
+const local = (P, r) => { const R = rv(P), i = R.idx++; if (R.on >= 1) return r; const h = R.order ? Math.min(1, i / R.order) : hash(i + 1); return Math.min(r, clamp((R.on - .6 * h) / .4)); };
 
 // one brush line of cinnabar along S (already sampled): the soak into the fibres, the line, a few hairs where the red ran along a fibre, the dry end
 function line(P, S, w, { seed = 1, dry = 0, bleed = 1, a = 1, col = RED, t0 = .15, t1 = .3, jit = .3, min = .14 } = {}) {
@@ -91,7 +92,7 @@ const cut = (S, r) => r < 1 ? S.slice(0, Math.max(2, Math.ceil(S.length * r))) :
 // a vermilion brush stroke through pts. opts: w is the second argument; reveal (0..1, the brush moving along it), seed, dry (0..1),
 // bleed (0 none, 1 normal), a (alpha), smooth (false: straight segments), closed, n (samples per segment), t0/t1 (taper), jit, min
 export function stroke(P, pts, w, o = {}) {
-  const r = local(o.reveal ?? 1); if (r <= 0) return;
+  const r = local(P, o.reveal ?? 1); if (r <= 0) return;
   line(P, cut(sampled(pts, o.smooth !== false, o.n || 10, o.closed), r), w, o);
 }
 // a ring (eye, moon, lantern): one stroke round an ellipse, starting at angle a0
@@ -100,19 +101,19 @@ export function ring(P, cx, cy, rx, ry, w, { a0 = -1.9, n = 24, ...o } = {}) {
 }
 // a small solid dab of cinnabar (a pupil, a lantern flame, a dot in a pattern)
 export function dab(P, x, y, rx, ry = rx, { a = 1, col = RED, reveal = 1 } = {}) {
-  const r = local(reveal); if (r <= 0) return;
+  const r = local(P, reveal); if (r <= 0) return;
   const { g } = P, k = scaleOf(g), a0 = g.globalAlpha;
   g.save(); g.filter = `blur(${1.2 * k}px)`; g.globalAlpha = a0 * a * .5 * r; g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx * 1.1, ry * 1.1, 0, 0, 6.283); g.fill(); g.restore();
   g.globalAlpha = a0 * a * .94 * r; g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 6.283); g.fill(); g.globalAlpha = a0;
 }
 // diluted cinnabar (주사 물): a soft, see-through red for a shadow or a glow. Use it rarely: lines carry the picture
 export function wash(P, pts, { a = .25, blur = 6, col = RED, smooth = true, reveal = 1 } = {}) {
-  const r = local(reveal); if (r <= 0) return;
+  const r = local(P, reveal); if (r <= 0) return;
   const { g } = P, k = scaleOf(g); g.save(); g.filter = `blur(${blur * k}px)`; g.globalAlpha *= a * r; g.fillStyle = col; g.fill(pathOf(smooth ? spline(pts, true, 8) : pts, true)); g.restore();
 }
 // a flat area of paper colour (the moon's disc, a pasted strip): it comes and goes with the scene's drawing level like a stroke
 export function fill(P, pts, col, { a = 1 } = {}) {
-  const r = local(1); if (r <= 0) return;
+  const r = local(P, 1); if (r <= 0) return;
   const { g } = P; g.save(); g.globalAlpha *= a * r; g.fillStyle = col; g.fill(pathOf(pts, true)); g.restore();
 }
 // a red light (the talisman glowing): a radial glow of cinnabar, multiplied into the paper so it stays red-on-yellow
@@ -124,7 +125,7 @@ export function glow(P, x, y, r, a = .5) {
 }
 
 // ── the talisman's own parts (fixed to the screen, not part of any scene's drawOn) ──
-const own = (P, f) => { const { g } = P, keep = [ON, ORDER, IDX]; ON = 1; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); f(Math.min(P.W, P.H) / 1080); g.restore(); [ON, ORDER, IDX] = keep; };
+const own = (P, f) => { const { g } = P, R = rv(P), keep = { ...R }; R.on = 1; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); f(Math.min(P.W, P.H) / 1080); g.restore(); Object.assign(R, keep); };
 // the double red border: a thick line and a thin one inside it, each side one stroke; reveal draws the eight sides in turn
 export function border(P, { reveal = 1 } = {}) {
   own(P, k => {
@@ -155,7 +156,7 @@ export function column(P, x, y, h, { seed = 1, reveal = 1, w = 12, screen = true
     list.push([Array.from({ length: 26 }, (_, i) => { const an = 1.6 + i / 25 * 9, rr = 3.4 * (1 - i / 32); return [X(Math.cos(an) * rr), Y(H - 3.4 + Math.sin(an) * rr * .9)]; }), .8, { dry: .7, t1: .4 }]);   // the closing curl
     list.forEach(([pts, wk, o], i) => { const r = clamp(reveal * list.length - i); if (r > 0) line(P, cut(o.smooth === false ? densify(pts, 6) : spline(pts, false, 10), r), s * wk, { seed: seed * 50 + i, ...o }); });
   };
-  if (screen) own(P, draw); else { const keep = local(1); if (keep > 0) draw(1); }
+  if (screen) own(P, draw); else { const keep = local(P, 1); if (keep > 0) draw(1); }
 }
 // the seal: a red square with a rough edge, carved with an abstract mark (a ring and nine curved rays, no letters). press 0..1 stamps it:
 // it comes down from a little larger and settles. Screen pixels.
@@ -195,11 +196,11 @@ export function talismanSubtitle(P, text, { who, y } = {}) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
   g.fillStyle = 'rgba(100,60,0,.18)'; g.fillRect(x0 + 5 * k, top + 7 * k, x1 - x0, h);   // the strip lifts a little off the sheet
   g.fillStyle = PALE; g.fillRect(x0, top, x1 - x0, h);
-  const keep = [ON, ORDER, IDX]; ON = 1;
+  const R = rv(P), keep = { ...R }; R.on = 1;
   const box = (m, w, sd) => [[[x0 + m, top + m], [x1 - m, top + m]], [[x1 - m, top + m], [x1 - m, top + h - m]], [[x1 - m, top + h - m], [x0 + m, top + h - m]], [[x0 + m, top + h - m], [x0 + m, top + m]]]
     .forEach((s, i) => line(P, densify(s, 16), w, { seed: sd + i, jit: .15, t0: .02, t1: .03, min: .6, bleed: .6 }));
   box(8 * k, 6 * k, 960); box(17 * k, 2.2 * k, 970);
-  [ON, ORDER, IDX] = keep;
+  Object.assign(R, keep);
   g.restore();
   return subtitleText(P, L, { who, col: DEEP, whoCol: RED });
 }

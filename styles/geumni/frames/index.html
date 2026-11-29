@@ -34,7 +34,7 @@ function goddess() {
   waves(P, { y0: 1080, y1: 1460, rows: 6, amp: 14 });
   [[170, 1230], [330, 1310], [760, 1200], [880, 1330], [560, 1420]].forEach(([x, y], i) => lantern(P, x, y, 1, { seed: i }));
   bari(P, 520, 1140, 2.1, { armF: -1.1, armB: .3, head: -.08 }, { kind: 'goddess', hold: 'flower' });
-  drawOn(.72, () => { flower(P, 180, 760, 1.2, { seed: 2 }); flower(P, 880, 700, 1.1, { seed: 3 }); flower(P, 820, 1000, .8, { seed: 5 }); });
+  drawOn(P, .72, () => { flower(P, 180, 760, 1.2, { seed: 2 }); flower(P, 880, 700, 1.1, { seed: 3 }); flower(P, 820, 1000, .8, { seed: 5 }); });
   dust(P, { n: 40, seed: 12, y1: 1100 });
   say('c');
 }

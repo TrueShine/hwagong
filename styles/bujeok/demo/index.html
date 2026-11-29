@@ -25,14 +25,13 @@ let LVL = 1;   // the current scene's level: 1, or less while a transition draws
 // 1. the fox under the moon: nine tails brushed on, then the tails whirl and the fox is taken back and drawn again as a young woman
 function foxScene(t) {
   const u = ss(seg(t, 0, 5.3)); cam(lerp(1, 1.14, u) + .05 * ss(seg(t, 5.3, 10.3)), lerp(540, 560, u), lerp(960, 1010, u));
-  drawOn(seg(t, .2, 1.6)); moon(P, 790, 520, 140); stars(P, { seed: 7 }); ridges(P, 1150, { seed: 2, amp: 160 });
-  drawOn(1); wind(P, t, { n: 5, y0: 420, y1: 1250 });
+  drawOn(P, seg(t, .2, 1.6), () => { moon(P, 790, 520, 140); stars(P, { seed: 7 }); ridges(P, 1150, { seed: 2, amp: 160 }); });
   const whirl = ss(seg(t, ...T.whirl)), un = seg(t, ...T.unwhirl), rx = lerp(437, 560, whirl), ry = lerp(1034, 930, whirl);
-  glow(P, 560, 960, 520, .35 * Math.min(seg(t, 6.2, 7.2), 1 - seg(t, 8.2, 9.2)));
-  drawOn(1); tails(P, rx, ry, 1.3, { t, reveal: seg(t, ...T.tails) * (1 - un), whirl, wave: 1 + whirl });
-  drawOn(seg(t, ...T.foxOn) * (1 - seg(t, ...T.foxOff)), 40); fox(P, 600, 1180, 1.7, { head: -.05 + .04 * Math.sin(t * 1.3), eye: t > 4.6 && t < 4.75 ? .2 : 1 }, { tl: { reveal: 0 } });
-  const w = seg(t, ...T.womanOn);
-  if (w > 0) { drawOn(w, 40); person(P, 560, 1180, 1.45, { armF: .15, armB: -.15, head: .08 * ss(seg(t, 9.0, 9.8)), smile: ss(seg(t, 8.8, 9.6)) }, { kind: 'agassi' }); }
+  drawOn(P, 1, () => { wind(P, t, { n: 5, y0: 420, y1: 1250 }); glow(P, 560, 960, 520, .35 * Math.min(seg(t, 6.2, 7.2), 1 - seg(t, 8.2, 9.2))); });
+  drawOn(P, 1, () => tails(P, rx, ry, 1.3, { t, reveal: seg(t, ...T.tails) * (1 - un), whirl, wave: 1 + whirl }));
+  const fk = seg(t, ...T.foxOn) * (1 - seg(t, ...T.foxOff)), w = seg(t, ...T.womanOn);
+  drawOn(P, fk, () => fox(P, 600, 1180, 1.7, { head: -.05 + .04 * Math.sin(t * 1.3), eye: t > 4.6 && t < 4.75 ? .2 : 1 }, { tl: { reveal: 0 } }), { n: 40 });
+  if (w > 0) drawOn(P, w, () => person(P, 560, 1180, 1.45, { armF: .15, armB: -.15, head: .08 * ss(seg(t, 9.0, 9.8)), smile: ss(seg(t, 8.8, 9.6)) }, { kind: 'agassi' }), { n: 40 });
   if (!CLEAN) g.setTransform(K, 0, 0, K, 0, 0), brushTitle(P, '구미호', 540, 250, 210, { reveal: seg(t, ...T.title) * (1 - seg(t, ...T.titleOff)) });
 }
 // 2. the pass at night: the young man walks up with his lantern (the camera goes along), she waits under the pine
@@ -70,21 +69,22 @@ function charmScene(t) {
   glow(P, hx, hy - 83, 760, .55 * g1);
   person(P, 330, 1330, 1.6, { armF: a, armB: -.2, lean: -.04 * raise, mouth: speaking('y1', t) ? mouth(t) : 0, eye: t > 22.3 && t < 24.6 ? 1.6 : 1 }, { kind: 'chonggak', hold: 'charm', holdK: hk });
   const rc = ss(seg(t, 22.9, 23.6)), turn = seg(t, ...T.turn);
-  if (turn < 1) { drawOn(1 - turn, 40); person(P, 760, 1330, 1.6, { armF: .2 - 1.4 * rc, armB: -1.0 * rc, lean: -.1 * rc, head: -.12 * rc }, { kind: 'agassi', look: -1, ears: ss(seg(t, ...T.ears)), tl: { reveal: seg(t, ...T.foxTails), t, wave: 1.6 }, t }); }
+  if (turn < 1) drawOn(P, 1 - turn, () => person(P, 760, 1330, 1.6, { armF: .2 - 1.4 * rc, armB: -1.0 * rc, lean: -.1 * rc, head: -.12 * rc }, { kind: 'agassi', look: -1, ears: ss(seg(t, ...T.ears)), tl: { reveal: seg(t, ...T.foxTails), t, wave: 1.6 }, t }), { n: 40 });
   if (turn > 0) {
     const lp = eio(seg(t, ...T.leap)), hop = Math.sin(Math.PI * lp) * 160;
-    drawOn(turn, 30); fox(P, lerp(760, 1560, lp), lerp(1330, 900, lp) - hop, 1.3, { crouch: lp > 0 ? 0 : .8, leap: Math.sin(Math.PI * Math.min(1, lp * 1.3)), glint: 1 - lp, step: Math.sin(t * 9) * lp }, { t, tl: { reveal: 1, base: -2.9, spread: 1.5, wave: 1.6, len: 280 } });
+    drawOn(P, turn, () => fox(P, lerp(760, 1560, lp), lerp(1330, 900, lp) - hop, 1.3, { crouch: lp > 0 ? 0 : .8, leap: Math.sin(Math.PI * Math.min(1, lp * 1.3)), glint: 1 - lp, step: Math.sin(t * 9) * lp }, { t, tl: { reveal: 1, base: -2.9, spread: 1.5, wave: 1.6, len: 280 } }), { n: 30 });
   }
-  drawOn(1);
-  column(P, 150, 230, 1060, { seed: 9, w: 14, reveal: seg(t, ...T.column) * LVL });
-  g.save(); g.globalAlpha = LVL; seal(P, 790, 140, 150, { press: seg(t, T.stamp, T.stamp + .25), seed: 11 }); g.restore();
+  drawOn(P, 1, () => {
+    column(P, 150, 230, 1060, { seed: 9, w: 14, reveal: seg(t, ...T.column) * LVL });
+    g.save(); g.globalAlpha = LVL; seal(P, 790, 140, 150, { press: seg(t, T.stamp, T.stamp + .25), seed: 11 }); g.restore();
+  });
 }
 // 5. the village under the moon: from a talisman on a door, the camera pulls back; far on the ridge the fox looks back
 function endScene(t) {
   const u = eio(seg(t, ...T.pull)); cam(lerp(1.9, 1, u), lerp(250, 540, u), lerp(1190, 960, u));
   moon(P, 760, 430, 115, { seed: 9 }); stars(P, { seed: 17 });
   ridges(P, 900, { seed: 12, amp: 130 });
-  const f = seg(t, ...T.farFox); if (f > 0) { drawOn(f, 30); fox(P, 870, 770, .34, { head: -.1 }, { look: -1, t, tl: { reveal: 1, t, len: 230 } }); drawOn(1); }
+  const f = seg(t, ...T.farFox); if (f > 0) drawOn(P, f, () => fox(P, 870, 770, .34, { head: -.1 }, { look: -1, t, tl: { reveal: 1, t, len: 230 } }), { n: 30 });
   path(P, [[-200, 1300], [400, 1290], [1300, 1270]], { w: 60, seed: 18 });
   pine(P, 560, 1280, .85, { seed: 19 });
   house(P, 300, 1262, .85, { talisman: seg(t, ...T.door1), seed: 31 }); house(P, 800, 1170, .55, { talisman: seg(t, ...T.door2), seed: 35, win: 1 });
@@ -97,7 +97,7 @@ const OUT = .45, IN = .8;
 function scene(t) {
   const f = SCENES.findIndex(([k]) => t >= SEC[k][0] && t < SEC[k][1]), i = f < 0 ? SCENES.length - 1 : f, [k, fn] = SCENES[i], [s0, s1] = SEC[k];
   LVL = Math.min(i > 0 ? seg(t, s0, s0 + IN) : 1, i < SCENES.length - 1 ? 1 - seg(t, s1 - OUT, s1) : 1);
-  drawScene(LVL); g.save(); fn(t); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); drawScene(1);
+  drawScene(P, LVL, () => { g.save(); fn(t); g.restore(); }); g.setTransform(1, 0, 0, 1, 0, 0);
 }
 window.DUR = DUR;
 window.render = t => {

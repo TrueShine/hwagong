@@ -24,7 +24,7 @@ const RIDGE = [[-80, 960], [120, 800], [300, 880], [470, 740], [660, 860], [840,
 
 // the river of the first and last shots: the same mountains and water, a different story on them
 function river(t, { flow = 40, k = 1 } = {}) {
-  drawOn(k, () => {
+  drawOn(P, k, () => {
     cloud(P, 190, 660, 1.0); cloud(P, 870, 720, .85, { look: -1 });
     mountains(P, RIDGE);
     waves(P, { y0: 990, y1: 1470, rows: 7, amp: 24, flow: t * flow });
@@ -34,7 +34,7 @@ function open(t) {
   cam(lerp(1.22, 1.0, eio(seg(t, 0, 5.2))), 520, 1060);
   const k = seg(t, ...T.draw);
   river(t, { k: Math.min(1, k * 1.6) });
-  drawOn(seg(t, .5, T.draw[1]), () => box(P, 430 + t * 14, 1150 + Math.sin(t * 1.6) * 8, 1.2, { tilt: Math.sin(t * 1.2) * .05 }));
+  drawOn(P, seg(t, .5, T.draw[1]), () => box(P, 430 + t * 14, 1150 + Math.sin(t * 1.6) * 8, 1.2, { tilt: Math.sin(t * 1.2) * .05 }));
   g.setTransform(1, 0, 0, 1, 0, 0);
   goldTitle(P, '바리공주', W / 2, 320, 150, { reveal: eo(seg(t, ...T.title)) });
 }
@@ -45,7 +45,7 @@ function ill(t) {
   const breath = Math.sin(t * 1.3) * .015;
   sickbed(P, 610, 1240, 1.25, { rise: .02 + breath });
   const talk = speaking(['b1'], t), step = seg(t, T.bari[0], T.bari[1] + .6);
-  drawOn(seg(t, ...T.bari), () => bari(P, lerp(150, 235, eo(step)), 1290, 1.05, { armF: talk ? -1.5 : -.3, armB: -.1, head: talk ? -.12 : .08, mouth: talk ? mouth(t) : 0, step: step > 0 && step < 1 ? Math.sin(t * 6) : 0 }, { t }));
+  drawOn(P, seg(t, ...T.bari), () => bari(P, lerp(150, 235, eo(step)), 1290, 1.05, { armF: talk ? -1.5 : -.3, armB: -.1, head: talk ? -.12 : .08, mouth: talk ? mouth(t) : 0, step: step > 0 && step < 1 ? Math.sin(t * 6) : 0 }, { t }));
 }
 function cross(t) {
   const u = ss(seg(t, ...SEC.cross));
@@ -63,7 +63,7 @@ function keeper(t) {
   const u = ss(seg(t, ...SEC.keeper));
   cam(lerp(1.0, 1.1, u), 540, lerp(1120, 900, u));   // looking up at him
   const slam = Math.max(0, 1 - Math.abs(t - T.staff) / .25), talk = speaking(['m1'], t);
-  drawOn(seg(t, ...T.keeper), () => {
+  drawOn(P, seg(t, ...T.keeper), () => {
     gate(P, 500, 1400, 1.25);
     guardian(P, 490, 1400, 1.6, { mouth: talk ? mouth(t) : 0, arm: -.45 + slam * .12, staff: .06 - slam * .1, brow: 1, head: talk ? -.04 + Math.sin(t * 3) * .02 : 0 }, { t });
   });
@@ -75,12 +75,12 @@ function years(t) {
   const n = 9, [c0, c1] = T.columns;
   for (let i = 0; i < n; i++) {   // nine columns, right to left, one for each year
     const x = 930 - i * 100 + (i > 3 ? -10 : 0), k = seg(t, c0 + (c1 - c0) * i / n, c0 + (c1 - c0) * (i + 1) / n);
-    drawOn(k, () => script(P, x, 200, 1440, { size: 36, seed: 40 + i, w: 3 }));
+    drawOn(P, k, () => script(P, x, 200, 1440, { size: 36, seed: 40 + i, w: 3 }));
   }
   const kk = seg(t, ...T.gifts);
   if (kk > 0) {
     blank(P, Array.from({ length: 40 }, (_, i) => [540 + Math.cos(i / 40 * 6.283) * 250 * eo(kk * 2), 800 + Math.sin(i / 40 * 6.283) * 250 * eo(kk * 2)]));
-    drawOn(kk, () => { halo(P, 540, 800, 230, { t, rays: 32 }); flower(P, 460, 840, 1.5, { seed: 2 }); bottle(P, 650, 960, 2.2); });
+    drawOn(P, kk, () => { halo(P, 540, 800, 230, { t, rays: 32 }); flower(P, 460, 840, 1.5, { seed: 2 }); bottle(P, 650, 960, 2.2); });
   }
 }
 function revive(t) {
@@ -92,7 +92,7 @@ function revive(t) {
   bari(P, 270, 1290, 1.05, { armF: -1.2 - Math.sin(pour * Math.PI) * .6, armB: -.2, head: .12 }, { t, hold: 'bottle' });
   if (pour > 0 && pour < 1) for (let i = 0; i < 9; i++) { const R = mulberry(60 + i), f = (pour * 1.6 - R() * .6); if (f > 0 && f < 1) dot(P, 340 + f * (200 + R() * 140), 1000 - Math.sin(f * Math.PI) * 120 + f * 60, 3 + R() * 2); }
   const B = [[400, 950, 1.0, 2], [530, 890, 1.15, 3], [660, 920, .95, 5], [780, 980, .85, 6], [470, 1050, .75, 8]];
-  drawOn(seg(t, ...T.bloom), () => B.forEach(([x, y, s, seed], i) => flower(P, x, y, s, { open: seg(t, T.bloom[0] + i * .3, T.bloom[0] + i * .3 + 1.2), stem: false, seed })));
+  drawOn(P, seg(t, ...T.bloom), () => B.forEach(([x, y, s, seed], i) => flower(P, x, y, s, { open: seg(t, T.bloom[0] + i * .3, T.bloom[0] + i * .3 + 1.2), stem: false, seed })));
 }
 function god(t) {
   const u = ss(seg(t, ...SEC.god));
@@ -100,7 +100,7 @@ function god(t) {
   river(t, { flow: 30 });
   const R = mulberry(90);
   for (let i = 0; i < 7; i++) { const sx = R() < .5 ? -40 : 1120, sy = 1150 + R() * 300, k = eo(seg(t, SEC.god[0] + i * .25, SEC.god[0] + 3 + i * .25)), x = lerp(sx, 300 + R() * 480, k); lantern(P, x, lerp(sy, 1150 + R() * 260, k), .85, { t, seed: i }); }
-  drawOn(seg(t, SEC.god[0], SEC.god[0] + 1.4), () => bari(P, 540, 1220, 1.75, { armF: -1.0 + Math.sin(t) * .05, armB: .35, head: -.06 }, { kind: 'goddess', hold: 'flower', t }));
+  drawOn(P, seg(t, SEC.god[0], SEC.god[0] + 1.4), () => bari(P, 540, 1220, 1.75, { armF: -1.0 + Math.sin(t) * .05, armB: .35, head: -.06 }, { kind: 'goddess', hold: 'flower', t }));
 }
 
 const SCENES = [['open', open], ['ill', ill], ['cross', cross], ['keeper', keeper], ['years', years], ['revive', revive], ['god', god]];
@@ -125,7 +125,7 @@ function fold(t, t0) {
 }
 window.DUR = DUR;
 window.render = t => {
-  sheen(t);
+  sheen(P, t);
   const f = T.folds.find(w => t >= w - .45 && t < w + .45);
   if (f !== undefined) fold(t, f); else page(t);
   const sub = SUBS.find(x => t >= x.t0 && x.t1 > t);

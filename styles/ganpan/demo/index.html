@@ -29,7 +29,7 @@ let BOXES = {};   // where the lettering was drawn this frame (screen px), for T
 // 1. the big face in the moonlight, a tear running
 function faceShot(t) {
   cam(lerp(1, 1.08, ss(seg(t, ...SEC.face))), 520, 880);
-  light({ dir: [-.75, .45], key: '#FFB070', rim: '#A8D0FF', shade: '#1A0E3A' });
+  light(P, { dir: [-.75, .45], key: '#FFB070', rim: '#A8D0FF', shade: '#1A0E3A' });
   sky(P, -100, -100, 1180, 2020, [[0, '#0A0E2A'], [.5, '#1E2A5A'], [1, '#0A0A1A']], { seed: 1 });
   moon(P, 900, 260, 90); glow(P, 160, 1500, 700, '#FF8A3A', .35);
   face(P, 520, 860, 2.15, { brow: -.9, tear: seg(t, .7, 3.3), look: -.3, turn: -.15, smile: -.4, eye: 1 - .25 * ss(seg(t, 2.4, 3)), wind: wind(t) }, { kind: 'gildong', bust: true });
@@ -38,7 +38,7 @@ function faceShot(t) {
 // 2. the yard at night: the father turns his back, the son kneels. The camera comes down from the moon
 function yard(t) {
   cam(1.06, 540, lerp(700, 1010, eio(seg(t, SEC.yard[0], SEC.yard[0] + 2.4))));
-  light({ dir: [.6, -.8], key: '#C8D8FF', rim: '#FFB070', shade: '#100A2A' });
+  light(P, { dir: [.6, -.8], key: '#C8D8FF', rim: '#FFB070', shade: '#100A2A' });
   sky(P, -100, -200, 1180, 1300, [[0, '#060A20'], [.6, '#18204A'], [1, '#2A2050']], { seed: 21 });
   moon(P, 800, 260, 110);
   house(P, 560, 1150, .95, { lit: true });
@@ -50,7 +50,7 @@ function yard(t) {
 // 3. the father's face, lit from below
 function father(t) {
   cam(lerp(1, 1.12, ss(seg(t, ...SEC.father))), 540, 900);
-  light({ dir: [-.5, .85], key: '#FF7A3A', rim: '#8AB8FF', shade: '#1A0820' });
+  light(P, { dir: [-.5, .85], key: '#FF7A3A', rim: '#8AB8FF', shade: '#1A0820' });
   sky(P, -100, -100, 1180, 2020, [[0, '#12040A'], [.6, '#3A0A14'], [1, '#12040A']], { seed: 31 });
   glow(P, 280, 1500, 800, '#FF5A20', .45);
   const talk = speaking('f1', t);
@@ -68,7 +68,7 @@ function cardShot(t) {
 function greed(t) {
   const k = ss(seg(t, ...SEC.greed));
   cam(lerp(1, 1.12, k), 540, lerp(960, 860, k));
-  light({ dir: [-.35, .94], key: '#FF6A3A', rim: '#7CFF9A', shade: '#0A2018' });
+  light(P, { dir: [-.35, .94], key: '#FF6A3A', rim: '#7CFF9A', shade: '#0A2018' });
   sky(P, -100, -100, 1180, 2020, [[0, '#0A1410'], [.45, '#2A3A20'], [.75, '#7A2A10'], [1, '#2A0A06']], { seed: 41 });
   glow(P, 540, 1300, 900, '#FF7A20', .3);
   const talk = speaking('v1', t), sh = talk ? Math.sin(t * 17) * .04 : Math.sin(t * 1.3) * .02;
@@ -82,7 +82,7 @@ function greed(t) {
 const CLONES = [[220, 1350, .7, -1, -2.2], [860, 1350, .7, 1, -1.5], [160, 1180, .3, -1, -2.6], [920, 1160, .32, 1, -1.6], [340, 1120, .24, -1, -1.4], [740, 1110, .24, 1, -2.6]];
 function roofShot(t) {
   cam(1.05, 540, lerp(1400, 1060, eio(seg(t, SEC.roof[0], SEC.roof[0] + 1.6))));
-  light({ dir: [-.6, .3], key: '#FFB060', rim: '#FFD040', shade: '#3A0A40' });
+  light(P, { dir: [-.6, .3], key: '#FFB060', rim: '#FFD040', shade: '#3A0A40' });
   sky(P, -100, -400, 1180, 2100, [[0, '#2A1450'], [.35, '#8A2048'], [.6, '#E0402A'], [.8, '#F8A030'], [1, '#FFD060']], { seed: 2 });
   sun(P, 540, 980, 300);
   hills(P, [[-100, 1180], [200, 1080], [420, 1150], [700, 1060], [1180, 1170]], 1500, '#4A1A40', 1);
@@ -104,7 +104,7 @@ function roofShot(t) {
 const FOLK = [[170, 'old', 1], [400, 'woman', 1], [1080, 'woman', -1], [1290, 'old', -1], [1500, 'woman', -1]];
 function rice(t) {
   cam(1, lerp(560, 1060, ss(seg(t, ...SEC.rice))), 960);
-  light({ dir: [-.7, -.5], key: '#FFE8B0', rim: '#FFF4D0', shade: '#6A2A40' });
+  light(P, { dir: [-.7, -.5], key: '#FFE8B0', rim: '#FFF4D0', shade: '#6A2A40' });
   sky(P, -200, -100, 1900, 2100, [[0, '#F0A848'], [.45, '#FFE0A0'], [1, '#E89048']], { seed: 61 });
   glow(P, 200, 300, 900, '#FFF4D0', .6);
   hills(P, [[-200, 1000], [300, 900], [800, 980], [1300, 880], [1900, 990]], 1400, '#6A7A3A', 2);
@@ -124,7 +124,7 @@ function board(t) {
   const k = eo(seg(t, ...T.pull));
   cam(lerp(2.6, 1, k), lerp(560, 540, k), lerp(640, 960, k));
   facade(P, t, () => {
-    light({ dir: [-.7, -.3], key: '#FFC070', rim: '#FFE070', shade: '#3A0A40' });
+    light(P, { dir: [-.7, -.3], key: '#FFC070', rim: '#FFE070', shade: '#3A0A40' });
     const [x0, y0, x1, y1] = BOARD;
     sky(P, x0, y0, x1, y1, [[0, '#2A1450'], [.5, '#C83A3A'], [1, '#F6B040']], { seed: 3, n: 300 });
     sun(P, 760, 820, 170);

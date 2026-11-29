@@ -302,7 +302,7 @@ export function facade(P, t, board) {
     const gr = g.createLinearGradient(0, 0, 0, -L); gr.addColorStop(0, 'rgba(255,240,200,.35)'); gr.addColorStop(1, 'rgba(255,240,200,0)');
     g.fillStyle = gr; g.beginPath(); g.moveTo(-14, 0); g.lineTo(-170, -L); g.lineTo(170, -L); g.lineTo(14, 0); g.closePath(); g.fill(); g.restore();
   }
-  light({ dir: [0, -1], key: '#FFC070', rim: '#FFE0A0', shade: '#1A0A20' });
+  light(P, { dir: [0, -1], key: '#FFC070', rim: '#FFE0A0', shade: '#1A0A20' });
   daub(P, [[-200, 1180], [1280, 1180], [1280, 2400], [-200, 2400]], '#6A3A2A', { raw: true, seed: 510, sz: 22 });   // the building
   for (let i = 0; i < 7; i++) daub(P, [[-200, 1300 + i * 90], [1280, 1300 + i * 90], [1280, 1306 + i * 90], [-200, 1306 + i * 90]], '#4A2418', { raw: true, seed: 520 + i, line: 0, rim: 0 });
   daub(P, [[-40, 1420], [1120, 1420], [1060, 1520], [20, 1520]], '#1E2E5A', { raw: true, seed: 530 });   // the canopy over the doors
@@ -315,7 +315,7 @@ export function facade(P, t, board) {
 // the shared sample scene (core/sample-scene.js) painted as a billboard, for comparing styles side by side
 export function sample(P) {
   const { W, H } = P;
-  light({ dir: [.55, -.83], key: '#FFC060', rim: '#FFE27A', shade: '#2A1450' });
+  light(P, { dir: [.55, -.83], key: '#FFC060', rim: '#FFE27A', shade: '#2A1450' });
   drawSample(P, {
     sky: () => sky(P, 0, 0, W, H, [[0, '#2A1450'], [.45, '#8A2A4A'], [.7, '#D84A30'], [1, '#F6A040']], { seed: 5 }),
     moon: () => { glow(P, 770, 600, 420, '#FFE27A', .6); daub(P, ell(770, 600, 140, 140, 40), '#FFE27A', { raw: true, seed: 8, form: .3, line: 0 }); },

@@ -2,7 +2,7 @@
 // between and inside them, shapes filled with slip and scratched out of it (조화) so the grey clay shows as the line, iron-brown brushwork
 // (철화) for stripes, dots and big words, and a thin glaze over it all: a soft green sheen and a fine crackle (빙렬).
 // Every grain, bristle, jitter and crack is seeded: the same t draws the same frame.
-import { spline, strokePoly, subtitleLayout, subtitleText, pathOf } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText, pathOf, kit } from '../../core/brush.js';
 import { mulberry, clamp } from '../../core/lib.js';
 
 export const CLAY = '#6B6E6A', DEEP = '#3D403E', SLIP = '#E7E2D3', CREAM = '#D5CDB8', IRON = '#5B3A26', RUST = '#8C5A36', GLAZE = '#B7C6AE';
@@ -10,11 +10,11 @@ const canvas = (w, h) => { const c = document.createElement('canvas'); c.width =
 const CACHE = new Map(), once = (key, make) => CACHE.has(key) ? CACHE.get(key) : (CACHE.set(key, make()), CACHE.get(key));
 
 // ── carving in: marks appear one after another ──
-// Inside carving(s, f) the i-th mark drawn (a slip fill, a scratched line, an iron stroke) shows clamp(s - i) of itself, so a scene is scratched
+// Inside carving(P, s, f) the i-th mark drawn (a slip fill, a scratched line, an iron stroke) shows clamp(s - i) of itself, so a scene is scratched
 // in stroke by stroke as s grows with time. The order is the drawing order, the same every frame. Outside carving every mark is whole.
-let CARVE = null;
-export function carving(s, f) { const prev = CARVE; CARVE = { s, i: 0 }; try { f(); } finally { CARVE = prev; } }
-const mark = () => CARVE ? clamp(CARVE.s - CARVE.i++) : 1;
+const carve = P => kit(P, 'carve', () => ({ c: null }));   // the painter's current carving count
+export function carving(P, s, f) { const R = carve(P), prev = R.c; R.c = { s, i: 0 }; try { f(); } finally { R.c = prev; } }
+const mark = P => { const c = carve(P).c; return c ? clamp(c.s - c.i++) : 1; };
 // the first part (k 0..1) of a polyline, by length
 function head(S, k) {
   if (k >= 1) return S; if (k <= 0 || S.length < 2) return [];
@@ -116,7 +116,7 @@ export function ground(P, { seed = 1, k = 1, coverage = 1 } = {}) {
 // ── marks ──
 // a shape filled with slip: brushed across from left to right as it carves in; the clay shows faintly along its edge
 export function slipFill(P, S, { alpha = 1, edge = .22, halo = 0 } = {}) {
-  const m = mark(); if (m <= 0) return;
+  const m = mark(P); if (m <= 0) return;
   const { g } = P, p = pathOf(S);
   g.save();
   if (m < 1) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of S) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } g.beginPath(); g.rect(x0 - 2, y0 - 2, (x1 - x0 + 4) * m, y1 - y0 + 4); g.clip(); }
@@ -128,7 +128,7 @@ export function slipFill(P, S, { alpha = 1, edge = .22, halo = 0 } = {}) {
 // a scratched line (조화): a groove through the slip, dark at its edges, the grey clay at its bottom; it is drawn along as it carves in.
 // Jitter is seeded by the point's place in the line, so a moving figure keeps its hand-made wobble.
 export function scratch(P, pts, w = 4, { closed = false, smooth = true, seed = 1, wob = 1.4 } = {}) {
-  const m = mark(); if (m <= 0 || pts.length < 2) return;
+  const m = mark(P); if (m <= 0 || pts.length < 2) return;
   const R = mulberry(seed), S0 = (smooth ? spline(pts, closed, 8) : closed ? [...pts, pts[0]] : pts).map(([x, y]) => [x + (R() - .5) * wob, y + (R() - .5) * wob]);
   const S = head(S0, m); if (S.length < 2) return;
   const { g } = P, p = pathOf(S, false);
@@ -145,7 +145,7 @@ export function piece(P, S, { w = 4.5, seed = 1, alpha = 1, raw = false, n = 8, 
 }
 // iron-brown brushwork (철화): a tapering stroke, a little uneven, the brown pooling darker in the middle
 export function iron(P, pts, w = 14, { seed = 3, t0 = .15, t1 = .35, jit = .4, alpha = .94 } = {}) {
-  const m = mark(); if (m <= 0) return;
+  const m = mark(P); if (m <= 0) return;
   const S = head(spline(pts, false, 8), m); if (S.length < 2) return;
   const { g } = P;
   g.save(); g.globalAlpha *= alpha; g.fillStyle = IRON; g.fill(pathOf(strokePoly(S, w, { seed, t0, t1, jit, min: .2 })));
@@ -154,19 +154,19 @@ export function iron(P, pts, w = 14, { seed = 3, t0 = .15, t1 = .35, jit = .4, a
 }
 // an iron dot or blob (eyes, spots, red-bean porridge): a seeded wobbly round
 export function dot(P, x, y, r, { seed = 5, color = IRON, ry = r } = {}) {
-  const m = mark(); if (m <= 0) return;
+  const m = mark(P); if (m <= 0) return;
   const R = mulberry(seed), { g } = P, pts = Array.from({ length: 12 }, (_, i) => { const a = i / 12 * 6.283, q = 1 + (R() - .5) * .22; return [x + Math.cos(a) * r * q * m, y + Math.sin(a) * ry * q * m]; });
   g.save(); g.fillStyle = color; g.fill(pathOf(spline(pts, true, 4))); g.restore();
 }
 // a flat fill in iron (hair, wood, dung, porridge): iron with a lighter rust pooling, and its scratched edge if w > 0
 export function ironFill(P, S, { w = 0, seed = 2, raw = false } = {}) {
-  const m = mark(); if (m <= 0) return;
+  const m = mark(P); if (m <= 0) return;
   const { g } = P, T = raw ? S : spline(S, true, 8), p = pathOf(T);
   g.save(); g.globalAlpha *= m; g.fillStyle = IRON; g.fill(p); g.clip(p);
   const R = mulberry(seed); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of T) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   g.globalAlpha *= .35; g.fillStyle = RUST; for (let i = 0; i < 5; i++) { const cx = x0 + R() * (x1 - x0), cy = y0 + R() * (y1 - y0), r = (x1 - x0 + y1 - y0) * (.08 + R() * .12); g.beginPath(); g.ellipse(cx, cy, r, r * .6, R() * 3, 0, 6.283); g.fill(); }
   g.restore();
-  if (w > 0) { const c = CARVE; CARVE = null; scratch(P, T, w, { closed: true, smooth: false, seed }); CARVE = c; }
+  if (w > 0) { const R = carve(P), c = R.c; R.c = null; scratch(P, T, w, { closed: true, smooth: false, seed }); R.c = c; }
 }
 
 // ── the glaze ──

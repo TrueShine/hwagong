@@ -3,7 +3,7 @@
 // with two outlines and a drop shadow, a starburst badge, a wooden frame with light bulbs that chase slowly round it.
 // Every dab, streak and bulb is seeded or a smooth function of t: the same t draws the same picture, and a still picture holds still.
 export { mix, rgba } from '../../core/brush.js';
-import { spline, strokePoly, subtitleLayout, subtitleText, pathOf, mix, rgba } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText, pathOf, mix, rgba, kit } from '../../core/brush.js';
 import { mulberry, clamp } from '../../core/lib.js';
 
 export const INK = '#1C0E0A', CREAM = '#FFF0C8', RED = '#C8201A', YELLOW = '#FFD43A', ORANGE = '#F08A1C', WOOD = '#5A3018', BULB = '#FFF4C6';
@@ -11,27 +11,26 @@ const bbox = S => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] 
 
 // the light of the scene, the billboard way: a warm key light from one side (dir points from the picture toward it, screen space) that
 // lifts the dabs on that side toward `key`; a cool `shade` on the far side; and a back light that draws a bright `rim` along the edge that
-// faces away from the key, with the darkest band of shadow just inside it. A scene sets it once before drawing.
-let L = { dir: [-.6, -.8], key: '#FFC890', rim: '#9FC8FF', shade: '#2A1450', rimA: .9, shadeA: .55 };
-export function light(o = {}) { L = { ...L, ...o }; const d = Math.hypot(L.dir[0], L.dir[1]) || 1; L.dir = [L.dir[0] / d, L.dir[1] / d]; return L; }
-light();
+// faces away from the key, with the darkest band of shadow just inside it. A scene sets it once before drawing; it belongs to the painter (kit).
+const lit = P => kit(P, 'light', () => ({ dir: [-.6, -.8].map(v => v / Math.hypot(-.6, -.8)), key: '#FFC890', rim: '#9FC8FF', shade: '#2A1450', rimA: .9, shadeA: .55 }));
+export function light(P, o = {}) { const L = Object.assign(lit(P), o), d = Math.hypot(L.dir[0], L.dir[1]) || 1; L.dir = [L.dir[0] / d, L.dir[1] / d]; return L; }
 // the light direction in the current drawing space (a figure's joint may be rotated or flipped), unit length there
-function localDir(g) {
-  const m = g.getTransform().inverse(), x = m.a * L.dir[0] + m.c * L.dir[1], y = m.b * L.dir[0] + m.d * L.dir[1], d = Math.hypot(x, y) || 1;
+function localDir(P) {
+  const L = lit(P), m = P.g.getTransform().inverse(), x = m.a * L.dir[0] + m.c * L.dir[1], y = m.b * L.dir[0] + m.d * L.dir[1], d = Math.hypot(x, y) || 1;
   return [x / d, y / d];
 }
 
 // the key light's direction in the current drawing space (for placing a highlight or a shadow by hand)
-export const toward = P => localDir(P.g);
+export const toward = P => localDir(P);
 
 // impasto: a flat coat of col, a soft turn from light to shade across the shape, then seeded dabs of paint (warmer toward the key, cooler
 // away from it, a ridge on some catching the light), the core shadow and the back light's rim on the far edge, and a soft dark contour.
 // pts are smoothed unless raw. sz the dab size (never under 3.5 screen px), n the dab count (auto), dir the dabs' angle, form how strongly
 // the shape is modelled (0 flat .. 1 strong), rim/shadow 0..1, rimW the rim's width, line the contour width (0: none).
 export function daub(P, pts, col, { raw = false, seed = 1, sz, n, dir, form = .6, jit = .2, rim = 1, shadow = 1, rimW, line, alpha = .85 } = {}) {
-  const { g } = P, S = raw ? pts : spline(pts, true, 8), p = pathOf(S), [x0, y0, x1, y1] = bbox(S), w = x1 - x0, h = y1 - y0;
+  const { g } = P, L = lit(P), S = raw ? pts : spline(pts, true, 8), p = pathOf(S), [x0, y0, x1, y1] = bbox(S), w = x1 - x0, h = y1 - y0;
   if (w < .5 || h < .5) return p;
-  const T = g.getTransform(), ks = Math.hypot(T.a, T.b) || 1, [lx, ly] = localDir(g), m = Math.min(w, h);
+  const T = g.getTransform(), ks = Math.hypot(T.a, T.b) || 1, [lx, ly] = localDir(P), m = Math.min(w, h);
   const s = Math.max(sz ?? clamp(m / 4.5, 3, 28), 3.5 / ks), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, R = mulberry(seed * 7919 + 101);
   g.save();
   g.fillStyle = col; g.fill(p); g.clip(p);
@@ -60,10 +59,10 @@ export function daub(P, pts, col, { raw = false, seed = 1, sz, n, dir, form = .6
 }
 // a loaded brush stroke: a tapered body of paint (strokePoly) with a light ridge along it; hair, brows, folds, beards
 export function smear(P, pts, w, col, { seed = 1, ridge = .35, t0 = .2, t1 = .35, min = .15, n = 10 } = {}) {
-  const { g } = P, S = spline(pts, false, n), body = pathOf(strokePoly(S, w, { seed, t0, t1, min, jit: .25 }));
+  const { g } = P, L = lit(P), S = spline(pts, false, n), body = pathOf(strokePoly(S, w, { seed, t0, t1, min, jit: .25 }));
   g.save(); g.fillStyle = col; g.fill(body);
   if (ridge > 0) {
-    const [lx, ly] = localDir(g), o = w * .18;
+    const [lx, ly] = localDir(P), o = w * .18;
     g.globalAlpha *= ridge; g.fillStyle = mix(col, L.key, .55); g.fill(pathOf(strokePoly(S.map(([x, y]) => [x + lx * o, y + ly * o]), w * .35, { seed: seed + 1, t0: .3, t1: .45, min: .05, jit: .4 })));
   }
   g.restore();
@@ -179,7 +178,7 @@ export function marquee(P, x0, y0, x1, y1, t, { gap = 64, bw = 54, r = 11, speed
 // caller). Returns the lettering's box at its resting size.
 export function card(P, text, t, k, { seed = 11, sub } = {}) {
   const { g, W, H } = P;
-  light({ dir: [0, -1], key: '#FF8A3A', rim: '#FFC070', shade: '#20060A' });
+  light(P, { dir: [0, -1], key: '#FF8A3A', rim: '#FFC070', shade: '#20060A' });
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
   sky(P, 0, 0, W, H, [[0, '#2A0608'], [.45, '#7A1012'], [1, '#2A0608']], { seed, n: 420, sz: 34 });
   glow(P, W / 2, H * .4, W * .75, '#FF7A30', .35);
@@ -205,7 +204,7 @@ export function paintWipe(P, k, drawOld, drawNew, { col = '#C8201A', seed = 31 }
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
   g.beginPath(); lead.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.lineTo(W + H + band * 2, H + 40); g.lineTo(W + H + band * 2, -40); g.closePath(); g.clip();
   drawOld(); g.restore();
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); light({ dir: [-.7, -.7], key: '#FFC070', rim: '#FFE0A0', shade: '#3A0A10' });
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); light(P, { dir: [-.7, -.7], key: '#FFC070', rim: '#FFE0A0', shade: '#3A0A10' });
   daub(P, [...lead, ...trail.reverse()], col, { raw: true, seed, sz: 22, form: .5, dir: Math.atan2(H, -slant), rim: .6, shadow: .5, line: 0 });
   g.restore();
 }

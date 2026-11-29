@@ -1,7 +1,7 @@
 // gold.js — geumni (gold-ink sutra copy, 금니 사경) drawing for hwagong: indigo-dyed paper with fibres, faint gold ruling lines (괘선),
 // pictures drawn only in fine gold lines (금니) that can draw on stroke by stroke, a little gold wash, gold dust and a double gold border.
 // Everything is seeded: the paper, the gold leaf's mottle, the dust. The gold's sheen moves only with t, so the same t draws the same frame.
-import { spline, strokePoly, subtitleLayout, subtitleText, pathOf, screenPattern } from '../../core/brush.js';
+import { spline, strokePoly, subtitleLayout, subtitleText, pathOf, screenPattern, kit } from '../../core/brush.js';
 import { mulberry, clamp } from '../../core/lib.js';
 
 export const INDIGO = '#1A2150', DEEP = '#0E1330', GOLD = '#D9B65E', BRIGHT = '#F4DD8E', DARK = '#9C7A34', PALE = '#F1DFA6';
@@ -34,28 +34,27 @@ function textures(W, H) {
   const out = { paper, gold }; TEX.set(key, out); return out;
 }
 // the gold's sheen: the leaf's mottle slides a little as the light moves. Only t moves it (call once per frame); frames use 0.
-let SHEEN = 0;
-export const sheen = t => { SHEEN = Math.sin(t * .35) * 70; };
-export const goldFill = P => screenPattern(P.g, textures(P.W, P.H).gold, SHEEN - PAD, SHEEN * .5 - PAD);
+const lit = P => kit(P, 'gold', () => ({ sheen: 0, rev: null }));   // this painter's sheen and drawOn count
+export const sheen = (P, t) => { lit(P).sheen = Math.sin(t * .35) * 70; };
+export const goldFill = P => { const s = lit(P).sheen; return screenPattern(P.g, textures(P.W, P.H).gold, s - PAD, s * .5 - PAD); };
 const paperFill = P => screenPattern(P.g, textures(P.W, P.H).paper, 0, 0);
 
 // ── drawing on, stroke by stroke ──
-// drawOn(k, f): of the strokes f draws (gline, gfill, dot), only the first k (0..1) are drawn, in f's own order, the one being drawn
+// drawOn(P, k, f): of the strokes f draws (gline, gfill, dot), only the first k (0..1) are drawn, in f's own order, the one being drawn
 // with a bright tip. f runs twice: once to count its strokes, once to draw. Nested calls follow the outermost one.
-let REV = null;
-export function drawOn(k, f) {
-  if (REV || k >= 1) return f();
+export function drawOn(P, k, f) {
+  const L = lit(P); if (L.rev || k >= 1) return f();
   if (k <= 0) return;
-  REV = { count: true, n: 0 };
-  try { f(); } finally { const n = REV.n; REV = { k: k * n, i: 0 }; }
-  try { f(); } finally { REV = null; }
+  L.rev = { count: true, n: 0 };
+  try { f(); } finally { const n = L.rev.n; L.rev = { k: k * n, i: 0 }; }
+  try { f(); } finally { L.rev = null; }
 }
-const slot = () => { if (!REV) return 1; if (REV.count) { REV.n++; return 0; } return clamp(REV.k - REV.i++); };
-const counting = () => REV?.count;
+const slot = P => { const R = lit(P).rev; if (!R) return 1; if (R.count) { R.n++; return 0; } return clamp(R.k - R.i++); };
+const counting = P => lit(P).rev?.count;
 
 // a fine gold line (금니): even, a little thinner where the brush lands and lifts. o: closed, smooth (spline), a (alpha), seed
 export function gline(P, pts, w = 3, { closed = false, smooth = true, a = 1, seed = 1 } = {}) {
-  const r = slot(); if (r <= 0) return;
+  const r = slot(P); if (r <= 0) return;
   const { g } = P; let S = smooth ? spline(pts, closed, 8) : pts.slice();
   if (closed) S.push(S[0]);
   if (r < 1) S = S.slice(0, Math.max(2, Math.ceil(S.length * r)));
@@ -66,19 +65,19 @@ export function gline(P, pts, w = 3, { closed = false, smooth = true, a = 1, see
 }
 // gold wash inside a shape (금니 칠): the leaf pattern at a low alpha, for halos, crowns, the jade box, flames
 export function gfill(P, pts, { a = .35, smooth = true } = {}) {
-  const r = slot(); if (r <= 0) return;
+  const r = slot(P); if (r <= 0) return;
   const { g } = P, path = pathOf(smooth ? spline(pts, true, 8) : pts), a0 = g.globalAlpha * r;   // a dull gold under-layer, then the leaf: bronze-gold, never grey
   g.save(); g.globalAlpha = a0 * Math.min(1, a * 2.2); g.fillStyle = '#6E5424'; g.fill(path); g.globalAlpha = a0 * a * .6; g.fillStyle = goldFill(P); g.fill(path); g.restore();
 }
 // a gold dot (eyes, buttons, beads)
 export function dot(P, x, y, r = 3) {
-  const k = slot(); if (k <= 0) return;
+  const k = slot(P); if (k <= 0) return;
   const { g } = P; g.save(); g.globalAlpha *= k; g.fillStyle = goldFill(P); g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); g.restore();
 }
 // a fine repeated pattern inside a shape, the way sutra paintings fill robes and borders; one stroke for drawOn.
 // kind: 'dots' (rings in staggered rows), 'scales' (armour), 'lattice' (diagonal grid), 'cloud' (small scrolls)
 export function motif(P, pts, { kind = 'dots', size = 18, w = 1, a = .7, smooth = true } = {}) {
-  const r = slot(); if (r <= 0) return;
+  const r = slot(P); if (r <= 0) return;
   const { g } = P, S = smooth ? spline(pts, true, 8) : pts;
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of S) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
   g.save(); g.clip(pathOf(S)); g.globalAlpha *= a * r; g.strokeStyle = goldFill(P); g.lineWidth = w; g.lineCap = 'round'; g.beginPath();
@@ -93,7 +92,7 @@ export function motif(P, pts, { kind = 'dots', size = 18, w = 1, a = .7, smooth 
 }
 // the paper itself inside a shape: what is in front hides what is behind (a figure over the river), with no colour of its own
 export function blank(P, pts, { smooth = true } = {}) {
-  if (counting()) return;
+  if (counting(P)) return;
   const { g } = P; g.save(); g.fillStyle = paperFill(P); g.fill(pathOf(smooth ? spline(pts, true, 8) : pts)); g.restore();
 }
 

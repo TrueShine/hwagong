@@ -1,7 +1,7 @@
 // Pungsokhwa (genre painting) motifs drawn with brush.js: ink lines over soft washes, people first, the paper left empty.
 // Two brush settings: HONG (thick, fast, dry — common people, markets, humour) and SHIN (thin, even, brighter colour — women,
 // gentlemen, scenery). People take a pose: a name from POSES or an object of joints, blended with mix().
-import { spline, ell } from '../../core/brush.js';
+import { spline, ell, kit } from '../../core/brush.js';
 
 export const PALETTE = {
   paper: '#EFE6D2', ink: '#1E1A16', indigo: '#4E78A8', yellow: '#E8C35A', red: '#B8322A', leaf: '#7FA06A', tan: '#C9A36A',
@@ -24,15 +24,14 @@ export const mix = (a, b, t) => {
 };
 
 // While a figure is drawn with { reveal }, its ink lines are drawn first (reveal 0..0.6) and its washes come in after (0.5..1)
-let RV = 1;
-const clamp01 = x => Math.max(0, Math.min(1, x));
-const lineR = () => clamp01(RV / .6), washR = () => clamp01((RV - .5) / .5);
-function revealing(rv, f) { const old = RV; RV = rv; try { f(); } finally { RV = old; } }
-const wash = (P, pts, col, o = {}) => P.wash(pts, col, { ...o, reveal: (o.reveal ?? 1) * washR() });
-const brushR = (P, pts, w, col, o = {}) => P.brush(pts, w, col, { ...o, reveal: (o.reveal ?? 1) * lineR() });
+const clamp01 = x => Math.max(0, Math.min(1, x)), rv = P => kit(P, 'reveal', () => ({ k: 1 }));   // the figure's reveal, on the painter
+const lineR = P => clamp01(rv(P).k / .6), washR = P => clamp01((rv(P).k - .5) / .5);
+function revealing(P, k, f) { const R = rv(P), old = R.k; R.k = k; try { f(); } finally { R.k = old; } }
+const wash = (P, pts, col, o = {}) => P.wash(pts, col, { ...o, reveal: (o.reveal ?? 1) * washR(P) });
+const brushR = (P, pts, w, col, o = {}) => P.brush(pts, w, col, { ...o, reveal: (o.reveal ?? 1) * lineR(P) });
 
 // one ink line in the given style; k scales the width
-export const line = (P, pts, st, k = 1, seed = 1, reveal = 1) => P.brush(pts, st.w * k, C.ink, { seed, t0: st.t0, t1: st.t1, jit: st.jit, dry: st.dry, min: .15, reveal: reveal * lineR() });
+export const line = (P, pts, st, k = 1, seed = 1, reveal = 1) => P.brush(pts, st.w * k, C.ink, { seed, t0: st.t0, t1: st.t1, jit: st.jit, dry: st.dry, min: .15, reveal: reveal * lineR(P) });
 
 // arms: [elbowX, elbowY, handX, handY] from the shoulder, in the figure's own frame (y up is negative)
 export const POSES = {
@@ -91,7 +90,7 @@ function gat(P, st, sd) {   // horsehair hat: a translucent brim and a dark crow
   wash(P, [[-24, -340], [-20, -392], [28, -392], [32, -340]], C.hair, { alpha: .7, blur: 2, raw: true }); line(P, [[-22, -342], [-20, -392], [30, -392], [32, -342]], st, .5, sd + 43);
   line(P, [[-24, -332], [-30, -300], [-24, -280]], st, .25, sd + 44);
 }
-function frame(P, x, y, s, j, look, f, reveal = 1) { const { g } = P; g.save(); g.translate(x, y); g.scale(s * look, s); g.rotate(j.lean); revealing(reveal, f); g.restore(); }
+function frame(P, x, y, s, j, look, f, reveal = 1) { const { g } = P; g.save(); g.translate(x, y); g.scale(s * look, s); g.rotate(j.lean); revealing(P, reveal, f); g.restore(); }
 const head = (P, j, f) => { const { g } = P; g.save(); g.translate(6, -290); g.rotate(j.head); g.translate(-6, 290); f(); g.restore(); };
 
 // a man: kind 'work' (topknot, jeogori, baggy trousers) or 'gat' (long robe and horsehair hat). look -1 faces left
@@ -174,7 +173,7 @@ export const DOKKAEBI = {
   angry: { armL: [-70, -190, -40, -250], armR: [80, -230, 110, -330], head: .1, mouth: .8, lean: .05, step: 0, club: 1 },
 };
 export function dokkaebi(P, x, y, s, { pose: p = 'stand', look = 1, hue = '#B9573E', sd = 300, reveal = 1 } = {}) {
-  revealing(reveal, () => dokkaebiBody(P, x, y, s, p, look, hue, sd));
+  revealing(P, reveal, () => dokkaebiBody(P, x, y, s, p, look, hue, sd));
 }
 function dokkaebiBody(P, x, y, s, p, look, hue, sd) {
   const st = HONG, j = { ...DOKKAEBI.stand, ...(typeof p === 'string' ? DOKKAEBI[p] : p) }, { g } = P;

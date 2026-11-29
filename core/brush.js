@@ -77,6 +77,9 @@ export function screenPattern(g, img, dx = 0, dy = 0) {
 }
 // mix two '#rrggbb' colours (t 0..1), and a colour with an alpha
 export const mix = (a, b, t) => { const A = rgb(a), B = rgb(b), k = Math.max(0, Math.min(1, t)); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+// a kit's drawing state (a reveal level, the scene's light, a sheen) lives on the painter, not in a module global: two painters on one page
+// never share it. kit(P, 'name', init) returns the same object for that painter every time, made by init() the first time.
+export const kit = (P, key, init) => (P.kit ??= {})[key] ??= init();
 export const rgba = (c, a) => { const [r, g, b] = rgb(c); return `rgba(${r},${g},${b},${a})`; };
 const bbox = P => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] of P) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; };
 
