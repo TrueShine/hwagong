@@ -1,0 +1,12 @@
+[
+ {"id": "g1", "text": "Mit wem soll ich meine Ernte teilen?", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "u1", "text": "Mit mir!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "Der Bauer setzte die Schnecke aus dem Reisfeld in einen Wasserkrug.", "voice": "de-DE-TanjaNeural", "rate": "+25%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Von da an stand jeden Abend ein Essen bereit.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Heimlich sah er zu: Ein Mädchen stieg aus dem Schneckenhaus!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Die beiden heirateten und lebten glücklich.", "voice": "de-DE-TanjaNeural", "rate": "+6%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Doch ein gieriger Amtmann wollte das Mädchen.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Verlierst du das Bootsrennen, gehört das Mädchen mir!", "voice": "de-DE-ChristophNeural", "rate": "+7%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "Sie blies ins Schneckenhaus, und das Boot des Bauern schoss nach vorn!", "voice": "de-DE-TanjaNeural", "rate": "+7%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Der Amtmann zog beschämt ab, und die beiden lebten glücklich.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

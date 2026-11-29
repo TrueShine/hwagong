@@ -1,0 +1,169 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 우렁각시 — jasu demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { seg, ss, eo, eio, lerp } from '/core/lib.js';
+import { silk, stitchScene, satin, running, threadTitle, threadSubtitle, frame, needle } from '/styles/jasu/thread.js';
+import { PALETTE as C, SEWN, moon, stars, cloud, hills, paddy, river, hut, jar, snail, soban, boat, wind, person } from '/styles/jasu/motifs.js';
+import { DUR, SEC, SAY, T } from './timeline.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const Q = new URLSearchParams(location.search), LANG = Q.get('lang'), CLEAN = Q.has('clean');   // ?lang=ja: a dubbed version (its subtitles, font, voice lengths); ?clean=1: no subtitles, titles or words (thumbnail frames)
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json').then(r => r.ok ? r.json() : {});   // no voices before the first build.sh: 2 s a line
+const P = createPainter(g, { W, H, paper: C.cream, ink: C.silk, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' });
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, (DURS[id] ?? 2) + .6), next - .05) }; });
+const L = fit(P);   // places the 1080x1920 design coordinates below on the real canvas (core/layout.js): the same page renders at 540x960
+const cam = (z, cx, cy) => g.setTransform(z * L.k, 0, 0, z * L.k, W / 2 - cx * z * L.k, H / 2 - cy * z * L.k);   // design point (cx, cy) at the centre, zoom z
+const speaking = (id, t) => SAY.some(([i, t0]) => i === id && t >= t0 && t <= t0 + (DURS[id] ?? 2));
+const talk = (id, t) => speaking(id, t) ? .25 + .6 * Math.abs(Math.sin(t * 11)) : 0;
+// where a person's front hand is (person() geometry: the arm turns at the shoulder, the body leans about the waist)
+function handAt(x, y, s, look, lean, a) {
+  const hx = 24 + 2 * Math.cos(a) - 102 * Math.sin(a), hy = -248 + 2 * Math.sin(a) + 102 * Math.cos(a) + 140;
+  return [x + s * look * (hx * Math.cos(lean) - hy * Math.sin(lean)), y + s * (hx * Math.sin(lean) + hy * Math.cos(lean) - 140)];
+}
+const yard = (y, c = ['#4A3C2C', '#54442F', '#433626']) => satin(P, [[-400, y], [1500, y - 10], [1500, 2100], [-400, 2100]], c, .12, { raw: true, couched: false, gap: 4 });
+
+// on-screen words [id, text, t0, t1, x, y, size]: the title, sewn in at the start (it counts as shown once it is all sewn)
+const WORDS = [['title', '우렁각시', T.title[1], T.titleOff[0], 540, 300, 170]];
+const boxOf = ([, text, , , x, y, size]) => { g.save(); g.font = `${size}px Title`; const w = g.measureText(text).width; g.restore(); return L.box(x - w / 2, y - size * .6, x + w / 2, y + size * .6); };
+window.TEXTS = t => CLEAN ? [] : WORDS.filter(w => t >= w[2] && t < w[3]).map(w => ({ id: w[0], text: w[1], ...boxOf(w) }));   // for core/render/readcheck.mjs (not the subtitles)
+
+// 1. the paddy at dusk: he asks who he will eat with, a snail answers; he lifts it and puts it in a water jar that is sewn in beside him
+function field(t) {
+  silk(P, t, { seed: 3 });
+  const push = eio(seg(t, ...T.push)), back = eio(seg(t, 4.9, 6.6));
+  cam(lerp(1, 1.55, push) - .28 * back, lerp(lerp(540, 680, push), 610, back), lerp(lerp(960, 1150, push), 1110, back));
+  moon(P, 870, 590, 90); stars(P, { n: 30, seed: 3, y1: 720, t }); cloud(P, 230, 560, .9);
+  hills(P, 880, { seed: 2, amp: 150, depth: 400 }); hills(P, 980, { seed: 5, cols: ['#3F6B55', '#4B7A61', '#365E4A'], ang: .4, amp: 80, depth: 300 });
+  paddy(P, 1040, 2000, { t });
+  const heard = ss(seg(t, 3.2, 3.8)), lift = seg(t, ...T.lift), up = eio(lift), reach = Math.sin(Math.PI * Math.min(1, lift * 1.6)) * (1 - ss(seg(t, 5.7, 6.2)));
+  const lean = .28 * reach, armF = lerp(.1, -1.15, up) + .35 * reach * (1 - up), fx = 420, fy = 1300, fs = 1.35;
+  person(P, fx, fy, fs, { armF, armB: -.1, hold: lift > 0 ? null : 'hoe', holdB: lift > 0 ? 'hoe' : null, head: lerp(.16, .3, heard) - .2 * up, lean, mouth: talk('g1', t), brow: heard * (1 - .6 * ss(seg(t, 6, 7))), eye: 1 + .3 * heard }, { kind: 'chonggak' });
+  const jk = seg(t, ...T.jar), jx = 790, jy = 1310, js = .78;
+  if (jk > 0) jar(P, jx, jy, js, { reveal: jk });
+  const [hx, hy] = handAt(fx, fy, fs, 1, lean, armF), d = seg(t, ...T.drop), glow = Math.min(seg(t, T.glow, T.glow + .4), 1 - seg(t, 4.6, 5.4));
+  let sx = 700, sy = 1300, foot = 1;
+  if (lift > 0) { sx = lerp(700, hx, up); sy = lerp(1300, hy + 22, up); foot = 1 - up; }
+  if (d > 0) { const e = eio(d); sx = lerp(hx, jx, e); sy = lerp(hy + 22, jy - 150 * js, e) - 90 * Math.sin(Math.PI * e); }
+  if (d < 1) snail(P, sx, sy, .62, { glow, foot });
+  const sp = seg(t, T.drop[1], T.drop[1] + .7);   // the splash: a ring of running stitch opening on the water
+  if (sp > 0 && sp < 1) running(P, Array.from({ length: 25 }, (_, i) => [jx + Math.cos(i / 24 * 6.283) * 30 * (1 + sp * 1.6), jy - 184 * js + Math.sin(i / 24 * 6.283) * 6 * (1 + sp)]), C.cream, 2.6, { a: 1 - sp, dash: [6, 5] });
+}
+// 2. home: he walks in to a meal sewing itself onto the table; he hides and watches; the shell shines and the maiden is sewn up out of the jar
+function home(t) {
+  silk(P, t, { seed: 4 });
+  const pan = eio(seg(t, 8.2, 11.4)), push = eio(seg(t, 11.5, 13.3));
+  cam(lerp(1, 1.5, push), lerp(lerp(430, 560, pan), 790, push), lerp(1000, 1070, push));
+  moon(P, 880, 360, 80); stars(P, { n: 34, seed: 8, y1: 760, t }); cloud(P, 200, 480, .8);
+  hills(P, 930, { seed: 7, amp: 90, depth: 300 }); yard(1190);
+  hut(P, 520, 1190, 1.25);
+  const dk = i => eio(seg(t, T.dishes[0] + i * .6, T.dishes[0] + i * .6 + .8));
+  soban(P, 420, 1250, 1.15, { dishes: [dk(0), dk(1), dk(2), dk(3)], steam: seg(t, 11, 11.8), t });
+  const wk = seg(t, ...T.walk), sneak = eio(seg(t, 11.4, 12.4)), surprised = ss(seg(t, 10.1, 10.6)), walking = (wk > 0 && wk < 1) || (sneak > 0 && sneak < 1);
+  const fx = lerp(lerp(-120, 200, wk), 600, sneak);
+  person(P, fx, 1350, 1.2, { step: walking ? Math.sin(t * 7) * .8 : 0, armF: lerp(.2, -.5, sneak), hold: sneak > 0 ? null : 'hoe', head: -.12 * surprised * (1 - sneak) + .12 * sneak, brow: surprised, eye: 1 + .3 * surprised, lean: -.1 * surprised * (1 - sneak) + .2 * sneak }, { kind: 'chonggak' });
+  const jx = 860, jy = 1300, js = .95, shine = Math.min(seg(t, T.shine, T.shine + .4), 1 - seg(t, 14.4, 15.4)), up = seg(t, ...T.emerge);
+  if (up <= 0) snail(P, jx, jy - 170 * js, .5, { glow: shine, foot: 0 });
+  else {
+    snail(P, jx, jy - 170 * js, .5, { glow: shine, foot: 0 });   // the shell stays behind her, still shining
+    const turn = ss(seg(t, 15.0, 15.6));
+    person(P, jx, jy - 40, 1.2, { armF: -.3 - .5 * turn, armB: .2, head: .1 * turn }, { kind: 'gaksi', look: -1, up: eo(up) });
+  }
+  jar(P, jx, jy, js, { water: up <= 0 });
+  if (up > 0 && up < 1) needle(P, jx + 70 * Math.sin(t * 9), jy - 40 - SEWN * 1.2 * eo(up) + 6, -.25 + .3 * Math.sin(t * 9), { s: 1.3 });
+}
+// 3. the wedding bow under the moon: the bride with red dots, gold clouds about them
+function wed(t) {
+  silk(P, t, { seed: 5 });
+  const u = ss(seg(t, ...SEC.wed)); cam(lerp(1.3, 1.1, u), 540, lerp(1000, 980, u));
+  moon(P, 540, 520, 120); stars(P, { n: 36, seed: 21, y1: 860, t }); cloud(P, 230, 700, .8); cloud(P, 860, 640, .7);
+  yard(1290, ['#5A2E2A', '#4E2824', '#64342E']);   // a red mat for the ceremony
+  const bow = .3 * ss(seg(t, 16.3, 17.0)) - .3 * ss(seg(t, 17.6, 18.3));
+  person(P, 360, 1330, 1.35, { armF: -.8, armB: -.4, lean: bow, head: .1 }, { kind: 'chonggak' });
+  person(P, 720, 1330, 1.3, { armF: -.8, armB: -.4, lean: bow, head: .1 }, { kind: 'gaksi', look: -1, bride: true });
+}
+// 4. the river bank: the greedy magistrate glides in, the maiden steps behind the farmer, and he shouts his race (the camera tilts down, then pushes in)
+function satto(t) {
+  silk(P, t, { seed: 6 });
+  const tilt = eio(seg(t, 18.8, 20.4)), push = eio(seg(t, 21.8, 22.8)) * (1 - eio(seg(t, 24.2, 24.9)));
+  cam(lerp(1, 1.45, push), lerp(540, 380, push), lerp(lerp(640, 960, tilt), 880, push));
+  moon(P, 820, 330, 90); stars(P, { n: 34, seed: 31, y1: 800, t }); cloud(P, 780, 560, .8);
+  hills(P, 1000, { seed: 9, cols: ['#3F6B55', '#4B7A61', '#365E4A'], ang: .4, amp: 110, depth: 300 });
+  river(P, 1170, 2000, { t, flow: 30 });
+  boat(P, 330, 1460, .9, { kind: 'satto' }); boat(P, 800, 1450, .85, { sail: .35 });
+  const hide = eio(seg(t, ...T.hide)), shout = speaking('s1', t);
+  person(P, lerp(900, 960, hide), 1170, 1.1, { armF: -.4 * hide, head: -.1 * hide, lean: -.1 * hide, eye: 1.2 }, { kind: 'gaksi', look: -1 });
+  person(P, 780, 1170, 1.15, { armF: -.2, armB: .5 * hide, brow: 1, eye: 1.25, head: -.05 }, { kind: 'chonggak', look: -1 });
+  const mx = lerp(-250, 330, eo(seg(t, ...T.enter))), point = ss(seg(t, 22.1, 22.5)) * (1 - ss(seg(t, 24.4, 24.8)));
+  person(P, mx, 1180, 1.55, { armF: lerp(-.5 + .25 * Math.sin(t * 5), -1.65, point), hold: 'fan', armB: -.2, brow: -1, mouth: talk('s1', t), head: shout ? .05 * Math.sin(t * 7) : -.06, lean: -.06 }, { kind: 'satto' });
+}
+// 5. the race: the camera runs along the river; she blows into the shell, the wind is sewn across to his sail and his boat shoots ahead
+function race(t) {
+  silk(P, t, { seed: 7 });
+  const cx = lerp(540, 780, eio(seg(t, ...SEC.race))); cam(1, cx, 960);
+  g.save(); g.translate((cx - 540) * .8, 0); moon(P, 760, 380, 80); stars(P, { n: 26, seed: 41, y1: 700, t }); g.restore();
+  g.save(); g.translate((cx - 540) * .45, 0); hills(P, 880, { seed: 11, amp: 130, depth: 300 }); g.restore();
+  hills(P, 980, { seed: 12, cols: ['#3F6B55', '#4B7A61', '#365E4A'], ang: .4, amp: 50, depth: 200, x1: 1800 });
+  river(P, 1000, 2000, { t, x1: 1800, flow: 110 });
+  const ma = -2.3, ms = .9, [shx, shy] = handAt(170, 1000, ms, 1, 0, ma), wk = seg(t, ...T.wind);
+  person(P, 170, 1000, ms, { armF: ma, hold: 'shell', head: -.05, mouth: wk > 0 && wk < 1 ? .5 : 0 }, { kind: 'gaksi' });
+  const fbxAt = u => 500 + 40 * (u - SEC.race[0]) + 520 * eio(seg(u, T.surge, T.surge + 2.2)), fbx = fbxAt(t), sbx = 380 + 95 * (t - SEC.race[0]), bulge = eio(seg(t, ...T.fill));
+  const row = Math.sin(t * 6), lag = ss(seg(t, T.surge + .3, T.surge + 1)), fy = 1150, sy = 1340;
+  boat(P, fbx, fy, .95, { sail: 1, bulge, only: 'back' });
+  person(P, fbx - 50, fy - 20, .8, { armF: .3 + .45 * row, hold: 'oar', head: .05, brow: .5 * bulge, mouth: .3 * bulge }, { kind: 'chonggak' });
+  boat(P, fbx, fy, .95, { sail: 1, bulge, only: 'hull' });
+  if (wk > 0) wind(P, shx + 10, shy + 10, fbxAt(T.wind[1]) + 50, fy - 150 * .95, { reveal: wk, t, a: 1 - seg(t, T.surge + .4, T.surge + 1.2) });   // to the middle of the sail; it fades once the boat is away
+  boat(P, sbx, sy, 1.05, { kind: 'satto', only: 'back' });
+  person(P, sbx - 10, sy - 25, .85, { armF: .3 + .6 * Math.sin(t * 11), hold: 'oar', brow: -1, mouth: .7 * lag, eye: 1 + .3 * lag, head: -.1 * lag }, { kind: 'satto' });
+  boat(P, sbx, sy, 1.05, { kind: 'satto', only: 'hull' });
+}
+// 6. home at night: the two eat together at last (the answer to the first line); the magistrate trudges off over the hill; the frame is sewn round
+function end(t) {
+  silk(P, t, { seed: 9 });
+  const u = eio(seg(t, 29.2, 33.2)); cam(lerp(1.45, 1, u), 540, lerp(1160, 960, u));
+  moon(P, 800, 380, 110); stars(P, { n: 46, seed: 12, y1: 820, t }); cloud(P, 240, 560, .9);
+  hills(P, 960, { seed: 14, amp: 70, depth: 300 });
+  person(P, lerp(330, 110, seg(t, 29.2, 33.6)), 950, .42, { step: Math.sin(t * 6) * .6, head: .3, armF: .2 }, { kind: 'satto', look: -1 });
+  yard(1190);
+  hut(P, 540, 1190, 1.3);
+  const eat = Math.sin(t * 3);
+  person(P, 390, 1330, 1.2, { armF: -.85 + .2 * eat, hold: 'spoon', head: .12 }, { kind: 'chonggak' });
+  person(P, 700, 1330, 1.15, { armF: -.8 - .2 * eat, hold: 'spoon', head: .14 }, { kind: 'gaksi', look: -1 });
+  soban(P, 545, 1350, 1.45, { steam: 1, t });
+}
+
+const SCENES = [['field', field], ['home', home], ['wed', wed], ['satto', satto], ['race', race], ['end', end]];
+function scene(t, k) {
+  const [, fn] = SCENES.find(([s]) => t >= SEC[s][0] && t < SEC[s][1]) ?? SCENES[SCENES.length - 1];
+  g.save(); stitchScene(P, k, () => fn(t)); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0);
+}
+window.DUR = DUR;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+  const c = T.cuts.find(b => t >= b - T.out && t < b + T.in);   // at a cut the old scene is picked out stitch by stitch, the next one sewn in
+  scene(t, c === undefined ? 1 : t < c ? (c - t) / T.out : (t - c) / T.in);
+  const fr = seg(t, ...T.frame); if (fr > 0) frame(P, { reveal: fr });
+  if (!CLEAN) {
+    const a = 1 - seg(t, ...T.titleOff), r = seg(t, ...T.title);
+    if (r > 0 && a > 0) { g.save(); g.globalAlpha = a; g.setTransform(L.k, 0, 0, L.k, ...L.at(0, 0)); threadTitle(P, WORDS[0][1], 540, 300, 170, { reveal: r }); g.restore(); }
+    const sub = SUBS.find(s => t >= s.t0 && t < s.t1);
+    if (sub) threadSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+  }
+};
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: T.title[0], type: 'stitch', d: T.title[1] - T.title[0] }, { t: 0, type: 'frogs', d: SEC.home[0] + 1.6 },
+  { t: T.glow, type: 'glint' }, { t: T.lift[0], type: 'splash', v: .35 }, { t: T.jar[0], type: 'stitch', d: T.jar[1] - T.jar[0] }, { t: T.drop[1], type: 'splash', v: 1 },
+  ...T.cuts.flatMap(b => [{ t: b - T.out, type: 'unpick', d: T.out }, { t: b, type: 'stitch', d: T.in }]),
+  { t: T.walk[0], type: 'steps', d: T.walk[1] - T.walk[0], v: 1 }, { t: T.dishes[0], type: 'dishes', n: 4 }, { t: 11.4, type: 'steps', d: 1, v: .5 },
+  { t: T.shine, type: 'glint' }, { t: T.emerge[0], type: 'stitch', d: T.emerge[1] - T.emerge[0] },
+  { t: T.enter[0], type: 'steps', d: T.enter[1] - T.enter[0], v: 1.3 }, { t: 22.2, type: 'thump' },
+  { t: SEC.race[0] - .6, type: 'water', d: SEC.race[1] - SEC.race[0] + .9 }, { t: T.wind[0], type: 'blow', d: T.wind[1] - T.wind[0] + .4 }, { t: T.surge, type: 'surge' },
+  { t: SEC.end[0], type: 'night', d: DUR - SEC.end[0] }, { t: T.frame[0], type: 'stitch', d: T.frame[1] - T.frame[0] }, { t: T.frame[1], type: 'glint' },
+];
+window.READY = true;
+</script></body></html>

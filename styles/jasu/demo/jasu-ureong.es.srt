@@ -1,0 +1,39 @@
+1
+00:00:00,400 --> 00:00:03,050
+¿Con quién compartiré mi cosecha?
+
+2
+00:00:03,100 --> 00:00:04,950
+¡Compártela conmigo!
+
+3
+00:00:05,000 --> 00:00:08,350
+El joven guardó en una tinaja el caracol de su arrozal.
+
+4
+00:00:08,400 --> 00:00:11,850
+Y cada día, al volver, la comida ya estaba servida.
+
+5
+00:00:11,900 --> 00:00:16,050
+Espió a escondidas: ¡una doncella salió de la concha!
+
+6
+00:00:16,100 --> 00:00:18,950
+Se casaron y vivieron muy felices.
+
+7
+00:00:19,000 --> 00:00:22,150
+Pero un magistrado codicioso quería a la doncella.
+
+8
+00:00:22,200 --> 00:00:25,050
+¡Si pierdes la carrera de barcas, la doncella es mía!
+
+9
+00:00:25,100 --> 00:00:29,350
+Ella sopló en la concha, ¡y la barca del joven salió disparada!
+
+10
+00:00:29,400 --> 00:00:33,826
+El magistrado se fue avergonzado, y ellos vivieron felices para siempre.

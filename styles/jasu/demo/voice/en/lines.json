@@ -1,0 +1,12 @@
+[
+ {"id": "g1", "text": "Who will I share my harvest with?", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "u1", "text": "Share it with me!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "He kept the snail from his rice field in a water jar.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Then every day, a meal was waiting when he came home.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "He hid and watched: a maiden stepped out of the shell!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "They married and lived happily together.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "But a greedy magistrate wanted the maiden.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Lose the boat race, and the maiden is mine!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "She blew into the shell, and the farmer's boat shot ahead!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "The magistrate slunk home, and the two lived happily ever after.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

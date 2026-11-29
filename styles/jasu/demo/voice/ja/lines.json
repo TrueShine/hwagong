@@ -1,0 +1,12 @@
+[
+ {"id": "g1", "text": "この田んぼの米、誰と食べようか？", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "u1", "text": "わたしと食べましょう！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "若者は田んぼで拾ったタニシを水がめに入れておきました。", "voice": "ja-JP-NanamiNeural", "rate": "+23%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "すると毎日、帰るとごはんが用意されていました。", "voice": "ja-JP-NanamiNeural", "rate": "+18%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "こっそり見ると、タニシの殻から娘が出てきました！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "ふたりは結婚して、仲よく暮らしました。", "voice": "ja-JP-NanamiNeural", "rate": "+15%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "ところが欲ばりなお代官が、娘をほしがりました。", "voice": "ja-JP-NanamiNeural", "rate": "+24%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "舟の競争に負けたら、娘はわしのものだ！", "voice": "ja-JP-KeitaNeural", "rate": "+15%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "娘が殻をふうっと吹くと、若者の舟がぐんと前に出ました！", "voice": "ja-JP-NanamiNeural", "rate": "+10%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "お代官はすごすご帰り、ふたりは幸せに暮らしましたとさ。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

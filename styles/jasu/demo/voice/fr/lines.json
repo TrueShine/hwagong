@@ -1,0 +1,12 @@
+[
+ {"id": "g1", "text": "Avec qui partagerai-je ma récolte ?", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "u1", "text": "Avec moi !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "Le paysan mit l’escargot de sa rizière dans une jarre d’eau.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Dès lors, chaque soir, un repas l’attendait.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Caché, il vit une jeune fille sortir de la coquille !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Ils se marièrent et vécurent heureux.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Mais un magistrat jaloux voulait la jeune fille.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Perds la course de barques, et la jeune fille est à moi !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "Elle souffla dans la coquille, et la barque du paysan fila en tête !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Le magistrat repartit penaud, et ils vécurent heureux pour toujours.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

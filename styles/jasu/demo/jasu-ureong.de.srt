@@ -1,0 +1,39 @@
+1
+00:00:00,400 --> 00:00:03,050
+Mit wem soll ich meine Ernte teilen?
+
+2
+00:00:03,100 --> 00:00:04,950
+Mit mir!
+
+3
+00:00:05,000 --> 00:00:08,350
+Der Bauer setzte die Schnecke aus dem Reisfeld in einen Wasserkrug.
+
+4
+00:00:08,400 --> 00:00:11,850
+Von da an stand jeden Abend ein Essen bereit.
+
+5
+00:00:11,900 --> 00:00:16,050
+Heimlich sah er zu: Ein Mädchen stieg aus dem Schneckenhaus!
+
+6
+00:00:16,100 --> 00:00:18,950
+Die beiden heirateten und lebten glücklich.
+
+7
+00:00:19,000 --> 00:00:22,150
+Doch ein gieriger Amtmann wollte das Mädchen.
+
+8
+00:00:22,200 --> 00:00:25,050
+Verlierst du das Bootsrennen, gehört das Mädchen mir!
+
+9
+00:00:25,100 --> 00:00:29,350
+Sie blies ins Schneckenhaus, und das Boot des Bauern schoss nach vorn!
+
+10
+00:00:29,400 --> 00:00:33,826
+Der Amtmann zog beschämt ab, und die beiden lebten glücklich.

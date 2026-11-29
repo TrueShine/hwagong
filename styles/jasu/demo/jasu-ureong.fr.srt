@@ -1,0 +1,39 @@
+1
+00:00:00,400 --> 00:00:03,050
+Avec qui partagerai-je ma récolte ?
+
+2
+00:00:03,100 --> 00:00:04,950
+Avec moi !
+
+3
+00:00:05,000 --> 00:00:08,350
+Le paysan mit l’escargot de sa rizière dans une jarre d’eau.
+
+4
+00:00:08,400 --> 00:00:11,850
+Dès lors, chaque soir, un repas l’attendait.
+
+5
+00:00:11,900 --> 00:00:16,050
+Caché, il vit une jeune fille sortir de la coquille !
+
+6
+00:00:16,100 --> 00:00:18,950
+Ils se marièrent et vécurent heureux.
+
+7
+00:00:19,000 --> 00:00:22,150
+Mais un magistrat jaloux voulait la jeune fille.
+
+8
+00:00:22,200 --> 00:00:25,050
+Perds la course de barques, et la jeune fille est à moi !
+
+9
+00:00:25,100 --> 00:00:29,350
+Elle souffla dans la coquille, et la barque du paysan fila en tête !
+
+10
+00:00:29,400 --> 00:00:33,826
+Le magistrat repartit penaud, et ils vécurent heureux pour toujours.

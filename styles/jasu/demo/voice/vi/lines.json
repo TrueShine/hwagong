@@ -1,0 +1,12 @@
+[
+ {"id": "g1", "text": "Làm ruộng thế này, biết ăn cùng ai đây?", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "u1", "text": "Ăn cùng em này!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "Chàng thả con ốc nhặt ngoài ruộng vào chum nước.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Rồi ngày nào đi làm về, cơm canh cũng đã dọn sẵn.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Chàng nấp xem, thì một cô gái bước ra từ vỏ ốc!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Hai người nên vợ nên chồng, sống thật đầm ấm.", "voice": "vi-VN-HoaiMyNeural", "rate": "+6%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Nhưng viên quan huyện tham lam lại muốn có cô gái.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Thua đua thuyền thì cô gái là của ta!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "Cô gái thổi vào vỏ ốc, thuyền của chàng vọt lên trước!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Quan huyện xấu hổ bỏ về, còn hai người sống hạnh phúc mãi mãi.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

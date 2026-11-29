@@ -1,0 +1,12 @@
+[
+ {"id": "g1", "text": "种了这些田，跟谁一起吃呢？", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "u1", "text": "跟我一起吃呀！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "小伙子把田里捡到的田螺放进了水缸。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "后来每天干活回家，饭菜都摆好了。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "他偷偷一看，一个姑娘从田螺壳里走了出来！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "两人成了亲，过得和和美美。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "可是贪心的县官看上了姑娘。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "赛船输了，姑娘就归我！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "姑娘对着田螺壳一吹，小伙子的船就冲到了前面！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+4%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "县官灰溜溜地走了，两人从此幸福地生活。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

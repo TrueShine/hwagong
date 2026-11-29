@@ -1,0 +1,12 @@
+[
+ {"id": "g1", "text": "ทำนาตั้งมาก จะกินกับใครดีนะ?", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+6Hz"},
+ {"id": "u1", "text": "กินกับฉันสิ!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+18Hz"},
+ {"id": "n1", "text": "หนุ่มชาวนาเก็บหอยโข่งจากนามาใส่ไว้ในโอ่งน้ำ", "voice": "en-US-AvaMultilingualNeural", "rate": "+8%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "แล้วทุกวันที่กลับบ้าน ก็มีสำรับอาหารวางรออยู่", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "เขาแอบดู แล้วหญิงสาวก็ออกมาจากเปลือกหอย!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "ทั้งสองแต่งงานกันและอยู่อย่างมีความสุข", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "แต่เจ้าเมืองผู้ละโมบอยากได้หญิงสาว", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "แข่งเรือแพ้ หญิงสาวต้องเป็นของข้า!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "n6", "text": "หญิงสาวเป่าเปลือกหอย เรือของหนุ่มชาวนาก็พุ่งนำไป!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "เจ้าเมืองกลับไปอย่างอับอาย ทั้งสองอยู่อย่างมีความสุขตลอดไป", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

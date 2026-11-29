@@ -1,0 +1,35 @@
+{
+  "slug": "jasu",
+  "ko": "자수",
+  "en": "Jasu Silk Embroidery",
+  "version": "v0.11",
+  "group": "도자기·공예",
+  "look": "어두운 비단 위에 면마다 방향이 다른 평수, 금사 부금 테두리, 매듭수 별, 한 땀씩 수놓아지는 그림",
+  "fits": "전래 동화와 혼례·명절 이야기, 손으로 만든 것의 정성을 보여 주는 홍보, 아이들을 위한 따뜻한 이야기",
+  "demo": {
+    "title": "우렁각시",
+    "seconds": 34.6,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Jua",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "silk": "#1C2438",
+    "sheen": "#A0B4E6",
+    "gold": "#C9A44C",
+    "goldDark": "#6E521C",
+    "cream": "#F1E5C8",
+    "skin": "#F1D9B8",
+    "rose": "#E8A0A0",
+    "red": "#C8402E",
+    "green": "#7DB07A",
+    "indigo": "#46678C",
+    "teal": "#2F6E6A",
+    "brown": "#8A5A36",
+    "olive": "#7A6A3C"
+  }
+}
