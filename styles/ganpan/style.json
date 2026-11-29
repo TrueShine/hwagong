@@ -9,7 +9,7 @@
   "demo": {
     "title": "홍길동전",
     "seconds": 32,
-    "video": null
+    "video": "https://github.com/TrueShine/hwagong/releases/download/v0.10.0/ganpan-hongildong.mp4"
   },
   "size": "1080x1920",
   "fps": 24,

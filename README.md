@@ -31,8 +31,8 @@
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.mp4">「흥부와 놀부」</a> 50초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.8.0/najeon-gyeonu.mp4">「견우와 직녀」</a> 56초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.9.0/byeokhwa-jumong.mp4">「주몽」</a> 52초</td>
-<td>「구미호」 준비 중</td>
-<td>「팥죽할멈과 호랑이」 준비 중</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.10.0/bujeok-gumiho.mp4">「구미호」</a> 35초</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.10.0/buncheong-patjuk.mp4">「팥죽할멈과 호랑이」</a> 35초</td>
 </tr>
 <tr><th>옛 극장 간판 그림</th><th>금니 사경</th><th>꼭두각시놀음</th></tr>
 <tr>
@@ -41,9 +41,9 @@
 <td><img src="styles/kkokdu/poster.jpg" width="200" alt="꼭두각시놀음 데모 「방귀쟁이 며느리」"></td>
 </tr>
 <tr>
-<td>「홍길동전」 준비 중</td>
-<td>「바리공주」 준비 중</td>
-<td>「방귀쟁이 며느리」 준비 중</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.10.0/ganpan-hongildong.mp4">「홍길동전」</a> 32초</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.10.0/geumni-bari.mp4">「바리공주」</a> 34초</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.10.0/kkokdu-bangwi.mp4">「방귀쟁이 며느리」</a> 34초</td>
 </tr>
 </table>
 <!-- gallery:end -->
@@ -152,7 +152,6 @@ Claude Code에서:
 
 | 버전 | 갈래 |
 |---|---|
-| v0.10 | 금니 사경 · 분청사기 · 옛 극장 간판 그림 · 부적 · 꼭두각시놀음 |
 | v0.11 | 청화백자 · 조각보 · 자수 · 단청 · 고려청자 상감 |
 | v0.12 | 문인화·사군자 · 초충도 · 일월오봉도 · 책가도 · 의궤 반차도 |
 | v0.13 | 옹기 · 화각공예 · 발묵 · 숯 드로잉 · 보자기 |
@@ -202,7 +201,7 @@ Claude Code에서:
 
 | 언제 | 할 일 |
 |---|---|
-| 지금 | v0.10 물결 1: 금니 사경 · 분청사기 · 옛 극장 간판 그림 · 부적 · 꼭두각시놀음 |
+| 지금 | 물결 2 전에 공용 코드 정리(자막 판·배치 도우미·검사 도구를 core로) |
 | 다음 | v0.11 물결 2: 청화백자 · 조각보 · 자수 · 단청 · 고려청자 상감 |
 | 그다음 | v0.12부터 v0.17까지 다섯 갈래씩 (위 표의 순서) |
 | 계속 | 더빙 목소리 다듬기(태국어 여자 목소리, 일본어 한자 읽기), 데모 길이와 썸네일 정리 |
@@ -225,6 +224,11 @@ Claude Code에서:
 | 목판화 「흥부와 놀부」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.7.0/panhwa-heungbu.de.mp4) |
 | 나전칠기 「견우와 직녀」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.8.0/najeon-gyeonu.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.8.0/najeon-gyeonu.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.8.0/najeon-gyeonu.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.8.0/najeon-gyeonu.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.8.0/najeon-gyeonu.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.8.0/najeon-gyeonu.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.8.0/najeon-gyeonu.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.8.0/najeon-gyeonu.de.mp4) |
 | 고분벽화 「주몽」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.9.0/byeokhwa-jumong.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.9.0/byeokhwa-jumong.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.9.0/byeokhwa-jumong.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.9.0/byeokhwa-jumong.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.9.0/byeokhwa-jumong.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.9.0/byeokhwa-jumong.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.9.0/byeokhwa-jumong.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.9.0/byeokhwa-jumong.de.mp4) |
+| 금니 사경 「바리공주」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/geumni-bari.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/geumni-bari.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/geumni-bari.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/geumni-bari.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/geumni-bari.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/geumni-bari.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/geumni-bari.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/geumni-bari.de.mp4) |
+| 분청사기 「팥죽할멈과 호랑이」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/buncheong-patjuk.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/buncheong-patjuk.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/buncheong-patjuk.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/buncheong-patjuk.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/buncheong-patjuk.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/buncheong-patjuk.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/buncheong-patjuk.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/buncheong-patjuk.de.mp4) |
+| 옛 극장 간판 그림 「홍길동전」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/ganpan-hongildong.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/ganpan-hongildong.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/ganpan-hongildong.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/ganpan-hongildong.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/ganpan-hongildong.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/ganpan-hongildong.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/ganpan-hongildong.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/ganpan-hongildong.de.mp4) |
+| 부적 「구미호」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/bujeok-gumiho.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/bujeok-gumiho.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/bujeok-gumiho.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/bujeok-gumiho.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/bujeok-gumiho.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/bujeok-gumiho.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/bujeok-gumiho.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/bujeok-gumiho.de.mp4) |
+| 꼭두각시놀음 「방귀쟁이 며느리」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/kkokdu-bangwi.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/kkokdu-bangwi.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/kkokdu-bangwi.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/kkokdu-bangwi.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/kkokdu-bangwi.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/kkokdu-bangwi.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/kkokdu-bangwi.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.10.0/kkokdu-bangwi.de.mp4) |
 
 부탁할 때 "영어·일본어 자막도" 또는 "베트남어로 더빙한 것도"처럼 말하면 됩니다.
 

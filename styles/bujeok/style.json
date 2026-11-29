@@ -9,7 +9,7 @@
   "demo": {
     "title": "구미호",
     "seconds": 35,
-    "video": null
+    "video": "https://github.com/TrueShine/hwagong/releases/download/v0.10.0/bujeok-gumiho.mp4"
   },
   "size": "1080x1920",
   "fps": 24,
