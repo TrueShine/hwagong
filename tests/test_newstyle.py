@@ -31,7 +31,18 @@ class NewStyle(unittest.TestCase):
         self.assertIn("get('lang')", open(os.path.join(self.d, 'demo', 'index.html'), encoding='utf-8').read())
         left = {os.path.relpath(p, self.d) for p in marked(self.d)}
         self.assertLessEqual({'STYLE.md', 'motifs.js', 'demo/lines.json', 'demo/CREDITS', 'demo/build.sh'}, left)
-        self.assertIn('poster.jpg', b); self.assertIn('readcheck.mjs', b)
+        self.assertIn('poster.jpg', b); self.assertIn('readcheck.mjs "$HERE" --size 1080x1920', b)
+        self.assertRegex(b, r'still\.mjs "\$HERE" [\d.]+ --q clean=1 .*thumb\.py')   # the thumbnail frame has no words on it
+
+    def test_scaffold_demo_lays_out_with_fit_and_reports_its_words(self):
+        subprocess.run([sys.executable, TOOL, SLUG, '--ko', '시험갈래', '--en', 'Test Style', '--group', '도자기·공예', '--version', 'v0.99'], check=True, capture_output=True)
+        demo = os.path.join(self.d, 'demo'); html = open(os.path.join(demo, 'index.html'), encoding='utf-8').read()
+        self.assertIn("from '/core/layout.js'", html); self.assertIn('fit(P)', html); self.assertIn("has('clean')", html)
+        rc = lambda *a: subprocess.run(['node', 'core/render/readcheck.mjs', demo, '--step', '0.25', *a], cwd=ROOT, capture_output=True, text=True)
+        for size in ('1080x1920', '540x960'):   # the demo renders before any voice exists, and its title box is real and in the safe area at both sizes
+            r = rc('--size', size); self.assertEqual(r.returncode, 0, size + r.stdout + r.stderr); self.assertIn('title', r.stdout)
+        r = rc('--size', '1080x1920', '--q', 'clean=1'); self.assertEqual(r.returncode, 2, r.stdout)   # ?clean=1: no words on screen at all
+        self.assertIn('never returned any text', r.stderr)
 
     def test_an_existing_folder_is_left_alone(self):
         r = subprocess.run([sys.executable, TOOL, 'minhwa', '--ko', 'x', '--en', 'x', '--group', '옛 그림', '--version', 'v0.1'], capture_output=True, text=True)

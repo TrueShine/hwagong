@@ -19,6 +19,8 @@
 | `window.EV` | 아니오 | `[{t, type, …}]` 효과음·큐 사건 |
 | `window.TEXTS(t)` | 글자 검사 | `[{id, text, x0, y0, x1, y1}]` t초에 보이는 글자 전부. 지나가는 간판처럼 다 읽을 필요 없는 글자는 `pass: true` |
 
+배치는 `core/layout.js`의 `fit(P)`: 1080×1920 설계 좌표를 실제 캔버스로 옮기는 `{k, at(x, y), len(v), box(x0, y0, x1, y1)}`. 설계 화면 전체가 들어가는 가장 큰 배율로 가운데 놓아(16:9면 가운데 세로 기둥) 540×960에서도 같은 페이지가 그대로 그려지고, 설계에서 안전 영역 안이던 상자는 어느 세로 화면에서도 안전 영역 안이다.
+
 ## 그림
 
 | 명령 | 하는 일 |
@@ -26,7 +28,7 @@
 | `node core/render/still.mjs <P> <t…> [--range a:b:간격] [--prefix t_] [--out 폴더]` | 정지 화면 JPEG (기본 `<P>/stills/`) |
 | `node core/render/video.mjs <P> [--fps 24] [--workers 3] [--out <P>/out/video.mp4]` | 모든 프레임을 영상으로. 작업자는 최대 6 |
 | `node core/render/events.mjs <P> [--out 파일]` | `{dur, ev}`를 `<P>/events.json`으로 |
-| `node core/render/readcheck.mjs <P>` | 화면 글자가 읽을 시간만큼 머무는지 검사 (한글 4.5자/초 + 1.5초) |
+| `node core/render/readcheck.mjs <P> [--tol 4] [--grace 0.5]` | 화면 글자가 읽을 시간만큼 머무는지 (한글 4.5자/초 + 1.5초), 세로 화면이면 쇼츠 UI(아래 20%, 아래쪽 절반의 오른쪽 12%)에 걸치지 않는지, 동시에 뜬 글자 상자끼리 `--tol` px 넘게 겹치지 않는지 검사(배치 문제는 합쳐 `--grace`초 이상일 때만). `pass: true`는 셋 다 빠짐 |
 | `.venv/bin/python core/render/sheet.py out.jpg 이미지… [--cols 4] [--w 480]` | 밀착 인화지 |
 | `python core/gallery.py [--out site] [--check-links]` | 같은 등록부로 데모 갤러리(GitHub Pages)를 만듦. 영상은 릴리스 파일을 페이지 안에서 바로 재생하고, 언어를 고르면 더빙판으로 바뀜. main에 올리면 `.github/workflows/pages.yml`이 다시 만들어 게시 |
 | `.venv/bin/python core/styles_index.py [--check]` | 갈래 등록부(`styles/*/style.json`)로 README 맨 위 대표 그림 표와 `styles/README.md` 목록을 다시 만듦. `--check`는 고치지 않고 어긋나면 1 |

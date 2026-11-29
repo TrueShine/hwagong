@@ -208,5 +208,6 @@ node core/render/still.mjs "$HERE" 4.8 --size 1080x1920 --out "$HERE/out"      #
 1. `python core/newstyle.py <폴더> --ko 분청사기 --en "Buncheong Ware" --group 도자기·공예 --version v0.10`: 갈래 폴더를 만든다. 바로 렌더되는 시안 페이지, 열 절짜리 `STYLE.md`, `?lang=`을 읽는 데모 페이지, 언어 반복이 든 `build.sh`, `--lang`을 받는 `mix.py`가 들어 있다. 채워야 할 곳은 모두 `TODO(newstyle)`로 표시된다. 갈래는 `style.json`의 `"status": "wip"`(만드는 중)로 시작해 README·목록과 데모 언어 검사에서 빠져 있다. 내놓을 때 이 줄을 지우면, 표시가 하나라도 남았을 때 테스트가 실패한다.
 2. **재료부터:** `motifs.js`의 `sample(P)`가 공용 장면(`core/sample-scene.js`: 달밤, 곶감 걸린 초가, 웅크린 호랑이)을 이 갈래의 재료로 그리게 한다. 모든 후보 시안이 같은 장면이라 갈래끼리 나란히 비교된다. 도구가 필요하면 `styles/<폴더>/<재료>.js`에 둔다(`tvtoon/cel.js`, `hanji/paper.js`처럼).
 3. `STYLE.md` 열 절, 시안 3장(`frames/`, 그다음 `sheet.py`로 `frames/sheet.jpg`), 데모(번역 자막 8개 언어, 더빙은 `core/render/dub.sh`), `poster.jpg`, 썸네일.
+   데모 페이지는 처음부터 `fit(P)`(`core/layout.js`)로 1080×1920 설계 좌표에 글자를 놓고, 화면 글자를 실제 상자와 함께 `window.TEXTS`로 내보내며(`readcheck.mjs`가 시간·쇼츠 UI·겹침을 검사), `?clean=1`이면 자막·제목·글자 없이 그려 `build.sh`의 썸네일 줄이 그 프레임을 쓴다.
 4. `style.json`의 `look`·`fits`·`demo`를 채우고 `python core/styles_index.py`: README 맨 위 대표 그림 표와 `styles/README.md` 목록을 등록부에서 다시 만든다. 테스트는 갈래를 `styles/*/style.json`에서 스스로 찾으므로 테스트 목록은 고치지 않는다.
 5. 릴리스 뒤 `demo.video`에 영상 링크를 넣고 `styles_index.py`를 다시 돌린다. 로드맵의 상태 칸도 고친다.

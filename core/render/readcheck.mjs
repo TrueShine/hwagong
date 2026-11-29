@@ -8,34 +8,50 @@
 //   Text that never fully enters the frame (cropped at the edge, a ticker running out of frame) is reported as "never fully visible".
 //   Text the viewer isn't meant to read in full (a shop sign in a fly-through, a label the camera sweeps past, the fine-print licence credits
 //   on an end card) can carry pass: true: it is listed as passing and not timed. Anything the film needs the viewer to read must not be marked.
+// Placement (text without pass: true, judged only while its box is fully in frame — a title flying in is judged where it lands; each problem
+//   is reported once, at the first sample it is seen, and only when it adds up to --grace seconds (default 0.5): a word that slams in big and
+//   settles, or slides past another, is judged by where it stays):
+//   - vertical frame (H >= W): a box must stay out of the Shorts UI: the bottom 20%, and the right 12% (SAFE in core/brush.js) where the
+//     button column is, the lower half of the frame. A title near the top may run to the right edge.
+//   - two boxes on screen at the same time must not overlap by more than --tol pixels (default 4) both across and down.
+//   pass: true boxes are exempt from both: they are scenery the viewer isn't meant to read, so the UI may cover them and words may sit on them.
 // Exit code: 0 all pass; 1 some fail; 2 the check couldn't run (the page has no window.TEXTS, or the whole film never returned any text) — this does not count as a pass.
 import { openDemo, closeServer, requireDemo, takeSize } from './page.mjs';
+import { SAFE } from '../brush.js';
 const args = process.argv.slice(2), { w: VW, h: VH } = takeSize(args), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const dir = args[0]; requireDemo(dir);
-const Q = opt('--q', ''), STEP = +opt('--step', 0.04), LATIN = +opt('--latin-cps', 15), CJK = +opt('--cjk-cps', 4.5), PAD = +opt('--pad', 1.5), MIN = +opt('--min', 1.5);
-if (![STEP, LATIN, CJK, PAD, MIN].every(Number.isFinite) || STEP <= 0 || LATIN <= 0 || CJK <= 0) { console.error('bad option value (step and the cps values must be > 0)'); process.exit(2); }
+const Q = opt('--q', ''), STEP = +opt('--step', 0.04), LATIN = +opt('--latin-cps', 15), CJK = +opt('--cjk-cps', 4.5), PAD = +opt('--pad', 1.5), MIN = +opt('--min', 1.5), TOL = +opt('--tol', 4), GRACE = +opt('--grace', .5);
+if (![STEP, LATIN, CJK, PAD, MIN, TOL, GRACE].every(Number.isFinite) || STEP <= 0 || LATIN <= 0 || CJK <= 0) { console.error('bad option value (step and the cps values must be > 0)'); process.exit(2); }
 const { browser, page } = await openDemo(dir, { w: VW, h: VH, q: Q, gl: false });   // reads text boxes, draws nothing
-const res = await page.evaluate(({ STEP }) => {
+const res = await page.evaluate(({ STEP, SAFE, TOL }) => {
   if (typeof window.TEXTS !== 'function') return { noTexts: true };
   if (!(window.DUR > 0)) return { noDur: true };
-  const W = innerWidth, H = innerHeight, seen = {}, partial = {}, passing = {};
+  const W = innerWidth, H = innerHeight, seen = {}, partial = {}, passing = {}, unsafe = {}, overlap = {};
+  const sx = W * (1 - SAFE.right) + TOL, sy = H * (1 - SAFE.bottom) + TOL, sy2 = H / 2 + TOL,   // the buttons sit below mid-height
+    box = b => [b.x0, b.y0, b.x1, b.y1].map(Math.round);
   for (let t = 0; t <= window.DUR; t += STEP) {
     window.render(t);
-    const vis = new Set();
+    const vis = new Set(), read = [];
     for (const b of window.TEXTS(t) || []) {
       b.id = String(b.id);   // numeric ids are fine too
       const key = b.id + '\u0000' + b.text;   // text changed under the same id = a new piece
       if (b.pass) { passing[key] ??= { id: b.id, text: b.text, t0: t }; continue; }   // only passed, not read: listed, not timed
       if (!(b.x0 >= 0 && b.y0 >= 0 && b.x1 <= W && b.y1 <= H)) { partial[key] ??= { id: b.id, text: b.text, t0: t }; continue; }
       vis.add(key);
+      if (H >= W && ((b.x1 > sx && b.y1 > sy2) || b.y1 > sy)) (unsafe[key] ??= { id: b.id, text: b.text, t0: t, box: box(b), dt: 0 }).dt += STEP;
+      for (const [k, a] of read) {
+        const ix = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), iy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+        if (ix > TOL && iy > TOL) (overlap[k + '\u0001' + key] ??= { a: a.id, b: b.id, t0: t, ix: Math.round(ix), iy: Math.round(iy), ba: box(a), bb: box(b), dt: 0 }).dt += STEP;
+      }
+      read.push([key, b]);
       const s = seen[key] ??= { id: b.id, text: b.text, t0: t, run: 0, done: false };
       if (!s.done) s.run = Math.min(t + STEP, window.DUR) - s.t0;
     }
     for (const k in seen) if (!vis.has(k)) seen[k].done = true;   // only the first continuous on-screen stretch counts
   }
   for (const k in partial) if (seen[k]) delete partial[k];
-  return { seen: Object.values(seen), partial: Object.values(partial), passing: Object.values(passing) };
-}, { STEP });
+  return { seen: Object.values(seen), partial: Object.values(partial), passing: Object.values(passing), unsafe: Object.values(unsafe), overlap: Object.values(overlap) };   // durations filtered by GRACE below
+}, { STEP, SAFE, TOL });
 await browser.close(); closeServer();
 
 if (res.noTexts || res.noDur || (!res.seen.length && !res.partial.length && !res.passing.length)) {
@@ -51,5 +67,9 @@ for (const s of res.seen) {
   console.log(`${ok ? 'OK ' : 'BAD'} ${s.id.padEnd(18)} at ${s.t0.toFixed(2)}s  ${String([...s.text].filter(c => !/\s/.test(c)).length).padStart(3)} chars  need ${n.toFixed(2)}s  got ${s.run.toFixed(2)}s  ${JSON.stringify(s.text.slice(0, 24))}`);
 }
 for (const s of res.partial) { bad++; console.log(`BAD ${s.id.padEnd(18)} at ${s.t0.toFixed(2)}s  never fully visible (its box is outside the frame)  ${JSON.stringify(s.text.slice(0, 24))}`); }
+const B = b => '[' + b.join(', ') + ']';
+const long = l => l.filter(s => s.dt >= GRACE - 1e-6);
+for (const s of long(res.unsafe)) { bad++; console.log(`BAD ${s.id.padEnd(18)} at ${s.t0.toFixed(2)}s  in the Shorts UI (bottom ${SAFE.bottom * 100}%, or right ${SAFE.right * 100}% of the lower half, of a vertical frame) for ${s.dt.toFixed(2)}s  box ${B(s.box)}  ${JSON.stringify(s.text.slice(0, 24))}`); }
+for (const s of long(res.overlap)) { bad++; console.log(`BAD ${(s.a + ' × ' + s.b).padEnd(18)} at ${s.t0.toFixed(2)}s  boxes overlap ${s.ix}×${s.iy} px for ${s.dt.toFixed(2)}s  ${s.a} ${B(s.ba)}  ${s.b} ${B(s.bb)}`); }
 for (const s of res.passing) console.log(`--  ${s.id.padEnd(18)} at ${s.t0.toFixed(2)}s  passing (pass: true), not timed  ${JSON.stringify(s.text.slice(0, 24))}`);
 process.exit(bad ? 1 : 0);

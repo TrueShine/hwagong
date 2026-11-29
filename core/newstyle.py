@@ -79,17 +79,26 @@ export const SAY = [['l1', .5]];
 <script type="module">
 // {ko} demo film. {T}: the scenes. One example among many: its story, shots and timings are not a template.
 import {{ createPainter }} from '/core/brush.js';
+import {{ fit }} from '/core/layout.js';
 import {{ PALETTE as C, sample }} from '/styles/{slug}/motifs.js';
 import {{ DUR, SEC, SAY }} from './timeline.js';
 const W = innerWidth, H = innerHeight;
 const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
 const g = cv.getContext('2d');
-const LANG = new URLSearchParams(location.search).get('lang');   // a dubbed version (?lang=ja): its subtitles, font and voice lengths
+const Q = new URLSearchParams(location.search), LANG = Q.get('lang'), CLEAN = Q.has('clean');   // ?lang=ja: a dubbed version (its subtitles, font, voice lengths); ?clean=1: no subtitles, titles or words (thumbnail frames)
 {fonts_face}, ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${{LANG}}.woff2)`, {{ weight: '700' }})] : [])].map(f => f.load().then(x => document.fonts.add(x))));
 const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
-const DURS = await (await fetch(LANG ? `voice/${{LANG}}/dur.json` : 'voice/dur.json')).json();
+const DURS = await fetch(LANG ? `voice/${{LANG}}/dur.json` : 'voice/dur.json').then(r => r.ok ? r.json() : {{}});   // no voices before the first build.sh: 2 s a line
 const P = createPainter(g, {{ W, H, paper: C.paper, ink: C.ink, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' }});
-const SUBS = SAY.map(([id, t0], i) => {{ const next = SAY[i + 1]?.[1] ?? DUR; return {{ id, t0, t1: Math.min(t0 + Math.max(1.8, DURS[id] + .6), next - .05) }}; }});
+const SUBS = SAY.map(([id, t0], i) => {{ const next = SAY[i + 1]?.[1] ?? DUR; return {{ id, t0, t1: Math.min(t0 + Math.max(1.8, (DURS[id] ?? 2) + .6), next - .05) }}; }});
+const L = fit(P);   // places the 1080x1920 design coordinates below on the real canvas (core/layout.js): the same page renders at 540x960
+// on-screen words [id, text, t0, t1, x, y, size], x/y the centre and baseline in design coordinates. {T}: the demo's own words.
+const WORDS = [['title', '호랑이와 곶감', .5, 5, 540, 320, 120]];
+const shown = t => CLEAN ? [] : WORDS.filter(w => t >= w[2] && t < w[3]).map(([id, text, , , x, y, size]) => ({{ id, text, at: L.at(x, y), size: L.len(size) }}));
+const boxOf = ({{ text, at: [x, y], size }}) => {{   // where P.title draws it: centred on x, baseline y, shadow 3 px down-right
+  g.font = `${{size}}px Title`; const m = g.measureText(text);
+  return {{ x0: x - m.width / 2, y0: y - m.actualBoundingBoxAscent, x1: x + m.width / 2 + 3, y1: y + m.actualBoundingBoxDescent + 3 }};
+}};
 
 function open(t) {{ sample(P); }}
 const SCENES = [['open', open]];
@@ -98,9 +107,11 @@ window.render = t => {{
   P.begin();
   const [, fn] = SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1];
   g.save(); fn(t); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0);
-  const sub = SUBS.find(s => t >= s.t0 && t < s.t1);
+  for (const w of shown(t)) P.title(w.text, ...w.at, w.size, {{ color: C.paper }});
+  const sub = !CLEAN && SUBS.find(s => t >= s.t0 && t < s.t1);
   if (sub) P.subtitle(LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {{}} : {{ who: LINES[sub.id].who }});
 }};
+window.TEXTS = t => shown(t).map(w => ({{ id: w.id, text: w.text, ...boxOf(w) }}));   // for core/render/readcheck.mjs (not the subtitles)
 window.EV = SAY.map(([id, t]) => ({{ t, type: 'voice', id }}));
 window.READY = true;
 </script></body></html>
@@ -120,11 +131,11 @@ node core/render/video.mjs "$HERE" --fps 24 --workers 4 --size 1080x1920 --out "
 .venv/bin/python "$HERE/mix.py"
 .venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/{name}.srt"
 for L in en ja zh th vi es fr de; do .venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/{name}.$L.srt" --lang $L --lines "$HERE/lines.json"; done
-node core/render/readcheck.mjs "$HERE"
+node core/render/readcheck.mjs "$HERE" --size 1080x1920
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/out/{name}.mp4" 24 0
-# {T}: the poster frame (the most striking moment) and a thumbnail frame without a subtitle
+# {T}: the poster frame (the most striking moment) and the thumbnail frame (?clean=1: the same picture with no words on it)
 node core/render/still.mjs "$HERE" 1.0 --size 1080x1920 --out "$HERE/out" && mv "$HERE/out/t_1.0.jpg" "$HERE/poster.jpg" && cp "$HERE/poster.jpg" "$HERE/../poster.jpg"
-node core/render/still.mjs "$HERE" 2.0 --size 1080x1920 --out "$HERE/out" && .venv/bin/python core/render/thumb.py "$HERE/out/t_2.0.jpg" "$HERE" --title "{T}" --font "$HERE/fonts/title.woff2" --sub-font "$HERE/fonts/batang.woff2"
+node core/render/still.mjs "$HERE" 2.0 --q clean=1 --prefix c_ --size 1080x1920 --out "$HERE/out" && .venv/bin/python core/render/thumb.py "$HERE/out/c_2.0.jpg" "$HERE" --title "{T}" --font "$HERE/fonts/title.woff2" --sub-font "$HERE/fonts/batang.woff2"
 """,
         'demo/mix.py': f'''"""{ko} demo — score, sound effects, voice and mix → out/mix.wav, cues.json. {T}: the score and the sound effects (STYLE.md §7).
 python mix.py [--lang ja]: a dubbed mix from voice/ja/ → out/mix.ja.wav (cues.json stays Korean)."""
