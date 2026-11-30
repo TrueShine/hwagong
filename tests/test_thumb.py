@@ -55,7 +55,26 @@ class TwoLineTitle(unittest.TestCase):
         font_of, _ = thumb.load(os.path.join(DEMO, 'fonts', 'brush.woff2'))
         lines, size = thumb.fit_title(font_of, '해님 달님 떡 하나 주면 안 잡아먹지', 600, 205, 99, max_h=300, sub=True)
         self.assertEqual(len(lines), 2)
-        self.assertLessEqual(size * 1.05 * len(lines) + size * .32 * 1.4, 300)
+        self.assertLessEqual(thumb.stack(font_of, lines, size, round(size * .32))[2], 300)
+
+
+class InkHeight(unittest.TestCase):
+    # Diphylleia draws its ink 0.36–1.31 × size below the y it is given; 1.05 × size per line put the sub on the title
+    def setUp(self):
+        import sys; sys.path.insert(0, os.path.join(ROOT, 'core', 'render')); import thumb; self.thumb = thumb
+        self.font_of, _ = thumb.load(os.path.join(ROOT, 'styles', 'cheonghwa', 'demo', 'fonts', 'title.woff2'))
+
+    def test_sub_sits_below_the_ink_of_a_tall_font(self):
+        for lines in (['달나라 옥토끼'], ['달나라', '옥토끼']):
+            ys, sub_y, total = self.thumb.stack(self.font_of, lines, 100, 32)
+            F = self.font_of(100)
+            self.assertLess(ys[-1] + F.getbbox(lines[-1])[3], sub_y)
+            for a, b, l in zip(ys, ys[1:], lines): self.assertLess(a + F.getbbox(l)[3], b + F.getbbox(lines[1])[1])
+            self.assertGreaterEqual(total, sub_y + 32)
+
+    def test_title_and_sub_fit_the_band_height(self):
+        lines, size = self.thumb.fit_title(self.font_of, '달나라 옥토끼', 600, 205, 99, max_h=200, sub=True)
+        self.assertLessEqual(self.thumb.stack(self.font_of, lines, size, round(size * .32))[2], 200)
 
 
 if __name__ == '__main__':

@@ -28,20 +28,30 @@ def cover(img, w, h, focus_y=.42):
     return im.crop((x, y, x + w, y + h))
 
 
+def stack(font_of, lines, size, sub_h=0):
+    """where to draw the title lines and the sub line, by the real ink of the font (fonts differ: Diphylleia's ink sits
+    0.36–1.31 × size below the y it is drawn at, a brush font's 0–0.92): (y of each line, y of the sub's ink top, block height)"""
+    f = font_of(size); boxes = [f.getbbox(l) for l in lines]
+    top, h, gap = min(b[1] for b in boxes), max(b[3] for b in boxes) - min(b[1] for b in boxes), size * .08
+    ys = [i * (h + gap) - top for i in range(len(lines))]
+    block = len(lines) * h + (len(lines) - 1) * gap
+    return ys, block + sub_h * .4, block + (sub_h * 1.4 if sub_h else 0)
+
+
 def fit_title(font_of, text, max_w, max_size, min_size, max_h=None, sub=False):
     """largest size at which the title fits max_w on one line; otherwise two lines split at the space nearest the middle.
-    With max_h, the lines (1.05 × size each) and the sub line under them (0.32 × size, spaced 1.4) also fit max_h."""
+    With max_h, the lines and the sub line under them (0.32 × size) also fit max_h, measured by the ink (stack)."""
     d = ImageDraw.Draw(Image.new('RGB', (1, 1)))
     width = lambda s, sz: d.textlength(s, font=font_of(sz))
-    tall = lambda n, sz: max_h is not None and sz * 1.05 * n + (sz * .32 * 1.4 if sub else 0) > max_h
+    tall = lambda ls, sz: max_h is not None and stack(font_of, ls, sz, round(sz * .32) if sub else 0)[2] > max_h
     for size in range(max_size, min_size - 1, -4):
-        if width(text, size) <= max_w and not tall(1, size): return [text], size
+        if width(text, size) <= max_w and not tall([text], size): return [text], size
     words = text.split()
     if len(words) > 1:
         best = min(range(1, len(words)), key=lambda i: abs(len(' '.join(words[:i])) - len(' '.join(words[i:]))))
         lines = [' '.join(words[:best]), ' '.join(words[best:])]
         for size in range(max_size, 20, -4):
-            if max(width(l, size) for l in lines) <= max_w and not tall(2, size): return lines, size
+            if max(width(l, size) for l in lines) <= max_w and not tall(lines, size): return lines, size
     size = min_size
     while size > 20 and width(text, size) > max_w: size -= 2
     return [text], size
@@ -63,13 +73,13 @@ def compose(frame, W, H, band, title_font, sub_font, a):
     img = Image.alpha_composite(img, over); d = ImageDraw.Draw(img)
     pad = round((y1 - y0) * .1); seal_w = round((y1 - y0) * .42) if a.seal else 0
     lines, size = fit_title(title_font, a.title, x1 - x0 - 2 * pad - seal_w, round((y1 - y0) * .62), round((y1 - y0) * .3), max_h=(y1 - y0) - 2 * pad, sub=bool(a.sub))
-    f = title_font(size); lh = size * 1.05
-    sub_h = round(size * .32) if a.sub else 0
-    ty = y0 + ((y1 - y0) - lh * len(lines) - sub_h * 1.4) / 2
-    for i, line in enumerate(lines):
-        d.text((x0 + pad, ty + i * lh), line, font=f, fill=INK, stroke_width=max(2, size // 28), stroke_fill=(255, 250, 238))
+    f = title_font(size); sub_h = round(size * .32) if a.sub else 0
+    ys, sub_y, block = stack(title_font, lines, size, sub_h); ty = y0 + ((y1 - y0) - block) / 2
+    for y, line in zip(ys, lines):
+        d.text((x0 + pad, ty + y), line, font=f, fill=INK, stroke_width=max(2, size // 28), stroke_fill=(255, 250, 238))
     if a.sub and sub_font:
-        d.text((x0 + pad, ty + lh * len(lines) + sub_h * .2), a.sub, font=sub_font(fit_size(sub_font, a.sub, x1 - x0 - 2 * pad, sub_h)), fill=SUBC)
+        sf = sub_font(fit_size(sub_font, a.sub, x1 - x0 - 2 * pad, sub_h))
+        d.text((x0 + pad, ty + sub_y - sf.getbbox(a.sub)[1]), a.sub, font=sf, fill=SUBC)
     if a.seal:
         s = seal_w; sx, sy = x1 - pad - s, y0 + pad
         d.rounded_rectangle((sx, sy, sx + s, sy + s), radius=s // 10, fill=RED)
