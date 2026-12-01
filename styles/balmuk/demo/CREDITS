@@ -1,0 +1,11 @@
+용이 된 이무기 (hwagong balmuk demo) — third-party material
+
+Voice: Microsoft Edge text-to-speech via edge-tts (https://github.com/rany2/edge-tts), voice ko-KR-SunHiNeural;
+       dubbed versions with the voices listed in core/tts/dub.py. Generated with Microsoft's online service; check Microsoft's terms before
+       commercial use, or rebuild with Azure Speech (AZURE_SPEECH_KEY).
+Fonts: East Sea Dokdo (YoonDesign Inc.), Gowun Batang (The Gowun Batang Project Authors), and for dubbed subtitles Noto Serif, Noto Serif SC,
+       Noto Serif Thai (The Noto Project Authors / Adobe) and Zen Old Mincho — all SIL Open Font License 1.1, see fonts/OFL.txt
+Music and sound effects: synthesised in code (core/audio), no samples.
+Pictures: drawn in code (styles/balmuk/wash.js, styles/balmuk/motifs.js), no images. The serpent, the dragon, the pearl, the pool and the
+          houses are original designs.
+Story: the Korean folk belief and tales of the imugi (이무기) that becomes a dragon (traditional, public domain).

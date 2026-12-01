@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 발묵 style frames: t 0..1 the serpent coiled in its pool under a bare sky, 1..2 the storm and the body climbing out of the pool,
+// 2..3 the dragon in the clouds with its dry-brush horns and claws.
+import { createPainter } from '/core/brush.js';
+import { washSubtitle, washTitle, rain } from '/styles/balmuk/wash.js';
+import { PALETTE as C, pool, rings, hills, village, clouds, lightning, pearl, serpent, mouth, along, BODY, TOP } from '/styles/balmuk/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink, titleFont: 'Title', bodyFont: 'Batang' });
+const L = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => washSubtitle(P, L[id].text, { who: L[id].who });
+const cam = (s, cx, cy) => { const k = Math.min(W / 1080, H / 1920); g.setTransform(s * k, 0, 0, s * k, W / 2 - cx * s * k, H / 2 - cy * s * k); };
+const PEARL_S = BODY + (TOP - BODY) * .55;
+
+function coiled() {
+  cam(1.0, 540, 800); hills(P); village(P); pool(P); rings(P, 10); serpent(P);
+  const q = along(PEARL_S); pearl(P, q.x, q.y, 30, { t: .3 });
+  say('a');
+}
+function storm() {
+  cam(.8, 540, 420); hills(P); village(P, { lit: 0 }); pool(P); rings(P, 10);
+  clouds(P, 1, { t: 20 });
+  const h = BODY + (TOP - BODY) * .42; serpent(P, h, { wet: 1 });
+  const q = along(PEARL_S); pearl(P, q.x, q.y, 30, { t: 1 });
+  lightning(P, [[880, -420], [830, -250], [900, -150], [790, 60]], 1);
+  g.setTransform(1, 0, 0, 1, 0, 0); rain(P, 20);
+  say('b');
+}
+function dragon() {
+  cam(1.05, 560, -540); hills(P); village(P, { lit: 0 }); pool(P); rings(P, 10);
+  clouds(P, 1, { t: 30 });
+  serpent(P, TOP, { dragon: 1 });
+  const [mx, my] = mouth(TOP); pearl(P, mx, my, 30, { t: 2 });
+  g.setTransform(1, 0, 0, 1, 0, 0); rain(P, 30, { a: .5 });
+  const k = Math.min(W / 1080, H / 1920); washTitle(P, '용이 된 이무기', W / 2, H / 2 - 710 * k, 170 * k);
+  say('c');
+}
+window.DUR = 3;
+window.render = t => { P.begin(); [coiled, storm, dragon][Math.min(2, Math.floor(t))](); g.setTransform(1, 0, 0, 1, 0, 0); };
+window.READY = true;
+</script></body></html>

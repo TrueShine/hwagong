@@ -1,0 +1,32 @@
+{
+  "slug": "balmuk",
+  "ko": "발묵",
+  "en": "Splashed Ink",
+  "version": "v0.13",
+  "group": "재료가 주인공",
+  "look": "젖은 한지에 떨어뜨린 먹이 번져 형체가 되는 그림: 짙은 속에서 옅은 가장자리로, 마르면 물 테, 끝에 마른 붓 획 몇 개",
+  "fits": "용·구름·물·하늘이 나오는 옛이야기, 변신과 탄생의 순간, 차분하고 깊은 분위기의 소개 영상",
+  "demo": {
+    "title": "용이 된 이무기",
+    "seconds": 34.4,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "East Sea Dokdo",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "paper": "#ECE4D2",
+    "damp": "#DCD3BF",
+    "ink": "#1A1816",
+    "jet": "#0C0B0A",
+    "dark": "#3A3631",
+    "mid": "#6E685F",
+    "pale": "#A39C90",
+    "mist": "#CCC5B7",
+    "seal": "#A8352B",
+    "pearl": "#D8B25E"
+  }
+}

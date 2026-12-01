@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 용이 된 이무기 — balmuk demo film: one wet sheet, no cuts; a drop becomes the pool, the serpent blooms in it, a thousand years dry round
+// it in tide rings, a storm spreads down from the top and the serpent's ink runs up into the sky, where a few dry-brush strokes make it a
+// dragon. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { seg, eo, eio, lerp, clamp, mulberry } from '/core/lib.js';
+import { INK, bloom, washSubtitle, washTitle, rain } from '/styles/balmuk/wash.js';
+import { PALETTE as C, POOL, pool, rings, hills, village, clouds, lightning, pearl, serpent, mouth, along, BODY, TOP } from '/styles/balmuk/motifs.js';
+import { DUR, SAY, T, CAM } from './timeline.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const Q = new URLSearchParams(location.search), LANG = Q.get('lang'), CLEAN = Q.has('clean');   // ?lang=ja: a dubbed version (its subtitles, font, voice lengths); ?clean=1: no subtitles, titles or words (thumbnail frames)
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json').then(r => r.ok ? r.json() : {});   // no voices before the first build.sh: 2 s a line
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' });
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, (DURS[id] ?? 2) + .6), next - .05) }; });
+const L = fit(P);   // the 1080x1920 design coordinates below, placed on the real canvas (core/layout.js)
+
+// the head's place along the spine: resting in the coil until the rise, then up the whole way (eased); the pearl is taken at TAKE
+const hAt = t => BODY + (TOP - BODY) * eio(seg(t, ...T.rise));
+const TAKE = BODY + (TOP - BODY) * .55, HOVER = mouth(TAKE);
+const tTake = (() => { let t = T.rise[0]; while (hAt(t) < TAKE) t += .01; return t; })();
+// the camera: between stops it glides; during the rise it follows the head (about a third of the way down the screen), then pulls back
+const STOP = CAM.at(-2)[0];
+function stopAt(t) { const i = Math.max(0, CAM.findIndex((c, j) => t >= c[0] && t < (CAM[j + 1]?.[0] ?? Infinity))), a = CAM[i], b = CAM[i + 1] ?? a, u = eio(seg(t, a[0], b[0])); return [1, 2, 3].map(j => lerp(a[j], b[j], u)); }
+const follow = t => { const p = along(hAt(t)); return [1.15, 540 + (p.x - 540) * .35, p.y + 300 / 1.15]; };
+const blend = (a, b, u) => a.map((v, j) => lerp(v, b[j], u));
+function camAt(t) {
+  if (t >= T.rise[0] && t < T.rise[1]) return blend(stopAt(T.rise[0]), follow(t), eio(seg(t, T.rise[0], T.rise[0] + 1.4)));
+  if (t >= T.rise[1] && t < STOP) return blend(follow(T.rise[1]), CAM.at(-2).slice(1), eio(seg(t, T.rise[1], STOP)));
+  return stopAt(t);
+}
+const BOLTS = [[T.thunder[0], [[820, -420], [770, -250], [845, -150], [735, 60], [770, 210]]], [T.thunder[1], [[250, -330], [305, -140], [228, -10], [300, 190]]]];
+const SPLASH = (() => { const R = mulberry(4); return Array.from({ length: 8 }, () => { const a = R() * 6.283, d = 30 + R() * 80; return [POOL.x + Math.cos(a) * d, POOL.y + Math.sin(a) * d * .7, 5 + Math.pow(R(), 2) * 14, d / 110 * .4]; }); })();
+const flash = t => Math.max(0, ...BOLTS.map(([t0]) => t >= t0 ? 1 - seg(t, t0, t0 + .45) : 0));
+
+function sheet(t) {
+  const [z, cx, cy] = camAt(t), k = L.k, h = hAt(t);
+  g.setTransform(z * k, 0, 0, z * k, W / 2 - cx * z * k, H / 2 - cy * z * k);
+  clouds(P, eo(seg(t, ...T.storm)), { t });
+  for (const [t0, pts] of BOLTS) if (t >= t0) lightning(P, pts, 1 - seg(t, t0, t0 + .45));
+  hills(P, seg(t, ...T.hills));
+  village(P, { k: seg(t, ...T.village), lit: 1 - seg(t, ...T.dark) });
+  pool(P, eo(seg(t, ...T.spread)), { dry: seg(t, 1.6, 4.2) });
+  rings(P, 10 * seg(t, ...T.rings));
+  if (t < T.drop[1]) {   // the drop falling onto the wet sheet, stretched by its speed
+    const u = seg(t, ...T.drop), y = POOL.y - 420 * (1 - u * u);
+    g.save(); g.fillStyle = INK; g.beginPath(); g.ellipse(POOL.x, y - 8, 7, 9 + 14 * u, 0, 0, 6.283); g.fill(); g.restore();
+  }
+  const sp = seg(t, T.drop[1], T.drop[1] + 1.2);   // the drops thrown out where it landed, each blooming on the wet paper
+  if (sp > 0) bloom(P, SPLASH.map(([x, y, r, d]) => [x, y, r, clamp((sp - d) / .5)]), { edge: 'soft', tone: .65, rough: .3, tide: .3, seed: 9 });
+  const eye = seg(t, ...T.eye) * (1 - clamp(1 - Math.abs(t - T.blink) / .14));
+  serpent(P, h, { open: seg(t, ...T.coil), eye, dragon: seg(t, ...T.dragon), wet: t > T.rise[0] && t < T.rise[1] ? 1 : 0 });
+  const [px, py] = h >= TAKE ? mouth(h) : HOVER;
+  pearl(P, px, py, 30, { k: eo(seg(t, ...T.pearl)), t });
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const f = flash(t); if (f > 0) { g.save(); g.globalAlpha = .28 * f; g.fillStyle = C.paper; g.fillRect(0, 0, W, H); g.restore(); }   // the paper lights up
+  rain(P, t, { a: seg(t, ...T.rain) * lerp(1, .45, seg(t, 30, 32)) });
+}
+// on-screen words: the title, after the camera has settled
+const TITLE = ['title', '용이 된 이무기', 540, 250, 170];
+const titleK = t => CLEAN ? 0 : eo(seg(t, ...T.title));
+const titleBox = () => { const [, text, x, y, s] = TITLE, [X, Y] = L.at(x, y); g.save(); g.font = `${L.len(s)}px Title`; const m = g.measureText(text); g.restore(); return { x0: X - m.width / 2, y0: Y - m.actualBoundingBoxAscent, x1: X + m.width / 2, y1: Y + m.actualBoundingBoxDescent }; };
+
+window.DUR = DUR;
+window.render = t => {
+  P.begin(); sheet(t);
+  const tk = titleK(t); if (tk > 0) washTitle(P, TITLE[1], ...L.at(TITLE[2], TITLE[3]), L.len(TITLE[4]), tk);
+  P.finish();
+  const sub = !CLEAN && SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) washSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+};
+window.TEXTS = t => !CLEAN && t >= T.title[0] + .3 ? [{ id: TITLE[0], text: TITLE[1], ...titleBox() }] : [];   // for core/render/readcheck.mjs (not the subtitles)
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: T.drop[1], type: 'plop' }, { t: T.drop[1], type: 'spread', d: 2.4 },
+  ...Array.from({ length: 10 }, (_, i) => ({ t: T.rings[0] + i * .5 + .4, type: 'drip', i })),
+  { t: T.pearl[0], type: 'glint' },
+  { t: 17.0, type: 'gust', d: 4.2 }, ...BOLTS.map(([t]) => ({ t, type: 'thunder' })), { t: T.rain[0], type: 'rain', d: DUR - T.rain[0] },
+  { t: T.rise[0], type: 'rise', d: T.rise[1] - T.rise[0] }, { t: tTake, type: 'glint' },
+  ...Array.from({ length: 8 }, (_, i) => ({ t: T.dragon[0] + i * .21, type: 'brush', i })), { t: T.title[0], type: 'glint' },
+];
+window.READY = true;
+</script></body></html>
