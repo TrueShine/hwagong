@@ -33,6 +33,14 @@ class Thumb(unittest.TestCase):
         a, b = (Image.open(os.path.join(o, 'thumb_16x9.jpg')).convert('L').resize((64, 36)) for o in (o1, o2))
         self.assertGreater(sum(abs(x - y) for x, y in zip(a.getdata(), b.getdata())), 1000)
 
+    def test_band_right_puts_the_title_on_the_right(self):
+        # the band sat always top-left and hid a face there (chaekgado); --band right moves it, so the left stays the picture's
+        _, ol = run('해님 달님'); r, orr = run('해님 달님', '--band', 'right')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        paper = lambda o, box: sum(1 for p in Image.open(os.path.join(o, 'thumb_16x9.jpg')).crop(box).getdata() if abs(p[0] - 244) + abs(p[1] - 234) + abs(p[2] - 210) < 40)
+        L, R = (40, 60, 400, 360), (880, 60, 1240, 360)
+        self.assertGreater(paper(ol, L), paper(ol, R)); self.assertGreater(paper(orr, R), paper(orr, L))
+
     def test_missing_glyph_fails(self):
         r, _ = run('꽃다리 장날')
         self.assertEqual(r.returncode, 1); self.assertIn('꽃', r.stdout + r.stderr)

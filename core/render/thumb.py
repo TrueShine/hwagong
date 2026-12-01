@@ -1,6 +1,6 @@
 """YouTube thumbnails from one frame of the film: a big brush title on a hanji band, a sub line and a red seal.
     python core/render/thumb.py <frame.jpg> <out_dir> --title "…" [--sub "…"] [--seal "…"]
-                                --font <project>/fonts/brush.woff2 [--sub-font <project>/fonts/batang.woff2] [--focus 0.42]
+                                --font <project>/fonts/brush.woff2 [--sub-font <project>/fonts/batang.woff2] [--focus 0.42] [--band right]
 Writes <out_dir>/thumb_16x9.jpg (1280×720, search and suggestions) and <out_dir>/thumb_9x16.jpg (1080×1920, Shorts).
 The title shrinks to fit and wraps to two lines at a space when one line would be too small.
 Exit 0 written, 1 a character of the title, sub or seal is missing from its font (listed), 2 bad arguments."""
@@ -98,6 +98,7 @@ def main():
     ap.add_argument('--title', required=True); ap.add_argument('--sub'); ap.add_argument('--seal')
     ap.add_argument('--font', required=True); ap.add_argument('--sub-font')
     ap.add_argument('--focus', type=float, default=.42, help='height (0 top .. 1 bottom) of the frame the crop centres on')
+    ap.add_argument('--band', choices=('left', 'right'), default='left', help='side of the 16:9 title band (right when the picture\'s subject is on the left)')
     a = ap.parse_args()
     title_font, tcps = load(a.font)
     sub_font, scps = load(a.sub_font) if a.sub_font else (None, set())
@@ -106,7 +107,7 @@ def main():
         print(f"thumb.py: missing from the fonts: {''.join(miss)}  → download the fonts again with these characters (TECHNIQUE.md §8)")
         sys.exit(1)
     frame = Image.open(a.frame).convert('RGB'); os.makedirs(a.out_dir, exist_ok=True)
-    compose(frame, 1280, 720, (.03, .06, .6, .52), title_font, sub_font, a).save(os.path.join(a.out_dir, 'thumb_16x9.jpg'), quality=92)
+    compose(frame, 1280, 720, (.03, .06, .6, .52) if a.band == 'left' else (.4, .06, .97, .52), title_font, sub_font, a).save(os.path.join(a.out_dir, 'thumb_16x9.jpg'), quality=92)
     compose(frame, 1080, 1920, (.06, .1, .9, .3), title_font, sub_font, a).save(os.path.join(a.out_dir, 'thumb_9x16.jpg'), quality=92)
     print(os.path.join(a.out_dir, 'thumb_16x9.jpg')); print(os.path.join(a.out_dir, 'thumb_9x16.jpg'))
 
