@@ -1,6 +1,6 @@
 {
   "name": "hwagong",
-  "description": "민화·풍속화·진경산수·90년대 TV 만화·한지 오리기·목판화·나전칠기·고분벽화 스타일의 짧은 영상을 에이전트가 기획·작화·작곡·믹싱까지 코드로 만듭니다.",
+  "description": "한국 전통 회화·공예·무대와 레트로 만화 스타일의 짧은 영상을 코드로 기획·작화·작곡·믹싱합니다. 민화·한지·도자기·단청·자수·조각보 등 갈래는 라이브러리 등록부에서 고릅니다.",
   "version": "0.12.0",
   "author": { "name": "TrueShine", "url": "https://github.com/TrueShine" },
   "homepage": "https://github.com/TrueShine/hwagong",
