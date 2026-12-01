@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "In 1795, King Jeongjo set out on a royal journey to Hwaseong.", "voice": "en-US-AriaNeural", "rate": "+16%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "He was going to hold a feast for his mother Lady Hyegyeong's sixtieth birthday.", "voice": "en-US-AriaNeural", "rate": "+18%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "The painting shows not the king, only the horse he rode.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "But there was no bridge over the Han River.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Line up the boats and lay planks across them!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "The procession crosses on this bridge of boats.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "His mother's palanquin crossed safely too.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "That day's procession still lives on in the royal records.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

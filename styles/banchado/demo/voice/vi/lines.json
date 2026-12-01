@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Năm 1795, vua Jeongjo lên đường đến Hwaseong.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Ngài đi mở tiệc mừng thọ sáu mươi cho mẹ, Huệ Khánh Cung.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Trong tranh không vẽ nhà vua, chỉ vẽ con ngựa ngài cưỡi.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Nhưng trên sông Hán chẳng có cây cầu nào.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Hãy nối thuyền thành hàng, rồi lát ván lên!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "Đoàn rước đi qua cầu phao.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Kiệu của mẹ ngài cũng qua sông bình an.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Đoàn rước hôm ấy vẫn còn trong tranh ghi chép của triều đình.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

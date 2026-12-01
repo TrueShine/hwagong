@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "1795年、正祖王は華城へ行幸に出発しました。", "voice": "ja-JP-NanamiNeural", "rate": "+25%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "母・恵慶宮の還暦の祝宴を開くための旅でした。", "voice": "ja-JP-NanamiNeural", "rate": "+11%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "絵には王の姿はなく、王が乗った馬だけが描かれたそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+19%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "でも、漢江に橋はありません。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "舟を並べてつなぎ、板を敷け！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "舟をつないだ舟橋の上を、行列が渡ります。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "母君の乗った輿も、無事に川を渡りました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "その日の行列は、儀軌の絵として今も残っています。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

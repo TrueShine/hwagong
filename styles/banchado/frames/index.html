@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 의궤 반차도 style frames: t 0..1 the head of the sheet (a palace gate, the procession winding out, a title slip), 1..2 close on the king's
+// riderless horse under its red parasol and the palanquin behind, 2..3 the procession crossing the river on the bridge of boats.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { silk, roller, slipSubtitle, slipTitle } from '/styles/banchado/procession.js';
+import { PALETTE as C, journey, ROAD, BANK, OFF } from '/styles/banchado/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink, titleFont: 'Title', bodyFont: 'Batang' });
+const L = fit(P), Ls = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => slipSubtitle(P, Ls[id].text, { who: Ls[id].who });
+// the camera: zoom z on world point (cx, cy) at the middle of the 1080x1920 design frame; returns the world rows on screen
+const cam = (z, cx, cy) => { const [ox, oy] = L.at(0, 0); g.setTransform(L.k * z, 0, 0, L.k * z, ox + (540 - cx * z) * L.k, oy + (960 - cy * z) * L.k); return [cy - 960 / z, cy + 960 / z]; };
+
+function top() {
+  silk(P); const view = cam(1, 540, 960);
+  journey(P, { head: 1700, bridge: 0, view }); roller(P, -20, 1100, -4, 16);
+  g.setTransform(1, 0, 0, 1, 0, 0); slipTitle(P, '정조의 화성 행차', ...L.at(540, 250), L.len(104));
+  say('a');
+}
+function king() {
+  silk(P); const s = 1500, p = ROAD.point(s), view = cam(2.2, p.x + 30, p.y + 40);
+  journey(P, { head: s + OFF.king, bridge: 0, t: 1.3, view });
+  say('b');
+}
+function bridge() {
+  silk(P); const view = cam(1.25, 540, 3250);
+  journey(P, { head: BANK + 330, bridge: 1, t: 2, view });
+  say('c');
+}
+window.DUR = 3;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); [top, king, bridge][Math.min(2, Math.floor(t))](); };
+window.READY = true;
+</script></body></html>

@@ -1,0 +1,41 @@
+{
+  "slug": "banchado",
+  "ko": "의궤 반차도",
+  "en": "Uigwe Procession Painting",
+  "version": "v0.12",
+  "group": "옛 그림",
+  "look": "흰 종이에 위에서 내려다본 길, 가는 먹선과 옅은 채색으로 굽이치는 작은 행렬, 붉은 테 이름표와 두루마리 축",
+  "fits": "역사 속 행차와 행사, 축제·행진·여정 이야기, 단계와 차례를 보여 주는 설명 영상",
+  "demo": {
+    "title": "정조의 화성 행차",
+    "seconds": 34,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Song Myung",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "paper": "#F5F1E6",
+    "ink": "#2A2622",
+    "vermilion": "#A0302A",
+    "white": "#FBF8F0",
+    "silk": "#56707A",
+    "roller": "#5A3A22",
+    "red": "#E3A898",
+    "blue": "#A6C0D8",
+    "green": "#B6CFA2",
+    "yellow": "#EBD596",
+    "skin": "#F3E3C8",
+    "hat": "#26221E",
+    "horse": "#D8C3A0",
+    "lacquer": "#B5564A",
+    "water": "#BFD4D6",
+    "wood": "#CDA97E",
+    "road": "#E4D6AE",
+    "roof": "#9AA6AA",
+    "stone": "#D9D2C2"
+  }
+}

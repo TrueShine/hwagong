@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "En 1795, le roi Jeongjo partit en cortège vers Hwaseong.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Il allait fêter les soixante ans de sa mère, la dame Hyegyeong.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "La peinture ne montre pas le roi, seulement son cheval.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Mais il n’y avait aucun pont sur le fleuve Han.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Alignez les bateaux et posez des planches dessus !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "Le cortège traverse le pont de bateaux.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Le palanquin de sa mère traversa sans encombre.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Ce cortège vit encore dans les archives royales.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

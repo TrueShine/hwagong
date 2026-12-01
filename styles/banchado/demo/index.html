@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 정조의 화성 행차 — banchado demo film. One example among many: its story, shots and timings are not a template.
+// One long sheet, one continuous camera: the scroll unrolls, the camera follows the procession to the king's horse, tilts down to the Han River
+// where a bridge of boats forms, follows the palanquin across, then pulls back until the whole record lies on its silk mount.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { seg, ss, eio, lerp, monotone } from '/core/lib.js';
+import { silk, roller, drawOn, slipSubtitle, slipTitle, slipBox } from '/styles/banchado/procession.js';
+import { PALETTE as C, journey, ROAD, OFF, SHEET } from '/styles/banchado/motifs.js';
+import { DUR, SEC, SAY, T, HEAD } from './timeline.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const Q = new URLSearchParams(location.search), LANG = Q.get('lang'), CLEAN = Q.has('clean');   // ?lang=ja: a dubbed version (its subtitles, font, voice lengths); ?clean=1: no subtitles, titles or words (thumbnail frames)
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json').then(r => r.ok ? r.json() : {});   // no voices before the first build.sh: 2 s a line
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' });
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, (DURS[id] ?? 2) + .6), next - .05) }; });
+const L = fit(P);   // places the 1080x1920 design coordinates on the real canvas (core/layout.js): the same page renders at 540x960
+// on-screen words [id, text, t0, t1, x, y, size]: the title slip, x/y its centre in design coordinates
+const WORDS = [['title', '정조의 화성 행차', T.title[0], T.title[1], 540, 250, 104], ['end', '정조의 화성 행차', T.titleEnd[0], T.titleEnd[1], 540, 150, 84]];
+const shown = t => CLEAN ? [] : WORDS.filter(w => t >= w[2] && t < w[3]).map(([id, text, t0, t1, x, y, size]) => ({ id, text, t0, t1, at: L.at(x, y), size: L.len(size) }));
+
+const head = monotone(HEAD);
+const along = (t, off) => ROAD.point(head(t) - off);
+// camera shots as [cx, cy, z] (world point at the frame's middle, zoom); the subject sits a little above the middle, clear of the subtitles
+const lift = (p, z) => [p.x * .55 + 540 * .45, p.y + 160 / z, z];
+const SHOT = {
+  open: () => [540, 960, 1],
+  king: t => lift(along(t, OFF.king), 2.3),
+  river: () => [540, 3265 + 160 / 1.2, 1.2],
+  gama: t => lift(along(t, OFF.gama), 1.7),
+  sheet: () => [540, 2060, .33],
+};
+const blend = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), k))];   // zoom in log steps
+function camera(t) {
+  let c = SHOT.open();
+  c = blend(c, SHOT.king(t), ss(seg(t, 4.4, 8.6)));
+  c = blend(c, SHOT.river(), eio(seg(t, 12.8, 15.0)));
+  c = blend(c, SHOT.gama(t), ss(seg(t, 21.6, 24.2)));
+  return blend(c, SHOT.sheet(), eio(seg(t, ...T.pull)));
+}
+const set = ([cx, cy, z]) => { const [ox, oy] = L.at(0, 0); g.setTransform(L.k * z, 0, 0, L.k * z, ox + (540 - cx * z) * L.k, oy + (960 - cy * z) * L.k); return [cy - 960 / z, cy + 960 / z]; };
+
+function frame(t) {
+  silk(P);
+  const view = set(camera(t)), U = lerp(650, 2000, ss(seg(t, ...T.unroll))), unrolling = U < 1990;   // U: where the rolled bundle is
+  const bridge = seg(t, ...T.bridge);
+  g.save();
+  if (unrolling) { g.beginPath(); g.rect(-100, -100, SHEET.w + 200, U + 100); g.clip(); }
+  drawOn(P, seg(t, ...T.draw), () => journey(P, { t, head: head(t), bridge, view }));
+  g.restore();
+  roller(P, -20, SHEET.w + 20, -6, 14);
+  if (unrolling) roller(P, -30, SHEET.w + 30, U + 8, 26); else roller(P, -20, SHEET.w + 20, SHEET.h + 6, 14);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+}
+window.DUR = DUR;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+  frame(t);
+  for (const w of shown(t)) { g.save(); g.globalAlpha = ss(seg(t, w.t0, w.t0 + .5)) * (1 - ss(seg(t, w.t1 - .4, w.t1))); slipTitle(P, w.text, ...w.at, w.size); g.restore(); }
+  const sub = !CLEAN && SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) slipSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+};
+window.TEXTS = t => shown(t).map(w => ({ id: w.id, text: w.text, ...slipBox(P, w.text, ...w.at, w.size) }));   // for core/render/readcheck.mjs (not the subtitles)
+const n = 10, boatAt = i => T.bridge[0] + (T.bridge[1] - T.bridge[0]) * (i / n * .5 + .28);   // when boat i rows into place (motifs.js boatBridge)
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: T.unroll[0], type: 'unroll', d: T.unroll[1] - T.unroll[0] },
+  { t: T.march[0], type: 'march', d: T.march[1] - T.march[0] }, { t: T.go, type: 'march', d: T.pull[0] - T.go },
+  { t: T.hush[1], type: 'river', d: T.pull[1] - T.hush[1] },
+  ...Array.from({ length: n }, (_, i) => ({ t: boatAt(i), type: 'boat', i })),
+  { t: T.bridge[0] + (T.bridge[1] - T.bridge[0]) * .62, type: 'planks', d: (T.bridge[1] - T.bridge[0]) * .3 },
+  { t: T.bridge[1] - .2, type: 'gate' }, { t: T.pull[0], type: 'pull' }, { t: T.titleEnd[0], type: 'gate' },
+];
+window.READY = true;
+</script></body></html>
