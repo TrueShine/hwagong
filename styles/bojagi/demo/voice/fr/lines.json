@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Il était une fois un bon vieillard qui ramassait du bois dans la montagne.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Assoiffé, il but à une source,", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "et le vieillard courbé devint un jeune homme !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Sa vieille femme but aussi et devint une jolie jeune mariée.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Un vieux voisin avare accourut et but à grandes gorgées.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Plus jeune encore !", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-8Hz"},
+ {"id": "n6", "text": "Et il redevint un nouveau-né !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Le bon couple enveloppa le bébé dans un bojagi et l’éleva.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

@@ -1,0 +1,43 @@
+{
+  "slug": "bojagi",
+  "ko": "보자기",
+  "en": "Bojagi Wrapping Cloth",
+  "version": "v0.13",
+  "group": "재료가 주인공",
+  "look": "한 색 비단 보자기 위에 덧댄 비단 조각과 금사 징금수, 실로 메운 평수, 천이 반으로 접혔다 펴지며 바뀌는 장면, 끈으로 묶는 보따리",
+  "fits": "선물·나눔·정을 담은 옛이야기, 변신과 반전이 있는 이야기, 명절 인사와 선물 포장, 공예·생활 문화 홍보",
+  "demo": {
+    "title": "젊어지는 샘물",
+    "seconds": 35,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Bagel Fat One",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "silk": "#1F5446",
+    "lining": "#C2343A",
+    "hem": "#5B2340",
+    "gold": "#E2B54A",
+    "cream": "#F3E6C8",
+    "thread": "#2A1A1A",
+    "floor": "#2B1F17",
+    "skin": "#F0CFA6",
+    "white": "#F4EFE4",
+    "black": "#1E1B1B",
+    "water": "#8FCBDC",
+    "jade": "#8DBE6E",
+    "moss": "#3F7D52",
+    "ochre": "#C98A3A",
+    "brown": "#6E4326",
+    "vest": "#5E86B4",
+    "yellow": "#EDC453",
+    "plum": "#7A3A6E",
+    "pink": "#E8909C",
+    "stone": "#A9A497",
+    "sun": "#E8743A"
+  }
+}

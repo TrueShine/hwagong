@@ -1,0 +1,125 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 젊어지는 샘물 — bojagi demo film: one cloth, untied and unfolded at the start, folded between scenes, folded and tied again at the end.
+// One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { seg, ss, eo, eio, lerp, clamp } from '/core/lib.js';
+import { cloth, finishCloth, fold, tie, wrapSubtitle, wrapTitle } from '/styles/bojagi/wrap.js';
+import { PALETTE as C, hills, meadow, pine, bird, spring, house, person, baby, bundle } from '/styles/bojagi/motifs.js';
+import { DUR, SEC, SAY, FOLDS, OPEN, CLOSE, T } from './timeline.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const Q = new URLSearchParams(location.search), LANG = Q.get('lang'), CLEAN = Q.has('clean');   // ?lang=ja: a dubbed version (its subtitles, font, voice lengths); ?clean=1: no subtitles, titles or words (thumbnail frames)
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json').then(r => r.ok ? r.json() : {});   // no voices before the first build.sh: 2 s a line
+const P = createPainter(g, { W, H, paper: C.cream, ink: C.thread, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' });
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, (DURS[id] ?? 2) + .6), next - .05) }; });
+const L = fit(P);   // the 1080x1920 design coordinates below, placed on the real canvas (core/layout.js)
+
+// the camera over the cloth: world point (cx, cy) at design point (540, sy), zoom z. Keys [t, z, cx, cy, sy], eased between.
+const cam = (z, cx, cy, sy = 960) => { const k = L.k * z, [tx, ty] = L.at(540 - cx * z, sy - cy * z); g.setTransform(k, 0, 0, k, tx, ty); };
+const keys = K => t => { const i = Math.max(0, K.findIndex((k, j) => t >= k[0] && t < (K[j + 1]?.[0] ?? Infinity))), a = K[i], b = K[i + 1] ?? a, u = eio(seg(t, a[0], b[0])); return [1, 2, 3, 4].map(j => lerp(a[j], b[j], u)); };
+const CAM = {
+  mount: keys([[0, 1, 540, 960, 900], [T.walk[0], 1, 540, 960, 900], [T.walk[1], 1.05, 590, 960, 900]]),
+  spring: keys([[0, 1, 520, 960, 900], [6.2, 1, 520, 960, 900], [8.3, 1.35, 420, 1010, 820], [T.stand1[0], 1.35, 420, 1010, 820], [T.stand1[1] + .1, 1.06, 480, 960, 880]]),
+  pool: keys([[0, 1, 470, 960, 900], [T.pan[0], 1, 470, 960, 900], [T.pan[1], 1, 700, 960, 900], [T.push[0], 1, 700, 960, 900], [T.push[1], 1.3, 780, 1000, 840], [T.pull[0], 1.3, 780, 1000, 840], [T.pull[1], 1.14, 760, 990, 860]]),
+  home: keys([[0, 1.12, 540, 1040, 900], [T.carry[0], 1.12, 540, 1040, 900], [T.carry[1], 1, 540, 960, 900]]),
+};
+const swing = (t, a, b) => ss(seg(t, a, b));
+
+function mount(t) {
+  hills(P, { sun: [850, 600] }); meadow(P); pine(P, 150, 1215, 1.15);
+  bird(P, 236, 868, .9, { wing: Math.max(0, Math.sin(t * 9)) * .5 });
+  const w = seg(t, ...T.walk), walking = w > 0 && w < 1;
+  person(P, lerp(320, 470, w), 1240, 1.45, { step: walking ? Math.sin(t * 6) : 0, armF: -.35, armB: .15, head: .06 + (walking ? Math.sin(t * 6) * .02 : 0) }, { kind: 'man', age: 1, load: true });
+}
+function springScene(t) {
+  hills(P, { sun: [880, 520] }); meadow(P, { seed: 5 }); pine(P, 930, 1130, .95);
+  bird(P, 1000, 760, .8, { wing: Math.max(0, Math.sin(t * 8)) * .4, look: -1 });
+  spring(P, 640, 1200, 1, { t });
+  const sc = swing(t, ...T.scoop), sp = swing(t, ...T.sip), up = swing(t, ...T.stand1), age = 1 - ss(seg(t, ...T.young1));
+  const reach = sc * (1 - sp), drink = sp * (1 - ss(seg(t, T.sip[1], T.young1[0] + .3)));
+  person(P, 330, 1240, 1.5, {
+    kneel: 1 - up, lean: .28 * reach + .1 * drink - .08 * up, head: .1 * reach - .12 * drink - .05 * up,
+    armF: -.3 - .9 * reach - 1.7 * drink - 1.2 * up, armB: -.1 - .8 * reach - 1.5 * drink + .9 * up, mouth: drink > .5 ? .35 : (up > .5 ? .4 : 0),
+  }, { kind: 'man', age });
+}
+function pool(t) {
+  hills(P, { sun: [880, 520] }); meadow(P, { seed: 5 }); pine(P, 930, 1130, .95);
+  const gulping = t > T.gulp[0] && t < T.shrink[0] && !(t > T.shout[0] && t < T.shout[1]);
+  spring(P, 640, 1200, 1, { t, splash: gulping ? .6 : 0 });
+  person(P, 150, 1240, 1.4, { head: .08, armF: -.25 + .15 * Math.sin(t * 2), armB: .1 }, { kind: 'man', age: 0 });
+  const sc = swing(t, ...T.scoop2), up = swing(t, ...T.stand2), drink = swing(t, T.scoop2[0] + .5, T.scoop2[1]) * (1 - swing(t, T.scoop2[1] + .2, T.young2[0] + .2)), reach = sc * (1 - drink * 1.0);
+  person(P, 360, 1240, 1.4, { kneel: 1 - up, lean: .25 * reach * (1 - up), head: .1 * reach - .1 * drink, armF: -.3 - .8 * reach - 1.6 * drink, armB: -.1 - .7 * reach - 1.4 * drink, mouth: drink > .5 ? .3 : 0 }, { kind: 'wife', age: 1 - ss(seg(t, ...T.young2)) });
+  // the greedy neighbour: runs in, drops to his knees, gulps and gulps, shouts, gulps once more, and shrinks
+  const run = eo(seg(t, ...T.run)), shrink = ss(seg(t, ...T.shrink)), gone = seg(t, ...T.pop);
+  if (gone < 1 && t > T.run[0]) {
+    const gp = (t - T.gulp[0]) / .55, bob = gulping ? .5 - .5 * Math.cos(gp * 6.283) : 0, shout = swing(t, T.shout[0], T.shout[0] + .25) * (1 - swing(t, T.shout[1] - .25, T.shout[1]));
+    const down = swing(t, T.kneel3[0], T.gulp[0] + .2) * (1 - shout), s = 1.4 * lerp(1, .42, shrink) * (1 + Math.sin(t * 34) * .03 * shrink);
+    g.save(); g.globalAlpha *= 1 - gone;
+    person(P, lerp(1320, 880, run), 1240, s, {
+      step: run < 1 ? Math.sin(t * 13) : 0, kneel: swing(t, ...T.kneel3), lean: .85 * down + .18 * bob * down, head: .25 * down + .15 * bob - .2 * shout,
+      armF: -.6 * down - 1.6 * shout + (run < 1 ? Math.sin(t * 13) * .6 : 0), armB: -.4 * down - 1.4 * shout, mouth: shout > .3 ? .3 + .5 * Math.abs(Math.sin(t * 11)) : bob * .5, eye: shrink > .5 ? .2 : 1,
+    }, { kind: 'greedy', look: -1 });
+    g.restore();
+  }
+  if (gone > 0) { g.save(); g.globalAlpha *= clamp(gone * 2); baby(P, 870, 1240, 1.05 * (.6 + .4 * eo(gone)), { cry: t > T.word2[0] ? .55 + .45 * Math.abs(Math.sin(t * 6)) : 0, look: -1 }); g.restore(); }
+}
+function home(t) {
+  hills(P, { sun: [880, 520] }); meadow(P, { seed: 7 }); house(P, 190, 1050, .85);
+  const c = ss(seg(t, ...T.carry));
+  person(P, 250, 1250, 1.35, { head: .18 * (1 - c) + .05, armF: -.5 - .4 * c, armB: .1 }, { kind: 'man', age: 0 });
+  person(P, 830, 1250, 1.35, { head: .18 * (1 - c) + .05, armF: -.35 - 1.0 * c, armB: -.2 - .9 * c, eye: 1 }, { kind: 'wife', age: 0, look: -1 });
+  bundle(P, lerp(540, 770, c), lerp(1130, 950, c), lerp(1, .42, c), { wrap: seg(t, ...T.wrap), tied: seg(t, ...T.knot), cry: t < T.wrap[0] + .4 ? .6 + .4 * Math.abs(Math.sin(t * 6)) : 0 });
+}
+const SCENES = { mount, spring: springScene, pool, home };
+// how fresh the creases are: strong right after the cloth opens, settling to a faint grid
+const opened = [OPEN.unfold[1], ...FOLDS.map(f => f[1])];
+const creaseAt = t => { const e = Math.max(...opened.filter(x => x <= t + 1e-6), -1e9); return .22 + .5 * Math.exp(-(t - e) / 1.1); };
+function face(name, t, crease = creaseAt(t)) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+  cloth(P); g.save(); cam(...CAM[name](t)); SCENES[name](t); g.restore();
+  g.setTransform(1, 0, 0, 1, 0, 0); finishCloth(P, t, { crease });
+}
+const sceneAt = t => Object.keys(SEC).find(k => t >= SEC[k][0] && t < SEC[k][1]) ?? 'home';
+
+// the words on the cloth (design coordinates): [id, text, appears, fully stitched, gone, x, y, size]
+const WORDS = [['title', '젊어지는 샘물', ...T.title, T.titleOff, 540, 300, 132], ['gulp', '벌컥벌컥', ...T.word1, 540, 330, 124], ['waa', '응애!', ...T.word2, 540, 420, 150], ['end', '젊어지는 샘물', ...T.titleEnd, DUR + 1, 540, 300, 132]];
+const shown = t => CLEAN ? [] : WORDS.filter(w => t >= w[2] && t < w[4]);
+const sizeOf = size => L.len(size);
+const box = ([, text, , , , x, y, size]) => { g.save(); g.font = `${sizeOf(size)}px Title`; const w = g.measureText(text).width, [cx, cy] = L.at(x, y), s = sizeOf(size); g.restore(); return { x0: cx - w / 2 - s * .08, y0: cy - s * .62, x1: cx + w / 2 + s * .08, y1: cy + s * .62 }; };
+
+window.DUR = DUR;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+  const f = FOLDS.find(([a, b]) => t >= a && t < b);
+  if (t < OPEN.unfold[1]) { fold(P, .5 + .5 * seg(t, ...OPEN.unfold), null, () => face('mount', t, .8), { steps: 2 }); tie(P, 1 - seg(t, ...OPEN.untie)); }
+  else if (f) fold(P, seg(t, f[0], f[1]), () => face(f[3], t, .8), () => face(f[4], t, .8), { steps: 1 });
+  else if (t >= CLOSE.fold[0]) { fold(P, .5 * seg(t, ...CLOSE.fold), () => face('home', t, .8), null, { steps: 2 }); tie(P, seg(t, ...CLOSE.tie)); }
+  else face(sceneAt(t), t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  for (const w of shown(t)) { const [, text, a, b, , x, y, size] = w; wrapTitle(P, text, ...L.at(x, y), sizeOf(size), { reveal: seg(t, a, b) }); }
+  const sub = !CLEAN && SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) wrapSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+};
+window.TEXTS = t => shown(t).filter(w => t >= w[3]).map(w => ({ id: w[0], text: w[1], ...box(w) }));   // for core/render/readcheck.mjs, once fully stitched (not the subtitles)
+const gulps = []; for (let x = T.gulp[0] + .25; x < T.shrink[0]; x += .55) if (!(x > T.shout[0] - .1 && x < T.shout[1])) gulps.push(x);
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: 0, type: 'untie' }, { t: OPEN.unfold[0], type: 'unfold' }, { t: lerp(...OPEN.unfold, .5), type: 'unfold' }, { t: OPEN.unfold[0], type: 'jing' },
+  ...FOLDS.flatMap(([a, b]) => [{ t: a, type: 'fold' }, { t: (a + b) / 2, type: 'unfold' }]),
+  { t: CLOSE.fold[0], type: 'fold' }, { t: lerp(...CLOSE.fold, .5), type: 'fold' }, { t: CLOSE.tie[0], type: 'tie' }, { t: CLOSE.tie[1], type: 'jing' },
+  { t: T.title[0], type: 'title' }, { t: T.titleEnd[0], type: 'title' }, { t: T.word1[0], type: 'title' }, { t: T.word2[0], type: 'title' },
+  { t: 0, type: 'birds', d: 5.4 }, { t: 6.25, type: 'water', d: 18.85 }, { t: 25.9, type: 'water', d: 3.4 },
+  ...Array.from({ length: 8 }, (_, i) => ({ t: T.walk[0] + .26 + i * .52, type: 'step' })),
+  { t: T.scoop[0] + .3, type: 'scoop' }, { t: T.sip[0] + .3, type: 'sip' }, { t: T.young1[0], type: 'unpick', d: 1.5 }, { t: T.young1[0] + .8, type: 'swell', d: 1.4 },
+  { t: T.scoop2[0] + .3, type: 'scoop' }, { t: T.scoop2[0] + .8, type: 'sip' }, { t: T.young2[0], type: 'unpick', d: 1.4 }, { t: T.young2[0] + .7, type: 'swell', d: 1.2 },
+  ...Array.from({ length: 6 }, (_, i) => ({ t: T.run[0] + .1 + i * .25, type: 'step' })),
+  ...gulps.map(t => ({ t, type: 'gulp' })), { t: T.shrink[0], type: 'shrink', d: 1.2 }, { t: T.word2[0], type: 'cry', d: 2.1 },
+  ...[0, 1, 2, 3].map(i => ({ t: T.wrap[0] + (i * .2 + .2) * (T.wrap[1] - T.wrap[0]), type: 'corner' })), { t: T.knot[0], type: 'knot' },
+].sort((a, b) => a.t - b.t);
+window.READY = true;
+</script></body></html>

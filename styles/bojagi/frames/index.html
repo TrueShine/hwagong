@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 보자기 style frames: t 0..1 the old man's white beard unpicked thread by thread at the spring; 1..2 the cloth folding over between two
+// scenes (the red lining showing); 2..3 the baby wrapped and tied in a small bojagi, the couple beside it, the title.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { cloth, finishCloth, fold, wrapSubtitle, wrapTitle } from '/styles/bojagi/wrap.js';
+import { PALETTE as C, hills, meadow, pine, bird, spring, house, person, bundle } from '/styles/bojagi/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.cream, ink: C.thread, titleFont: 'Title', bodyFont: 'Batang' });
+const LN = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const L = fit(P);
+const cam = (z, cx, cy, sy = 900) => { const k = L.k * z, [tx, ty] = L.at(540 - cx * z, sy - cy * z); g.setTransform(k, 0, 0, k, tx, ty); };
+const say = id => wrapSubtitle(P, LN[id].text, { who: LN[id].who });
+const face = (draw, z, cx, cy, sy, crease = .3) => { g.setTransform(1, 0, 0, 1, 0, 0); cloth(P); g.save(); cam(z, cx, cy, sy); draw(); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); finishCloth(P, 0, { crease }); };
+const atSpring = () => { hills(P, { sun: [880, 520] }); meadow(P, { seed: 5 }); pine(P, 930, 1130, .95); bird(P, 1000, 760, .8, { look: -1 }); spring(P, 640, 1200, 1, { t: 1.3 }); person(P, 330, 1240, 1.5, { kneel: 1, lean: .05, armF: -1.9, armB: -1.7, mouth: .3 }, { kind: 'man', age: .74 }); };
+const onPath = () => { hills(P, { sun: [850, 600] }); meadow(P); pine(P, 150, 1215, 1.15); bird(P, 236, 868, .9); person(P, 400, 1240, 1.45, { armF: -.35, armB: .15, head: .06 }, { kind: 'man', age: 1, load: true }); };
+const home = () => { hills(P, { sun: [900, 660] }); meadow(P, { seed: 7 }); house(P, 190, 1050, .85); person(P, 250, 1250, 1.35, { head: .2, armF: -.5 }, { kind: 'man' }); person(P, 830, 1250, 1.35, { head: .2, armF: -.35, armB: -.2 }, { kind: 'wife', look: -1 }); bundle(P, 540, 1130, 1, { wrap: 1, tied: 1 }); };
+window.DUR = 3;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); const k = Math.min(2, Math.floor(t));
+  if (k === 0) { face(atSpring, 1.3, 420, 1010, 840); say('a'); }
+  if (k === 1) { fold(P, .22, () => face(onPath, 1, 540, 960, 900, .8), null, { steps: 1 }); say('b'); }
+  if (k === 2) { face(home, 1.12, 540, 1040, 900); wrapTitle(P, '젊어지는 샘물', ...L.at(540, 300), L.len(132)); say('c'); }
+};
+window.READY = true;
+</script></body></html>

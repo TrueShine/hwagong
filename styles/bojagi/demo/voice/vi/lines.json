@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Ngày xưa, có một ông lão hiền lành đi kiếm củi trên núi.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Khát nước, ông uống nước suối,", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "và ông lão lưng còng hóa thành chàng trai trẻ!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Bà lão cũng uống một ngụm, hóa thành cô dâu trẻ xinh đẹp.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Lão hàng xóm tham lam cũng chạy tới, uống nước ừng ực.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Phải trẻ hơn nữa!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-8Hz"},
+ {"id": "n6", "text": "Thế là lão biến thành em bé sơ sinh!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Đôi vợ chồng hiền lành bọc em bé trong khăn gói, đem về nuôi.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

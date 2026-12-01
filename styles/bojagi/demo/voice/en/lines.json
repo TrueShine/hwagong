@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Long ago, a kind old man was gathering firewood on a mountain.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Thirsty, he drank from a spring,", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "and the bent old man became a young man!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "His old wife drank a sip too and became a lovely young bride.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "A greedy old neighbor ran up and gulped down the water.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Even younger!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-8Hz"},
+ {"id": "n6", "text": "And he turned into a newborn baby!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "The kind couple wrapped the baby in a bojagi cloth and raised him.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

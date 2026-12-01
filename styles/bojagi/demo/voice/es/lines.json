@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Hace mucho, un anciano bondadoso recogía leña en la montaña.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Con sed, bebió de un manantial,", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "¡y el anciano encorvado se volvió joven!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Su anciana esposa bebió también y se volvió una joven novia.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Un vecino avaro llegó corriendo y bebió a grandes tragos.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "¡Más joven todavía!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-8Hz"},
+ {"id": "n6", "text": "¡Y se convirtió en un recién nacido!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "La buena pareja envolvió al bebé en un bojagi y lo crio.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

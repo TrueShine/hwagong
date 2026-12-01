@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "นานมาแล้ว มีคุณตาใจดีคนหนึ่งเก็บฟืนอยู่บนภูเขา", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "เขากระหายน้ำ จึงดื่มน้ำพุ", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "คุณตาหลังโก่งก็กลายเป็นชายหนุ่ม!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "คุณยายดื่มหนึ่งอึกเช่นกัน แล้วกลายเป็นเจ้าสาวสาวสวย", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "เพื่อนบ้านขี้โลภก็วิ่งมาดื่มน้ำพุอึกใหญ่ๆ", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "ต้องหนุ่มขึ้นอีก!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-8Hz"},
+ {"id": "n6", "text": "สุดท้ายเขาก็กลายเป็นทารกแรกเกิด!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "สามีภรรยาใจดีห่อทารกด้วยผ้าห่อ แล้วพากลับไปเลี้ยงดู", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]
