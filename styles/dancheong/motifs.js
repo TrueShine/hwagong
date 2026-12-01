@@ -152,7 +152,7 @@ export function shore(P, t) {
   dan(P, [[-300, 980], [60, 880], [300, 900], [500, 1010], [620, 1220], [640, 1600], [-300, 1600]], 'green', { bw: 16, n: 6 });   // hill
   dan(P, [[160, 1010], [210, 968], [380, 960], [440, 1000], [420, 1034], [180, 1040]], 'white', { from: 1, bw: 8, n: 4 });   // the flat rock
   rule(P, [[260, 978], [290, 1000], [282, 1026]], { lw: .6 });
-  for (const [fx, fy, r] of [[70, 1120, 20], [520, 1180, 18], [120, 1300, 24], [440, 1340, 20]]) rosette(P, fx, fy, r, { hues: ['red', 'yellow', 'pink', 'yellow'], petals: 6, lw: .6 });
+  for (const [fx, fy, r] of [[70, 1120, 20], [520, 1180, 18], [240, 1190, 24], [440, 1340, 20]]) rosette(P, fx, fy, r, { hues: ['red', 'yellow', 'pink', 'yellow'], petals: 6, lw: .6 });
 }
 // under the sea: deep water, a band of surface waves high up, seaweed swaying, stones on the floor; a wide world (x 0..2400) for a pan
 export function seabed(P, t) {

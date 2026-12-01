@@ -220,7 +220,7 @@ export function vessel(P, { t = 0, phi = 0, picture, back, bandsK = 1 } = {}) {
 // turning the pot: both sides are drawn flat (as when each faces us) into two canvases, then laid back on the cylinder in thin columns.
 // The column at u = (x − cx) / R shows the surface at angle asin(u) + phi; |angle| < π/2 is the front side, the rest the back.
 function turning(P, phi, a, b) {
-  const { g, W, H } = P, m = g.getTransform(), bufs = [once(`turnA${W}x${H}`, () => canvas(W, H)), once(`turnB${W}x${H}`, () => canvas(W, H))];
+  const { g, W, H } = P, m = g.getTransform(), bufs = kit(P, 'turn', () => [canvas(W, H), canvas(W, H)]);
   [a, b].forEach((f, i) => { const c = bufs[i].getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.setTransform(m); c.save(); f(Object.create(P, { g: { value: c } })); c.restore(); });
   const cx = m.a * CX + m.e, R = RMAX * m.a, step = Math.max(1, Math.round(2 * m.a)), wrap = v => Math.atan2(Math.sin(v), Math.cos(v));
   const src = x => { const th = wrap(Math.asin(clamp((x - cx) / R, -1, 1)) + phi), front = Math.abs(th) < Math.PI / 2; return [front ? 0 : 1, cx + R * Math.sin(front ? th : wrap(th - Math.PI))]; };

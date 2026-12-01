@@ -3,7 +3,7 @@
  {"id": "z1", "text": "คุณกระต่าย ไปวังมังกรแล้วจะได้เป็นขุนนางนะ!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+4Hz"},
  {"id": "n2", "text": "กระต่ายรีบกระโดดขึ้นหลังตะพาบทันที", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "k1", "text": "มาแล้วรึ! เอาตับของเจ้ามา!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-16Hz"},
- {"id": "t1", "text": "แย่จัง! ตับข้าตากไว้บนหินน่ะ!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+24Hz"},
+ {"id": "t1", "text": "แย่แล้ว! ข้าพระองค์ตากตับไว้บนหิน!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+24Hz"},
  {"id": "k2", "text": "อะไรนะ? รีบไปเอามาเดี๋ยวนี้!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-16Hz"},
  {"id": "n3", "text": "พอถึงฝั่ง กระต่ายก็กระโดดลงทันที", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "t2", "text": "กระต่ายที่ไหนจะทิ้งตับไว้ล่ะ!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+24Hz"}

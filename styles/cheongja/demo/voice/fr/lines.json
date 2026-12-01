@@ -4,5 +4,5 @@
  {"id": "n3", "text": "Cette nuit-là, dans un temple de montagne, le serpent s’enroula autour du lettré.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "s1", "text": "Si la cloche sonne trois fois avant l’aube, je te libère.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-14Hz"},
  {"id": "n4", "text": "Au matin, les deux pies dormaient paisiblement sous la cloche.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "n5", "text": "Elles l’avaient frappée de toutes leurs forces pour lui rendre sa bonté.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
+ {"id": "n5", "text": "Elles l’avaient frappée de toutes leurs forces pour le remercier de sa bonté.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
 ]
