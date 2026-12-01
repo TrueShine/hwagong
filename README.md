@@ -51,16 +51,31 @@
 <td>「달나라 옥토끼」 준비 중</td>
 <td>「은혜 갚은 까치」 준비 중</td>
 </tr>
-<tr><th>단청</th><th>자수</th><th>조각보</th></tr>
+<tr><th>단청</th><th>자수</th><th>조각보</th><th>의궤 반차도</th><th>책가도</th></tr>
 <tr>
 <td><img src="styles/dancheong/poster.jpg" width="200" alt="단청 데모 「별주부전」"></td>
 <td><img src="styles/jasu/poster.jpg" width="200" alt="자수 데모 「우렁각시」"></td>
 <td><img src="styles/jogakbo/poster.jpg" width="200" alt="조각보 데모 「의좋은 형제」"></td>
+<td><img src="styles/banchado/poster.jpg" width="200" alt="의궤 반차도 데모 「정조의 화성 행차」"></td>
+<td><img src="styles/chaekgado/poster.jpg" width="200" alt="책가도 데모 「훈민정음 이야기」"></td>
 </tr>
 <tr>
 <td>「별주부전」 준비 중</td>
 <td>「우렁각시」 준비 중</td>
 <td>「의좋은 형제」 준비 중</td>
+<td>「정조의 화성 행차」 준비 중</td>
+<td>「훈민정음 이야기」 준비 중</td>
+</tr>
+<tr><th>초충도</th><th>일월오봉도</th><th>문인화·사군자</th></tr>
+<tr>
+<td><img src="styles/chochung/poster.jpg" width="200" alt="초충도 데모 「풀벌레의 사계절」"></td>
+<td><img src="styles/ilwol/poster.jpg" width="200" alt="일월오봉도 데모 「단군신화」"></td>
+<td><img src="styles/munin/poster.jpg" width="200" alt="문인화·사군자 데모 「김삿갓」"></td>
+</tr>
+<tr>
+<td>「풀벌레의 사계절」 준비 중</td>
+<td>「단군신화」 준비 중</td>
+<td>「김삿갓」 준비 중</td>
 </tr>
 </table>
 <!-- gallery:end -->
@@ -181,6 +196,26 @@ Claude Code에서:
 
 ![고려청자 상감 시안](styles/cheongja/frames/sheet.jpg)
 
+**문인화·사군자** (v0.12): 김삿갓을 먹 하나와 넓은 여백으로
+
+![문인화·사군자 시안](styles/munin/frames/sheet.jpg)
+
+**초충도** (v0.12): 풀벌레의 사계절을 비단 위 고운 채색으로
+
+![초충도 시안](styles/chochung/frames/sheet.jpg)
+
+**일월오봉도** (v0.12): 단군신화를 해·달·다섯 봉우리 병풍으로
+
+![일월오봉도 시안](styles/ilwol/frames/sheet.jpg)
+
+**책가도** (v0.12): 훈민정음 이야기를 책장 칸칸이
+
+![책가도 시안](styles/chaekgado/frames/sheet.jpg)
+
+**의궤 반차도** (v0.12): 정조의 화성 행차를 위에서 본 긴 두루마리로
+
+![의궤 반차도 시안](styles/banchado/frames/sheet.jpg)
+
 </details>
 
 ## 앞으로 나올 갈래
@@ -189,7 +224,6 @@ Claude Code에서:
 
 | 버전 | 갈래 |
 |---|---|
-| v0.12 | 문인화·사군자 · 초충도 · 일월오봉도 · 책가도 · 의궤 반차도 |
 | v0.13 | 옹기 · 화각공예 · 발묵 · 숯 드로잉 · 보자기 |
 | v0.14 | 석굴 부조 · 비천상 부조 · 기와 막새 · 문살 그림자 · 제주 현무암 |
 | v0.15 | 옛 책 판화 삽화 · 능화판 무늬 · 서예 획 애니메이션 · 방패연 · 성냥갑·딱지 라벨 |
@@ -237,9 +271,9 @@ Claude Code에서:
 
 | 언제 | 할 일 |
 |---|---|
-| 지금 | v0.11 물결 2 검토와 공개, v0.12 물결 3 |
-| 다음 | v0.12 물결 3: 문인화·사군자 · 초충도 · 일월오봉도 · 책가도 · 의궤 반차도 |
-| 그다음 | v0.12부터 v0.17까지 다섯 갈래씩 (위 표의 순서) |
+| 지금 | v0.11 물결 2 · v0.12 물결 3 공개 (만듦, 검토 중) |
+| 다음 | v0.13 물결 4: 옹기 · 화각공예 · 발묵 · 숯 드로잉 · 보자기 |
+| 그다음 | v0.14부터 v0.17까지 다섯 갈래씩 (위 표의 순서) |
 | 계속 | 더빙 목소리 다듬기(태국어 여자 목소리, 일본어 한자 읽기), 데모 길이와 썸네일 정리 |
 
 자세한 순서·데모 이야기·진행 상태는 [`docs/ROADMAP-styles.md`](docs/ROADMAP-styles.md)에 있습니다.
