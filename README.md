@@ -66,16 +66,31 @@
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.mp4">「정조의 화성 행차」</a> 34초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.mp4">「훈민정음 이야기」</a> 35.2초</td>
 </tr>
-<tr><th>초충도</th><th>일월오봉도</th><th>문인화·사군자</th></tr>
+<tr><th>초충도</th><th>일월오봉도</th><th>문인화·사군자</th><th>발묵</th><th>보자기</th></tr>
 <tr>
 <td><img src="styles/chochung/poster.jpg" width="200" alt="초충도 데모 「풀벌레의 사계절」"></td>
 <td><img src="styles/ilwol/poster.jpg" width="200" alt="일월오봉도 데모 「단군신화」"></td>
 <td><img src="styles/munin/poster.jpg" width="200" alt="문인화·사군자 데모 「김삿갓」"></td>
+<td><img src="styles/balmuk/poster.jpg" width="200" alt="발묵 데모 「용이 된 이무기」"></td>
+<td><img src="styles/bojagi/poster.jpg" width="200" alt="보자기 데모 「젊어지는 샘물」"></td>
 </tr>
 <tr>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chochung-seasons.mp4">「풀벌레의 사계절」</a> 32초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.mp4">「단군신화」</a> 34초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.12.0/munin-gimsatgat.mp4">「김삿갓」</a> 34.5초</td>
+<td>「용이 된 이무기」 준비 중</td>
+<td>「젊어지는 샘물」 준비 중</td>
+</tr>
+<tr><th>화각공예</th><th>옹기</th><th>숯 드로잉</th></tr>
+<tr>
+<td><img src="styles/hwagak/poster.jpg" width="200" alt="화각공예 데모 「개와 고양이와 구슬」"></td>
+<td><img src="styles/onggi/poster.jpg" width="200" alt="옹기 데모 「바닷물이 짠 이유」"></td>
+<td><img src="styles/sut/poster.jpg" width="200" alt="숯 드로잉 데모 「삼년고개」"></td>
+</tr>
+<tr>
+<td>「개와 고양이와 구슬」 준비 중</td>
+<td>「바닷물이 짠 이유」 준비 중</td>
+<td>「삼년고개」 준비 중</td>
 </tr>
 </table>
 <!-- gallery:end -->
@@ -216,6 +231,26 @@ Claude Code에서:
 
 ![의궤 반차도 시안](styles/banchado/frames/sheet.jpg)
 
+**옹기** (v0.13): 바닷물이 짠 이유를 갈색 유약에 손가락으로 그은 선으로
+
+![옹기 시안](styles/onggi/frames/sheet.jpg)
+
+**화각공예** (v0.13): 개와 고양이와 구슬을 쇠뿔 판 아홉 칸의 원색으로
+
+![화각공예 시안](styles/hwagak/frames/sheet.jpg)
+
+**발묵** (v0.13): 용이 된 이무기를 젖은 종이에 번지는 먹으로
+
+![발묵 시안](styles/balmuk/frames/sheet.jpg)
+
+**숯 드로잉** (v0.13): 삼년고개를 거친 숯 선과 문지른 그림자로
+
+![숯 드로잉 시안](styles/sut/frames/sheet.jpg)
+
+**보자기** (v0.13): 젊어지는 샘물을 접혔다 펴지는 보자기 한 폭으로
+
+![보자기 시안](styles/bojagi/frames/sheet.jpg)
+
 </details>
 
 ## 앞으로 나올 갈래
@@ -224,7 +259,6 @@ Claude Code에서:
 
 | 버전 | 갈래 |
 |---|---|
-| v0.13 | 옹기 · 화각공예 · 발묵 · 숯 드로잉 · 보자기 |
 | v0.14 | 석굴 부조 · 비천상 부조 · 기와 막새 · 문살 그림자 · 제주 현무암 |
 | v0.15 | 옛 책 판화 삽화 · 능화판 무늬 · 서예 획 애니메이션 · 방패연 · 성냥갑·딱지 라벨 |
 | v0.16 | 70년대 교과서 삽화 · 이발소 그림 · 만화방 펜화 · 탈춤 마당 · 판소리 무대 |
@@ -271,8 +305,8 @@ Claude Code에서:
 
 | 언제 | 할 일 |
 |---|---|
-| 지금 | v0.13 물결 4: 옹기 · 화각공예 · 발묵 · 숯 드로잉 · 보자기 |
-| 다음 | v0.14부터 v0.17까지 다섯 갈래씩 (위 표의 순서) |
+| 지금 | v0.13 물결 4 공개 (만듦, 검토 중) |
+| 다음 | v0.14 물결 5: 석굴 부조 · 비천상 부조 · 기와 막새 · 문살 그림자 · 제주 현무암 |
 | 그다음 | 갈래마다 따로 짠 드러내기·선 자르기·텍스처 캐시를 core 공용 도우미로 |
 | 계속 | 더빙 목소리 다듬기(태국어 여자 목소리, 일본어 한자 읽기), 데모 길이와 썸네일 정리 |
 
