@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 김삿갓 — 문인화·사군자 demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { seg, ss, eio, eo, lerp, clamp, env, mulberry } from '/core/lib.js';
+import { paper, sink, drawOn, stroke, dot, moonWash, inscription, seal, inkTitle, inkSubtitle } from '/styles/munin/ink.js';
+import { PALETTE as C, kim, host, gate, tiger, rock, plum, bamboo, orchid, ground, hills } from '/styles/munin/motifs.js';
+import { DUR, SEC, SAY, T } from './timeline.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const Q = new URLSearchParams(location.search), LANG = Q.get('lang'), CLEAN = Q.has('clean');   // ?lang=ja: a dubbed version (its subtitles, font, voice lengths); ?clean=1: no subtitles, titles or words (thumbnail frames)
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json').then(r => r.ok ? r.json() : {});   // no voices before the first build.sh: 2 s a line
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' });
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, (DURS[id] ?? 2) + .6), next - .05) }; });
+const speaking = (id, t) => SAY.some(([i, t0]) => i === id && t >= t0 && t <= t0 + (DURS[id] ?? 2));
+const mouth = t => .25 + .6 * Math.abs(Math.sin(t * 11));
+const L = fit(P);   // places the 1080x1920 design coordinates on the real canvas (core/layout.js): the same page renders at 540x960
+const cam = (z, cx, cy) => g.setTransform(z * L.k, 0, 0, z * L.k, W / 2 - cx * z * L.k, H / 2 - cy * z * L.k);
+const sheetSpace = () => { const [ox, oy] = L.at(0, 0); g.setTransform(L.k, 0, 0, L.k, ox, oy); };   // the sheet's own parts: title, seals, inscription
+const TITLE = ['title', '김삿갓', T.title[1], T.titleOff[0], 540, 300, 200];   // [id, text, t0, t1 (fully shown), x, y, size] in design coordinates
+
+// 1. one take: a hat brushed on empty paper, the camera pulls out to the man under it, then pans with him along the road while the
+// Four Gentlemen are brushed in as they come into view; a tiger on a rock yawns and he lifts his hat to it
+const KS = 1.35, PLUM = 1240, BAMBOO = 1820, ROCK = 2730, ORCHID = 3150;
+const panX = t => { const u = seg(t, ...T.pan); return 540 + 2600 * (u - Math.sin(2 * Math.PI * u) / (2 * Math.PI)); };
+function road(t) {
+  const z = lerp(2.05, 1, eio(seg(t, ...T.zoom))), cx = panX(t), cy = lerp(840, 960, eio(seg(t, ...T.zoom)));
+  cam(z, cx, cy);
+  const out = seg(t, ...T.undraw), walking = t > T.pan[0] && t < T.pan[1] - .2, kx = cx - 6 * KS - 94 * eio(seg(t, ...T.zoom));   // the hat starts in the middle
+  const on = (k, f) => out > 0 ? f() : drawOn(P, k, f);   // each piece brushed on by its own level; while the scene is taken back, by that one
+  const enter = x0 => seg(cx + 540, x0, x0 + 480);   // brushed on as it comes in at the right edge
+  const all = () => {
+    on(seg(t, 2.6, 3.4), () => ground(P, 200, 900, 1334, { tone: .45, seed: 3 }));
+    on(enter(900), () => ground(P, 900, 3900, 1334, { tone: .5, seed: 6 }));
+    on(enter(1500), () => hills(P, 1500, 3600, 1150, { top: 320, seed: 14, tone: .09 }));
+    on(enter(PLUM - 40), () => plum(P, PLUM, 300, 1.05, { seed: 51 }));
+    on(enter(BAMBOO - 120), () => { bamboo(P, BAMBOO, 1336, 820, { lean: -.05, seed: 72, sway: .05 * Math.sin(t * 1.7) }); bamboo(P, BAMBOO + 80, 1336, 620, { lean: .07, seed: 77, leaves: 2, tone: .6, sway: .05 * Math.sin(t * 1.7 + 1) }); });
+    on(enter(ROCK - 260), () => { rock(P, ROCK, 1336, .9, { seed: 31 }); tiger(P, ROCK, 1206, .85, { yawn: env(t, ...T.yawn, .35, .35), wag: Math.sin(t * 2.2), look: -1 }); });
+    on(enter(ORCHID - 100), () => orchid(P, ORCHID, 1345, .85, { seed: 92, sway: .3 * Math.sin(t * 1.3) }));
+    const lift = env(t, ...T.lift, .3, .35), pose = { step: walking ? Math.sin(t * 6.5) : 0, armF: -.08 + (walking ? .06 * Math.sin(t * 6.5) : 0), lift, head: .06 - .1 * lift };
+    on(seg(t, ...T.body), () => kim(P, kx, 1330, KS, pose, { parts: 'body' }));
+    on(seg(t, ...T.hat), () => kim(P, kx, 1330, KS, pose, { parts: 'hat' }));
+  };
+  if (out > 0) drawOn(P, 1 - out, all); else all();
+}
+
+// 2. one take: the sun left as paper sinks into a wash, a tiled gate is brushed in; he knocks with his staff, the host peeks out and slams
+// it; the poet's reply; the host's red face over the wall, a seal; the camera pulls far back as he walks on into the empty paper
+function gateScene(t) {
+  const push = ss(seg(t, 16.0, 21.0)), back = eio(seg(t, ...T.back)), KZ = 1.1;
+  const shake = t > T.slam && t < T.slam + .3 ? Math.sin((t - T.slam) * 90) * 10 * (1 - (t - T.slam) / .3) : 0;
+  cam(lerp(lerp(1.0, 1.05, push), .52, back), lerp(lerp(520, 470, push), 0, back) + shake, lerp(lerp(990, 1060, push), 720, back));
+  moonWash(P, 330, 600, 92, 270, { tone: .2, reveal: seg(t, ...T.sun) });
+  const open = t < T.slam ? ss(seg(t, ...T.open)) : 1 - seg(t, T.slam, T.slam + .1), talkH = speaking('h1', t);
+  drawOn(P, seg(t, ...T.gateOn), () => {
+    ground(P, -1400, 1700, 1336, { seed: 9, tone: .5 });
+    gate(P, 600, 1334, .95, { open, inside: gap => { if (open > .5) host(P, gap / 2 + 2, -205, .78, { mouth: talkH ? mouth(t) : 0, brow: 1 }); } });
+  });
+  if (t >= T.slam) { const R = mulberry(77); for (let i = 0; i < 9; i++) { const k = eo(seg(t, T.slam, T.slam + .25)); dot(P, 600 + (R() - .5) * 300 * k, 1334 - 380 * R() - 30 * k, 2 + R() * 4, { seed: 700 + i, tone: .8 }); } }
+  const pk = eo(seg(t, ...T.peek));
+  if (pk > 0) { g.save(); g.beginPath(); g.rect(660, 0, 1600, 1334 - 250 * .95 - 4); g.clip(); host(P, 820, lerp(1240, 1100, pk), .95, { flush: seg(t, ...T.flush), brow: 1 - seg(t, ...T.flush), look: -1 }); g.restore(); }
+  // the poet: brushed in, steps up, knocks twice with his staff, laughs, then walks off up the path
+  const ap = ss(seg(t, ...T.approach)), aw = seg(t, ...T.away), knock = Math.max(...T.knocks.map(k => env(t, k - .12, k + .12, .1, .1)));
+  const laugh = env(t, ...T.laugh, .3, .6) * (.6 + .4 * Math.abs(Math.sin(t * 7))), walking = (ap > 0 && ap < 1) || (aw > 0 && aw < 1);
+  const kx = aw > 0 ? lerp(170, -700, aw) : lerp(0, 170, ap), ky = aw > 0 ? lerp(1334, 1150, aw) : 1334, turn = aw > 0 ? -1 : 1;
+  const pose = { step: walking ? Math.sin(t * 6.5) : 0, armF: -.08 - .9 * env(t, T.knocks[0] - .4, T.knocks[1] + .3, .3, .3) - .25 * knock, laugh: aw > 0 ? 0 : laugh, mouth: speaking('k1', t) ? mouth(t) * .5 : 0, lift: env(t, 22.0, 26.2, .4, .4) };
+  drawOn(P, seg(t, ...T.kimOn), () => { kim(P, kx, ky, KZ, pose, { parts: 'body', look: turn }); kim(P, kx, ky, KZ, pose, { parts: 'hat', look: turn }); });
+  drawOn(P, seg(t, ...T.pathOn), () => stroke(P, [[200, 1342], [-200, 1300], [-600, 1220], [-1100, 1130]], 6, { seed: 41, dry: .9, tone: .45, t0: .05, t1: .5 }));
+  drawOn(P, seg(t, ...T.hillsOn), () => hills(P, -1700, -300, 1180, { top: 380, seed: 21, tone: .1 }));
+}
+
+const SCENES = [['road', road], ['gate', gateScene]];
+window.DUR = DUR;
+window.render = t => {
+  paper(P);
+  const [, fn] = SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1];
+  g.save(); fn(t); g.restore();
+  sheetSpace();
+  if (!CLEAN) { const r = seg(t, T.title[0], T.title[1]) * (1 - seg(t, ...T.titleOff)); if (r > 0) { g.save(); g.globalAlpha = 1 - seg(t, ...T.titleOff); inkTitle(P, TITLE[1], TITLE[4], TITLE[5], TITLE[6], { reveal: seg(t, T.title[0], T.title[1]) }); g.restore(); } }
+  if (t >= SEC.gate[0]) {
+    seal(P, 96, 260, 120, { seed: 21, press: seg(t, T.seal1, T.seal1 + .2) });
+    inscription(P, 900, 250, 9, { seed: 5, cell: 50, reveal: seg(t, ...T.inscribe) });
+    seal(P, 873, 780, 56, { seed: 8, kind: 'red', press: seg(t, T.seal2, T.seal2 + .2) });
+  }
+  g.setTransform(1, 0, 0, 1, 0, 0); sink(P);
+  const sub = !CLEAN && SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) inkSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+};
+const titleBox = () => { sheetSpace(); g.save(); g.font = `${TITLE[6]}px Title`; const w = g.measureText(TITLE[1]).width; g.restore(); const [x, y, s] = [TITLE[4], TITLE[5], TITLE[6]]; return L.box(x - w / 2, y - s * .6, x + w / 2, y + s * .6); };
+window.TEXTS = t => CLEAN || t < TITLE[2] || t >= TITLE[3] ? [] : [{ id: TITLE[0], text: TITLE[1], ...titleBox() }];   // for core/render/readcheck.mjs (not the subtitles)
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: 0, type: 'cue', id: 'open' }, { t: T.pan[0], type: 'cue', id: 'road' }, { t: T.undraw[0], type: 'cue', id: 'turn' }, { t: T.knocks[0] - .4, type: 'cue', id: 'host' },
+  { t: T.slam, type: 'cue', id: 'silence' }, { t: SAY[5][1], type: 'cue', id: 'reply' }, { t: T.seal1, type: 'cue', id: 'away' }, { t: T.seal2 - .5, type: 'cue', id: 'silence2' },
+  { t: T.hat[0], type: 'brush', d: T.hat[1] - T.hat[0] }, { t: T.body[0], type: 'brush', d: T.body[1] - T.body[0] }, { t: T.title[0], type: 'brush', d: .8 },
+  ...[PLUM, BAMBOO, ROCK, ORCHID].map(x => { const tt = [...Array(400).keys()].map(i => T.pan[0] + i * .02).find(q => panX(q) + 540 >= x); return { t: +tt.toFixed(2), type: 'brush', d: .9 }; }),
+  { t: T.pan[0], type: 'steps', d: T.pan[1] - T.pan[0] - .2 }, { t: 7.5, type: 'wind', d: 5 }, { t: T.yawn[0], type: 'yawn' },
+  { t: T.undraw[0], type: 'unbrush', d: T.undraw[1] - T.undraw[0] }, { t: T.gateOn[0], type: 'bloom' }, { t: T.gateOn[0] + .2, type: 'brush', d: 1.4 },
+  { t: T.approach[0], type: 'steps', d: T.approach[1] - T.approach[0] }, ...T.knocks.map(t => ({ t, type: 'knock' })), { t: T.open[0], type: 'creak' },
+  { t: T.slam, type: 'slam' }, { t: T.peek[0], type: 'creak' }, { t: T.seal1, type: 'seal' }, { t: T.away[0], type: 'steps', d: T.away[1] - T.away[0] },
+  { t: T.inscribe[0], type: 'brush', d: T.inscribe[1] - T.inscribe[0] }, { t: T.seal2, type: 'seal' },
+];
+window.READY = true;
+</script></body></html>

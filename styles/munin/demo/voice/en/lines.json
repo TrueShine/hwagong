@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "A poet once roamed the whole land under a bamboo hat.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "People called him Kim Satgat.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Over hills and rivers, he went wherever his feet took him.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "At dusk, he knocked at the gate of a grand tiled house.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "No food here for wanderers!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "k1", "text": "Ha! Such a big gate, and a heart the size of a needle’s eye!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "The host turned red, and Kim Satgat went on his way, laughing.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

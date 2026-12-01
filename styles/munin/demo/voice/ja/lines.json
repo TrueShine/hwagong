@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "笠ひとつかぶって、国じゅうを旅した詩人がいたそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "人々は彼をキム・サッカと呼びました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "山を越え川を渡り、足の向くまま歩きました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "日暮れどき、大きな瓦屋根の屋敷の門をたたきました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "流れ者にやる飯はない！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "k1", "text": "はっは、門はこんなに大きいのに、心は針の穴ほどですな！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "主人は顔を赤らめ、キム・サッカは笑ってまた旅に出たそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

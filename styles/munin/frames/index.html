@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 문인화·사군자 style frames: t 0..1 a bamboo hat on empty paper, 1..2 the road (plum, bamboo, a tiger yawning on a rock), 2..3 the stingy
+// host's gate with the poet laughing and a seal stamped.
+import { createPainter } from '/core/brush.js';
+import { paper, sink, inkTitle, inkSubtitle, inscription, seal, moonWash } from '/styles/munin/ink.js';
+import { PALETTE as C, kim, host, gate, tiger, rock, plum, bamboo, orchid, ground, hills } from '/styles/munin/motifs.js';
+const W = innerWidth, H = innerHeight, K = W / 1080;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, seed: 11, paper: C.paper, ink: C.ink, titleFont: 'Title', bodyFont: 'Batang' });
+const L = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => inkSubtitle(P, L[id].text, { who: L[id].who });
+const cam = (z, cx, cy) => g.setTransform(z * K, 0, 0, z * K, W / 2 - cx * z * K, H / 2 - cy * z * K);
+const screen = () => g.setTransform(K, 0, 0, K, 0, 0);
+
+function hat() {
+  cam(1.2, 540, 1010);
+  ground(P, 300, 800, 1334, { tone: .45 });
+  kim(P, 540, 1330, 1.45, { head: .06, armF: -.08 });
+  screen(); inkTitle(P, '김삿갓', 540, 300, 200);
+}
+function road() {
+  cam(1, 540, 960);
+  hills(P, 380, 1300, 1180, { top: 300, seed: 14, tone: .1 });
+  plum(P, -60, 330, 1.05, { seed: 51 });
+  bamboo(P, 940, 1340, 760, { lean: -.05, seed: 72, sway: .05 }); bamboo(P, 1010, 1340, 600, { lean: .07, seed: 77, leaves: 2, tone: .6 });
+  ground(P, -40, 1120, 1334, { seed: 8 });
+  rock(P, 690, 1336, .9, { seed: 31 });
+  tiger(P, 690, 1206, .85, { yawn: 1, look: -1 });
+  kim(P, 300, 1330, 1.25, { lift: 1, head: -.04, step: .3, armF: -.1 });
+  orchid(P, 60, 1345, .8, { seed: 92 });
+}
+function host_() {
+  cam(1.04, 540, 1000);
+  moonWash(P, 330, 640, 92, 330, { tone: .3 });
+  gate(P, 640, 1334, .95);
+  ground(P, -60, 1160, 1336, { seed: 9, tone: .5 });
+  host(P, 860, 1100, .95, { flush: 1, brow: 0, look: -1 });
+  kim(P, 230, 1334, 1.15, { laugh: 1, lift: 1, armF: -.15 });
+  screen(); seal(P, 110, 300, 120, { seed: 21 });
+  inscription(P, 112, 450, 7, { seed: 5, cell: 46 });
+}
+window.DUR = 3;
+window.render = t => {
+  paper(P); const k = Math.min(2, Math.floor(t));
+  [hat, road, host_][k]();
+  g.setTransform(1, 0, 0, 1, 0, 0); sink(P);
+  say(['a', 'b', 'c'][k]);
+};
+window.READY = true;
+</script></body></html>

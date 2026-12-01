@@ -1,0 +1,32 @@
+{
+  "slug": "munin",
+  "ko": "문인화·사군자",
+  "en": "Literati Ink Painting",
+  "version": "v0.12",
+  "group": "옛 그림",
+  "look": "상아빛 종이에 먹 하나, 넓은 여백. 누르고 떼는 붓 획과 비백, 피어나는 담묵, 몇 획의 매화·대·난과 범, 세로 화제 줄과 붉은 낙관",
+  "fits": "선비·나그네·시인 이야기, 재치 있는 일화와 옛 지혜, 차분한 명절 인사, 여백이 어울리는 짧은 홍보",
+  "demo": {
+    "title": "김삿갓",
+    "seconds": 34.5,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Nanum Brush Script",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "paper": "#F2EDE0",
+    "mount": "#F7F3EA",
+    "ink": "#1B1916",
+    "jet": "#0D0C0B",
+    "dark": "#38342F",
+    "mid": "#6B655C",
+    "pale": "#9E978B",
+    "mist": "#CBC4B6",
+    "seal": "#B8322A",
+    "flush": "#C8574A"
+  }
+}

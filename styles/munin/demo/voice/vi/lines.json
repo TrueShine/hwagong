@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "Xưa có một nhà thơ đội nón tre, rong ruổi khắp đất nước.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Người ta gọi ông là Kim Satgat.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Qua núi qua sông, chân đưa đến đâu thì đi đến đó.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Lúc chiều tà, ông gõ cổng một ngôi nhà ngói lớn.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "Không có cơm cho kẻ lang thang đâu!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "k1", "text": "Ha ha, cổng thì to thế, mà lòng chỉ bằng lỗ kim!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Chủ nhà đỏ mặt, còn Kim Satgat cười ha hả rồi lại lên đường.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

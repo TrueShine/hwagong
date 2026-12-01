@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "Hubo un poeta que recorrió todo el país bajo un sombrero de bambú.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "La gente lo llamaba Kim Satgat.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Por montes y ríos, iba adonde lo llevaran los pies.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Al anochecer, llamó a la puerta de una gran casa de tejas.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "¡Aquí no hay comida para vagabundos!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "k1", "text": "¡Ja! ¡Qué portón tan grande, y qué corazón tan pequeño!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "El dueño se puso rojo, y Kim Satgat siguió su camino riendo.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

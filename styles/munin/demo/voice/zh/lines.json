@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "从前有位诗人，戴着一顶斗笠走遍了全国。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "人们都叫他金笠。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "翻山过河，走到哪儿算哪儿。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "黄昏时分，他敲响了一座大瓦房的门。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "没饭给你这个流浪汉！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "k1", "text": "呵呵，大门这么大，心眼却比针眼还小！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "主人羞红了脸，金笠哈哈一笑，又上路了。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

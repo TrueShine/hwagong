@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "Es war einmal ein Dichter, der mit einem Bambushut durchs Land zog.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Man nannte ihn Kim Satgat.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Über Berg und Fluss ging er, wohin ihn die Füße trugen.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "In der Dämmerung klopfte er an das Tor eines großen Hauses.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "Für Landstreicher gibt’s nichts zu essen!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "k1", "text": "Ha! So ein großes Tor – und ein Herz so klein wie ein Nadelöhr!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Der Hausherr wurde rot, und Kim Satgat zog lachend weiter.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

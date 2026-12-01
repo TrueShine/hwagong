@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "กาลครั้งหนึ่ง มีกวีสวมหมวกไม้ไผ่เดินทางไปทั่วแผ่นดิน", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "ผู้คนเรียกเขาว่า คิมซัตกัต", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "ข้ามเขาข้ามน้ำ เดินไปตามแต่เท้าจะพาไป", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "ยามพลบค่ำ เขาเคาะประตูบ้านหลังคากระเบื้องหลังใหญ่", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "h1", "text": "ไม่มีข้าวให้คนพเนจรหรอก!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "k1", "text": "ฮ่าฮ่า ประตูใหญ่โตปานนี้ แต่น้ำใจเล็กเท่ารูเข็ม!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "เจ้าของบ้านหน้าแดงก่ำ ส่วนคิมซัตกัตหัวเราะแล้วออกเดินทางต่อ", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]
