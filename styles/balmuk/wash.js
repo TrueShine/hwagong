@@ -41,18 +41,19 @@ const layer = P => kit(P, 'wash', () => { const c = document.createElement('canv
 
 // ── laying blooms down one after another: spreadOn(P, k, f) — the blooms, accents and dots f draws spread in the order f draws them as k
 // goes 0 → 1, a few at once. f runs once to count its marks (it must draw only through this kit), then for real; the count lives on the
-// painter (kit), so the same k always draws the same thing. Nested calls count with the outer one.
-const rv = P => kit(P, 'spreadOn', () => ({ k: 1, n: 0, i: 0, counting: false }));
+// painter (kit), so the same k always draws the same thing. Nested calls count with the outer one, and their k multiplies the outer's progress.
+const rv = P => kit(P, 'spreadOn', () => ({ k: 1, n: 0, i: 0, m: 1, counting: false }));
 export function spreadOn(P, k, f, { over = 2.5 } = {}) {
   const R = rv(P);
-  if (R.counting || R.n) { f(); return; }
+  if (R.counting) { f(); return; }
+  if (R.n) { const keep = R.m; R.m = keep * clamp(k); try { f(); } finally { R.m = keep; } return; }   // nested: counted already, only scaled here
   if (k <= 0) return; if (k >= 1) { f(); return; }
   R.counting = true; R.i = 0;
   try { f(); } finally { R.counting = false; }
   Object.assign(R, { k, n: R.i, i: 0, over });
   try { f(); } finally { Object.assign(R, { k: 1, n: 0, i: 0 }); }
 }
-function local(P) { const R = rv(P); if (R.counting) { R.i++; return 0; } if (!R.n) return 1; const i = R.i++; return clamp((R.k * (R.n + R.over) - i) / R.over); }
+function local(P) { const R = rv(P); if (R.counting) { R.i++; return 0; } if (!R.n) return 1; const i = R.i++; return clamp((R.k * (R.n + R.over) - i) / R.over) * R.m; }
 
 // ── one bloom ──
 // drops: [[x, y, R, u, sq, rot, dt], …], each spreading to radius R as its own u goes 0 → 1 (it slows as it goes), sq/rot its squash and
