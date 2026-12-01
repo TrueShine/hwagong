@@ -1,0 +1,27 @@
+1
+00:00:00,700 --> 00:00:05,550
+¡Hola, soy un saltamontes! Te enseño las cuatro estaciones del prado.
+
+2
+00:00:05,600 --> 00:00:08,975
+En primavera, las mariposas revolotean hasta las flores.
+
+3
+00:00:10,800 --> 00:00:14,750
+En verano vuelan las libélulas y cantan las cigarras.
+
+4
+00:00:14,800 --> 00:00:18,895
+La mantis junta las patas delanteras y espera quieta a su presa.
+
+5
+00:00:19,200 --> 00:00:22,794
+En las noches de otoño, los grillos cantan frotando las alas.
+
+6
+00:00:24,500 --> 00:00:28,093
+En invierno, nuestros huevos esperan la primavera bajo la tierra.
+
+7
+00:00:29,100 --> 00:00:31,864
+¡Cuando llegue la primavera, nos vemos!

@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "¡Hola, soy un saltamontes! Te enseño las cuatro estaciones del prado.", "voice": "es-ES-ElviraNeural", "rate": "+8%", "pitch": "+10Hz"},
+ {"id": "n2", "text": "En primavera, las mariposas revolotean hasta las flores.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n3", "text": "En verano vuelan las libélulas y cantan las cigarras.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n4", "text": "La mantis junta las patas delanteras y espera quieta a su presa.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n5", "text": "En las noches de otoño, los grillos cantan frotando las alas.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n6", "text": "En invierno, nuestros huevos esperan la primavera bajo la tierra.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n7", "text": "¡Cuando llegue la primavera, nos vemos!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+10Hz"}
+]

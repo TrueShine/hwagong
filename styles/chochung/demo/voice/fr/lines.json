@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "Salut, je suis une sauterelle ! Viens voir les quatre saisons du pré.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n2", "text": "Au printemps, les papillons volettent vers les fleurs.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n3", "text": "En été, les libellules volent et les cigales chantent.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n4", "text": "Immobile, la mante religieuse replie ses pattes et guette sa proie.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n5", "text": "Les nuits d’automne, les grillons chantent en frottant leurs ailes.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n6", "text": "En hiver, nos œufs attendent le printemps sous la terre.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n7", "text": "Quand le printemps reviendra, à bientôt !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+10Hz"}
+]

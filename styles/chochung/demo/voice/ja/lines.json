@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "やあ、ぼくはバッタ！草むらの四季を見せてあげる。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n2", "text": "春には、チョウがひらひら花にやってくるよ。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n3", "text": "夏にはトンボが飛んで、セミがミンミン歌うんだ。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n4", "text": "カマキリは前あしをそろえて、じっとえものを待つよ。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n5", "text": "秋の夜には、コオロギがはねをこすって歌うよ。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n6", "text": "冬には、ぼくたちのたまごが土の中で春を待つんだ。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n7", "text": "春になったら、また会おうね！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+10Hz"}
+]

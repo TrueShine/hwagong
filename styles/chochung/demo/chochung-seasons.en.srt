@@ -1,0 +1,27 @@
+1
+00:00:00,700 --> 00:00:05,550
+Hi, I'm a grasshopper! Let me show you the four seasons of the meadow.
+
+2
+00:00:05,600 --> 00:00:08,975
+In spring, butterflies flutter to the flowers.
+
+3
+00:00:10,800 --> 00:00:14,750
+In summer, dragonflies fly and cicadas sing.
+
+4
+00:00:14,800 --> 00:00:18,895
+The mantis folds its front legs and keeps still until food comes by.
+
+5
+00:00:19,200 --> 00:00:22,794
+On autumn nights, crickets sing by rubbing their wings.
+
+6
+00:00:24,500 --> 00:00:28,093
+In winter, our eggs wait for spring under the soil.
+
+7
+00:00:29,100 --> 00:00:31,864
+When spring comes, see you again!

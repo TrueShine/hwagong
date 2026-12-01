@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "你好，我是蚱蜢！带你看看草丛里的四季。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n2", "text": "春天，蝴蝶翩翩飞来找花儿。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n3", "text": "夏天，蜻蜓飞舞，蝉儿知了知了地唱。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n4", "text": "螳螂收起前足，静静地等着猎物。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n5", "text": "秋天的夜晚，蟋蟀摩擦翅膀唱歌。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n6", "text": "冬天，我们的卵在泥土里等待春天。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n7", "text": "春天来了，我们再见面！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+10Hz"}
+]

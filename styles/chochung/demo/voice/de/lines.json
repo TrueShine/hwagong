@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "Hallo, ich bin ein Grashüpfer! Ich zeige dir die Jahreszeiten der Wiese.", "voice": "de-DE-TanjaNeural", "rate": "+23%", "pitch": "+10Hz"},
+ {"id": "n2", "text": "Im Frühling flattern die Schmetterlinge zu den Blumen.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n3", "text": "Im Sommer fliegen Libellen, und Zikaden singen.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n4", "text": "Die Gottesanbeterin hebt die Vorderbeine und wartet still auf Beute.", "voice": "de-DE-TanjaNeural", "rate": "+5%", "pitch": "+10Hz"},
+ {"id": "n5", "text": "In Herbstnächten singen die Grillen mit ihren Flügeln.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n6", "text": "Im Winter warten unsere Eier in der Erde auf den Frühling.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n7", "text": "Wenn der Frühling kommt, sehen wir uns wieder!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+10Hz"}
+]

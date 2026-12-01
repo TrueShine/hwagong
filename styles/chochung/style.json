@@ -1,0 +1,36 @@
+{
+  "slug": "chochung",
+  "ko": "초충도",
+  "en": "Chochungdo Grass and Insects",
+  "version": "v0.12",
+  "group": "옛 그림",
+  "look": "찻빛 비단 위에 가는 갈색 윤곽과 엷은 담채, 오이 덩굴·패랭이꽃 앞에 크게 앉은 나비·잠자리·방아깨비, 계절은 번지는 색으로",
+  "fits": "자연·곤충·계절 이야기, 어린이 과학 설명, 차분한 절기 인사와 정원·꽃 홍보",
+  "demo": {
+    "title": "풀벌레의 사계절",
+    "seconds": 32,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Grandiflora One",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "silk": "#E4D3A6",
+    "line": "#4E4030",
+    "ink": "#3A2A1E",
+    "leaf": "#6F9248",
+    "vine": "#5E7A3A",
+    "flower": "#F2C440",
+    "pinks": "#E07A8C",
+    "wing": "#F0B444",
+    "dragonfly": "#B0442A",
+    "hopper": "#8DB05A",
+    "autumn": "#C9A266",
+    "winter": "#E7E3D7",
+    "soil": "#B89A6E",
+    "mount": "#9AAA96"
+  }
+}

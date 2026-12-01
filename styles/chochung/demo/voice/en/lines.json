@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "Hi, I'm a grasshopper! Let me show you the four seasons of the meadow.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n2", "text": "In spring, butterflies flutter to the flowers.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n3", "text": "In summer, dragonflies fly and cicadas sing.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n4", "text": "The mantis folds its front legs and keeps still until food comes by.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n5", "text": "On autumn nights, crickets sing by rubbing their wings.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n6", "text": "In winter, our eggs wait for spring under the soil.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+10Hz"},
+ {"id": "n7", "text": "When spring comes, see you again!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+10Hz"}
+]

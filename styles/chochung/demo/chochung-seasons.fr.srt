@@ -1,0 +1,27 @@
+1
+00:00:00,700 --> 00:00:05,550
+Salut, je suis une sauterelle ! Viens voir les quatre saisons du pré.
+
+2
+00:00:05,600 --> 00:00:08,975
+Au printemps, les papillons volettent vers les fleurs.
+
+3
+00:00:10,800 --> 00:00:14,750
+En été, les libellules volent et les cigales chantent.
+
+4
+00:00:14,800 --> 00:00:18,895
+Immobile, la mante religieuse replie ses pattes et guette sa proie.
+
+5
+00:00:19,200 --> 00:00:22,794
+Les nuits d’automne, les grillons chantent en frottant leurs ailes.
+
+6
+00:00:24,500 --> 00:00:28,093
+En hiver, nos œufs attendent le printemps sous la terre.
+
+7
+00:00:29,100 --> 00:00:31,864
+Quand le printemps reviendra, à bientôt !

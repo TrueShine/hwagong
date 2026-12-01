@@ -1,0 +1,27 @@
+1
+00:00:00,700 --> 00:00:05,550
+Hallo, ich bin ein Grashüpfer! Ich zeige dir die Jahreszeiten der Wiese.
+
+2
+00:00:05,600 --> 00:00:08,975
+Im Frühling flattern die Schmetterlinge zu den Blumen.
+
+3
+00:00:10,800 --> 00:00:14,750
+Im Sommer fliegen Libellen, und Zikaden singen.
+
+4
+00:00:14,800 --> 00:00:18,895
+Die Gottesanbeterin hebt die Vorderbeine und wartet still auf Beute.
+
+5
+00:00:19,200 --> 00:00:22,794
+In Herbstnächten singen die Grillen mit ihren Flügeln.
+
+6
+00:00:24,500 --> 00:00:28,093
+Im Winter warten unsere Eier in der Erde auf den Frühling.
+
+7
+00:00:29,100 --> 00:00:31,864
+Wenn der Frühling kommt, sehen wir uns wieder!

@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 초충도 style frames: t 0..1 the summer garden with the title, 1..2 the mantis close up under a dragonfly, 2..3 spring soaking back
+// into the winter garden out of the eggs in the soil (the bloom between seasons, caught half way).
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { bloom, weave, mount, seal, silkTitle, silkSubtitle } from '/styles/chochung/silkpaint.js';
+import { PALETTE as C, garden, groundY, hopper, dragonfly, cicada, mantis, song, butterfly, eggPod, eggCase, snow } from '/styles/chochung/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.silk, ink: C.ink, titleFont: 'Title', bodyFont: 'Batang' });
+const L = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => silkSubtitle(P, L[id].text, { who: L[id].who });
+const F = fit(P), [OX, OY] = F.at(0, 0);
+const cam = (z, cx, cy) => g.setTransform(z * F.k, 0, 0, z * F.k, W / 2 - cx * z * F.k, H / 2 - cy * z * F.k);
+const summerBugs = (tips, t) => {
+  hopper(P, 410, groundY(410), 1.1, {}); cicada(P, 1002, 560, 1.0, { sing: 1, t }); song(P, 985, 520, .3, { dir: -2.4, r: 110 });
+  mantis(P, (830 + tips[1][0]) / 2, (groundY(830) + tips[1][1]) / 2, 1.45, { head: .1 }, { look: -1 });
+  dragonfly(P, 600, 620, .95, { rot: -.5 }); butterfly(P, 420, 820, .7, { flap: .4, rot: .3, kind: 'white' });
+};
+function summer() {
+  cam(1, 540, 940); summerBugs(garden(P, 1, { t: 0 }), 0);
+  g.setTransform(F.k, 0, 0, F.k, OX, OY); const b = silkTitle(P, '풀벌레의 사계절', 540, 330, 104); seal(P, b.x1 + 18, b.y0 - 4, 54);
+  g.setTransform(1, 0, 0, 1, 0, 0); weave(P); mount(P); say('a');
+}
+function close() {
+  cam(1.8, 790, 860); summerBugs(garden(P, 1, { t: 1 }), 1);
+  g.setTransform(1, 0, 0, 1, 0, 0); weave(P); mount(P); say('b');
+}
+function thaw() {
+  const pods = () => { eggPod(P, 330, 1450, 1, .2); eggPod(P, 460, 1490, 1, -.2); };
+  bloom(P, .45, W * .3, H * .6,
+    () => { cam(1.2, 430, 1300); const tips = garden(P, 3, { t: 2 }); eggCase(P, 828, 930, 1.1); pods(); snow(P, 2.5); },
+    () => { cam(1.2, 430, 1300); garden(P, 0, { t: 2 }); pods(); hopper(P, 340, groundY(340), .62, { kick: .6 }, { young: true }); });
+  g.setTransform(1, 0, 0, 1, 0, 0); weave(P); mount(P); say('c');
+}
+window.DUR = 3;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); [summer, close, thaw][Math.min(2, Math.floor(t))](); };
+window.READY = true;
+</script></body></html>

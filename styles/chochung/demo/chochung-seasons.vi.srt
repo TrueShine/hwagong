@@ -1,0 +1,27 @@
+1
+00:00:00,700 --> 00:00:05,550
+Chào bạn, mình là châu chấu! Cùng xem bốn mùa trên bãi cỏ nhé.
+
+2
+00:00:05,600 --> 00:00:08,975
+Mùa xuân, bướm bay dập dờn đi tìm hoa.
+
+3
+00:00:10,800 --> 00:00:14,750
+Mùa hè, chuồn chuồn bay lượn, ve sầu kêu ve ve.
+
+4
+00:00:14,800 --> 00:00:18,895
+Bọ ngựa khép hai chân trước, đứng yên chờ mồi.
+
+5
+00:00:19,200 --> 00:00:22,794
+Đêm thu, dế cọ cánh vào nhau để hát.
+
+6
+00:00:24,500 --> 00:00:28,093
+Mùa đông, trứng của chúng mình nằm dưới đất chờ xuân.
+
+7
+00:00:29,100 --> 00:00:31,864
+Xuân về, mình lại gặp nhau nhé!
