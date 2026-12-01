@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "Thuở xa xưa, Hwanung, con trai của Trời, giáng xuống trần gian.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n2", "text": "Một con gấu và một con hổ đến cầu xin được làm người.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "h1", "text": "Chỉ ăn ngải cứu và tỏi, tránh ánh mặt trời trăm ngày.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "Ngày đêm nối tiếp, con hổ không chịu nổi và chạy mất.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n4", "text": "Con gấu kiên trì đến cùng và hóa thành nàng Ungnyeo.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "Con trai nàng là Dangun đã lập nên một nước mới,", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n6", "text": "đó chính là nước Cổ Triều Tiên.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"}
+]

@@ -1,0 +1,44 @@
+{
+  "slug": "ilwol",
+  "ko": "일월오봉도",
+  "en": "Irworobongdo Royal Screen",
+  "version": "v0.12",
+  "group": "옛 그림",
+  "look": "좌우 대칭의 다섯 봉우리와 붉은 해·흰 달, 폭포와 붉은 소나무, 비늘 물결을 맑은 석채로 칠하고 금선 두른 붉은 칠 병풍 틀에 담은 궁중 그림. 병풍이 펼쳐지고 폭이 뒤집힌다",
+  "fits": "건국 신화·왕과 궁궐 이야기, 해와 달이 나오는 옛이야기, 명절·새해 인사, 품격 있는 문화유산 홍보",
+  "demo": {
+    "title": "단군신화",
+    "seconds": 34,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Noto Serif KR",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "night": "#16284A",
+    "sky": "#2E5A6E",
+    "day": "#5A96A8",
+    "peak": "#3FA08A",
+    "azure": "#1E4E6A",
+    "jade": "#7CC4A4",
+    "sun": "#D8301E",
+    "moon": "#F4F1E4",
+    "pine": "#A2402A",
+    "needle": "#1F4A2E",
+    "hill": "#4E7A3E",
+    "earth": "#B79A5A",
+    "sea": "#245488",
+    "foam": "#F2F6F4",
+    "lacquer": "#4A1410",
+    "gold": "#D8B060",
+    "line": "#12302A",
+    "silk": "#F2E8CE",
+    "red": "#B8321E",
+    "bear": "#4A3226",
+    "tiger": "#D88A2E",
+    "skin": "#F0D2B0"
+  }
+}

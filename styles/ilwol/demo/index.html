@@ -1,0 +1,128 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 단군신화 — ilwol demo film. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { seg, ss, eo, eio, lerp, clamp } from '/core/lib.js';
+import { face, unfold, turn, cloud, peaks, disc, pine, hill, waves, screenTitle, screenSubtitle } from '/styles/ilwol/screen.js';
+import { PALETTE as C, sky, world, person, bear, tiger, cave, gift } from '/styles/ilwol/motifs.js';
+import { DUR, SEC, SAY, TURN, T } from './timeline.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const Q = new URLSearchParams(location.search), LANG = Q.get('lang'), CLEAN = Q.has('clean');   // ?lang=ja: a dubbed version (its subtitles, font, voice lengths); ?clean=1: no subtitles, titles or words (thumbnail frames)
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)', { weight: '900' }), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json').then(r => r.ok ? r.json() : {});   // no voices before the first build.sh: 2 s a line
+const P = createPainter(g, { W, H, paper: C.silk, ink: C.line, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' });
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, (DURS[id] ?? 2) + .6), next - .05) }; });
+const L = fit(P);   // places the 1080x1920 design coordinates below on the real canvas (core/layout.js): the same page renders at 540x960
+const speaking = (id, t) => SAY.some(([i, t0]) => i === id && t >= t0 && t <= t0 + (DURS[id] ?? 2));
+const talk = t => .2 + .6 * Math.abs(Math.sin(t * 10));
+// scenes draw through P.g: while the screen unfolds or turns, the painter draws each face on a layer of its own (screen.js)
+const cam = (z, cx, cy) => P.g.setTransform(z * L.k, 0, 0, z * L.k, W / 2 - cx * z * L.k, H / 2 - cy * z * L.k);
+const far = (f, z, cx, cy) => cam(1 + (z - 1) * f, 540 + (cx - 540) * f, 960 + (cy - 960) * f);   // a farther layer moves less (parallax)
+
+// 1. the screen unfolds: sun and moon rise from behind the peaks, Hwanung comes down on a cloud from the upper left
+function open(t) {
+  const u = ss(seg(t, 3.0, 6.6)), r = eo(seg(t, ...T.rise)), d = eo(seg(t, ...T.descend));
+  cam(lerp(1, 1.1, u), 540, lerp(960, 900, u));
+  world(P, t, { sunY: lerp(1010, 520, r), moonY: lerp(1010, 520, r) });
+  const x = lerp(-180, 470, d), y = lerp(330, 840, d), tilt = (1 - d) * .12;
+  cloud(P, x, y + 10, .9, { t }); person(P, x, y, .8, { armF: -.35 - .2 * (1 - d), armB: -.2, head: -.08, lean: tilt }, { kind: 'hwanung', t });
+}
+// 2. under the sacred pine: the bear and the tiger pray, Hwanung holds out mugwort and garlic (pan right, then push in to him)
+function plea(t) {
+  const u = ss(seg(t, 6.0, 10.8)), v = ss(seg(t, 10.8, 14.4)), z = lerp(1.06, 1.18, v), cx = lerp(lerp(440, 640, u), 420, v), cy = lerp(930, 990, v);
+  far(.45, z, cx, cy); sky(P); disc(P, 220, 430, 62, 'moon'); disc(P, 860, 430, 62, 'sun'); peaks(P, { base: 1160, top: 760, s: .8 });
+  cam(z, cx, cy);
+  hill(P, [[-260, 1190], [200, 1150], [700, 1170], [1340, 1150]], 1500);
+  pine(P, 110, 1290, 1.45, { dir: 1, seed: 12, sway: Math.sin(t * .7) * .02 });
+  const give = ss(seg(t, ...T.gift)), sp = speaking('h1', t);
+  cloud(P, 320, 1268, .75, { t });
+  person(P, 320, 1255, 1.12, { armF: lerp(-.25, -1.05, give), armB: -.15, head: .04, mouth: sp ? talk(t) : 0 }, { kind: 'hwanung', t, hold: give > .2 ? 'gift' : null });
+  const pray = Math.sin(t * 1.6) * .06;
+  bear(P, 585, 1262, .98, { sit: 1, armF: -1.25, armB: -1.05, bow: .2 + pray, head: .22 - pray, eye: give > .5 ? 1.3 : 1 });
+  tiger(P, 790, 1268, .68, { crouch: .8, head: .22 + pray * .6, eye: (t % 3.4) < .15 ? .1 : 1 }, { look: -1, t });
+  waves(P, -300, 1400, 1330, 2300, t);
+}
+// the hundred days: sun and moon take turns over the peaks, faster and faster, until the sky stays dark; then the last dawn
+const B = (5 - .25 - .35 * 4.4) / 4.4 ** 2;   // the cycles land on dark at the end of the rush
+function days(t) {
+  const s = clamp(t - T.days[0], 0, 4.4), u = .25 + .35 * s + B * s * s, f = u % 1;
+  const sun = t < T.dawn[0] ? (f >= .5 ? Math.sin(Math.PI * (f - .5) * 2) : 0) : ss(seg(t, T.dawn[0], T.dawn[1] + .6));
+  const moon = t < T.days[1] && f < .5 ? Math.sin(Math.PI * f * 2) : 0;
+  return { sun, moon, light: t < T.dawn[0] ? sun : ss(seg(t, ...T.dawn)) };
+}
+// 3. the cave: pull out from its mouth; the days rush past, the tiger bursts out; at dawn the bear walks out into the light.
+// who: 'bear' or 'woman' (the two faces of the panels that turn over)
+function caveSet(t, who) {
+  const pull = eio(seg(t, 14.0, 16.6)), near = eio(seg(t, ...T.near)), push = ss(seg(t, ...T.push)), D = days(t);
+  const z = lerp(1.3, 1, pull) + .65 * near + .2 * push, cx = 540, cy = lerp(1130, 960, pull) + 160 * near - 10 * push;
+  far(.5, z, cx, cy); sky(P, { light: D.sun });
+  disc(P, 250, 1080 - 640 * D.moon, 70, 'moon'); disc(P, 830, 1080 - 640 * D.sun, 70, 'sun');
+  peaks(P, { base: 1120, top: 720, s: .85 });
+  cam(z, cx, cy);
+  hill(P, [[-260, 1150], [200, 1190], [880, 1190], [1340, 1150]], 1500);
+  pine(P, 90, 1290, 1.0, { dir: 1, seed: 3, sway: Math.sin(t * .7) * .02 }); pine(P, 990, 1290, 1.0, { dir: -1, seed: 4, sway: Math.sin(t * .7 + 1) * .02 });
+  const lp = seg(t, ...T.leap), up = ss(seg(t, ...T.rise2)), wk = seg(t, ...T.walk), out = t >= T.walk[0];
+  cave(P, 540, 1262, 1.1, { dark: .78, light: D.light, inside: () => {
+    gift(P, 552, 1258, .55);
+    if (!out) bear(P, 470, 1262, .56, { sit: 1 - up, armF: -.5, armB: -.4, head: .1, eye: (t % 2.9) < .15 ? .1 : 1 });
+    if (lp <= 0) tiger(P, 640, 1262, .44, { crouch: .6, head: .1 * Math.sin(t * 3), eye: 1 }, { look: -1, t });
+  } });
+  if (lp > 0 && lp < 1) { const e = eio(lp), hop = Math.sin(Math.PI * e) * 160; tiger(P, lerp(640, 1320, e), lerp(1262, 1290, e) - hop, lerp(.44, .8, e), { leap: Math.sin(Math.PI * Math.min(1, e * 1.4)), mouth: .7, step: Math.sin(t * 12) * .4 }, { t }); }
+  if (out) {
+    const e = ss(wk), x = lerp(470, 540, e), y = lerp(1262, 1290, e), s = lerp(.56, .95, e);
+    if (who === 'bear') bear(P, x, y, s, { step: wk > 0 && wk < 1 ? Math.sin(t * 7) * .5 : 0, armF: -.45 + .1 * Math.sin(t * 7), armB: -.35, head: -.06 + .1 * e });
+    else person(P, x, y, s * 1.02, { armF: -.55, armB: -.45, head: .04 + .03 * Math.sin(t * 1.3), eye: (t % 3.1) < .15 ? .1 : 1 }, { kind: 'ungnyeo', t });
+  }
+  waves(P, -300, 1400, 1360, 2300, t);
+}
+const caveScene = t => caveSet(t, t >= T.morph[1] ? 'woman' : 'bear');
+// 4. the first king before the royal screen: a long pull back from Dangun until the whole screen of sun, moon and peaks stands behind him
+function found(t) {
+  const u = eio(seg(t, ...T.pull));
+  cam(lerp(1.9, 1, u), 540, lerp(1010, 960, u));
+  world(P, t, { bank: true });
+  person(P, 540, 1298, 1.2, { armF: .12 + .03 * Math.sin(t * 1.1), armB: -.08, head: -.03, eye: (t % 3.7) < .15 ? .1 : 1 }, { kind: 'dangun', t });
+}
+
+const SCENES = [['open', open], ['plea', plea], ['cave', caveScene], ['found', found]];
+const at = t => { const f = SCENES.findIndex(([k]) => t >= SEC[k][0] && t < SEC[k][1]); return f < 0 ? SCENES.length - 1 : f; };
+function screen(t) {
+  const i = at(t), [s0] = SEC[SCENES[i][0]], [, s1] = SEC[SCENES[i][0]];
+  if (i === 0 && t < T.unfold[1]) return unfold(P, seg(t, ...T.unfold), () => open(t));
+  if (t >= T.morph[0] && t < T.morph[1]) return turn(P, seg(t, ...T.morph), () => caveSet(t, 'bear'), () => caveSet(t, 'woman'), { lag: .25 });
+  const near = i > 0 && t < s0 + TURN / 2 ? i - 1 : i < SCENES.length - 1 && t >= s1 - TURN / 2 ? i : -1;   // a turn between scene near and near + 1
+  if (near >= 0) { const c = SEC[SCENES[near][0]][1]; return turn(P, seg(t, c - TURN / 2, c + TURN / 2), () => SCENES[near][1](t), () => SCENES[near + 1][1](t)); }
+  face(P, () => SCENES[i][1](t));
+}
+
+// on-screen words [id, text, t0 (shown), t1 (gone), x, y, size, reveal]: gold leaf laid from the left, then held
+const WORDS = [['title', '단군신화', T.title[0], T.titleOff[1], 540, 250, 170, T.title], ['end', '고조선', T.titleEnd[0], DUR + 1, 540, 270, 200, T.titleEnd]];
+const live = t => CLEAN ? [] : WORDS.filter(w => t >= w[2] && t < w[3]);
+const boxOf = ([, text, , , x, y, size]) => { P.g.save(); P.g.font = `900 ${L.len(size)}px Title`; const w = P.g.measureText(text).width; P.g.restore(); const [cx, cy] = L.at(x, y), s = L.len(size); return { x0: cx - w / 2 - s * .1, y0: cy - s * .66, x1: cx + w / 2 + s * .1, y1: cy + s * .66 }; };
+window.DUR = DUR;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  screen(t);
+  for (const w of live(t)) { g.save(); g.globalAlpha = 1 - seg(t, w[0] === 'title' ? T.titleOff[0] : DUR + 1, w[3]); screenTitle(P, w[1], ...L.at(w[4], w[5]), L.len(w[6]), { reveal: seg(t, ...w[7]) }); g.restore(); }
+  const sub = !CLEAN && SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) screenSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+};
+// for core/render/readcheck.mjs (not the subtitles): a title counts from its first gold until it is half faded
+window.TEXTS = t => live(t).filter(w => t >= w[7][0] && (w[0] !== 'title' || t < T.titleOff[0] + .15)).map(w => ({ id: w[0], text: w[1], ...boxOf(w) }));
+const turns = Object.values(SEC).slice(1).map(([s]) => s - TURN / 2);
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: 0, type: 'pak' }, { t: 0, type: 'unfold', d: T.unfold[1] }, { t: 0, type: 'sea', d: SEC.plea[0] + .8 }, { t: T.title[0], type: 'glint' },
+  { t: T.rise[0], type: 'rise' }, { t: T.descend[0], type: 'wind', d: T.descend[1] - T.descend[0] },
+  ...turns.map(t => ({ t, type: 'turn', d: TURN })), { t: 7.4, type: 'breath' }, { t: 8.6, type: 'growl' }, { t: T.gift[0], type: 'rustle' },
+  { t: SEC.cave[0], type: 'cave', d: T.dawn[0] - SEC.cave[0] }, { t: T.leap[0], type: 'leap' }, { t: T.leap[0] + .5, type: 'steps', d: .7, gap: .14 },
+  { t: T.dawn[0], type: 'dawn' }, { t: T.walk[0], type: 'steps', d: T.walk[1] - T.walk[0], gap: .32, heavy: 1 },
+  ...[0, 1, 2, 3].map(i => ({ t: T.morph[0] + i * .5, type: 'chime', k: i })), { t: T.morph[0], type: 'turn', d: 2.0 },
+  { t: SEC.found[0] - .2, type: 'sea', d: DUR - SEC.found[0] + .2 }, { t: T.titleEnd[0], type: 'glint' }, { t: T.pak, type: 'pak' },
+];
+window.READY = true;
+</script></body></html>

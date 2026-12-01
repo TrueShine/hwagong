@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// ilwol style frames: t 0..1 the royal screen of the sun, the moon and five peaks with Hwanung coming down, 1..2 the bear and the tiger
+// before Hwanung under the sacred pine, 2..3 the panels turning over: the bear on their fronts, Ungnyeo on their backs.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { face, turn, cloud, screenTitle, screenSubtitle } from '/styles/ilwol/screen.js';
+import { PALETTE as C, sky, world, person, bear, tiger, cave, gift } from '/styles/ilwol/motifs.js';
+import { peaks, disc, pine, hill, waves } from '/styles/ilwol/screen.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)', { weight: '900' }), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.silk, ink: C.line, titleFont: 'Title', bodyFont: 'Batang' });
+const L = fit(P), cam = (z = 1, cx = 540, cy = 960) => P.g.setTransform(z * L.k, 0, 0, z * L.k, W / 2 - cx * z * L.k, H / 2 - cy * z * L.k);
+const LN = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => screenSubtitle(P, LN[id].text, { who: LN[id].who });
+
+function royal() {
+  face(P, () => { cam(); world(P, 0); cloud(P, 470, 840, .9); person(P, 470, 830, .8, { armF: -.4, head: -.05 }, { kind: 'hwanung', t: 0 }); });
+  screenTitle(P, '단군신화', ...L.at(540, 260), L.len(170));
+  say('a');
+}
+function plea() {
+  face(P, () => {
+    cam(1.08, 520, 1000); sky(P); disc(P, 220, 430, 62, 'moon'); disc(P, 860, 430, 62, 'sun'); peaks(P, { base: 1160, top: 760, s: .8 });
+    hill(P, [[-60, 1200], [300, 1170], [700, 1190], [1140, 1160]], 1500);
+    pine(P, 110, 1330, 1.45, { dir: 1, seed: 12 });
+    cloud(P, 320, 1300, .8);
+    person(P, 320, 1300, 1.2, { armF: -1.0, head: .05 }, { kind: 'hwanung', hold: 'gift' });
+    bear(P, 590, 1335, .95, { sit: 1, armF: -1.2, armB: -1.0, bow: .25, head: .2 });
+    tiger(P, 800, 1340, .7, { crouch: .8, head: .25 }, { look: -1 });
+    waves(P, -60, 1140, 1420, 1960, 0);
+  });
+  say('b');
+}
+function change() {
+  const set = who => () => {
+    cam(1.65, 540, 1120); sky(P, { light: .8 }); disc(P, 820, 760, 84, 'sun'); peaks(P, { base: 1160, top: 700, s: .9 });
+    hill(P, [[-260, 1150], [200, 1190], [880, 1190], [1340, 1150]], 1500);
+    pine(P, 90, 1290, 1.0, { dir: 1, seed: 3 }); pine(P, 990, 1290, 1.0, { dir: -1, seed: 4 });
+    cave(P, 540, 1262, 1.1, { dark: .7, light: .8 }); gift(P, 430, 1270, .7);
+    if (who === 'bear') bear(P, 540, 1290, .95, { armF: -.5, armB: -.4, head: .05 });
+    else person(P, 540, 1290, .97, { armF: -.7, armB: -.5, head: .05 }, { kind: 'ungnyeo' });
+    waves(P, -300, 1400, 1360, 2300, 0);
+  };
+  turn(P, .5, set('bear'), set('woman'), { lag: .25 });
+  say('c');
+}
+window.DUR = 3;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); [royal, plea, change][Math.min(2, Math.floor(t))](); };
+window.READY = true;
+</script></body></html>

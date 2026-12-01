@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "Il y a très longtemps, Hwanung, fils du Ciel, descendit sur terre.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n2", "text": "Une ourse et un tigre vinrent prier pour devenir humains.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "h1", "text": "Mangez armoise et ail, et fuyez le soleil cent jours.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "Soleils et lunes passèrent, et le tigre s’enfuit.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n4", "text": "L’ourse tint bon jusqu’au bout et devint une femme, Ungnyeo.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n5", "text": "Son fils, Dangun, fonda un nouveau royaume :", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n6", "text": "ce royaume, c’était Gojoseon.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"}
+]

@@ -1,0 +1,12 @@
+단군신화 (hwagong ilwol demo) — third-party material
+
+Voice: Microsoft Edge text-to-speech via edge-tts (https://github.com/rany2/edge-tts), voices ko-KR-InJoonNeural and
+       ko-KR-HyunsuMultilingualNeural; dubbed versions with the voices listed in core/tts/dub.py. Generated with Microsoft's online service;
+       check Microsoft's terms before commercial use, or rebuild with Azure Speech (AZURE_SPEECH_KEY).
+Fonts: Noto Serif KR (Adobe / The Noto Project Authors), Gowun Batang (The Gowun Batang Project Authors), and for dubbed subtitles
+       Noto Serif, Noto Serif SC, Noto Serif Thai (The Noto Project Authors / Adobe) and Zen Old Mincho — all SIL Open Font License 1.1,
+       see fonts/OFL.txt
+Music and sound effects: synthesised in code (core/audio), no samples.
+Pictures: drawn in code (styles/ilwol/screen.js, styles/ilwol/motifs.js), no images. Hwanung, Ungnyeo, Dangun, the bear and the tiger are
+       original designs; the screen follows the general grammar of Joseon court Irworobongdo screens, not any one screen.
+Story: the Korean foundation myth "단군신화" (traditional, public domain).
