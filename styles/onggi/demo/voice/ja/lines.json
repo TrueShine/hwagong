@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "昔々、言えば何でも出てくる魔法の石臼がありました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "「米、出ろ」と言えば、米がさらさら出てきました。", "voice": "ja-JP-NanamiNeural", "rate": "+15%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "ところが泥棒が石臼を盗み、船で逃げました。", "voice": "ja-JP-NanamiNeural", "rate": "+10%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "魔法の石臼よ、塩、出ろ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-2Hz"},
+ {"id": "n4", "text": "塩はあふれ続けました。止め方を知らなかったのです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s2", "text": "止まれ！もう止まれ！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n5", "text": "塩でいっぱいの船は、海の底へ沈みました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "石臼は今も海の底で塩をひいているそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+15%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "だから海の水はしょっぱいんだって。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

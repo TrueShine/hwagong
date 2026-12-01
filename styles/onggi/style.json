@@ -1,0 +1,33 @@
+{
+  "slug": "onggi",
+  "ko": "옹기",
+  "en": "Onggi Earthenware",
+  "version": "v0.13",
+  "group": "도자기·공예",
+  "look": "검붉은 갈색 잿물을 입힌 둥근 독에 손가락으로 훑어 낸 흙빛 선, 흘러내린 유약과 재티, 독이 돌면 함께 도는 그림",
+  "fits": "바다·땅·곡식이 나오는 옛이야기, 장·김치·발효 음식과 전통 식품 홍보, 손으로 만드는 공예 소개",
+  "demo": {
+    "title": "바닷물이 짠 이유",
+    "seconds": 35,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Yeon Sung",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "glaze": "#3E1F0E",
+    "deep": "#120703",
+    "clay": "#94602F",
+    "clayHi": "#D09C66",
+    "ash": "#D8BC84",
+    "sheen": "#FFF0DC",
+    "bare": "#9A6A42",
+    "wall": "#3B2A1E",
+    "stone": "#5A4836",
+    "dusk": "#2A1F1A",
+    "text": "#F4DEC2"
+  }
+}

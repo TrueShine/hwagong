@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "Ngày xưa có một cối xay thần, muốn gì cũng có.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Nói “Gạo, ra đi” là gạo tuôn ra ào ào.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Nhưng một tên trộm lấy cắp cối xay rồi lên thuyền bỏ trốn.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Cối xay thần ơi, muối ra đi!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-2Hz"},
+ {"id": "n4", "text": "Muối tuôn mãi không ngừng. Hắn không biết cách dừng.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s2", "text": "Dừng! Dừng lại ngay!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n5", "text": "Chiếc thuyền đầy muối chìm xuống đáy biển.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Nghe nói cối xay vẫn xay muối dưới đáy biển.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Vì thế nước biển mới mặn.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

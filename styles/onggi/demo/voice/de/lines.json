@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "Es war einmal eine Zaubermühle, die alles mahlte, was man wollte.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Sagte man „Reis, komm heraus!“, rieselte Reis.", "voice": "de-DE-TanjaNeural", "rate": "+12%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Doch ein Dieb stahl die Mühle und floh mit dem Boot.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Zaubermühle! Salz, komm heraus!", "voice": "de-DE-ChristophNeural", "rate": "+25%", "pitch": "-2Hz"},
+ {"id": "n4", "text": "Salz strömte und strömte. Er wusste nicht, wie man sie anhält.", "voice": "de-DE-TanjaNeural", "rate": "+4%", "pitch": "+0Hz"},
+ {"id": "s2", "text": "Halt! Hör auf!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n5", "text": "Voll mit Salz sank das Boot auf den Meeresgrund.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Man sagt, die Mühle mahlt noch heute Salz im Meer.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Darum ist das Meer salzig.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

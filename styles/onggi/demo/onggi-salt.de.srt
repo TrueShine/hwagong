@@ -1,0 +1,35 @@
+1
+00:00:00,500 --> 00:00:05,450
+Es war einmal eine Zaubermühle, die alles mahlte, was man wollte.
+
+2
+00:00:05,500 --> 00:00:08,950
+Sagte man „Reis, komm heraus!“, rieselte Reis.
+
+3
+00:00:09,000 --> 00:00:12,650
+Doch ein Dieb stahl die Mühle und floh mit dem Boot.
+
+4
+00:00:12,700 --> 00:00:15,450
+Zaubermühle! Salz, komm heraus!
+
+5
+00:00:15,500 --> 00:00:20,750
+Salz strömte und strömte. Er wusste nicht, wie man sie anhält.
+
+6
+00:00:20,800 --> 00:00:23,450
+Halt! Hör auf!
+
+7
+00:00:23,500 --> 00:00:27,250
+Voll mit Salz sank das Boot auf den Meeresgrund.
+
+8
+00:00:27,300 --> 00:00:30,850
+Man sagt, die Mühle mahlt noch heute Salz im Meer.
+
+9
+00:00:30,900 --> 00:00:33,346
+Darum ist das Meer salzig.

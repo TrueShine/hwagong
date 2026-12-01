@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "นานมาแล้ว มีโม่หินวิเศษ สั่งอะไรก็ได้สิ่งนั้น", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "พูดว่า “ข้าว ออกมา” ข้าวก็ไหลออกมา", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "แต่มีขโมยมาขโมยโม่หินไป แล้วลงเรือหนี", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "โม่หินวิเศษเอ๋ย เกลือ ออกมา!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-2Hz"},
+ {"id": "n4", "text": "เกลือไหลออกมาไม่หยุด เขาไม่รู้วิธีทำให้หยุด", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s2", "text": "หยุด! พอแล้ว!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n5", "text": "เรือที่เต็มไปด้วยเกลือจมลงสู่ก้นทะเล", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "ว่ากันว่าโม่หินยังโม่เกลืออยู่ใต้ทะเลจนทุกวันนี้", "voice": "en-US-AvaMultilingualNeural", "rate": "+6%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "น้ำทะเลจึงเค็มด้วยเหตุนี้", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

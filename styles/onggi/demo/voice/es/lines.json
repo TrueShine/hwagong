@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "Hace mucho, había un molino mágico que daba todo lo que pidieras.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Decías «¡Arroz, sal!» y salía arroz a chorros.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Pero un ladrón robó el molino y huyó en barca.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "¡Molino mágico, que salga sal!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-2Hz"},
+ {"id": "n4", "text": "La sal salía y salía. No sabía cómo pararlo.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s2", "text": "¡Para! ¡Para ya!", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n5", "text": "Cargada de sal, la barca se hundió en el mar.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Dicen que el molino aún muele sal bajo el mar.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Por eso el mar es salado.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

@@ -1,0 +1,35 @@
+1
+00:00:00,500 --> 00:00:05,450
+Il était une fois une meule magique qui donnait tout ce qu’on demandait.
+
+2
+00:00:05,500 --> 00:00:08,950
+On disait « Riz, sors ! » et le riz coulait.
+
+3
+00:00:09,000 --> 00:00:12,650
+Mais un voleur vola la meule et s’enfuit en bateau.
+
+4
+00:00:12,700 --> 00:00:15,450
+Meule magique, du sel, sors !
+
+5
+00:00:15,500 --> 00:00:20,750
+Le sel coulait sans fin. Il ne savait pas l’arrêter.
+
+6
+00:00:20,800 --> 00:00:23,450
+Stop ! Arrête-toi !
+
+7
+00:00:23,500 --> 00:00:27,250
+Lourd de sel, le bateau coula au fond de la mer.
+
+8
+00:00:27,300 --> 00:00:30,850
+On dit que la meule moud encore du sel sous la mer.
+
+9
+00:00:30,900 --> 00:00:33,346
+Voilà pourquoi la mer est salée.

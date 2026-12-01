@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "Long ago there was a magic millstone that made whatever you asked for.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Say “Rice, come out!” and out poured rice.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "But a thief stole the millstone and fled by boat.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Magic millstone! Salt, come out!", "voice": "en-US-GuyNeural", "rate": "+25%", "pitch": "-2Hz"},
+ {"id": "n4", "text": "Salt poured and poured. He didn’t know how to stop it.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s2", "text": "Stop! Stop it now!", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n5", "text": "Heavy with salt, the boat sank to the bottom of the sea.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "They say the millstone still grinds salt under the sea.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "And that’s why the sea is salty.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

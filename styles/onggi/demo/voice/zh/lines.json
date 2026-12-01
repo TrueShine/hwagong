@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "从前有一盘神奇的石磨，说要什么就出什么。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "说一声“米，出来”，米就哗哗地流出来。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+4%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "可是有个小偷偷走了石磨，坐船逃跑了。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "神奇的石磨啊，盐，出来！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-2Hz"},
+ {"id": "n4", "text": "盐不停地涌出，可他不知道怎么让它停下。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s2", "text": "停！快停下！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+4Hz"},
+ {"id": "n5", "text": "装满盐的船沉到了海底。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "听说那盘石磨至今还在海底磨盐。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "所以海水是咸的。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]
