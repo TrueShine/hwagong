@@ -3,7 +3,7 @@
  {"id": "n2", "text": "他要为母亲惠庆宫办六十大寿的寿宴。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n3", "text": "据说画里不画国王，只画他骑的马。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n4", "text": "可是，汉江上没有桥。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "s1", "text": "把船并排连起来，铺上木板！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "s1", "text": "国王下令：把船并排连起来，铺上木板！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-6Hz"},
  {"id": "n5", "text": "队伍走过用船连成的浮桥。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n6", "text": "母亲乘坐的轿子也平安过了江。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n7", "text": "那天的队伍，至今仍留在仪轨的画里。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}

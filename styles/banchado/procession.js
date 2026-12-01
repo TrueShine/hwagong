@@ -61,7 +61,7 @@ export function roller(P, x0, x1, y, r = 14) {
 // ── drawing on: a scene's lines come first, then its colours, piece after piece in a seeded order (k 0 → 1) ──
 // drawOn(P, k, f) draws f at level k; the level lives on the painter (kit), not in this module. Outside drawOn everything is fully drawn.
 const rv = P => kit(P, 'reveal', () => ({ on: 1, idx: 0 }));
-export function drawOn(P, k, f) { const R = rv(P), o = R.on; R.on = Math.min(o, k); R.idx = 0; try { f(); } finally { R.on = o; R.idx = 0; } }
+export function drawOn(P, k, f) { const R = rv(P), keep = { ...R }; R.on = Math.min(keep.on, k); R.idx = 0; try { f(); } finally { Object.assign(R, keep); } }
 const local = P => { const R = rv(P), i = R.idx++; if (R.on >= 1) return 1; return clamp((R.on - .45 * hash(i + 1)) / .55); };
 const cut = (S, r) => r < 1 ? S.slice(0, Math.max(2, Math.ceil(S.length * r))) : S;
 

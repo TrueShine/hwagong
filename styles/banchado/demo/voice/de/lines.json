@@ -3,7 +3,7 @@
  {"id": "n2", "text": "Er wollte den sechzigsten Geburtstag seiner Mutter feiern.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n3", "text": "Das Bild zeigt nicht den König, nur sein Pferd.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n4", "text": "Doch über den Han-Fluss führte keine Brücke.", "voice": "de-DE-TanjaNeural", "rate": "+6%", "pitch": "+0Hz"},
- {"id": "s1", "text": "Reiht die Boote auf und legt Bretter darüber!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "s1", "text": "Der König befahl: Reiht die Boote auf und legt Bretter darüber!", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-6Hz"},
  {"id": "n5", "text": "Der Zug zieht über die Bootsbrücke.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n6", "text": "Auch die Sänfte seiner Mutter kam sicher hinüber.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n7", "text": "Dieser Zug lebt bis heute in der königlichen Chronik fort.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"}
