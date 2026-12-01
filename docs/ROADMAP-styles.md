@@ -145,6 +145,7 @@
 - [x] `core/render/thumb.py`: 줄 간격이 큰 제목 폰트(Diphylleia 등)에서 부제가 제목과 겹친다. → 제목·부제 자리를 글자의 실제 잉크 높이로 잰다(`stack`). 목판화 썸네일 다시 만듦.
 
 - [ ] 물결 2 검토에서 나온 공용 후보: `canvas`/`once`/`head()`(청화백자·고려청자), `bbox`(자수·단청)를 core로.
+- [ ] 물결 3 검토에서 나온 공용 후보: 그린 차례대로 드러내기 일곱 벌(munin `drawOn`, chochung `paint`, chaekgado `paintOn`, banchado `drawOn`, bujeok·geumni·dancheong) → `reveal(P, key, k, f, {count})`; 폴리라인 길이·자르기(munin·chaekgado·banchado·cheongja·dancheong·jogakbo·buncheong) → `arcLen`/`cutAt`; 크기별 시드 텍스처 캐시 → `cachedCanvas(key, w, h, draw)`; ilwol `mixc`·munin `ink` → core `mix`·`rgba`.
 
 ### 다음
 - [x] v0.8 나전칠기 「견우와 직녀」: 공개(v0.8.0, 2026-11-28).
