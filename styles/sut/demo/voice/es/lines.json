@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "Quien se cae en la Cuesta de los Tres Años vive solo tres años más.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "El anciano se preocupó tanto que cayó enfermo.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "Ay, solo me quedan tres años de vida.", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b1", "text": "¡Si una caída son tres años, diez caídas son treinta!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "o2", "text": "¡Una vuelta, tres años! ¡Dos, seis! ¡Ja!", "voice": "es-ES-AlvaroNeural", "rate": "+25%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "Rodó y rodó, riendo, hasta que se curó.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Y desde entonces vivió muchos años, sano y feliz.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

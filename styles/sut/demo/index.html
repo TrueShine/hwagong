@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 삼년고개 — sut (charcoal drawing) demo film: a hill drawn at dusk, a sick room rubbed dark, and one long shot down the hill that leaves a
+// smeared trail of the old man rolling. One example among many: its story, shots and timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { seg, ss, eio, eo, ei, lerp } from '/core/lib.js';
+import { paper, finish, drawOn, ghost, redraw, line, sutSubtitle, sutTitle, titleBox, camera, wipeEdge, wipeBand } from '/styles/sut/charcoal.js';
+import { PALETTE as C, halbae, boy, tumble, sky, hill, valley, room, daylight, thud, smear, groundAt, along } from '/styles/sut/motifs.js';
+import { DUR, SEC, SAY, T } from './timeline.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const Q = new URLSearchParams(location.search), LANG = Q.get('lang'), CLEAN = Q.has('clean');   // ?lang=ja: a dubbed version (its subtitles, font, voice lengths); ?clean=1: no subtitles, titles or words (thumbnail frames)
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json').then(r => r.ok ? r.json() : {});   // no voices before the first build.sh: 2 s a line
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.char, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' });
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, (DURS[id] ?? 2) + .6), next - .05) }; });
+const L = fit(P);   // the 1080x1920 design coordinates below, placed on the real canvas (core/layout.js)
+const speaking = (id, t) => { const s = SAY.find(x => x[0] === id); return s && t >= s[1] && t < s[1] + (DURS[id] ?? 2); };
+const talk = (id, t) => speaking(id, t) ? .25 + .55 * Math.abs(Math.sin(t * 11)) : 0;
+
+// ── 1. the hill at dusk: the old man walks down from the crest, trips on the stone, falls, sits up aghast ──
+const S1 = 1.4, walkX = t => 1090 - 76 * Math.min(t, T.trip) - 34 * eo(seg(t, T.trip, T.land));
+function open(t) {
+  const pz = eio(seg(t, ...T.push));
+  camera(P, L, lerp(1.3, 1.9, pz), 880, lerp(560, 500, pz), 540, lerp(1050, 880, pz));
+  drawOn(P, seg(t, ...T.draw), () => { sky(P, { dusk: true, sun: [560, 330] }); hill(P); }, { n: 150 });
+  const x = walkX(t), y = groundAt(x), f = seg(t, T.trip, T.land);
+  const man = () => {
+    if (t < T.land) halbae(P, x, y, S1, { tip: 1.48 * ei(f), step: t < T.trip ? Math.sin(t * 8) : 0, armF: lerp(.1, -2.5, eo(f)), armB: lerp(-.1, -2.2, eo(f)), brow: f > 0 ? -1 : .2, eye: f > 0 ? 1.3 : 1, mouth: f > 0 ? .6 : 0, head: f > 0 ? -.3 : 0 }, { look: -1, stick: t < T.trip });
+    else halbae(P, x, y, S1, { tip: 1.48, armF: -2.5, armB: -2.2, eye: 0, brow: -1, head: -.2, lean: .1 + .02 * Math.sin(t * 3) }, { look: -1 });
+  };
+  const sitting = () => { const tr = Math.sin(t * 19) * .012; halbae(P, x - 20, y, S1, { armF: -2.75, armB: -.5, brow: -1, eye: 1.3, mouth: .5, head: .05 + tr, lean: .05 + tr }, { look: -1, seated: true }); };
+  drawOn(P, seg(t, ...T.man), () => {
+    if (t < T.sitUp[0]) man(); else redraw(P, seg(t, ...T.sitUp), man, sitting, seg(t, T.sitUp[1], T.sitUp[1] + 1.2));
+  }, { n: 60 });
+  if (t > T.trip && t < T.land + .7) {   // the stick flies off
+    const u = seg(t, T.trip, T.land + .2), sx = lerp(x - 40, 760, u), sy = lerp(y - 160, groundAt(760) - 6, u) - Math.sin(Math.PI * u) * 120, a = u * 7;
+    line(P, [[sx - Math.cos(a) * 70, sy - Math.sin(a) * 70], [sx + Math.cos(a) * 70, sy + Math.sin(a) * 70]], 4.4, { seed: 91, passes: 2, wob: 1, smooth: false });
+  } else if (t >= T.land + .7) line(P, [[690, groundAt(690) - 8], [830, groundAt(830) - 4]], 4.4, { seed: 92, passes: 2, wob: 1, smooth: false });
+  thud(P, x - 250 * S1, groundAt(x - 250 * S1), seg(t, T.land, T.land + .8), S1);
+}
+
+// ── 2. the sick room: the old man under a quilt, sick with worry; the door slides open on daylight and the boy brings his idea ──
+const camRoom = t => {
+  const a = eio(seg(t, ...T.roomPush)), b = eio(seg(t, ...T.pan)), c = eio(seg(t, ...T.push2));
+  return [lerp(lerp(lerp(1.25, 1.6, a), 1.3, b), 1.75, c), lerp(lerp(lerp(470, 360, a), 560, b), 380, c), lerp(lerp(lerp(1040, 1080, a), 1000, b), 1070, c)];
+};
+function sick(t) {
+  const [z, cx, cy] = camRoom(t); camera(P, L, z, cx, cy);
+  const door = ss(seg(t, ...T.door)), shaft = seg(t, T.door[0] + .2, T.door[1] + .5);
+  drawOn(P, 1, () => room(P, { door, shaft }), { n: 90 });
+  const turn = ss(seg(t, 13.3, 13.9)), idea = ss(seg(t, ...T.idea)), dawn = ss(seg(t, 16.4, 17.4)), br = Math.sin(t * 1.7) * .012;
+  halbae(P, 300, 1262, 1.45, {
+    head: lerp(lerp(.24, -.08, turn), -.14, idea) + br, lean: lerp(.06, -.1, idea) + br, brow: lerp(lerp(-1, -.35, dawn), 1, idea), eye: lerp(lerp(.55, 1, turn), 1.3, idea),
+    mouth: Math.max(talk('o1', t) * .8, .45 * idea), armF: lerp(-.45, -1.6, idea), armB: lerp(.1, -1.3, idea),
+  }, { look: 1, seated: true, quilt: true });
+  if (t > T.door[0] + .3) {
+    const k = ss(seg(t, ...T.boyIn)), fing = ss(seg(t, ...T.finger)) * (1 - ss(seg(t, 17.2, 17.8)));
+    boy(P, lerp(820, 750, k), 1262, 1.45, { step: k > 0 && k < 1 ? Math.sin(t * 9) : 0, mouth: talk('b1', t), armF: lerp(lerp(.1, -1.3, ss(seg(t, 14.4, 14.9))), -2.7, fing), brow: .9, head: -.05 }, { look: -1, sil: 1 - seg(t, 14.2, 14.9) });
+  }
+  daylight(P, shaft);
+}
+
+// ── 3. the hill by day: he curls up at the crest and rolls all the way down, laughing; the camera rides with him, then pulls back to show
+// the whole hill with the smeared trail of every turn on it ──
+const S3 = 1.1, R3 = 82 * S3, X0 = 985;
+const D_END = (() => { let d = 0; while (along(d, X0).x > -60 && d < 4000) d += 2; return d; })();
+const rollD = t => { const u = seg(t, ...T.roll); return D_END * (u < .78 ? .8 * Math.pow(u / .78, 1.7) : .8 + .2 * eo((u - .78) / .22)); };
+const ball = d => { const q = along(d, X0); return [q.x + q.nx * R3, q.y + q.ny * R3]; };
+const GHOSTS = Array.from({ length: 12 }, (_, i) => 160 + i * 230).filter(d => d < D_END - 120);
+function camRoll(t) {
+  const d = rollD(t), [bx, by] = t < T.roll[0] ? [1000, groundAt(1000) - 150] : ball(d), k = ss(seg(t, T.crouch[0], T.roll[0] + .4));
+  const track = [1.55, lerp(1000, bx, k), lerp(groundAt(1000) - 150, by, k), 500, 880], wide = [.54, 514, 1494, 540, 960], u = eio(seg(t, ...T.pull));
+  return track.map((v, i) => lerp(v, wide[i], u));
+}
+function rollScene(t) {
+  const [z, cx, cy, sx, sy] = camRoll(t); camera(P, L, z, cx, cy, sx, sy);
+  drawOn(P, 1, () => { sky(P, { sun: [150, 250] }); valley(P); hill(P, { day: true }); }, { n: 150 });
+  const d = rollD(t), cheer = t > T.roll[0];
+  boy(P, 1110, groundAt(1110), 1.15, { armF: cheer ? -2.4 + Math.sin(t * 9) * .4 : -.3, armB: cheer ? -2.2 - Math.sin(t * 9) * .4 : .1, mouth: cheer ? .5 : 0, brow: 1, step: 0 }, { look: -1 });
+  smear(P, d, R3, X0);
+  for (const gd of GHOSTS) if (gd < d - 140) { const [gx, gy] = ball(gd); ghost(P, .3, () => tumble(P, gx, gy, S3, gd / R3, { look: -1 }), 2); }
+  const standing = () => { const c = ss(seg(t, ...T.crouch)); halbae(P, 1000, groundAt(1000), S3, { lean: .16 + .5 * c, tip: .25 * c, head: -.1, brow: 1, laugh: .3, mouth: .3, armF: lerp(.1, -1.2, c), armB: lerp(-.1, -1, c), eye: 1 }, { look: -1 }); };
+  const rolling = () => { const [bx, by] = ball(d); tumble(P, bx, by, S3, d / R3, { look: -1 }); };
+  const [rx, ry] = ball(D_END), gx = along(D_END, X0).x;
+  const laughing = () => { const sh = Math.sin(t * 12) * .05; halbae(P, gx - 30, groundAt(gx - 30), S3, { laugh: 1, brow: 1, armF: -2.2 + sh, armB: -2.0 - sh, lean: -.05 + sh, head: -.15 + sh * .5 }, { look: 1, seated: true }); };
+  if (t < T.roll[0] + .15) redraw(P, seg(t, T.crouch[1] - .15, T.roll[0] + .15), standing, rolling);
+  else if (t < T.sit[0]) rolling();
+  else redraw(P, seg(t, ...T.sit), () => tumble(P, rx, ry, S3, D_END / R3, { look: -1 }), laughing, seg(t, T.sit[1], T.sit[1] + 1.5));
+}
+
+const SCENES = [['open', open], ['room', sick], ['roll', rollScene]];
+const sceneAt = t => { const [, fn] = SCENES.find(([k]) => t >= SEC[k][0] && t < SEC[k][1]) ?? SCENES[SCENES.length - 1]; g.save(); fn(t); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); };
+// between scenes the eraser wipes across: ahead of it the old drawing, behind it the old drawing's smudged ghost and the new one drawing on
+const WIPE = .55, LINGER = 1.6;
+function frame(t) {
+  const w = T.wipes.find(c => t >= c - WIPE && t < c + WIPE + LINGER);
+  if (w === undefined) return sceneAt(t);
+  const u = seg(t, w - WIPE, w + WIPE), c = lerp(-.05 * W, 1.4 * W, u), e = wipeEdge(P, c), before = Math.min(t, w - .01);
+  const half = right => { const p = new Path2D(), far = right ? W + 10 : -10; p.moveTo(e(0), 0); p.lineTo(far, 0); p.lineTo(far, H); p.lineTo(e(H), H); p.closePath(); return p; };
+  g.save(); g.clip(half(false));
+  ghost(P, .3 * (1 - seg(t, w + WIPE, w + WIPE + LINGER)), () => sceneAt(before), 4);
+  drawOn(P, seg(t, w - .35, w + 1.05), () => sceneAt(Math.max(t, w)), { n: 0 });
+  g.restore();
+  if (u < 1) { g.save(); g.clip(half(true)); sceneAt(before); g.restore(); if (u > 0) wipeBand(P, c); }
+}
+
+// ── on-screen words: the title over the dusk sky, the rolling word, the end title once the camera has settled ──
+const WORDS = [['title', '삼년고개', T.title, T.titleOff, 540, 280, 160], ['word', '데굴데굴', T.word, T.wordOff, 540, 300, 140], ['end', '삼년고개', T.end, [DUR + 1, DUR + 2], 540, 200, 140]];
+const shown = t => CLEAN ? [] : WORDS.map(([id, text, a, b, x, y, s]) => ({ id, text, x, y, s, r: seg(t, ...a), off: seg(t, ...b) })).filter(w => w.r > 0 && w.off < 1);
+window.DUR = DUR;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; paper(P);
+  frame(t);
+  g.setTransform(1, 0, 0, 1, 0, 0); finish(P);
+  for (const w of shown(t)) { g.save(); g.globalAlpha = 1 - w.off; sutTitle(P, w.text, ...L.at(w.x, w.y), L.len(w.s), { reveal: w.r }); g.restore(); }
+  const sub = !CLEAN && SUBS.find(s => t >= s.t0 && t < s.t1);
+  if (sub) sutSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+};
+// for core/render/readcheck.mjs (not the subtitles): a word counts from when it is fully drawn until it starts to go
+window.TEXTS = t => shown(t).filter(w => w.r >= 1 && w.off <= 0).map(w => ({ id: w.id, text: w.text, ...titleBox(P, w.text, ...L.at(w.x, w.y), L.len(w.s)) }));
+const turns = [], turn = t => rollD(t) / R3;
+for (let t = T.roll[0], k = 1; t < T.roll[1]; t += 1 / 48) if (turn(t) >= k * Math.PI / 2) { turns.push({ t: +t.toFixed(3), type: 'turn', k }); k++; }
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  { t: 0, type: 'scratch', d: 1.0 }, ...T.wipes.map(w => ({ t: w - WIPE, type: 'wipe' })), ...T.wipes.map(w => ({ t: w - .3, type: 'scratch', d: 1.3 })),
+  ...[.25, .75, 1.25].map(t => ({ t, type: 'step' })), { t: T.trip, type: 'trip' }, { t: T.land, type: 'thud' }, { t: T.land + .25, type: 'stick' },
+  { t: T.sitUp[0], type: 'rub' }, { t: T.door[0], type: 'door' }, ...[14.0, 14.35, 14.7].map(t => ({ t, type: 'step', v: .6 })), { t: T.idea[0], type: 'idea' },
+  { t: T.crouch[0] + .2, type: 'whoosh' }, { t: T.roll[0], type: 'roll' }, ...turns, { t: T.roll[1], type: 'land' }, { t: T.sit[0], type: 'rub' },
+  { t: T.title[0], type: 'scratch', d: .6 }, { t: T.word[0], type: 'scratch', d: .4 }, { t: T.end[0], type: 'scratch', d: .6 },
+].sort((a, b) => a.t - b.t);
+window.READY = true;
+</script></body></html>

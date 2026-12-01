@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "听说在三年岭摔一跤，就只能再活三年。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "老爷爷越想越怕，竟然病倒了。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "唉，我只能再活三年了。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b1", "text": "摔一跤是三年，那摔十跤就是三十年呀！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "o2", "text": "一跤三年，两跤六年！哈哈哈！", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "老爷爷滚了一圈又一圈，笑着笑着，病全好了。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+5%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "从那以后，老爷爷健健康康地活了好久好久。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

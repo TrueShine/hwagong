@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "Fall on Three-Year Hill, and you live only three more years.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "The old man worried so much that he fell ill.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "Oh dear, only three years left to live.", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b1", "text": "One fall means three years, so ten falls mean thirty years!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "o2", "text": "One roll, three years! Two, six! Ha!", "voice": "en-US-GuyNeural", "rate": "+25%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "He rolled and rolled, laughing, until he was well again.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "And after that, he lived a long and healthy life.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

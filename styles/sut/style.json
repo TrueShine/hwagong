@@ -1,0 +1,32 @@
+{
+  "slug": "sut",
+  "ko": "숯 드로잉",
+  "en": "Charcoal Drawing",
+  "version": "v0.13",
+  "group": "재료가 주인공",
+  "look": "따뜻한 회색 종이에 빠르게 그은 거친 숯선, 손가락으로 문지른 그늘, 지우개로 들어낸 빛, 지우고 다시 그린 자국",
+  "fits": "우스운 옛이야기와 한 사람의 변화, 과정과 시행착오를 보여 주는 설명, 공방·미술 교실 홍보",
+  "demo": {
+    "title": "삼년고개",
+    "seconds": 33.6,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Dokdo",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "paper": "#CFC7B9",
+    "lift": "#DED7CA",
+    "char": "#1A1816",
+    "deep": "#2C2824",
+    "mid": "#5E574F",
+    "soft": "#8C847A",
+    "haze": "#B1A89C",
+    "tooth": "#9E958A",
+    "warm": "#6E6152",
+    "edge": "#3A342E"
+  }
+}

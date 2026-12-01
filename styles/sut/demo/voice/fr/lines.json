@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "Qui tombe sur la Colline des Trois Ans ne vit plus que trois ans.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Le vieil homme s’inquiéta tant qu’il tomba malade.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "Hélas, il ne me reste que trois ans.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b1", "text": "Une chute, trois ans ; alors dix chutes, trente ans !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "o2", "text": "Un tour, trois ans ! Deux tours, six ! Ha ha ha !", "voice": "fr-FR-HenriNeural", "rate": "+18%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "Il roula et roula en riant, jusqu’à guérir.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Et depuis, il vécut longtemps en bonne santé.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

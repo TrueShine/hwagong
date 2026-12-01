@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "Ai ngã ở dốc Ba Năm thì chỉ sống thêm được ba năm.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Ông lão lo quá nên đổ bệnh.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "Trời ơi, ta chỉ còn sống ba năm nữa thôi.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b1", "text": "Ngã một lần là ba năm, thì ngã mười lần là ba mươi năm!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "o2", "text": "Một vòng ba năm, hai vòng sáu năm! Ha ha ha!", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "Ông lăn mãi, cười mãi, rồi khỏi hẳn bệnh.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Từ đó, ông sống khỏe mạnh rất lâu.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

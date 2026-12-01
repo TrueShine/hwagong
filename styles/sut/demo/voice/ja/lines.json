@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "三年峠で転んだら、あと三年しか生きられないそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "おじいさんは心配のあまり、寝こんでしまいました。", "voice": "ja-JP-NanamiNeural", "rate": "+13%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "ああ、もう三年しか生きられん。", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b1", "text": "一回転べば三年なら、十回転べば三十年だよ！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "o2", "text": "一回で三年、二回で六年！わはは！", "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "おじいさんは何度も転がって笑ううちに、すっかり元気になりました。", "voice": "ja-JP-NanamiNeural", "rate": "+23%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "それからおじいさんは、いつまでも元気に長生きしたそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

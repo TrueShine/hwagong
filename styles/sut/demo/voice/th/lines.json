@@ -1,0 +1,9 @@
+[
+ {"id": "n1", "text": "ใครล้มบนเนินสามปี จะมีชีวิตอยู่ได้อีกแค่สามปี", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "คุณตากังวลจนล้มป่วย", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "o1", "text": "โอ้ย เหลือเวลาอีกแค่สามปีเท่านั้น", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-14Hz"},
+ {"id": "b1", "text": "ล้มหนึ่งครั้งได้สามปี ล้มสิบครั้งก็ได้สามสิบปีสิ!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+22Hz"},
+ {"id": "o2", "text": "หนึ่งรอบสามปี สองรอบหกปี! ฮ่าฮ่าฮ่า!", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-10Hz"},
+ {"id": "n3", "text": "คุณตากลิ้งแล้วกลิ้งอีก หัวเราะจนหายป่วย", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "หลังจากนั้น คุณตาก็มีชีวิตยืนยาวอย่างแข็งแรง", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]
