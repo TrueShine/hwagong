@@ -9,7 +9,7 @@
   "demo": {
     "title": "정조의 화성 행차",
     "seconds": 34,
-    "video": null
+    "video": "https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.mp4"
   },
   "size": "1080x1920",
   "fps": 24,

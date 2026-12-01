@@ -63,8 +63,8 @@
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.11.0/dancheong-byeoljubu.mp4">「별주부전」</a> 35초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.11.0/jasu-ureong.mp4">「우렁각시」</a> 34.6초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.11.0/jogakbo-brothers.mp4">「의좋은 형제」</a> 34.5초</td>
-<td>「정조의 화성 행차」 준비 중</td>
-<td>「훈민정음 이야기」 준비 중</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.mp4">「정조의 화성 행차」</a> 34초</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.mp4">「훈민정음 이야기」</a> 35.2초</td>
 </tr>
 <tr><th>초충도</th><th>일월오봉도</th><th>문인화·사군자</th></tr>
 <tr>
@@ -73,9 +73,9 @@
 <td><img src="styles/munin/poster.jpg" width="200" alt="문인화·사군자 데모 「김삿갓」"></td>
 </tr>
 <tr>
-<td>「풀벌레의 사계절」 준비 중</td>
-<td>「단군신화」 준비 중</td>
-<td>「김삿갓」 준비 중</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chochung-seasons.mp4">「풀벌레의 사계절」</a> 32초</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.mp4">「단군신화」</a> 34초</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.12.0/munin-gimsatgat.mp4">「김삿갓」</a> 34.5초</td>
 </tr>
 </table>
 <!-- gallery:end -->
@@ -271,9 +271,9 @@ Claude Code에서:
 
 | 언제 | 할 일 |
 |---|---|
-| 지금 | v0.11 물결 2 · v0.12 물결 3 공개 (만듦, 검토 중) |
-| 다음 | v0.13 물결 4: 옹기 · 화각공예 · 발묵 · 숯 드로잉 · 보자기 |
-| 그다음 | v0.14부터 v0.17까지 다섯 갈래씩 (위 표의 순서) |
+| 지금 | v0.13 물결 4: 옹기 · 화각공예 · 발묵 · 숯 드로잉 · 보자기 |
+| 다음 | v0.14부터 v0.17까지 다섯 갈래씩 (위 표의 순서) |
+| 그다음 | 갈래마다 따로 짠 드러내기·선 자르기·텍스처 캐시를 core 공용 도우미로 |
 | 계속 | 더빙 목소리 다듬기(태국어 여자 목소리, 일본어 한자 읽기), 데모 길이와 썸네일 정리 |
 
 자세한 순서·데모 이야기·진행 상태는 [`docs/ROADMAP-styles.md`](docs/ROADMAP-styles.md)에 있습니다.
@@ -304,6 +304,11 @@ Claude Code에서:
 | 자수 「우렁각시」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/jasu-ureong.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/jasu-ureong.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/jasu-ureong.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/jasu-ureong.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/jasu-ureong.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/jasu-ureong.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/jasu-ureong.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/jasu-ureong.de.mp4) |
 | 단청 「별주부전」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/dancheong-byeoljubu.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/dancheong-byeoljubu.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/dancheong-byeoljubu.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/dancheong-byeoljubu.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/dancheong-byeoljubu.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/dancheong-byeoljubu.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/dancheong-byeoljubu.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/dancheong-byeoljubu.de.mp4) |
 | 고려청자 상감 「은혜 갚은 까치」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/cheongja-kkachi.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/cheongja-kkachi.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/cheongja-kkachi.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/cheongja-kkachi.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/cheongja-kkachi.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/cheongja-kkachi.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/cheongja-kkachi.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.11.0/cheongja-kkachi.de.mp4) |
+| 문인화·사군자 「김삿갓」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/munin-gimsatgat.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/munin-gimsatgat.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/munin-gimsatgat.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/munin-gimsatgat.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/munin-gimsatgat.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/munin-gimsatgat.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/munin-gimsatgat.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/munin-gimsatgat.de.mp4) |
+| 초충도 「풀벌레의 사계절」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chochung-seasons.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chochung-seasons.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chochung-seasons.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chochung-seasons.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chochung-seasons.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chochung-seasons.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chochung-seasons.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chochung-seasons.de.mp4) |
+| 일월오봉도 「단군신화」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.de.mp4) |
+| 책가도 「훈민정음 이야기」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.de.mp4) |
+| 의궤 반차도 「정조의 화성 행차」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.de.mp4) |
 
 부탁할 때 "영어·일본어 자막도" 또는 "베트남어로 더빙한 것도"처럼 말하면 됩니다.
 
