@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "从前，百姓读不懂难懂的汉字。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "于是世宗大王创造了新文字。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "要让人人容易学会，天天方便使用。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n3", "text": "辅音模仿了发音时的嘴和舌头。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "这个是舌根挡住喉咙的样子。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "这几个是嘴、牙齿和喉咙。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "元音模仿了圆圆的天、平平的地和站着的人。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "把这三个组合起来，就有了更多元音。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+12%", "pitch": "+0Hz"},
+ {"id": "n8", "text": "教导百姓的正确字音，训民正音，就是韩文。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

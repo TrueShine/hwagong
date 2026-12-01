@@ -1,0 +1,35 @@
+1
+00:00:00,600 --> 00:00:04,250
+Autrefois, le peuple ne savait pas lire les difficiles caractères chinois.
+
+2
+00:00:04,300 --> 00:00:07,650
+Alors le roi Sejong créa de nouvelles lettres.
+
+3
+00:00:07,700 --> 00:00:11,050
+Que chacun les apprenne facilement et s’en serve chaque jour.
+
+4
+00:00:11,100 --> 00:00:14,350
+Les consonnes imitent la bouche et la langue qui parlent.
+
+5
+00:00:14,400 --> 00:00:17,950
+Celle-ci, c’est la racine de la langue qui ferme la gorge.
+
+6
+00:00:18,000 --> 00:00:22,350
+Et voici la bouche, une dent et la gorge.
+
+7
+00:00:22,400 --> 00:00:27,350
+Les voyelles imitent le ciel rond, la terre plate et une personne debout.
+
+8
+00:00:27,400 --> 00:00:30,150
+En les combinant, on obtient d’autres voyelles.
+
+9
+00:00:30,200 --> 00:00:33,954
+Les sons justes pour instruire le peuple : le hangeul.

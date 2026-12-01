@@ -1,0 +1,35 @@
+1
+00:00:00,600 --> 00:00:04,250
+Ngày xưa, dân thường không đọc nổi chữ Hán khó.
+
+2
+00:00:04,300 --> 00:00:07,650
+Vì thế vua Sejong đã tạo ra chữ mới.
+
+3
+00:00:07,700 --> 00:00:11,050
+Hãy để ai cũng học dễ dàng và dùng hằng ngày.
+
+4
+00:00:11,100 --> 00:00:14,350
+Phụ âm mô phỏng miệng và lưỡi khi phát âm.
+
+5
+00:00:14,400 --> 00:00:17,950
+Chữ này là gốc lưỡi chặn cổ họng.
+
+6
+00:00:18,000 --> 00:00:22,350
+Những chữ này là miệng, răng và cổ họng.
+
+7
+00:00:22,400 --> 00:00:27,350
+Nguyên âm mô phỏng trời tròn, đất phẳng và người đứng.
+
+8
+00:00:27,400 --> 00:00:30,150
+Ghép ba nét này lại, ta có thêm nhiều nguyên âm.
+
+9
+00:00:30,200 --> 00:00:33,954
+Những âm đúng để dạy dân: Huấn dân chính âm, tức chữ Hangul.

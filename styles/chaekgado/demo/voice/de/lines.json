@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "Früher konnte das Volk die schweren chinesischen Zeichen nicht lesen.", "voice": "de-DE-TanjaNeural", "rate": "+17%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Also schuf König Sejong neue Buchstaben.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Jeder soll sie leicht lernen und täglich nutzen.", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n3", "text": "Die Konsonanten zeigen Mund und Zunge beim Sprechen.", "voice": "de-DE-TanjaNeural", "rate": "+10%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Dieser ist die Zungenwurzel, die den Rachen schließt.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Und das sind Mund, Zahn und Rachen.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Die Vokale zeigen den runden Himmel, die flache Erde und einen stehenden Menschen.", "voice": "de-DE-TanjaNeural", "rate": "+7%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Zusammen ergeben sie weitere Vokale.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n8", "text": "Die richtigen Laute, um das Volk zu lehren: das Hangeul.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

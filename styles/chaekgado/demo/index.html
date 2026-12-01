@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 훈민정음 이야기 — chaekgado demo film: one long camera trip through a bookcase, book to book. One example among many: its story, shots and
+// timings are not a template.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { seg, ss, eio, eo, lerp, clamp } from '/core/lib.js';
+import { finish, shelfSubtitle, shelfTitle, camera } from '/styles/chaekgado/shelf.js';
+import { PALETTE as C, bookcase, GLYPH } from '/styles/chaekgado/motifs.js';
+import { DUR, SAY, ARRIVE, CAM, T } from './timeline.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+const Q = new URLSearchParams(location.search), LANG = Q.get('lang'), CLEAN = Q.has('clean');   // ?lang=ja: a dubbed version (its subtitles, font, voice lengths); ?clean=1: no subtitles, titles or words (thumbnail frames)
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' }), ...(LANG ? [new FontFace('SubL', `url(fonts/sub-${LANG}.woff2)`, { weight: '700' })] : [])].map(f => f.load().then(x => document.fonts.add(x))));
+const LINES = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const DURS = await fetch(LANG ? `voice/${LANG}/dur.json` : 'voice/dur.json').then(r => r.ok ? r.json() : {});   // no voices before the first build.sh: 2 s a line
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink, titleFont: 'Title', bodyFont: LANG ? 'SubL' : 'Batang' });
+const SUBS = SAY.map(([id, t0], i) => { const next = SAY[i + 1]?.[1] ?? DUR; return { id, t0, t1: Math.min(t0 + Math.max(1.8, (DURS[id] ?? 2) + .6), next - .05) }; });
+const L = fit(P);   // the 1080x1920 design coordinates below, placed on the real canvas (core/layout.js)
+
+// the camera: between two stops it glides (eased); [zoom, x, y, screen y]
+function camAt(t) {
+  const i = Math.max(0, CAM.findIndex((k, j) => t >= k[0] && t < (CAM[j + 1]?.[0] ?? Infinity))), a = CAM[i], b = CAM[i + 1] ?? a, u = eio(seg(t, a[0], b[0]));
+  return [1, 2, 3, 4].map(j => lerp(a[j], b[j], u));
+}
+// the state of every shelf at t (motifs.js bookcase)
+function state(t) {
+  const sm = T.small.map(([o, r]) => [ss(seg(t, o, o + .5)), seg(t, r, r + .7)]), lift = seg(t, ...T.lift);
+  return {
+    arrive: Object.fromEntries(Object.entries(ARRIVE).map(([id, t0]) => [id, seg(t, t0, t0 + .55)])),
+    pile: seg(t, ...T.pile), lift: lift < .2 ? -.1 * ss(lift / .2) : -.1 + 1.1 * eo((lift - .2) / .8),
+    open: { B2: ss(seg(t, ...T.openB2)), C1: sm.map(s => s[0]), D2: ss(seg(t, ...T.openD2)), A2: ss(seg(t, ...T.openA2)) },
+    chart: seg(t, ...T.chart), mouth: { tongue: eio(seg(t, ...T.tongue)), glow: seg(t, ...T.glow) * (1 - seg(t, T.gFly[0], T.gFly[1])) },
+    g: { draw: seg(t, ...T.gDraw), fly: seg(t, ...T.gFly) }, small: sm.map(s => s[1]),
+    sky: T.sky.map(t0 => seg(t, t0, t0 + .8)), combo: T.combo.map(t0 => seg(t, t0, t0 + .7)), basics: seg(t, ...T.basics),
+  };
+}
+// the words on screen at t: the two titles, and every letter once it is fully drawn [id, text, box]; the letters' boxes follow the camera
+function words(t) {
+  if (CLEAN) return [];
+  const st = state(t), [z, cx, cy, sy] = camAt(t), k = L.k * z, [tx, ty] = L.at(540 - cx * z, sy - cy * z);
+  const i = CAM.findIndex((c, j) => t >= c[0] && t < (CAM[j + 1]?.[0] ?? Infinity)), moving = CAM[i + 1] && CAM[i].slice(1).some((v, j) => v !== CAM[i + 1][j + 1]) && CAM[i + 1][0] - CAM[i][0] < 2;
+  // while the camera glides from shelf to shelf the letters sweep past: they are read where it stops (pass: true, not timed or placed)
+  const box = ([ch, x, y, s], id) => [id, ch, { x0: tx + (x - s * .5) * k, y0: ty + (y - s * .5) * k, x1: tx + (x + s * .5) * k, y1: ty + (y + s * .5) * k, ...(moving ? { pass: true } : {}) }];
+  const out = [], e = eo(st.g.fly), [ch, gx, gy, gs] = GLYPH.g, x0 = 600 + 15 * 1.15, y0 = 800 + 10 * 1.15;
+  if (t >= T.title[1] && t < T.titleOff[0]) out.push(['title', '훈민정음 이야기', null]);
+  if (t >= T.end[1]) out.push(['end', '훈민정음', null]);
+  if (st.g.draw >= 1) out.push(box([ch, x0 + (gx - x0) * e, y0 + (gy - y0) * e, 64 + (gs - 64) * e], 'g'));
+  GLYPH.small.forEach((q, i) => { if (st.small[i] >= .8) out.push(box(q, 'small' + i)); });
+  GLYPH.vowels.forEach((q, i) => { if (st.sky[i] >= .85) out.push(box(q, 'vowel' + i)); });
+  GLYPH.combos.forEach((q, i) => { if (st.combo[i] >= 1) out.push(box(q, 'combo' + i)); });
+  GLYPH.basics.forEach((q, i) => { if (st.basics * 8 - i >= 1) out.push(box(q, 'basic' + i)); });
+  return out;
+}
+const TITLE = { title: ['훈민정음 이야기', 180, 118], end: ['훈민정음', 180, 150] };
+const titleAt = (id, reveal = 1) => { const [text, y, size] = TITLE[id]; return shelfTitle(P, text, ...L.at(540, y), L.len(size), { reveal }); };
+
+window.DUR = DUR;
+window.render = t => {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const [z, cx, cy, sy] = camAt(t); camera(P, L, z, cx, cy, sy); bookcase(P, state(t));
+  g.setTransform(1, 0, 0, 1, 0, 0); finish(P);
+  if (!CLEAN) {
+    const a = seg(t, ...T.title) * (1 - seg(t, ...T.titleOff)); if (a > 0) titleAt('title', a);
+    const b = seg(t, ...T.end); if (b > 0) titleAt('end', b);
+    const sub = SUBS.find(s => t >= s.t0 && t < s.t1);
+    if (sub) shelfSubtitle(P, LANG ? LINES[sub.id][LANG] : LINES[sub.id].text, LANG ? {} : { who: LINES[sub.id].who });
+  }
+};
+window.TEXTS = t => words(t).map(([id, text, b]) => ({ id, text, ...(b ?? (g.save(), b = titleAt(id), g.restore(), b)) }));   // for core/render/readcheck.mjs (not the subtitles)
+const pileN = 11, landed = i => T.pile[0] + (i + 1) / pileN * (T.pile[1] - T.pile[0]);
+window.EV = [
+  ...SAY.map(([id, t]) => ({ t, type: 'voice', id })),
+  ...Object.values(ARRIVE).map(t => ({ t: Math.max(0, t), type: 'slide' })), ...Array.from({ length: pileN }, (_, i) => ({ t: landed(i) - .05, type: 'book', i })),
+  { t: T.title[0], type: 'title' }, { t: T.end[0], type: 'title' },
+  ...CAM.slice(1).filter((k, i) => k[1] !== CAM[i][1] && CAM[i + 1][0] - CAM[i][0] < 2).map((k, i, a) => ({ t: CAM[CAM.indexOf(k) - 1][0], type: 'glide' })),
+  { t: T.lift[0] + .15, type: 'lift' },
+  ...[T.openB2[0], ...T.small.map(s => s[0]), T.openD2[0], T.openA2[0]].map(t => ({ t, type: 'page' })),
+  { t: T.chart[0], type: 'paint', d: T.chart[1] - T.chart[0] }, { t: T.tongue[0], type: 'tongue' },
+  { t: T.gDraw[0], type: 'stroke', d: .6 }, { t: T.gFly[1], type: 'land' },
+  ...T.small.map(s => ({ t: s[1] + .4, type: 'stroke', d: .4 })), ...T.sky.map(t => ({ t: t + .35, type: 'stroke', d: .4 })),
+  ...T.combo.map(t => ({ t: t + .25, type: 'stroke', d: .2 })), ...T.combo.map(t => ({ t: t + .7, type: 'dot' })),
+  { t: T.basics[0], type: 'stroke', d: T.basics[1] - T.basics[0] },
+].sort((a, b) => a.t - b.t);
+window.READY = true;
+</script></body></html>

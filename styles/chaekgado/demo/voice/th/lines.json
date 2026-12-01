@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "สมัยก่อน ชาวบ้านอ่านอักษรจีนที่ยากไม่ออก", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "พระเจ้าเซจงจึงทรงสร้างตัวอักษรใหม่", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "จงให้ทุกคนเรียนได้ง่าย และใช้ได้สะดวกทุกวัน", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n3", "text": "พยัญชนะเลียนแบบปากและลิ้นตอนออกเสียง", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "ตัวนี้คือโคนลิ้นที่ปิดลำคอ", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "ส่วนพวกนี้คือปาก ฟัน และลำคอ", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "สระเลียนแบบฟ้ากลม ดินแบน และคนที่ยืนอยู่", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "นำสามตัวนี้มารวมกัน ก็ได้สระอีกมากมาย", "voice": "en-US-AvaMultilingualNeural", "rate": "+14%", "pitch": "+0Hz"},
+ {"id": "n8", "text": "เสียงที่ถูกต้องเพื่อสอนประชาชน คือฮุนมินจองอึม หรืออักษรฮันกึล", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

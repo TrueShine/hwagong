@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "Ngày xưa, dân thường không đọc nổi chữ Hán khó.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Vì thế vua Sejong đã tạo ra chữ mới.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Hãy để ai cũng học dễ dàng và dùng hằng ngày.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n3", "text": "Phụ âm mô phỏng miệng và lưỡi khi phát âm.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Chữ này là gốc lưỡi chặn cổ họng.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Những chữ này là miệng, răng và cổ họng.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Nguyên âm mô phỏng trời tròn, đất phẳng và người đứng.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Ghép ba nét này lại, ta có thêm nhiều nguyên âm.", "voice": "vi-VN-HoaiMyNeural", "rate": "+13%", "pitch": "+0Hz"},
+ {"id": "n8", "text": "Những âm đúng để dạy dân: Huấn dân chính âm, tức chữ Hangul.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

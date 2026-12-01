@@ -1,0 +1,40 @@
+{
+  "slug": "chaekgado",
+  "ko": "책가도",
+  "en": "Chaekgado Bookshelf Painting",
+  "version": "v0.12",
+  "group": "옛 그림",
+  "look": "나무 책장을 정면에서 본 칸 그림: 칸마다 다르게 기운 원근, 평평한 색과 가는 먹선의 책·병·붓통",
+  "fits": "한글·역사·과학처럼 하나씩 펼쳐 보이는 설명 영상, 물건과 수집품 소개, 도서관·박물관 홍보",
+  "demo": {
+    "title": "훈민정음 이야기",
+    "seconds": 34.6,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Song Myung",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "ink": "#2A1E16",
+    "wood": "#6A3F22",
+    "dark": "#3A2418",
+    "back": "#EADCB6",
+    "wall": "#CDB07A",
+    "floor": "#DCC28C",
+    "paper": "#F4ECD6",
+    "gold": "#F2D27A",
+    "red": "#B03A2E",
+    "brass": "#D8B060",
+    "indigo": "#2E4E8A",
+    "blue": "#2E5A8A",
+    "green": "#3E7A4A",
+    "yellow": "#E8B83A",
+    "celadon": "#9FC0A8",
+    "vermilion": "#E8701E",
+    "skin": "#F0D2A8",
+    "tongue": "#E07A6A"
+  }
+}

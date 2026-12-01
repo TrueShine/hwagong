@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "Long ago, ordinary people could not read the hard Chinese characters.", "voice": "en-US-AriaNeural", "rate": "+17%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "So King Sejong made new letters.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Let everyone learn them easily and use them every day.", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n3", "text": "The consonants copy the mouth and tongue as they speak.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "This one is the root of the tongue closing the throat.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "These are the mouth, a tooth, and the throat.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "The vowels copy the round sky, the flat earth, and a standing person.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "Put these three together, and you get more vowels.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n8", "text": "The right sounds to teach the people: Hunminjeongeum, our Hangul.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

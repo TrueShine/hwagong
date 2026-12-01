@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 책가도 style frames: t 0..1 the whole bookcase and the title, 1..2 the big book: the tongue's line becomes ㄱ, 2..3 the vowels: the dot hops
+// beside the line (ㅏ ㅓ ㅗ ㅜ).
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { finish, shelfSubtitle, shelfTitle, camera } from '/styles/chaekgado/shelf.js';
+import { PALETTE as C, bookcase } from '/styles/chaekgado/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.paper, ink: C.ink, titleFont: 'Title', bodyFont: 'Batang' });
+const L = fit(P), LN = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => shelfSubtitle(P, LN[id].text, { who: LN[id].who });
+const all = { open: { B2: 1, C1: [1, 1, 1], D2: 1 }, chart: 1, small: [1, 1, 1], sky: [1, 1, 1] };
+
+function whole() {
+  camera(P, L, 1, 540, 960, 960); bookcase(P, { open: { B2: 1, C1: [1, 1, 0], D2: 1 }, chart: 1, small: [1, 1, 0], sky: [1, 1, 1], combo: [1, 0, 1, 0], g: { draw: 1, fly: 1 } });
+  g.setTransform(1, 0, 0, 1, 0, 0); finish(P); shelfTitle(P, '훈민정음 이야기', ...L.at(540, 180), L.len(118)); say('a');
+}
+function consonant() {
+  camera(P, L, 1.62, 730, 805); bookcase(P, { ...all, mouth: { tongue: 1, glow: .8 }, g: { draw: 1, fly: .55 } });
+  g.setTransform(1, 0, 0, 1, 0, 0); finish(P); say('b');
+}
+function vowels() {
+  camera(P, L, 1.7, 740, 1440); bookcase(P, { ...all, combo: [1, 1, .62, 0] });
+  g.setTransform(1, 0, 0, 1, 0, 0); finish(P); say('c');
+}
+window.DUR = 3;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); [whole, consonant, vowels][Math.min(2, Math.floor(t))](); };
+window.READY = true;
+</script></body></html>

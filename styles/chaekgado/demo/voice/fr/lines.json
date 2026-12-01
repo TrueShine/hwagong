@@ -1,0 +1,11 @@
+[
+ {"id": "n1", "text": "Autrefois, le peuple ne savait pas lire les difficiles caractères chinois.", "voice": "fr-FR-DeniseNeural", "rate": "+13%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Alors le roi Sejong créa de nouvelles lettres.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "s1", "text": "Que chacun les apprenne facilement et s’en serve chaque jour.", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "n3", "text": "Les consonnes imitent la bouche et la langue qui parlent.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n4", "text": "Celle-ci, c’est la racine de la langue qui ferme la gorge.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Et voici la bouche, une dent et la gorge.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Les voyelles imitent le ciel rond, la terre plate et une personne debout.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n7", "text": "En les combinant, on obtient d’autres voyelles.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n8", "text": "Les sons justes pour instruire le peuple : le hangeul.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
+]
