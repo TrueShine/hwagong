@@ -1,7 +1,7 @@
 [
  {"id": "n1", "text": "昔、民は難しい漢字が読めませんでした。", "voice": "ja-JP-NanamiNeural", "rate": "+5%", "pitch": "+0Hz"},
  {"id": "n2", "text": "そこで世宗大王が新しい文字を作りました。", "voice": "ja-JP-NanamiNeural", "rate": "+4%", "pitch": "+0Hz"},
- {"id": "s1", "text": "誰もがたやすく覚え、日々楽に使えるようにせよ。", "voice": "ja-JP-KeitaNeural", "rate": "+6%", "pitch": "-6Hz"},
+ {"id": "s1", "text": "世宗大王いわく、誰もが覚えて毎日使えるように。", "voice": "ja-JP-KeitaNeural", "rate": "+20%", "pitch": "-6Hz"},
  {"id": "n3", "text": "子音は、声を出す口と舌をかたどりました。", "voice": "ja-JP-NanamiNeural", "rate": "+13%", "pitch": "+0Hz"},
  {"id": "n4", "text": "これは、舌の根がのどをふさぐ形です。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n5", "text": "こちらは口、歯、そしてのどです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},

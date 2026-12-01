@@ -1,7 +1,7 @@
 [
  {"id": "n1", "text": "Ngày xưa, dân thường không đọc nổi chữ Hán khó.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n2", "text": "Vì thế vua Sejong đã tạo ra chữ mới.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "s1", "text": "Hãy để ai cũng học dễ dàng và dùng hằng ngày.", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "s1", "text": "Vua Sejong phán: hãy để ai cũng dễ học và dùng mỗi ngày.", "voice": "vi-VN-NamMinhNeural", "rate": "+6%", "pitch": "-6Hz"},
  {"id": "n3", "text": "Phụ âm mô phỏng miệng và lưỡi khi phát âm.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n4", "text": "Chữ này là gốc lưỡi chặn cổ họng.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n5", "text": "Những chữ này là miệng, răng và cổ họng.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},

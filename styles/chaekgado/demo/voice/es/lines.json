@@ -1,7 +1,7 @@
 [
  {"id": "n1", "text": "Hace mucho, el pueblo no sabía leer los difíciles caracteres chinos.", "voice": "es-ES-ElviraNeural", "rate": "+10%", "pitch": "+0Hz"},
  {"id": "n2", "text": "Por eso el rey Sejong creó nuevas letras.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "s1", "text": "Que todos las aprendan fácilmente y las usen cada día.", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "s1", "text": "El rey Sejong dijo: que todos las aprendan fácil y las usen a diario.", "voice": "es-ES-AlvaroNeural", "rate": "+24%", "pitch": "-6Hz"},
  {"id": "n3", "text": "Las consonantes copian la boca y la lengua al hablar.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n4", "text": "Esta es la raíz de la lengua cerrando la garganta.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n5", "text": "Y estas son la boca, un diente y la garganta.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},

@@ -40,7 +40,7 @@ S.add(music, G.haegeum('D4', 4.0, v=.4), 22.3, .18, .25)
 line(22.4, 29.0, .55, ['A4', None, 'G4', 'E4', None, 'D4', 'E4', None], gain=.32)
 # silence before the end, then a jing and the brightest figure
 S.add(music, G.jing(4.5, .55), 29.9, .3, 0)
-line(30.0, 34.3, .4, ['D5', 'C5', 'A4', 'G4', 'A4', 'C5', 'D5', None], gain=.34)
+line(30.0, 34.9, .4, ['D5', 'C5', 'A4', 'G4', 'A4', 'C5', 'D5', None], gain=.34)
 S.add(music, G.daegeum('A5', 3.6, v=.4), 30.6, .2, .25)
 
 def slide():

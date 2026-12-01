@@ -1,7 +1,7 @@
 [
  {"id": "n1", "text": "从前，百姓读不懂难懂的汉字。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n2", "text": "于是世宗大王创造了新文字。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "s1", "text": "要让人人容易学会，天天方便使用。", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-6Hz"},
+ {"id": "s1", "text": "世宗大王说：要让人人易学，天天好用。", "voice": "zh-CN-YunxiNeural", "rate": "+12%", "pitch": "-6Hz"},
  {"id": "n3", "text": "辅音模仿了发音时的嘴和舌头。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n4", "text": "这个是舌根挡住喉咙的样子。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n5", "text": "这几个是嘴、牙齿和喉咙。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
