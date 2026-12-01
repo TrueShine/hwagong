@@ -53,7 +53,7 @@ function road(t) {
 function gateScene(t) {
   const push = ss(seg(t, 16.0, 21.0)), back = eio(seg(t, ...T.back)), KZ = 1.1;
   const shake = t > T.slam && t < T.slam + .3 ? Math.sin((t - T.slam) * 90) * 10 * (1 - (t - T.slam) / .3) : 0;
-  cam(lerp(lerp(1.0, 1.05, push), .52, back), lerp(lerp(520, 470, push), 0, back) + shake, lerp(lerp(990, 1060, push), 720, back));
+  cam(lerp(lerp(1.0, 1.05, push), .52, back), lerp(lerp(520, 470, push), 0, back) + shake, lerp(990, 1140, push));   // cy 1140 from the push on: the host's red face over the wall stays above the middle of the frame, clear of the Shorts buttons
   moonWash(P, 330, 600, 92, 270, { tone: .2, reveal: seg(t, ...T.sun) });
   const open = t < T.slam ? ss(seg(t, ...T.open)) : 1 - seg(t, T.slam, T.slam + .1), talkH = speaking('h1', t);
   drawOn(P, seg(t, ...T.gateOn), () => {
@@ -83,8 +83,8 @@ window.render = t => {
   if (!CLEAN) { const r = seg(t, T.title[0], T.title[1]) * (1 - seg(t, ...T.titleOff)); if (r > 0) { g.save(); g.globalAlpha = 1 - seg(t, ...T.titleOff); inkTitle(P, TITLE[1], TITLE[4], TITLE[5], TITLE[6], { reveal: seg(t, T.title[0], T.title[1]) }); g.restore(); } }
   if (t >= SEC.gate[0]) {
     seal(P, 96, 260, 120, { seed: 21, press: seg(t, T.seal1, T.seal1 + .2) });
-    inscription(P, 900, 250, 9, { seed: 5, cell: 50, reveal: seg(t, ...T.inscribe) });
-    seal(P, 873, 780, 56, { seed: 8, kind: 'red', press: seg(t, T.seal2, T.seal2 + .2) });
+    inscription(P, 900, 215, 9, { seed: 5, cell: 50, reveal: seg(t, ...T.inscribe) });
+    seal(P, 873, 728, 56, { seed: 8, kind: 'red', press: seg(t, T.seal2, T.seal2 + .2) });
   }
   g.setTransform(1, 0, 0, 1, 0, 0); sink(P);
   const sub = !CLEAN && SUBS.find(s => t >= s.t0 && t < s.t1);

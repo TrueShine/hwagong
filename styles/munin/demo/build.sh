@@ -16,6 +16,8 @@ node core/render/video.mjs "$HERE" --fps 24 --workers "${WORKERS:-4}" --size 108
 for L in en ja zh th vi es fr de; do .venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/munin-gimsatgat.$L.srt" --lang $L --lines "$HERE/lines.json"; done
 node core/render/readcheck.mjs "$HERE" --size 1080x1920
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/out/munin-gimsatgat.mp4" 24 0
-# the poster: the reply at the gate (the host red over the wall); the thumbnails: the poet under his hat on empty paper, no words (?clean=1)
+# the poster: the reply at the gate (the host red over the wall); the thumbnails (?clean=1, no words): 9:16 the poet under his hat on empty paper,
+# 16:9 the poet whole before the shut gate with the title on the right (the 3.2 s frame cut to 16:9 kept only his hat)
 node core/render/still.mjs "$HERE" 25.4 --size 1080x1920 --out "$HERE/out" && mv "$HERE/out/t_25.4.jpg" "$HERE/poster.jpg" && cp "$HERE/poster.jpg" "$HERE/../poster.jpg"
 node core/render/still.mjs "$HERE" 3.2 --q clean=1 --prefix c_ --size 1080x1920 --out "$HERE/out" && .venv/bin/python core/render/thumb.py "$HERE/out/c_3.2.jpg" "$HERE" --focus 0.427 --title "김삿갓" --sub "인심은 바늘구멍" --font "$HERE/fonts/title.woff2" --sub-font "$HERE/fonts/batang.woff2"
+node core/render/still.mjs "$HERE" 16.2 --q clean=1 --prefix c_ --size 1080x1920 --out "$HERE/out" && .venv/bin/python core/render/thumb.py "$HERE/out/c_16.2.jpg" "$HERE/out/thumb" --focus 0.55 --band right --title "김삿갓" --sub "인심은 바늘구멍" --font "$HERE/fonts/title.woff2" --sub-font "$HERE/fonts/batang.woff2" && mv "$HERE/out/thumb/thumb_16x9.jpg" "$HERE/thumb_16x9.jpg"
