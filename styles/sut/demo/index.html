@@ -70,11 +70,13 @@ const S3 = 1.1, R3 = 82 * S3, X0 = 985;
 const D_END = (() => { let d = 0; while (along(d, X0).x > -60 && d < 4000) d += 2; return d; })();
 const rollD = t => { const u = seg(t, ...T.roll); return D_END * (u < .78 ? .8 * Math.pow(u / .78, 1.7) : .8 + .2 * eo((u - .78) / .22)); };
 const ball = d => { const q = along(d, X0); return [q.x + q.nx * R3, q.y + q.ny * R3]; };
+const END_X = along(D_END, X0).x - 30;   // where he sits laughing at the foot
 const GHOSTS = Array.from({ length: 12 }, (_, i) => 160 + i * 230).filter(d => d < D_END - 120);
 function camRoll(t) {
   const d = rollD(t), [bx, by] = t < T.roll[0] ? [1000, groundAt(1000) - 150] : ball(d), k = ss(seg(t, T.crouch[0], T.roll[0] + .4));
   const track = [1.55, lerp(1000, bx, k), lerp(groundAt(1000) - 150, by, k), 500, 880], wide = [.54, 514, 1494, 540, 960], u = eio(seg(t, ...T.pull));
-  return track.map((v, i) => lerp(v, wide[i], u));
+  const close = [1.05, END_X, groundAt(END_X) - 100, 540, 1000], v = eio(seg(t, ...T.close));   // him laughing, high and clear of the subtitle board
+  return track.map((a, i) => lerp(lerp(a, wide[i], u), close[i], v));
 }
 function rollScene(t) {
   const [z, cx, cy, sx, sy] = camRoll(t); camera(P, L, z, cx, cy, sx, sy);
@@ -85,8 +87,8 @@ function rollScene(t) {
   for (const gd of GHOSTS) if (gd < d - 140) { const [gx, gy] = ball(gd); ghost(P, .3, () => tumble(P, gx, gy, S3, gd / R3, { look: -1 }), 2); }
   const standing = () => { const c = ss(seg(t, ...T.crouch)); halbae(P, 1000, groundAt(1000), S3, { lean: .16 + .5 * c, tip: .25 * c, head: -.1, brow: 1, laugh: .3, mouth: .3, armF: lerp(.1, -1.2, c), armB: lerp(-.1, -1, c), eye: 1 }, { look: -1 }); };
   const rolling = () => { const [bx, by] = ball(d); tumble(P, bx, by, S3, d / R3, { look: -1 }); };
-  const [rx, ry] = ball(D_END), gx = along(D_END, X0).x;
-  const laughing = () => { const sh = Math.sin(t * 12) * .05; halbae(P, gx - 30, groundAt(gx - 30), S3, { laugh: 1, brow: 1, armF: -2.2 + sh, armB: -2.0 - sh, lean: -.05 + sh, head: -.15 + sh * .5 }, { look: 1, seated: true }); };
+  const [rx, ry] = ball(D_END);
+  const laughing = () => { const sh = Math.sin(t * 12) * .05; halbae(P, END_X, groundAt(END_X), S3, { laugh: 1, brow: 1, armF: -2.2 + sh, armB: -2.0 - sh, lean: -.05 + sh, head: -.15 + sh * .5 }, { look: 1, seated: true }); };
   if (t < T.roll[0] + .15) redraw(P, seg(t, T.crouch[1] - .15, T.roll[0] + .15), standing, rolling);
   else if (t < T.sit[0]) rolling();
   else redraw(P, seg(t, ...T.sit), () => tumble(P, rx, ry, S3, D_END / R3, { look: -1 }), laughing, seg(t, T.sit[1], T.sit[1] + 1.5));

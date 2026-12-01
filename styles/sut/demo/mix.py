@@ -62,7 +62,7 @@ line(roll0, land2, .1, ['G5', 'E5', 'D5', 'C5', 'A4', 'G4', 'E4', 'D4'], 'gayage
 S.add(music, G.buk(1.0), land2, .45, 0)
 line(26.0, DUR - 1.0, .3, ['G4', 'A4', 'C5', 'D5', 'C5', 'A4', 'G4', None], 'gayageum', .34)
 for k in range(8): S.add(music, G.kkwaenggwari(.6), 26.0 + k * .6, .16, .15)
-S.add(music, G.jing(5.0, .6), at('scratch')[-1]['t'], .3, 0)
+jt = at('scratch')[-1]['t']; S.add(music, G.jing(min(5.0, DUR - jt - .7), .6), jt, .3, 0)   # rings out before the film ends
 
 
 # charcoal and eraser sounds

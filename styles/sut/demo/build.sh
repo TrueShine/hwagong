@@ -17,6 +17,6 @@ for L in en ja zh th vi es fr de; do .venv/bin/python core/render/srt.py "$HERE/
 node core/render/readcheck.mjs "$HERE" --size 1080x1920
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/out/sut-samnyeon.mp4" 24 0
 # the poster: the old man rolling down with the smeared trail of his turns behind him and 데굴데굴 over it; the thumbnail: the pull-back,
-# no words, him laughing at the foot of the hill (16:9: band on the right, over the trail, crop low enough to hold him)
+# no words, the whole hill and its trail with him laughing at the foot (16:9: band on the right, over the trail, crop low enough to hold him)
 node core/render/still.mjs "$HERE" 23.6 --size 1080x1920 --out "$HERE/out" && mv "$HERE/out/t_23.6.jpg" "$HERE/poster.jpg" && cp "$HERE/poster.jpg" "$HERE/../poster.jpg"
 node core/render/still.mjs "$HERE" 26.8 --q clean=1 --prefix c_ --size 1080x1920 --out "$HERE/out" && .venv/bin/python core/render/thumb.py "$HERE/out/c_26.8.jpg" "$HERE" --focus 0.66 --band right --title "삼년고개" --sub "열 번 넘어지면 삼십 년" --font "$HERE/fonts/title.woff2" --sub-font "$HERE/fonts/batang.woff2"

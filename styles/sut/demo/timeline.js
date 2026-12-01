@@ -7,6 +7,6 @@ export const T = {
   trip: 1.45, land: 2.0, sitUp: [3.2, 3.9], push: [4.4, 6.6],
   wipes: [7, 19.4],                                    // the eraser wipes between scenes (their middle)
   roomPush: [7.6, 12.8], pan: [12.9, 14.0], door: [13.2, 14.0], boyIn: [13.9, 14.9], finger: [15.5, 16.1], idea: [17.5, 18.4], push2: [17.5, 18.4],
-  crouch: [19.95, 20.35], roll: [20.4, 25.6], sit: [25.9, 26.5], pull: [25.7, 27.7],
-  word: [21.6, 22.0], wordOff: [24.6, 24.9], end: [27.9, 28.4],
+  crouch: [19.95, 20.35], roll: [20.4, 25.6], sit: [25.9, 26.5], pull: [25.7, 27.2], close: [27.8, 29.5],   // pull back to the whole hill and its trail, hold, then in on him laughing at its foot
+  word: [21.6, 22.0], wordOff: [24.6, 24.9], end: [29.7, 30.2],
 };
