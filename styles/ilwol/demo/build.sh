@@ -18,4 +18,4 @@ node core/render/readcheck.mjs "$HERE" --size 1080x1920
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/out/ilwol-dangun.mp4" 24 0
 # the poster: the first king before the whole royal screen; the thumbnails: the panels half turned, half bear and half woman (no words)
 node core/render/still.mjs "$HERE" 31.5 --size 1080x1920 --out "$HERE/out" && mv "$HERE/out/t_31.5.jpg" "$HERE/poster.jpg" && cp "$HERE/poster.jpg" "$HERE/../poster.jpg"
-node core/render/still.mjs "$HERE" 22.6 --q clean=1 --prefix c_ --size 1080x1920 --out "$HERE/out" && .venv/bin/python core/render/thumb.py "$HERE/out/c_22.6.jpg" "$HERE" --focus 0.36 --title "단군신화" --sub "곰이 사람이 된 백 날" --font "$HERE/fonts/title.woff2" --sub-font "$HERE/fonts/batang.woff2"
+node core/render/still.mjs "$HERE" 22.6 --q clean=1 --prefix c_ --size 1080x1920 --out "$HERE/out" && .venv/bin/python core/render/thumb.py "$HERE/out/c_22.6.jpg" "$HERE" --focus 0.36 --title "단군신화" --sub "곰이 사람이 된 날" --font "$HERE/fonts/title.woff2" --sub-font "$HERE/fonts/batang.woff2"
