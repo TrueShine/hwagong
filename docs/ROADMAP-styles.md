@@ -146,6 +146,7 @@
 
 - [ ] 물결 2 검토에서 나온 공용 후보: `canvas`/`once`/`head()`(청화백자·고려청자), `bbox`(자수·단청)를 core로.
 - [ ] 물결 3 검토에서 나온 공용 후보: 그린 차례대로 드러내기 일곱 벌(munin `drawOn`, chochung `paint`, chaekgado `paintOn`, banchado `drawOn`, bujeok·geumni·dancheong) → `reveal(P, key, k, f, {count})`; 폴리라인 길이·자르기(munin·chaekgado·banchado·cheongja·dancheong·jogakbo·buncheong) → `arcLen`/`cutAt`; 크기별 시드 텍스처 캐시 → `cachedCanvas(key, w, h, draw)`; ilwol `mixc`·munin `ink` → core `mix`·`rgba`.
+- [ ] 물결 4 검토에서 나온 공용 후보: 멈춤점 사이 카메라 `glide(stops)`와 화면 변환 `camera(P, L, z, cx, cy, sy)`(onggi·hwagak·balmuk·chaekgado·sut); 데모 28곳에 같은 `SUBS = SAY.map(…)`·`speaking` → `subs(SAY, DURS, DUR)`; 제목 상자 재기 `textBox`(onggi·hwagak·balmuk·sut). reveal·cutAt·텍스처 캐시도 onggi·hwagak·bojagi·balmuk·sut으로 사례가 늘었습니다.
 
 ### 다음
 - [x] v0.8 나전칠기 「견우와 직녀」: 공개(v0.8.0, 2026-11-28).
