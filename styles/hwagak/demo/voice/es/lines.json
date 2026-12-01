@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Hace mucho, una pareja de ancianos pobres obtuvo una perla mágica.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Pero un vecino codicioso robó la perla.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "El perro y el gato cruzaron el río y recuperaron la perla.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d1", "text": "¿Tienes bien la perla?", "voice": "es-ES-AlvaroNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "c1", "text": "¡Claro!", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "Y la perla se cayó al río.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Por eso perros y gatos se llevan mal.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Más tarde, el gato halló la perla dentro de un pez y la llevó a casa.", "voice": "es-ES-ElviraNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

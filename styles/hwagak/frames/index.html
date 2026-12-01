@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+// 화각공예 style frames: t 0..1 the whole box, every panel painted, with the title and the last line; 1..2 close on the first panel, the old couple and the
+// glowing bead; 2..3 the cat says "yes!" and the bead falls from one panel into the one below.
+import { createPainter } from '/core/brush.js';
+import { fit } from '/core/layout.js';
+import { backdrop, hornSubtitle, hornTitle, camera } from '/styles/hwagak/horn.js';
+import { PALETTE as C, hornBox, centre, cellOf } from '/styles/hwagak/motifs.js';
+const W = innerWidth, H = innerHeight;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const g = cv.getContext('2d');
+await Promise.all([new FontFace('Title', 'url(fonts/title.woff2)'), new FontFace('Batang', 'url(fonts/batang.woff2)', { weight: '700' })].map(f => f.load().then(x => document.fonts.add(x))));
+const P = createPainter(g, { W, H, paper: C.white, ink: C.ink, titleFont: 'Title', bodyFont: 'Batang' });
+const LN = Object.fromEntries((await (await fetch('lines.json')).json()).map(l => [l.id, l]));
+const say = id => hornSubtitle(P, LN[id].text, { who: LN[id].who });
+const L = fit(P);
+const END = { t: 3.2, beadHome: 1, joy: 1, run: 1, swim: 1, lift: 1, drop: 1, gulp: 1, fish: 1, fight: 1, pop: 1, hold: 1 };
+function whole() {
+  backdrop(P); camera(P, L, .9, 540, 960, 790); hornBox(P, END);
+  g.setTransform(1, 0, 0, 1, 0, 0); hornTitle(P, '개와 고양이와 구슬', ...L.at(540, 150), L.len(110)); say('c');
+}
+function couple() {
+  backdrop(P); camera(P, L, 3, ...centre(0), 760);
+  hornBox(P, { t: 2.1, paint: [1, 0, 0, 0, 0, 0, 0, 0, 0], beadHome: 1 });
+  g.setTransform(1, 0, 0, 1, 0, 0); say('a');
+}
+function drop() {
+  backdrop(P); const [cx] = centre(5), [, y0] = cellOf(5);
+  camera(P, L, 3.2, cx, y0 + 200, 760);
+  hornBox(P, { t: 14.6, paint: [1, 1, 1, 1, 1, 1, 1, 0, 0], beadHome: 0, run: 1, swim: 1, lift: 1, answer: .8, drop: .2 });
+  g.setTransform(1, 0, 0, 1, 0, 0); say('b');
+}
+window.DUR = 3;
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); [whole, couple, drop][Math.min(2, Math.floor(t))](); };
+window.READY = true;
+</script></body></html>

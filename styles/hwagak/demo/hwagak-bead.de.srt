@@ -1,0 +1,31 @@
+1
+00:00:00,500 --> 00:00:04,950
+Es war einmal ein armes altes Paar, das eine Zauberperle bekam.
+
+2
+00:00:05,000 --> 00:00:08,250
+Doch ein gieriger Nachbar stahl die Perle.
+
+3
+00:00:08,300 --> 00:00:12,073
+Der Hund und die Katze querten den Fluss und holten die Perle zurück.
+
+4
+00:00:12,300 --> 00:00:14,150
+Hast du die Perle fest?
+
+5
+00:00:14,200 --> 00:00:16,000
+Ja!
+
+6
+00:00:16,100 --> 00:00:20,550
+Platsch! Die Perle fiel in den Fluss.
+
+7
+00:00:20,600 --> 00:00:23,883
+Darum sind Hund und Katze Feinde.
+
+8
+00:00:25,200 --> 00:00:30,494
+Später fand die Katze die Perle in einem Fisch und brachte sie heim.

@@ -1,0 +1,31 @@
+1
+00:00:00,500 --> 00:00:04,950
+Il était une fois un vieux couple pauvre qui reçut une perle magique.
+
+2
+00:00:05,000 --> 00:00:08,250
+Mais un voisin avide vola la perle.
+
+3
+00:00:08,300 --> 00:00:12,073
+Le chien et le chat traversèrent la rivière et reprirent la perle.
+
+4
+00:00:12,300 --> 00:00:14,150
+Tu tiens bien la perle ?
+
+5
+00:00:14,200 --> 00:00:16,000
+Oui !
+
+6
+00:00:16,100 --> 00:00:20,550
+Et la perle tomba dans la rivière.
+
+7
+00:00:20,600 --> 00:00:23,883
+Depuis, le chien et le chat se détestent.
+
+8
+00:00:25,200 --> 00:00:30,494
+Plus tard, le chat trouva la perle dans un poisson et la rapporta.

@@ -1,0 +1,31 @@
+1
+00:00:00,500 --> 00:00:04,950
+Hace mucho, una pareja de ancianos pobres obtuvo una perla mágica.
+
+2
+00:00:05,000 --> 00:00:08,250
+Pero un vecino codicioso robó la perla.
+
+3
+00:00:08,300 --> 00:00:12,073
+El perro y el gato cruzaron el río y recuperaron la perla.
+
+4
+00:00:12,300 --> 00:00:14,150
+¿Tienes bien la perla?
+
+5
+00:00:14,200 --> 00:00:16,000
+¡Claro!
+
+6
+00:00:16,100 --> 00:00:20,550
+Y la perla se cayó al río.
+
+7
+00:00:20,600 --> 00:00:23,883
+Por eso perros y gatos se llevan mal.
+
+8
+00:00:25,200 --> 00:00:30,494
+Más tarde, el gato halló la perla dentro de un pez y la llevó a casa.

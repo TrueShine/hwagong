@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Ngày xưa, đôi vợ chồng già nghèo có được một viên ngọc thần.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "Nhưng người hàng xóm tham lam đã lấy trộm viên ngọc.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "Chó và mèo vượt sông, lấy lại được viên ngọc.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d1", "text": "Ngậm chặt viên ngọc chưa?", "voice": "vi-VN-NamMinhNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "c1", "text": "Ừ!", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "Thế là viên ngọc rơi xuống sông mất rồi.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Vì chuyện đó mà chó và mèo thành kẻ thù.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Sau đó, mèo tìm thấy viên ngọc trong bụng cá và mang về nhà.", "voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

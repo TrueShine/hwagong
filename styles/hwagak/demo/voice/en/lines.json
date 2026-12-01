@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "Long ago, a poor old couple came by a magic bead.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "But a greedy neighbor stole the bead.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "The dog and the cat crossed the river and got the bead back.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d1", "text": "Have you got the bead?", "voice": "en-US-GuyNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "c1", "text": "Yes!", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "Plop! The bead fell into the river.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "And that is how dogs and cats became enemies.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "Later, the cat found the bead inside a fish and brought it home.", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

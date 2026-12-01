@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "นานมาแล้ว สองตายายผู้ยากจนได้ลูกแก้ววิเศษมาลูกหนึ่ง", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "แต่เพื่อนบ้านจอมโลภขโมยลูกแก้วไป", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "หมากับแมวข้ามแม่น้ำไปเอาลูกแก้วคืนมาได้", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d1", "text": "คาบลูกแก้วไว้ดีไหม?", "voice": "th-TH-NiwatNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "c1", "text": "ใช่!", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "จ๋อม! ลูกแก้วตกลงไปในแม่น้ำ", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "เพราะเรื่องนี้ หมากับแมวจึงเป็นศัตรูกัน", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "ต่อมา แมวพบลูกแก้วในท้องปลา แล้วนำกลับบ้าน", "voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

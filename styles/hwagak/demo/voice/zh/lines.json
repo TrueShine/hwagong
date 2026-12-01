@@ -1,0 +1,10 @@
+[
+ {"id": "n1", "text": "很久以前，一对穷苦的老夫妇得到了一颗神奇的宝珠。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+9%", "pitch": "+0Hz"},
+ {"id": "n2", "text": "可是，贪心的邻居把宝珠偷走了。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n3", "text": "小狗和小猫过了河，把宝珠找了回来。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "d1", "text": "宝珠叼好了吗？", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-4Hz"},
+ {"id": "c1", "text": "嗯！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+30Hz"},
+ {"id": "n4", "text": "扑通一声！宝珠掉进了河里。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "从此，狗和猫就成了冤家。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n6", "text": "后来，小猫在鱼肚子里找到了宝珠，把它带回了家。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
+]

@@ -1,0 +1,34 @@
+{
+  "slug": "hwagak",
+  "ko": "화각공예",
+  "en": "Hwagak Ox-Horn Inlay",
+  "version": "v0.13",
+  "group": "도자기·공예",
+  "look": "얇은 쇠뿔 판 뒷면에 칠한 빨강·노랑·초록·파랑·흰색 그림, 나무 함 위 격자, 뿔의 결과 윤기",
+  "fits": "여러 장면을 칸칸이 이어 가는 옛이야기, 동물 이야기, 아이들과 보는 밝은 영상",
+  "demo": {
+    "title": "개와 고양이와 구슬",
+    "seconds": 34.8,
+    "video": null
+  },
+  "size": "1080x1920",
+  "fps": 24,
+  "fonts": [
+    "Jua",
+    "Gowun Batang"
+  ],
+  "palette": {
+    "ink": "#1A1410",
+    "red": "#C8282A",
+    "yellow": "#F2C230",
+    "green": "#2E8A4A",
+    "white": "#FAF4E2",
+    "blue": "#2C5AA0",
+    "wood": "#4A1E10",
+    "strip": "#24150E",
+    "bone": "#D9CBA8",
+    "amber": "#E8C48A",
+    "skin": "#F4D2A8",
+    "dark": "#140A06"
+  }
+}
