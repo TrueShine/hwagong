@@ -5,6 +5,6 @@
  {"id": "d1", "text": "玉、ちゃんとくわえてる？", "voice": "ja-JP-KeitaNeural", "rate": "+5%", "pitch": "-4Hz"},
  {"id": "c1", "text": "うん！", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+30Hz"},
  {"id": "n4", "text": "ポチャン！玉は川の中へ落ちてしまいました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "n5", "text": "それで犬と猫は仲が悪くなったそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "その後、犬と猫は仲が悪くなったそうです。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n6", "text": "のちに猫は、魚のおなかの中から玉を見つけて家に持ち帰りました。", "voice": "ja-JP-NanamiNeural", "rate": "+0%", "pitch": "+0Hz"}
 ]

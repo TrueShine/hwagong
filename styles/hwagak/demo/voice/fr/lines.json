@@ -5,6 +5,6 @@
  {"id": "d1", "text": "Tu tiens bien la perle ?", "voice": "fr-FR-HenriNeural", "rate": "+0%", "pitch": "-4Hz"},
  {"id": "c1", "text": "Oui !", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+30Hz"},
  {"id": "n4", "text": "Et la perle tomba dans la rivière.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "n5", "text": "Depuis, le chien et le chat se détestent.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Depuis, le chien et le chat ne s’entendent plus.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n6", "text": "Plus tard, le chat trouva la perle dans un poisson et la rapporta.", "voice": "fr-FR-DeniseNeural", "rate": "+0%", "pitch": "+0Hz"}
 ]

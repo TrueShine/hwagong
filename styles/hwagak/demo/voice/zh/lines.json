@@ -5,6 +5,6 @@
  {"id": "d1", "text": "宝珠叼好了吗？", "voice": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "-4Hz"},
  {"id": "c1", "text": "嗯！", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+30Hz"},
  {"id": "n4", "text": "扑通一声！宝珠掉进了河里。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "n5", "text": "从此，狗和猫就成了冤家。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "从那以后，小狗和小猫就不和了。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n6", "text": "后来，小猫在鱼肚子里找到了宝珠，把它带回了家。", "voice": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz"}
 ]

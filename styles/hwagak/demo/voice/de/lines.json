@@ -5,6 +5,6 @@
  {"id": "d1", "text": "Hast du die Perle fest?", "voice": "de-DE-ChristophNeural", "rate": "+0%", "pitch": "-4Hz"},
  {"id": "c1", "text": "Ja!", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+30Hz"},
  {"id": "n4", "text": "Platsch! Die Perle fiel in den Fluss.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
- {"id": "n5", "text": "Darum sind Hund und Katze Feinde.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
+ {"id": "n5", "text": "Seitdem vertragen sich Hund und Katze nicht mehr.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"},
  {"id": "n6", "text": "Später fand die Katze die Perle in einem Fisch und brachte sie heim.", "voice": "de-DE-TanjaNeural", "rate": "+0%", "pitch": "+0Hz"}
 ]

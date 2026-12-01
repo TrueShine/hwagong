@@ -23,8 +23,8 @@ El perro y el gato cruzaron el río y recuperaron la perla.
 Y la perla se cayó al río.
 
 7
-00:00:20,600 --> 00:00:23,883
-Por eso perros y gatos se llevan mal.
+00:00:20,600 --> 00:00:24,174
+Desde entonces, el perro y el gato se llevan mal.
 
 8
 00:00:25,200 --> 00:00:30,494
