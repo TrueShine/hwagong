@@ -9,7 +9,7 @@
   "demo": {
     "title": "달나라 옥토끼",
     "seconds": 32,
-    "video": null
+    "video": "https://github.com/TrueShine/hwagong/releases/download/v0.11.0/cheonghwa-moonrabbit.mp4"
   },
   "size": "1080x1920",
   "fps": 24,
