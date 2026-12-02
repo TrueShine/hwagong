@@ -14,7 +14,7 @@ mix.py (음악 낮추기, 압축, 균형) ──► out/mix.wav ── mux.sh (�
 
 ## 1. 설치
 
-시스템 도구는 사용자가 설치한다: **Node 20+**, **ffmpeg 7+**, **Python 3.11+** 또는 [uv](https://docs.astral.sh/uv/). 나머지는 라이브러리 루트에서 단계별로 깐다.
+시스템 도구는 사용자가 설치한다: **Node 20+**, **ffmpeg 7+와 ffprobe**, **Python 3.11+** 또는 [uv](https://docs.astral.sh/uv/). 나머지는 라이브러리 루트에서 단계별로 깐다. 갈래 조회에는 설치가 필요 없고, 제작에는 사용할 단계만 설치한다.
 
 | 명령 | 깔리는 것 |
 |---|---|
@@ -172,11 +172,16 @@ curl -sA "$UA" "https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&text
 
 ## 9. `build.sh` 견본
 
+`LIB`의 마지막 기본값(`"$HOME/hwagong"`)은 준비 단계에서 확인한 실제 라이브러리 절대경로로 바꾼다. 호출자가 넘기는 `LIB`·`HWAGONG_HOME`은 그대로 유지한다. 음성이 없으면 음성·인식·대사 자막 명령을 빼고, 번역 반복문에는 요청한 언어만 넣는다.
+
+음악·효과음도 없는 **완전 무음 영상**을 요청했으면 작곡·믹스·`mux.sh`를 생략하고 `out/video.mp4`를 최종 `<이름>.mp4`로 복사한다. 음량 검사 대신 `ffprobe`로 오디오 스트림이 없는지 확인한다. 내레이션만 없고 음악·효과음은 있는 영상에는 믹스와 음량 검사를 유지한다.
+
 ```sh
 #!/bin/sh
 set -e
-LIB=$HOME/hwagong                          # setup.sh 가 출력한 경로
-HERE=$(dirname "$(realpath "$0")")
+LIB=${LIB:-${HWAGONG_HOME:-"$HOME/hwagong"}}
+export LIB
+HERE=$(cd "$(dirname "$0")" && pwd -P)
 cd "$LIB"
 .venv/bin/python core/tts/tts_ko.py "$HERE/lines.json" "$HERE/voice"
 .venv/bin/python core/tts/asr_check.py "$HERE/lines.json" "$HERE/voice" --lang ko
@@ -188,6 +193,7 @@ node core/render/video.mjs "$HERE" --fps 24 --workers 4 --size 1080x1920 --out "
 for L in en ja zh; do .venv/bin/python core/render/srt.py "$HERE/cues.json" "$HERE/<이름>.$L.srt" --lang $L --lines "$HERE/lines.json"; done   # 번역 자막을 만들 언어만
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/<이름>.mp4" 24 0
 node core/render/still.mjs "$HERE" 4.8 --size 1080x1920 --out "$HERE/out"      # 자막이 없는 프레임
+cp "$HERE/out/t_4.8.jpg" "$HERE/poster.jpg"
 .venv/bin/python core/render/thumb.py "$HERE/out/t_4.8.jpg" "$HERE" --title "제목" --sub "한 줄" --seal "낙관" \
   --font "$HERE/fonts/brush.woff2" --sub-font "$HERE/fonts/batang.woff2"
 ```
@@ -200,6 +206,8 @@ node core/render/still.mjs "$HERE" 4.8 --size 1080x1920 --out "$HERE/out"      #
 2. 넘어짐, 건네기, 부딪힘 같은 핵심 동작은 0.2초 간격으로 확대해 본다.
 3. 완성 파일에서 `ffmpeg -af ebur128`(음량), `blackdetect`(빈 프레임), 음성이 있으면 Whisper를 한 번 더 돌린다.
 4. 소리와 함께 제 속도로 한 번 본다.
+
+저장소 도구를 수정했으면 `npm test`로 렌더·문서·설치·Python 검사를 돌린다. 설치 검사는 임시 저장소와 가짜 설치 명령으로 실행한다. 실제 음성 합성과 Whisper 검증은 `deps voice`를 설치한 뒤 `HWAGONG_TEST_ONLINE=1 .venv/bin/python -m unittest discover -s tests -p test_voice.py`로 별도 실행한다(서비스 연결과 최초 모델 다운로드 필요). 기본 테스트가 통과해도 이 외부 연동까지 검증한 것은 아니다.
 
 ## 11. 새 갈래 더하기 (저장소 개발)
 

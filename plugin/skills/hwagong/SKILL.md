@@ -1,15 +1,15 @@
 ---
 name: hwagong
-description: 한국화(민화·풍속화·진경산수), 90년대 TV 만화, 한지 오리기(종이 인형극), 목판화, 나전칠기, 고분벽화 스타일의 짧은 영상을 코드로 기획·작화·작곡·믹싱해 만든다. 사용자가 한국화, 민화, 풍속화, 진경산수, 한지, 붓그림, 옛날 TV 만화영화, 종이 오리기·그림자극, 판화, 자개, 고분벽화 느낌의 영상·쇼츠·애니메이션·옛이야기·홍보 영상·설명 영상을 원할 때, 화공으로 만들어 달라고 할 때, 어떤 갈래가 있는지 물을 때, 아무 말 없이 이 스킬을 시작했을 때 쓴다. Korean painting films (minhwa folk painting, genre painting, true-view landscape, 90s TV cartoon, hanji paper cut, woodcut print, najeon lacquer, Goguryeo tomb mural) for YouTube Shorts or 16:9. 이미 가진 영상 파일을 자르거나 편집·변환하는 데에는 쓰지 않는다.
+description: 한국 전통 회화·공예·무대와 레트로 만화 스타일의 짧은 영상을 코드로 기획·작화·작곡·믹싱한다. 화공(hwagong)의 갈래를 찾거나 민화·산수·한지·판화·나전·도자기·단청·자수·조각보 등의 느낌으로 쇼츠, 옛이야기, 홍보·설명 애니메이션을 만들 때 쓴다. Korean painting and craft films for Shorts or 16:9. 기존 영상 파일의 단순 편집·변환에는 쓰지 않는다.
 ---
 
 # 화공 (hwagong)
 
 갈래 규칙, 안내 문서, 렌더·음성·소리 도구는 hwagong 라이브러리에 있다. 이 스킬은 라이브러리를 준비하고 그쪽 안내로 넘긴다.
 
-1. **라이브러리 준비.** `sh "<이 스킬 폴더>/scripts/setup.sh"`를 실행한다. 처음이면 `~/hwagong`에 받고, 다음부터는 업데이트한다(`HWAGONG_HOME`이 있으면 그 폴더를 그대로 쓴다). 마지막 줄 `LIB=<경로>`를 기억한다.
-2. **패키지 설치는 일찍.** `sh "<이 스킬 폴더>/scripts/setup.sh" deps voice music`을 곧바로, 가능하면 백그라운드로 시작한다. 처음에는 몇 분 걸린다. 빠진 시스템 도구(Node, ffmpeg, Python)는 질문할 때 함께 알리고, 직접 설치하지 않는다.
-3. **라이브러리 안내를 따른다.** `$LIB/AGENTS.md`를 읽고 그대로 진행한다.
+1. **라이브러리 찾기.** `HWAGONG_HOME`, 현재 작업 중인 화공 저장소, 이 스킬을 포함한 저장소, `~/hwagong` 순으로 기존 라이브러리를 찾는다. 후보에는 `AGENTS.md`, `core/render/still.mjs`, `styles/README.md`가 있어야 한다. 찾은 절대경로를 `LIB`로 정한다. 없으면 `sh "<이 스킬 폴더>/scripts/setup.sh"`를 실행하고 성공했을 때 마지막 줄 `LIB=<경로>`를 사용한다. 기존 라이브러리를 갱신할 때는 `HWAGONG_HOME="$LIB" sh "<이 스킬 폴더>/scripts/setup.sh"`로 같은 복사본을 지정한다. 자동 관리 저장소도 로컬 변경·브랜치·커밋을 보존하며, 업데이트 경고가 나면 현재 버전을 쓴다.
+2. **요청에 맞게 안내 읽기.** 갈래 조회는 `$LIB/styles/README.md`와 해당 `STYLE.md`만 읽어 답한다. 전체 갈래는 이 등록부를 기준으로 하며 패키지 설치는 필요 없다. 영상 제작이면 `$LIB/AGENTS.md`를 읽고 진행한다. 기획서를 쓰기 전에는 `DEMO.md`와 데모 코드를 열지 않는다.
+3. **제작에 필요한 패키지만 설치.** 렌더에는 `HWAGONG_HOME="$LIB" sh "<이 스킬 폴더>/scripts/setup.sh" deps`를 실행한다. 음성 합성·인식 검증을 쓰면 `voice`, `core/audio/pluck.py`를 쓰면 `music`을 추가한다(둘 다 필요하면 `deps voice music`). 독립적인 기획과 병행해 백그라운드로 실행해도 되지만 첫 관련 도구 실행 전에는 설치 완료와 종료 코드를 확인한다. 빠진 시스템 도구(Node 20+, ffmpeg 7+와 ffprobe, Python 3.11+ 또는 uv)는 정확히 알리고, 직접 설치하지 않는다.
 
 스킬로 쓸 때 달라지는 점:
 
@@ -18,6 +18,6 @@ description: 한국화(민화·풍속화·진경산수), 90년대 TV 만화, 한
 | 프로젝트 폴더 | 사용자가 스킬을 시작한 폴더 아래 `<이름>/` (영문 소문자·숫자·하이픈, 경로에 `#`·`?` 금지). 안내 문서의 '프로젝트 폴더'는 모두 이 폴더다 |
 | 도구 실행 | `$LIB`에서, 프로젝트는 절대경로로: `cd "$LIB" && node core/render/still.mjs "<프로젝트>" 1.5 3 --size 1080x1920` |
 | 페이지 속 라이브러리 파일 | 절대 URL: `/core/brush.js`, `/core/lib.js`, `/styles/minhwa/motifs.js` (프로젝트 자체는 `/@film/`으로 열림) |
-| 스크립트와 `build.sh` | 맨 위에 `LIB=<경로>`를 두고 `$LIB/…`로 부른다. `../..`는 쓰지 않는다 |
+| 스크립트와 `build.sh` | 호출자가 넘긴 `LIB`, 다음으로 `HWAGONG_HOME`을 우선하고, 둘 다 없을 때 찾은 라이브러리 절대경로를 기본값으로 넣는다. 경로는 따옴표로 감싸고 `$LIB/…`로 부른다. `../..`는 쓰지 않는다 |
 
 납품물은 `$LIB/DIRECTOR.md`의 납품 목록대로 프로젝트 폴더에 두고, 어디에 있는지 사용자에게 알린다.

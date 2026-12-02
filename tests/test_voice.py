@@ -1,5 +1,8 @@
 """Korean voice: tts_ko.py (edge-tts default, Azure switch) and asr_check.py --lang ko."""
-import json, os, socket, subprocess, sys, tempfile, unittest
+import importlib.util, io, json, os, subprocess, sys, tempfile, unittest
+from contextlib import redirect_stderr
+from pathlib import Path
+from unittest.mock import patch
 import soundfile as sf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -7,13 +10,6 @@ PY = os.path.join(ROOT, '.venv', 'bin', 'python')
 TTS = os.path.join(ROOT, 'core', 'tts', 'tts_ko.py')
 ASR = os.path.join(ROOT, 'core', 'tts', 'asr_check.py')
 LINE = [{"id": "a", "text": "옛날 옛적에 호랑이가 살았답니다."}]
-
-
-def online():
-    try:
-        socket.create_connection(("speech.platform.bing.com", 443), timeout=3).close(); return True
-    except OSError:
-        return False
 
 
 def run(args, env=None):
@@ -24,11 +20,13 @@ def run(args, env=None):
 
 class Voice(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.mkdtemp(); self.lines = os.path.join(self.dir, 'lines.json'); self.out = os.path.join(self.dir, 'out')
-        open(self.lines, 'w').write(json.dumps(LINE, ensure_ascii=False))
+        self.dir = self.enterContext(tempfile.TemporaryDirectory()); self.lines = os.path.join(self.dir, 'lines.json'); self.out = os.path.join(self.dir, 'out')
+        Path(self.lines).write_text(json.dumps(LINE, ensure_ascii=False))
 
+    @unittest.skipUnless(os.environ.get('HWAGONG_TEST_ONLINE') == '1', 'set HWAGONG_TEST_ONLINE=1 for live TTS/ASR')
     def test_edge_line(self):
-        if not online(): self.skipTest('offline')
+        for package in ('edge_tts', 'faster_whisper'):
+            self.assertIsNotNone(importlib.util.find_spec(package), f'{package} missing: install the voice tier with setup.sh deps voice')
         r = run([TTS, self.lines, self.out, '--engine', 'edge'])
         self.assertEqual(r.returncode, 0, r.stderr)
         info = sf.info(os.path.join(self.out, 'a.wav'))
@@ -38,15 +36,22 @@ class Voice(unittest.TestCase):
         self.assertEqual(a.returncode, 0, a.stdout + a.stderr)
 
     def test_offline_message(self):
-        r = run([TTS, self.lines, self.out, '--engine', 'edge'], {'HTTPS_PROXY': 'http://127.0.0.1:9', 'HTTP_PROXY': 'http://127.0.0.1:9', 'ALL_PROXY': 'http://127.0.0.1:9'})
-        self.assertEqual(r.returncode, 2, r.stderr)
-        self.assertIn('인터넷', r.stderr); self.assertIn('녹음', r.stderr)
+        from core.tts import tts_ko
+        stderr = io.StringIO()
+        with (patch.dict(sys.modules, {'edge_tts': object()}),
+              patch.object(tts_ko, 'synth', side_effect=ConnectionError('offline')) as synth,
+              patch.object(sys, 'argv', [TTS, self.lines, self.out, '--engine', 'edge']),
+              redirect_stderr(stderr), self.assertRaises(SystemExit) as error):
+            tts_ko.main()
+        synth.assert_awaited_once()
+        self.assertEqual(error.exception.code, 2)
+        self.assertIn('인터넷', stderr.getvalue()); self.assertIn('녹음', stderr.getvalue())
         self.assertFalse(os.path.exists(os.path.join(self.out, 'a.wav')))
 
     def test_recording_path_is_relative_to_lines(self):
         import numpy as np
         sf.write(os.path.join(self.dir, 'rec.wav'), (0.3 * np.sin(np.arange(48000) / 48000 * 2 * np.pi * 220)).astype('float32'), 48000)
-        open(self.lines, 'w').write(json.dumps([{"id": "a", "text": "녹음", "file": "rec.wav"}], ensure_ascii=False))
+        Path(self.lines).write_text(json.dumps([{"id": "a", "text": "녹음", "file": "rec.wav"}], ensure_ascii=False))
         r = run([TTS, self.lines, self.out])   # run() works from the library root, as the skill does
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(sf.info(os.path.join(self.out, 'a.wav')).samplerate, 24000)   # recordings are resampled like every line
