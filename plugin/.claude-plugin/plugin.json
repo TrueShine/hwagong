@@ -1,7 +1,7 @@
 {
   "name": "hwagong",
   "description": "한국 전통 회화·공예·무대와 레트로 만화 스타일의 짧은 영상을 코드로 기획·작화·작곡·믹싱합니다. 민화·한지·도자기·단청·자수·조각보 등 갈래는 라이브러리 등록부에서 고릅니다.",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "author": { "name": "TrueShine", "url": "https://github.com/TrueShine" },
   "homepage": "https://github.com/TrueShine/hwagong",
   "repository": "https://github.com/TrueShine/hwagong",

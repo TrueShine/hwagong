@@ -78,8 +78,8 @@
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chochung-seasons.mp4">「풀벌레의 사계절」</a> 32초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.mp4">「단군신화」</a> 34초</td>
 <td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.12.0/munin-gimsatgat.mp4">「김삿갓」</a> 34.5초</td>
-<td>「용이 된 이무기」 준비 중</td>
-<td>「젊어지는 샘물」 준비 중</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.13.0/balmuk-imugi.mp4">「용이 된 이무기」</a> 34.4초</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.13.0/bojagi-spring.mp4">「젊어지는 샘물」</a> 35초</td>
 </tr>
 <tr><th>화각공예</th><th>옹기</th><th>숯 드로잉</th></tr>
 <tr>
@@ -88,9 +88,9 @@
 <td><img src="styles/sut/poster.jpg" width="200" alt="숯 드로잉 데모 「삼년고개」"></td>
 </tr>
 <tr>
-<td>「개와 고양이와 구슬」 준비 중</td>
-<td>「바닷물이 짠 이유」 준비 중</td>
-<td>「삼년고개」 준비 중</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.13.0/hwagak-bead.mp4">「개와 고양이와 구슬」</a> 34.8초</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.13.0/onggi-salt.mp4">「바닷물이 짠 이유」</a> 35초</td>
+<td>▶ <a href="https://github.com/TrueShine/hwagong/releases/download/v0.13.0/sut-samnyeon.mp4">「삼년고개」</a> 33.6초</td>
 </tr>
 </table>
 <!-- gallery:end -->
@@ -305,8 +305,8 @@ Claude Code에서:
 
 | 언제 | 할 일 |
 |---|---|
-| 지금 | v0.13 물결 4 공개 (만듦, 검토 중) |
-| 다음 | v0.14 물결 5: 석굴 부조 · 비천상 부조 · 기와 막새 · 문살 그림자 · 제주 현무암 |
+| 지금 | v0.14 물결 5: 석굴 부조 · 비천상 부조 · 기와 막새 · 문살 그림자 · 제주 현무암 |
+| 다음 | v0.15부터 v0.17까지 다섯 갈래씩 (위 표의 순서) |
 | 그다음 | 갈래마다 따로 짠 드러내기·선 자르기·텍스처 캐시를 core 공용 도우미로 |
 | 계속 | 더빙 목소리 다듬기(태국어 여자 목소리, 일본어 한자 읽기), 데모 길이와 썸네일 정리 |
 
@@ -343,6 +343,11 @@ Claude Code에서:
 | 일월오봉도 「단군신화」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/ilwol-dangun.de.mp4) |
 | 책가도 「훈민정음 이야기」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/chaekgado-hunmin.de.mp4) |
 | 의궤 반차도 「정조의 화성 행차」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.12.0/banchado-hwaseong.de.mp4) |
+| 옹기 「바닷물이 짠 이유」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/onggi-salt.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/onggi-salt.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/onggi-salt.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/onggi-salt.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/onggi-salt.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/onggi-salt.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/onggi-salt.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/onggi-salt.de.mp4) |
+| 화각공예 「개와 고양이와 구슬」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/hwagak-bead.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/hwagak-bead.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/hwagak-bead.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/hwagak-bead.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/hwagak-bead.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/hwagak-bead.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/hwagak-bead.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/hwagak-bead.de.mp4) |
+| 발묵 「용이 된 이무기」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/balmuk-imugi.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/balmuk-imugi.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/balmuk-imugi.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/balmuk-imugi.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/balmuk-imugi.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/balmuk-imugi.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/balmuk-imugi.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/balmuk-imugi.de.mp4) |
+| 숯 드로잉 「삼년고개」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/sut-samnyeon.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/sut-samnyeon.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/sut-samnyeon.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/sut-samnyeon.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/sut-samnyeon.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/sut-samnyeon.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/sut-samnyeon.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/sut-samnyeon.de.mp4) |
+| 보자기 「젊어지는 샘물」 | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/bojagi-spring.en.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/bojagi-spring.ja.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/bojagi-spring.zh.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/bojagi-spring.th.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/bojagi-spring.vi.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/bojagi-spring.es.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/bojagi-spring.fr.mp4) | [▶](https://github.com/TrueShine/hwagong/releases/download/v0.13.0/bojagi-spring.de.mp4) |
 
 부탁할 때 "영어·일본어 자막도" 또는 "베트남어로 더빙한 것도"처럼 말하면 됩니다.
 

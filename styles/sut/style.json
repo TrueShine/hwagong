@@ -9,7 +9,7 @@
   "demo": {
     "title": "삼년고개",
     "seconds": 33.6,
-    "video": null
+    "video": "https://github.com/TrueShine/hwagong/releases/download/v0.13.0/sut-samnyeon.mp4"
   },
   "size": "1080x1920",
   "fps": 24,
